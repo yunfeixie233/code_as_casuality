@@ -26,6 +26,9 @@ CASES = [
     ("videosciencebench__vsb_chemistry_140",None,[]),
     ("videosciencebench__vsb_chemistry_216",None,[]),
 ]
+# Allow the ibises a full second of motion before the early baseline error.
+SOURCE_PAUSES = {"T04": 24}
+
 GROUPS = [("E", "Editing motion and objects", 1, 5),
           ("V", "Editing style and appearance", 6, 9),
           ("D", "Physics and chemistry", 10, 14)]
@@ -42,13 +45,17 @@ def render_case(index):
     failure = spec['failure']
     if hold is not None:
         failure['pause_frame'] = hold
+    if key in SOURCE_PAUSES:
+        failure['source_pause_frame'] = SOURCE_PAUSES[key]
     if fixes:
         for d, (x,y,r,note) in zip(failure['defects'],fixes,strict=True):
             d.update(correct_roi=dict(cx=x,cy=y,radius_norm=r),correction=note)
     assert all(d['correction'] for d in failure['defects'])
     spec['baseline_label']='MiniMax-H3'
     spec['vcap_label']='Code as Causality'
-    spec['timings_s'] = gallery.template_timings(failure['pause_frame'])
+    spec['timings_s'] = gallery.template_timings(failure['pause_frame'], issues=len(failure['defects']))
+    if key in gallery.TRACKS:
+        spec['replay_tracks'] = gallery.TRACKS[key]
     if spec['mode']=='i2v':
         pool=gallery.CAP/'teaser/manifests/candidate_pool_84.jsonl'
         row=next(r for r in map(json.loads,pool.read_text().splitlines()) if r['case']==case)
@@ -71,7 +78,7 @@ def render_case(index):
     if errors: raise ValueError((key,errors))
     info['out_mp4']=str(base/'teaser.mp4')
     gallery.write(base/'checks.json',info)
-    gallery.comparison_poster(base)
+    gallery.opening_poster(base)
     gallery.poster(spec['media']['final'],failure['pause_frame'],base/'thumb.jpg')
     tmp.replace(base/'teaser.mp4')
     gallery.publish(key)

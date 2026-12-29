@@ -46,21 +46,26 @@ checks against the public gallery.
 ## How the animation works
 
 `tools/cases.json` identifies each main selection and its zero-based pause frame.
-`tools/annotations.json` pairs the red and green markers with explanations and
-selects one-based lines of the recorded Python program. The older line ranges in
-the selection list are retained for compatibility.
+`tools/annotations.json` pairs the red and blue markers with explanations and
+selects one-based lines of the recorded Python program. Set `source_pause_frame`
+there when the reference action happens at a different time from the error.
+The older line ranges in the selection list are retained for compatibility.
 
 Both feeds use the shared template in `$VIDEO_CAP_ROOT/teaser/web`.
 Start with `teaser/TEMPLATE.md` and `teaser/web/template.json` in that checkout.
 Change labels and timing there. The comparison, Python walkthrough, marker
 placement and diffusion effects each have their own module.
 
-The opening shows the input and MiniMax-H3. Both pause as the Code as Causality
-result enters on the right. The stage diagram then rises above a two-column
-walkthrough with the failed result on the left and the Python program on the
-right. A wipe reveals the recorded Code Draft before the mosaic diffusion
-sequence. All three panels return for the full replay. The first panel uses
-the input video, condition image or generation prompt for the task.
+The opening centers the input video, condition image or generation prompt.
+The input slides left and stays still while MiniMax-H3 plays on the right.
+Both hold as Code as Causality enters. The stage diagram then rises.
+Stage One connects the prompt and any reference to a wireframe video stack.
+The recorded MiniMax-H3 result fills the stack and slides into the left slot
+for Stage Two. The Python program appears on the right. A wipe reveals the recorded Code Draft before the mosaic diffusion
+sequence. All three panels return for the full replay. Red and blue circles
+and explanations stay visible through the last frame. Edit positions for
+moving objects in `tools/replay_tracks.json`, in defect order. The template
+guide explains how to add points and how the player interpolates them.
 
 ## Sources
 

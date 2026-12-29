@@ -22,6 +22,7 @@ from teaser.render.verify_exports import check_mp4
 from teaser.spec.schema import template_timings, validate_spec
 
 cv2.setNumThreads(1)
+TRACKS = json.loads((TOOLS/'replay_tracks.json').read_text())
 NOTES = json.loads((TOOLS/'annotations.json').read_text())
 GROUPS = dict(G="General Editing", P="Real-World Physical Laws",
               R="Symbolic & Visual Reasoning", S="Scientific Domains",
@@ -94,6 +95,10 @@ def prepare(pick):
         v.release()
         if k=='h3_baseline': length=n
         if n!=length or not 0<=hold<n:raise ValueError((key,k,n,length,hold))
+    if "source_pause_frame" in info:
+        spec["failure"]["source_pause_frame"] = info["source_pause_frame"]
+    if key in TRACKS:
+        spec["replay_tracks"] = TRACKS[key]
     spec=validate_spec(spec)
     spec["timings_s"]["act5_final_replay"]=length/24
     path=BUILD/key
@@ -109,11 +114,11 @@ def poster(video, n, target):
     if not ok:raise ValueError(f'Cannot decode {video} at frame {n}')
     save_jpeg(frame, target, 320)
 
-def comparison_poster(base):
-    """Use the template's annotated three-panel still, independent of scene duration."""
-    image = cv2.imread(str(base/'audit/02_corrected.png'))
+def opening_poster(base):
+    """Match the first frame so loading the player never flashes the comparison."""
+    image = cv2.imread(str(base/'audit/00_intro.png'))
     if image is None:
-        raise ValueError(f'Missing comparison still for {base.name}')
+        raise ValueError(f'Missing intro still for {base.name}')
     save_jpeg(image, base/'poster.jpg', 1280)
 
 def save_jpeg(frame, target, width):
@@ -132,7 +137,7 @@ def render(pick,audit):
     problems=res['layout_issues'] or (not audit and check_mp4(tmp))
     if problems:raise ValueError(f'{key}: {problems}')
     if not audit:
-        comparison_poster(base)
+        opening_poster(base)
         poster(spec['media']['final'],pick[2],base/'thumb.jpg')
         tmp.replace(base/'teaser.mp4')
     return key

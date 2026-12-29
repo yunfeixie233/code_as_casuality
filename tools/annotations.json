@@ -111,6 +111,7 @@
     ]
   },
   "G04": {
+    "source_pause_frame": 96,
     "prompt": "Remove the wheelie so the rider drives steadily with both wheels on the road.",
     "bold": [
       "Remove the wheelie",
