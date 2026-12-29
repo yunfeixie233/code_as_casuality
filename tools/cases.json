@@ -1,0 +1,22 @@
+[
+  ["P05","Tip the first block with the rotating stick",56,161,164,"Transfer motion from the stick to the blocks."],
+  ["P08","Keep pouring into a full glass",102,64,67,"Track the liquid arriving at the rim."],
+  ["P19","Release the blue block on the overhang",58,106,109,"Update the blocks after the gripper lets go."],
+  ["P01","Remove the stationary ball",38,137,141,"Preserve the rolling ball before contact."],
+  ["P07","Remove the falling bottle",84,94,96,"Restore the upright objects from before impact."],
+  ["R19","Connect matching colors without crossing",70,93,96,"Clip each curve at the edges of its shapes."],
+  ["R14","Solve the sliding puzzle in 11 moves",105,16,20,"Search legal moves until the grid is in order."],
+  ["R16","Rotate the pipes to form a loop",140,107,110,"Turn all four pipes to their target angles."],
+  ["R02","Only the green liquid is denser than the objects",102,129,133,"Update buoyancy as each object submerges."],
+  ["R01","Stop the domino chain at the gap",60,50,52,"Find the break in the row."],
+  ["S03","Lift a warm hand from the desk",346,131,134,"Keep the deposited heat on the tabletop."],
+  ["S02","Add iodine to an apple and a potato",339,122,125,"Keep the iodine stain where the drops land."],
+  ["S08","Heat chocolate in a pan",350,43,45,"Track melting from the base upward."],
+  ["S06","Shake both jars with soap only in the right one",333,125,127,"Let droplets settle at different rates."],
+  ["S17","Move a magnet over a nail, copper and aluminum",168,145,147,"Detect when the magnet lifts the nail."],
+  ["A02","Double the number of coins at every split",112,172,176,"Alternate the direction of each split."],
+  ["A05","Let the two cars pass through each other",107,222,223,"Blend the cars only where they overlap."],
+  ["A12","Move the books to the ceiling one by one",121,218,220,"Release each book on its own schedule."],
+  ["A14","Erase each footprint with a backward step",112,126,130,"Smooth the sand after each step."],
+  ["A20","Regrow the loaf after every cut",87,103,107,"Rebuild the loaf and its reflection."]
+]

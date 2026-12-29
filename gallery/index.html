@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Code as Causality: Language Model Programs for Video World Modeling</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="wrap">
+    <h1><span>Code as Causality:</span> Language Model Programs for Video World Modeling</h1>
+  </header>
+  <main class="wrap"></main>
+  <template id="gallery">
+    <section aria-roledescription="carousel">
+      <h2></h2>
+      <div class="screen">
+        <video muted loop playsinline preload="none" tabindex="0"></video>
+      </div>
+      <div class="picker">
+        <button class="round prev" aria-label="Previous video">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3 6 10l7 7"/></svg>
+        </button>
+        <div class="choices"></div>
+        <button class="round next" aria-label="Next video">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 3 7 7-7 7"/></svg>
+        </button>
+      </div>
+      <span aria-live="polite" class="sr"></span>
+    </section>
+  </template>
+</body>
+</html>

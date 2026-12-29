@@ -1,0 +1,4 @@
+gallery/media/
+.build/
+__pycache__/
+*.pyc
