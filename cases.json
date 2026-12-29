@@ -146,40 +146,40 @@
         "title": "Lift a warm hand from the desk",
         "case": "scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800",
         "mode": "t2v",
-        "rev": "bd43410b41e8c883",
-        "fast": "4e6fc65ea78ced0a"
+        "rev": "f8229b95cea823ba",
+        "fast": "3c18a4fa35c0ac82"
       },
       {
         "id": "S02",
         "title": "Add iodine to an apple and a potato",
         "case": "scivb_32469fea04cfec14cead34ad6e7b79bfaef1ff5e",
         "mode": "t2v",
-        "rev": "bb7db7eddef87131",
-        "fast": "682561b6acc9986f"
+        "rev": "1a644f28be777927",
+        "fast": "349df3a95fd656bc"
       },
       {
         "id": "S08",
         "title": "Heat chocolate in a pan",
         "case": "scivb_846f70a69b6166e88915d2a992a41b662463b019",
         "mode": "t2v",
-        "rev": "43ebd75955341d1d",
-        "fast": "06cb2225a77d24e7"
+        "rev": "5508fbd0976ddbc7",
+        "fast": "324f0cb8564fe110"
       },
       {
         "id": "S06",
         "title": "Shake both jars with soap only in the right one",
         "case": "scivb_802b9762e66efd255afd20840b4bf4f626acef5c",
         "mode": "t2v",
-        "rev": "0a20bc2ea51d1363",
-        "fast": "ef513967fe50879d"
+        "rev": "a3c5a06d9fb0a4d6",
+        "fast": "d8f1537b97556988"
       },
       {
         "id": "S17",
         "title": "Move a magnet over a nail, copper and aluminum",
         "case": "scivb_c42e7145ffc814029700f7a03aedaffa9add6bc59",
         "mode": "t2v",
-        "rev": "cbea86598995494b",
-        "fast": "ff4735bb562664ce"
+        "rev": "e13efbcc9d819a9e",
+        "fast": "8a62f7e58eb187bc"
       }
     ]
   },
@@ -192,40 +192,40 @@
         "title": "Double the number of coins at every split",
         "case": "pwb_anti_345_2",
         "mode": "t2v",
-        "rev": "93b7b2472c3d4e76",
-        "fast": "fed085ac37b0208f"
+        "rev": "3d2db7f286bdcbb4",
+        "fast": "d87ae601723b46f2"
       },
       {
         "id": "A05",
         "title": "Let the two cars pass through each other",
         "case": "pwb_anti_333_2",
         "mode": "t2v",
-        "rev": "effc0d0c36f16173",
-        "fast": "afaedec7ef6285e4"
+        "rev": "05d6b7294c7abd05",
+        "fast": "a585764f7799f2f1"
       },
       {
         "id": "A12",
         "title": "Move the books to the ceiling one by one",
         "case": "pwb_anti_318_2",
         "mode": "t2v",
-        "rev": "9d0a2f1b79796e58",
-        "fast": "55c2f7f3de74476f"
+        "rev": "f1b78bcfd1b46357",
+        "fast": "31fe0788df5c8372"
       },
       {
         "id": "A14",
         "title": "Erase each footprint with a backward step",
         "case": "pwb_anti_343_2",
         "mode": "t2v",
-        "rev": "1f84f09e91a43a34",
-        "fast": "98ef2e0adee78776"
+        "rev": "60024acffd07d5c1",
+        "fast": "a45a41064da9cc55"
       },
       {
         "id": "A20",
         "title": "Regrow the loaf after every cut",
         "case": "pwb_anti_348_2",
         "mode": "t2v",
-        "rev": "e37574bd4ad712e9",
-        "fast": "eb73fb040f5bf8ca"
+        "rev": "e039ff19bb187eab",
+        "fast": "4d4b0c94685d6f99"
       }
     ]
   }
