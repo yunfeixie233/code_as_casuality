@@ -48,7 +48,7 @@ def render_case(index):
     assert all(d['correction'] for d in failure['defects'])
     spec['baseline_label']='MiniMax-H3'
     spec['vcap_label']='Code as Causality'
-    gallery.time_source_comparisons(spec)
+    spec['timings_s'] = gallery.template_timings(failure['pause_frame'])
     if spec['mode']=='i2v':
         pool=gallery.CAP/'teaser/manifests/candidate_pool_84.jsonl'
         row=next(r for r in map(json.loads,pool.read_text().splitlines()) if r['case']==case)
@@ -71,7 +71,7 @@ def render_case(index):
     if errors: raise ValueError((key,errors))
     info['out_mp4']=str(base/'teaser.mp4')
     gallery.write(base/'checks.json',info)
-    gallery.poster(tmp,round((timing['act0_source']+timing['act1_h3_fail']-1.15)*24),base/'poster.jpg')
+    gallery.comparison_poster(base)
     gallery.poster(spec['media']['final'],failure['pause_frame'],base/'thumb.jpg')
     tmp.replace(base/'teaser.mp4')
     gallery.publish(key)

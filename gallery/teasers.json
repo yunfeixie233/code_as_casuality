@@ -7,36 +7,36 @@
         "id": "T01",
         "title": "Roll a glass marble across the map",
         "mode": "v2v",
-        "rev": "73552760c68be727",
-        "fast": "af1cae7d03109b99"
+        "rev": "a6d3a4e1ecac3887",
+        "fast": "e5fe28181ded35c2"
       },
       {
         "id": "T02",
         "title": "Slide one abacus bead",
         "mode": "v2v",
-        "rev": "0d1311923dc10c35",
-        "fast": "708a0f68bda70baf"
+        "rev": "4ed5c53119360520",
+        "fast": "aa9e86d4fd162845"
       },
       {
         "id": "T03",
         "title": "Roll a ball toward the gull",
         "mode": "v2v",
-        "rev": "7e134a2391e7d627",
-        "fast": "b52afc8e8a26dc38"
+        "rev": "9c8502be6861d047",
+        "fast": "b9f744ed749186c8"
       },
       {
         "id": "T04",
         "title": "Replace the two ibises with swans",
         "mode": "v2v",
-        "rev": "89ae6efc1eff14cf",
-        "fast": "5baabbe6c9904d1c"
+        "rev": "3222fdcd3a0944d6",
+        "fast": "2da983b04dd60587"
       },
       {
         "id": "T05",
         "title": "Put the hydrant on a city street",
         "mode": "v2v",
-        "rev": "2da9c6618deaae0c",
-        "fast": "5ca20bd8ee27ccf1"
+        "rev": "9f25ad64c013e049",
+        "fast": "088bba0c1054da59"
       }
     ]
   },
@@ -48,29 +48,29 @@
         "id": "T06",
         "title": "Paint the scene in watercolor",
         "mode": "v2v",
-        "rev": "a3ab1f3f8d84006f",
-        "fast": "0007a57e58ccd63e"
+        "rev": "1a281e142ba1eaa2",
+        "fast": "bc09e725c05da8f3"
       },
       {
         "id": "T07",
         "title": "Restyle the forest scene as anime",
         "mode": "v2v",
-        "rev": "56426ce387b68c31",
-        "fast": "0c5abe91be2eec22"
+        "rev": "fe9358cd4f862d7f",
+        "fast": "3ea60efe8846ed81"
       },
       {
         "id": "T08",
         "title": "Change the dress from blue to red",
         "mode": "v2v",
-        "rev": "a860a07271dce9d0",
-        "fast": "febed3819d8dcad6"
+        "rev": "0232bd8c1dc8d030",
+        "fast": "7e24205bfb813a7f"
       },
       {
         "id": "T09",
         "title": "Give the bowl a matte black finish",
         "mode": "v2v",
-        "rev": "bbc60023333daf79",
-        "fast": "929286f25a0c0db1"
+        "rev": "7af90a8eb45e7aa0",
+        "fast": "bfe2fdd678923b3f"
       }
     ]
   },
@@ -82,36 +82,36 @@
         "id": "T10",
         "title": "Increase friction on the blue mallet",
         "mode": "v2v",
-        "rev": "c54848016e4d5efe",
-        "fast": "b3826bdf5d2ff4ce"
+        "rev": "59e78c5f37cd0bec",
+        "fast": "bf14931c3500c4c3"
       },
       {
         "id": "T11",
         "title": "Remove the stationary ball",
         "mode": "v2v",
-        "rev": "a38dd9b2a8da32f0",
-        "fast": "72aab35d8cbe170f"
+        "rev": "f31d5c5d8a8e5ca3",
+        "fast": "15ac2d1f5b914fd6"
       },
       {
         "id": "T12",
         "title": "Set the tennis ball on the table",
         "mode": "i2v",
-        "rev": "677c3d8fab6e8571",
-        "fast": "79a76de1577eeef6"
+        "rev": "9efa4265c39de0c5",
+        "fast": "a6baf6a3222cb324"
       },
       {
         "id": "T13",
         "title": "Red cabbage as a pH indicator",
         "mode": "t2v",
-        "rev": "79cc46cf93ade230",
-        "fast": "6e2d45d31ac21853"
+        "rev": "dce4774ba35c4f28",
+        "fast": "6e4af9be91a74686"
       },
       {
         "id": "T14",
         "title": "Putting out candles with carbon dioxide",
         "mode": "t2v",
-        "rev": "37c6f75f80834f69",
-        "fast": "9c56ee74bbb4eac8"
+        "rev": "9870db3837f2ea06",
+        "fast": "f5e1cd90ef38fb68"
       }
     ]
   }

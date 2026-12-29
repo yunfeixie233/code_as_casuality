@@ -19,10 +19,9 @@ CAP = Path(os.environ.get("VIDEO_CAP_ROOT", ROOT.parent / "video-cap-v1")).resol
 sys.path[:0] = [str(CAP), str(CAP / "src")]
 from teaser.render import export_mp4
 from teaser.render.verify_exports import check_mp4
-from teaser.spec.schema import validate_spec
+from teaser.spec.schema import template_timings, validate_spec
 
 cv2.setNumThreads(1)
-export_mp4.WEB_DIR = TOOLS / "teaser"
 NOTES = json.loads((TOOLS/'annotations.json').read_text())
 GROUPS = dict(G="General Editing", P="Real-World Physical Laws",
               R="Symbolic & Visual Reasoning", S="Scientific Domains",
@@ -30,16 +29,6 @@ GROUPS = dict(G="General Editing", P="Real-World Physical Laws",
 PICKS = json.loads((TOOLS / "cases.json").read_text())
 MANIFESTS = ["shortlist80_640p/manifests/all_80_640p.jsonl",
              "shortlist20_genedit_640p/manifests/all_20_genedit_640p.jsonl"]
-
-def time_source_comparisons(spec):
-    if spec['mode'] != 't2v':
-        # Hold each annotation for at least two seconds, even for late failures.
-        frames = min(72, max(24, spec['failure']['pause_frame'] + 1))
-        # Three 24 fps frames are exactly 125 ms. Preserve the frame boundary
-        # when the teaser schema serializes durations to milliseconds.
-        seconds = 2 + ((frames + 2) // 3) / 8
-        spec['timings_s'].update(act0_source=seconds, act1_h3_fail=seconds)
-
 
 def sources(key):
     general = key.startswith('G')
@@ -106,7 +95,6 @@ def prepare(pick):
         if k=='h3_baseline': length=n
         if n!=length or not 0<=hold<n:raise ValueError((key,k,n,length,hold))
     spec=validate_spec(spec)
-    time_source_comparisons(spec)
     spec["timings_s"]["act5_final_replay"]=length/24
     path=BUILD/key
     path.mkdir(parents=True,exist_ok=True)
@@ -119,7 +107,16 @@ def poster(video, n, target):
     ok,frame=v.read()
     v.release()
     if not ok:raise ValueError(f'Cannot decode {video} at frame {n}')
-    width=1280 if target.name=='poster.jpg' else 320
+    save_jpeg(frame, target, 320)
+
+def comparison_poster(base):
+    """Use the template's annotated three-panel still, independent of scene duration."""
+    image = cv2.imread(str(base/'audit/02_corrected.png'))
+    if image is None:
+        raise ValueError(f'Missing comparison still for {base.name}')
+    save_jpeg(image, base/'poster.jpg', 1280)
+
+def save_jpeg(frame, target, width):
     frame=cv2.resize(frame,(width,round(width*frame.shape[0]/frame.shape[1])),interpolation=cv2.INTER_AREA)
     if not cv2.imwrite(str(target),frame,[cv2.IMWRITE_JPEG_QUALITY,92]):
         raise OSError(target)
@@ -135,8 +132,7 @@ def render(pick,audit):
     problems=res['layout_issues'] or (not audit and check_mp4(tmp))
     if problems:raise ValueError(f'{key}: {problems}')
     if not audit:
-        timing=spec['timings_s']
-        poster(tmp,round(24*(timing['act0_source']+timing['act1_h3_fail']-1.15)),base/'poster.jpg')
+        comparison_poster(base)
         poster(spec['media']['final'],pick[2],base/'thumb.jpg')
         tmp.replace(base/'teaser.mp4')
     return key

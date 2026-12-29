@@ -50,14 +50,17 @@ checks against the public gallery.
 selects one-based lines of the recorded Python program. The older line ranges in
 the selection list are retained for compatibility.
 
-Video edits keep the source video on the left. Image-conditioned examples keep
-the condition image there. The right side shows MiniMax-H3 first, then Code as
-Causality. Both previews pause at the same frame for red and green callouts.
-The instruction stays above the comparison. Python excerpts appear below it
-as a soft wipe reveals the recorded draft on the right. A mosaic illustrates
-noise addition and removal using the recorded spatial map. The final replay
-shows the full corrected video alongside its source. Text-only examples compare
-MiniMax-H3 and Code as Causality directly.
+Both feeds use the shared template in `$VIDEO_CAP_ROOT/teaser/web`.
+Start with `teaser/TEMPLATE.md` and `teaser/web/template.json` in that checkout.
+Change labels and timing there. The comparison, Python walkthrough, marker
+placement and diffusion effects each have their own module.
+
+The opening shows the input and MiniMax-H3. Both pause as the Code as Causality
+result enters on the right. The stage diagram then rises above a two-column
+walkthrough with the failed result on the left and the Python program on the
+right. A wipe reveals the recorded Code Draft before the mosaic diffusion
+sequence. All three panels return for the full replay. The first panel uses
+the input video, condition image or generation prompt for the task.
 
 ## Sources
 
