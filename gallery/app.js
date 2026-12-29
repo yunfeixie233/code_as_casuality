@@ -178,7 +178,12 @@ async function syncCatalog() {
   const response = await fetch("cases.json", {cache:"no-cache"});
   if (!response.ok) throw Error("Gallery index unavailable");
   const groups = await response.json();
-  for (const [i, group] of groups.entries()) {
+  // The first section opens as a gallery once its five comparisons are ready.
+  if (groups.some(group => group.id === "G" && group.clips.length === 5)) {
+    main.querySelector(".placeholder")?.remove();
+  }
+  const complete = groups.filter(group => group.id !== "G" || group.clips.length === 5);
+  for (const [i, group] of complete.entries()) {
     const existing = carousels[i];
     if (existing?.section.id !== group.id) {
       const item = makeCarousel(group);

@@ -23,7 +23,7 @@ def layout(page):
     issues = page.evaluate("""() => {
       const bad = [];
       if (document.documentElement.scrollWidth > innerWidth) bad.push('overflow');
-      for (const s of document.querySelectorAll('section')) {
+      for (const s of document.querySelectorAll('section:not(.placeholder)')) {
         const r = s.querySelector('video').getBoundingClientRect();
         if (Math.abs(r.x + r.width/2 - innerWidth/2) > 1) bad.push('center '+s.id);
         let last = 0;
@@ -57,7 +57,10 @@ def cycle(browser, url, width, height, number, partial):
     page.wait_for_selector('video')
     groups = page.evaluate("carousels.map(item=>[item.section.id, item.clips.map(c=>c.id)])")
     if not partial:
+        assert page.locator('.placeholder').count()==0
         assert ''.join(k for k,_ in groups) == 'GPRSA' and all(len(ids)==5 for _,ids in groups), groups
+    if partial and groups[0][0] != 'G':
+        assert page.locator('.placeholder h2').inner_text().startswith('General Editing')
     assert page.locator('h1').inner_text().replace('\n',' ').split() == TITLE.split()
     first = groups[0][1][0]
     playing(page,first)
