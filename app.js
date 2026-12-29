@@ -1,4 +1,6 @@
 "use strict";
+const collection = new URLSearchParams(location.search).has("teasers");
+const catalogURL = collection ? "teasers.json?v=8" : "cases.json?v=8";
 const main = document.querySelector("main");
 const template = document.querySelector("#gallery");
 const carousels = [];
@@ -156,7 +158,7 @@ function makeCarousel(group) {
     choices.replaceChildren(...buttons);
     const index = Math.max(0, clips.findIndex(c => c.id === old?.id));
     // When another thumbnail arrives, keep the current clip playing uninterrupted.
-    selected = old && old.id === clips[index].id && old.rev === clips[index].rev ? index : -1;
+    selected = old && old.id === clips[index].id && old.rev === clips[index].rev && old.fast === clips[index].fast ? index : -1;
     select(index, false);
     if (restoreFocus) buttons[index].focus({preventScroll:true});
   }
@@ -176,7 +178,7 @@ function makeCarousel(group) {
     video.setAttribute("aria-label", clip.title);
     section.dataset.case = clip.id;
     live.textContent = (selected + 1) + " of " + n + ". " + clip.title;
-    if (changed && video.hasAttribute("src")) {
+    if (video.hasAttribute("src") && (changed || video.src !== url(clip, original(clip) ? ".mp4" : "-fast.mp4"))) {
       load();
       if (active === item) activate(item);
     }
@@ -251,15 +253,10 @@ function followLink() {
   schedule();
 }
 async function syncCatalog() {
-  const response = await fetch("cases.json", {cache:"no-cache"});
+  const response = await fetch(catalogURL, {cache:"no-cache"});
   if (!response.ok) throw Error("Gallery index unavailable");
   const groups = await response.json();
-  // The first section opens as a gallery once its five comparisons are ready.
-  if (groups.some(group => group.id === "G" && group.clips.length === 5)) {
-    main.querySelector(".placeholder")?.remove();
-  }
-  const complete = groups.filter(group => group.id !== "G" || group.clips.length === 5);
-  for (const [i, group] of complete.entries()) {
+  for (const [i, group] of groups.entries()) {
     const existing = carousels[i];
     if (existing?.section.id !== group.id) {
       const item = makeCarousel(group);

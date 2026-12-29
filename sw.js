@@ -1,10 +1,10 @@
 // Scope every entry to this project, even on a shared github.io origin.
 const ROOT = new URL(self.registration.scope);
 const PREFIX = 'causality-' + ROOT.pathname;
-const SHELL = PREFIX + 'shell-2';
+const SHELL = PREFIX + 'shell-3';
 const MEDIA = PREFIX + 'media';
 const LIMIT = 384 * 1024 * 1024;
-const files = ['./', 'index.html', 'app.js?v=6', 'styles.css?v=7', 'inter.woff2', 'cases.json'];
+const files = ['./', 'index.html', 'app.js?v=8', 'styles.css?v=8', 'inter.woff2', 'cases.json?v=8', 'teasers.json?v=8'];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -97,7 +97,7 @@ async function asset(request, path, event) {
   const navigation = request.mode === 'navigate';
   const key = navigation ? ROOT.href : request.url;
   const hit = await cache.match(key);
-  const catalog = path === 'cases.json';
+  const catalog = path === 'cases.json' || path === 'teasers.json';
   if (hit && !navigation && !catalog) return hit;
   try {
     const fresh = await fetch(request);
@@ -115,7 +115,7 @@ self.addEventListener('fetch', event => {
   const path = new URL(req.url).pathname.slice(ROOT.pathname.length);
   if (/^media\/[A-Z]\d+(-fast)?\.mp4$/.test(path)) {
     event.respondWith(video(req,event).catch(() => fetch(req)));
-  } else if (['','index.html','cases.json','app.js','styles.css','inter.woff2'].includes(path) ||
+  } else if (['','index.html','cases.json','teasers.json','app.js','styles.css','inter.woff2'].includes(path) ||
              /^media\/[A-Z]\d+(-thumb)?\.jpg$/.test(path)) {
     event.respondWith(asset(req, path, event).catch(() => fetch(req)));
   }
