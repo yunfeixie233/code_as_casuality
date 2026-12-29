@@ -1,10 +1,10 @@
 // Scope every entry to this project, even on a shared github.io origin.
 const ROOT = new URL(self.registration.scope);
 const PREFIX = 'causality-' + ROOT.pathname;
-const SHELL = PREFIX + 'shell-3';
+const SHELL = PREFIX + 'shell-4';
 const MEDIA = PREFIX + 'media';
 const LIMIT = 384 * 1024 * 1024;
-const files = ['./', 'index.html', 'app.js?v=8', 'styles.css?v=8', 'inter.woff2', 'cases.json?v=8', 'teasers.json?v=8'];
+const files = ['./', 'index.html', 'app.js?v=9', 'styles.css?v=8', 'inter.woff2', 'cases.json?v=9', 'teasers.json?v=8'];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {

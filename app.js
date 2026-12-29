@@ -1,6 +1,6 @@
 "use strict";
 const collection = new URLSearchParams(location.search).has("teasers");
-const catalogURL = collection ? "teasers.json?v=8" : "cases.json?v=8";
+const catalogURL = collection ? "teasers.json?v=8" : "cases.json?v=9";
 const main = document.querySelector("main");
 const template = document.querySelector("#gallery");
 const carousels = [];
