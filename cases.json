@@ -49,35 +49,35 @@
         "title": "Connect matching colors without crossing",
         "case": "vbvr_G-54_connecting_color_00000",
         "mode": "i2v",
-        "rev": "7514c7a7249afb15"
+        "rev": "500c3fe4ac44f1cc"
       },
       {
         "id": "R14",
         "title": "Solve the sliding puzzle in 11 moves",
         "case": "vbvr_O-47_sliding_puzzle_00000",
         "mode": "i2v",
-        "rev": "f1082581180b8c56"
+        "rev": "4bbb85c485a83084"
       },
       {
         "id": "R16",
         "title": "Rotate the pipes to form a loop",
         "case": "vbvr_O-44_rotation_puzzle_00000",
         "mode": "i2v",
-        "rev": "1b94024300d02514"
+        "rev": "d9033e89fa8c0109"
       },
       {
         "id": "R02",
         "title": "Only the green liquid is denser than the objects",
         "case": "vbvr_G-273_high_density_liquid_00000",
         "mode": "i2v",
-        "rev": "24ccb60d07fe3e44"
+        "rev": "ede25f5a0b63fbe8"
       },
       {
         "id": "R01",
         "title": "Stop the domino chain at the gap",
         "case": "vbvr_O-24_domino_chain_gap_analysis_00000",
         "mode": "i2v",
-        "rev": "77b0e19c4c71b88a"
+        "rev": "22c2b7b81803e01a"
       }
     ]
   },
