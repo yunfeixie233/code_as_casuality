@@ -7,36 +7,36 @@
         "id": "T01",
         "title": "Roll a glass marble across the map",
         "mode": "v2v",
-        "rev": "4bc6a9bd41cc6ec3",
-        "fast": "86faeed9c94047cc"
+        "rev": "73552760c68be727",
+        "fast": "af1cae7d03109b99"
       },
       {
         "id": "T02",
         "title": "Slide one abacus bead",
         "mode": "v2v",
-        "rev": "3293d5bb5f1d8648",
-        "fast": "c5d6120825cf5599"
+        "rev": "0d1311923dc10c35",
+        "fast": "708a0f68bda70baf"
       },
       {
         "id": "T03",
         "title": "Roll a ball toward the gull",
         "mode": "v2v",
-        "rev": "a3909b893c85536b",
-        "fast": "be7e831c7c9e749d"
+        "rev": "7e134a2391e7d627",
+        "fast": "b52afc8e8a26dc38"
       },
       {
         "id": "T04",
         "title": "Replace the two ibises with swans",
         "mode": "v2v",
-        "rev": "95ae3d02c509c79a",
-        "fast": "4f97e19a1d6535a5"
+        "rev": "89ae6efc1eff14cf",
+        "fast": "5baabbe6c9904d1c"
       },
       {
         "id": "T05",
         "title": "Put the hydrant on a city street",
         "mode": "v2v",
-        "rev": "c35dbd25adaadb06",
-        "fast": "17733a1b01348a4b"
+        "rev": "2da9c6618deaae0c",
+        "fast": "5ca20bd8ee27ccf1"
       }
     ]
   },
@@ -48,29 +48,29 @@
         "id": "T06",
         "title": "Paint the scene in watercolor",
         "mode": "v2v",
-        "rev": "d483050facc2564a",
-        "fast": "6ee3fa1c9f40c2a7"
+        "rev": "a3ab1f3f8d84006f",
+        "fast": "0007a57e58ccd63e"
       },
       {
         "id": "T07",
         "title": "Restyle the forest scene as anime",
         "mode": "v2v",
-        "rev": "e57b711ce1b218b6",
-        "fast": "62c4eef82e31538a"
+        "rev": "56426ce387b68c31",
+        "fast": "0c5abe91be2eec22"
       },
       {
         "id": "T08",
         "title": "Change the dress from blue to red",
         "mode": "v2v",
-        "rev": "dc077dad8ae8434e",
-        "fast": "a7e2972d17961052"
+        "rev": "a860a07271dce9d0",
+        "fast": "febed3819d8dcad6"
       },
       {
         "id": "T09",
         "title": "Give the bowl a matte black finish",
         "mode": "v2v",
-        "rev": "72fef9ba262bd812",
-        "fast": "bc1c74a1ad81b357"
+        "rev": "bbc60023333daf79",
+        "fast": "929286f25a0c0db1"
       }
     ]
   },
@@ -82,22 +82,22 @@
         "id": "T10",
         "title": "Increase friction on the blue mallet",
         "mode": "v2v",
-        "rev": "84d1a0f252576ca3",
-        "fast": "89a0f4c2b9aee182"
+        "rev": "c54848016e4d5efe",
+        "fast": "b3826bdf5d2ff4ce"
       },
       {
         "id": "T11",
         "title": "Remove the stationary ball",
         "mode": "v2v",
-        "rev": "775aa1db909ab648",
-        "fast": "276a6c262569466a"
+        "rev": "a38dd9b2a8da32f0",
+        "fast": "72aab35d8cbe170f"
       },
       {
         "id": "T12",
         "title": "Set the tennis ball on the table",
         "mode": "i2v",
-        "rev": "0ddbb93f95db678c",
-        "fast": "7da5809e5be76e96"
+        "rev": "677c3d8fab6e8571",
+        "fast": "79a76de1577eeef6"
       },
       {
         "id": "T13",

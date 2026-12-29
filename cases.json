@@ -8,40 +8,40 @@
         "title": "Make every dart hit the bullseye",
         "case": "Re_Spatial_reasoning_editing_04",
         "mode": "v2v",
-        "rev": "f9cd875e4b6bb2fa",
-        "fast": "335641f1ca1ac8bf"
+        "rev": "7fb7ac759ec46499",
+        "fast": "6476b92cbc2bd0e0"
       },
       {
         "id": "G20",
         "title": "Make the apple hit the globe",
         "case": "Re_Hypothetical_reasoning_editing_03",
         "mode": "v2v",
-        "rev": "bda0aaeb8c6b3818",
-        "fast": "58822b235b1e39e6"
+        "rev": "bcc3a8cd8d483407",
+        "fast": "facd505dc0712c28"
       },
       {
         "id": "G16",
         "title": "Bring the water around the eggs to a boil",
         "case": "Te_Gradual_state_change_01",
         "mode": "v2v",
-        "rev": "c83e852fdb792388",
-        "fast": "5abc70058167b05a"
+        "rev": "1d6e2026c0607481",
+        "fast": "745e5af65b72334e"
       },
       {
         "id": "G07",
         "title": "Pull a gold nugget from the soil instead of roots",
         "case": "cove_571",
         "mode": "v2v",
-        "rev": "65d9b8cd915c061d",
-        "fast": "68ab938250c36a56"
+        "rev": "7f0ca71fdd4c30eb",
+        "fast": "d097b2da29afd9b0"
       },
       {
         "id": "G04",
         "title": "Keep both motorcycle wheels on the road",
         "case": "Te_Motion_deletion_06",
         "mode": "v2v",
-        "rev": "1ccd444d595bf598",
-        "fast": "f308b5b05d276972"
+        "rev": "be58e2a75083d835",
+        "fast": "daa7edc361e2854e"
       }
     ]
   },
@@ -54,40 +54,40 @@
         "title": "Tip the first block with the rotating stick",
         "case": "piq_0035_perspective-center_take-1_trimmed-block-domino",
         "mode": "i2v",
-        "rev": "829bae668bf4f0f6",
-        "fast": "c81543c55621d509"
+        "rev": "109f9a469de7e204",
+        "fast": "7c6b8d1b14fc23d8"
       },
       {
         "id": "P08",
         "title": "Keep pouring into a full glass",
         "case": "piq_0089_perspective-center_take-1_trimmed-liquid-overfill",
         "mode": "i2v",
-        "rev": "2961c1e98ea48017",
-        "fast": "6a3d7de1da7e4569"
+        "rev": "b379e5cdde131361",
+        "fast": "0568b7fe2200b4f8"
       },
       {
         "id": "P19",
         "title": "Release the blue block on the overhang",
         "case": "piq_0182_perspective-center_take-1_trimmed-unstable-block-stack",
         "mode": "i2v",
-        "rev": "46e1a2d1b65f7eff",
-        "fast": "a7d54194e98d7abc"
+        "rev": "ae4f26443b03c866",
+        "fast": "4e69c08dbceef90e"
       },
       {
         "id": "P01",
         "title": "Remove the stationary ball",
         "case": "real__orange_ball_ramp_collision__edit_remove_stationary_ball",
         "mode": "v2v",
-        "rev": "1c90224e1794cc42",
-        "fast": "51c68499b78863d5"
+        "rev": "a1444f83ab82a7af",
+        "fast": "4d68f08942778983"
       },
       {
         "id": "P07",
         "title": "Remove the falling bottle",
         "case": "real__bottle_cup_knockdown__edit_remove_red_bottle",
         "mode": "v2v",
-        "rev": "5895ce71085172f2",
-        "fast": "1901d251ba5d723c"
+        "rev": "639e2d250288626d",
+        "fast": "1e41f8d0ae8dadd1"
       }
     ]
   },
@@ -100,40 +100,40 @@
         "title": "Connect matching colors without crossing",
         "case": "vbvr_G-54_connecting_color_00000",
         "mode": "i2v",
-        "rev": "344c6cf036076ae9",
-        "fast": "78e3820a537776b8"
+        "rev": "18d0d566ce502b67",
+        "fast": "077203b9f0b27d1a"
       },
       {
         "id": "R14",
         "title": "Solve the sliding puzzle in 11 moves",
         "case": "vbvr_O-47_sliding_puzzle_00000",
         "mode": "i2v",
-        "rev": "6b4b8f8eeac16f25",
-        "fast": "070537790d740e4c"
+        "rev": "5611707f4f15c3c9",
+        "fast": "bceb3fb53186c111"
       },
       {
         "id": "R16",
         "title": "Rotate the pipes to form a loop",
         "case": "vbvr_O-44_rotation_puzzle_00000",
         "mode": "i2v",
-        "rev": "3491e8ca54df0a56",
-        "fast": "505f6241b1476a7c"
+        "rev": "2721a03278244063",
+        "fast": "a8509ea9f0507711"
       },
       {
         "id": "R02",
         "title": "Only the green liquid is denser than the objects",
         "case": "vbvr_G-273_high_density_liquid_00000",
         "mode": "i2v",
-        "rev": "e271bcbd0589bb49",
-        "fast": "9e1f7a631b8d0762"
+        "rev": "d850890d5ff4a1c7",
+        "fast": "c07d062116f9df2f"
       },
       {
         "id": "R01",
         "title": "Stop the domino chain at the gap",
         "case": "vbvr_O-24_domino_chain_gap_analysis_00000",
         "mode": "i2v",
-        "rev": "96aeaa75390d8cae",
-        "fast": "09ff6097cfd77a5b"
+        "rev": "06cd659d8670ab64",
+        "fast": "d0ee4874df1127bf"
       }
     ]
   },
