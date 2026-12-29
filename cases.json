@@ -54,40 +54,40 @@
         "title": "Tip the first block with the rotating stick",
         "case": "piq_0035_perspective-center_take-1_trimmed-block-domino",
         "mode": "i2v",
-        "rev": "7cc5d7aa78e3c27e",
-        "fast": "a83ca0a64207bfe6"
+        "rev": "829bae668bf4f0f6",
+        "fast": "c81543c55621d509"
       },
       {
         "id": "P08",
         "title": "Keep pouring into a full glass",
         "case": "piq_0089_perspective-center_take-1_trimmed-liquid-overfill",
         "mode": "i2v",
-        "rev": "88b8f3b84f822f1a",
-        "fast": "29ae1845d1d5d5a3"
+        "rev": "2961c1e98ea48017",
+        "fast": "6a3d7de1da7e4569"
       },
       {
         "id": "P19",
         "title": "Release the blue block on the overhang",
         "case": "piq_0182_perspective-center_take-1_trimmed-unstable-block-stack",
         "mode": "i2v",
-        "rev": "d7fec4dbf923f815",
-        "fast": "7dd76d56046988b3"
+        "rev": "46e1a2d1b65f7eff",
+        "fast": "a7d54194e98d7abc"
       },
       {
         "id": "P01",
         "title": "Remove the stationary ball",
         "case": "real__orange_ball_ramp_collision__edit_remove_stationary_ball",
         "mode": "v2v",
-        "rev": "c68dad8b8eb0ed2c",
-        "fast": "1ae5293dcdafe28b"
+        "rev": "9675867037bc50ac",
+        "fast": "235235f06f2cadd2"
       },
       {
         "id": "P07",
         "title": "Remove the falling bottle",
         "case": "real__bottle_cup_knockdown__edit_remove_red_bottle",
         "mode": "v2v",
-        "rev": "7523be7ae113b622",
-        "fast": "6fc0c9e609974877"
+        "rev": "fe637c43bc70aae3",
+        "fast": "1ea92bc2e6eb028c"
       }
     ]
   },
@@ -100,40 +100,40 @@
         "title": "Connect matching colors without crossing",
         "case": "vbvr_G-54_connecting_color_00000",
         "mode": "i2v",
-        "rev": "500c3fe4ac44f1cc",
-        "fast": "e176cf94a3da578d"
+        "rev": "344c6cf036076ae9",
+        "fast": "78e3820a537776b8"
       },
       {
         "id": "R14",
         "title": "Solve the sliding puzzle in 11 moves",
         "case": "vbvr_O-47_sliding_puzzle_00000",
         "mode": "i2v",
-        "rev": "4bbb85c485a83084",
-        "fast": "82a99d48aed684ab"
+        "rev": "6b4b8f8eeac16f25",
+        "fast": "070537790d740e4c"
       },
       {
         "id": "R16",
         "title": "Rotate the pipes to form a loop",
         "case": "vbvr_O-44_rotation_puzzle_00000",
         "mode": "i2v",
-        "rev": "d9033e89fa8c0109",
-        "fast": "03e526f44912e873"
+        "rev": "3491e8ca54df0a56",
+        "fast": "505f6241b1476a7c"
       },
       {
         "id": "R02",
         "title": "Only the green liquid is denser than the objects",
         "case": "vbvr_G-273_high_density_liquid_00000",
         "mode": "i2v",
-        "rev": "ede25f5a0b63fbe8",
-        "fast": "6b573115ad151101"
+        "rev": "e271bcbd0589bb49",
+        "fast": "9e1f7a631b8d0762"
       },
       {
         "id": "R01",
         "title": "Stop the domino chain at the gap",
         "case": "vbvr_O-24_domino_chain_gap_analysis_00000",
         "mode": "i2v",
-        "rev": "22c2b7b81803e01a",
-        "fast": "868ba8eb9506c4fa"
+        "rev": "96aeaa75390d8cae",
+        "fast": "09ff6097cfd77a5b"
       }
     ]
   },
