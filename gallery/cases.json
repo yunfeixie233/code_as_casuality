@@ -8,40 +8,40 @@
         "title": "Make every dart hit the bullseye",
         "case": "Re_Spatial_reasoning_editing_04",
         "mode": "v2v",
-        "rev": "b326980a43236b0c",
-        "fast": "738522ce8a907ce9"
+        "rev": "f9cd875e4b6bb2fa",
+        "fast": "335641f1ca1ac8bf"
       },
       {
         "id": "G20",
         "title": "Make the apple hit the globe",
         "case": "Re_Hypothetical_reasoning_editing_03",
         "mode": "v2v",
-        "rev": "a10ea12aecefa951",
-        "fast": "31697957dd1c9737"
+        "rev": "bda0aaeb8c6b3818",
+        "fast": "58822b235b1e39e6"
       },
       {
         "id": "G16",
         "title": "Bring the water around the eggs to a boil",
         "case": "Te_Gradual_state_change_01",
         "mode": "v2v",
-        "rev": "7143ed08e6d11bfc",
-        "fast": "b5f77dc478f85f2f"
+        "rev": "c83e852fdb792388",
+        "fast": "5abc70058167b05a"
       },
       {
         "id": "G07",
         "title": "Pull a gold nugget from the soil instead of roots",
         "case": "cove_571",
         "mode": "v2v",
-        "rev": "8401b02e16528e72",
-        "fast": "a56e627491e300fe"
+        "rev": "65d9b8cd915c061d",
+        "fast": "68ab938250c36a56"
       },
       {
         "id": "G04",
         "title": "Keep both motorcycle wheels on the road",
         "case": "Te_Motion_deletion_06",
         "mode": "v2v",
-        "rev": "37dafdb156c5551c",
-        "fast": "0b9753bc734d1e6b"
+        "rev": "1ccd444d595bf598",
+        "fast": "f308b5b05d276972"
       }
     ]
   },
@@ -78,16 +78,16 @@
         "title": "Remove the stationary ball",
         "case": "real__orange_ball_ramp_collision__edit_remove_stationary_ball",
         "mode": "v2v",
-        "rev": "9675867037bc50ac",
-        "fast": "235235f06f2cadd2"
+        "rev": "1c90224e1794cc42",
+        "fast": "51c68499b78863d5"
       },
       {
         "id": "P07",
         "title": "Remove the falling bottle",
         "case": "real__bottle_cup_knockdown__edit_remove_red_bottle",
         "mode": "v2v",
-        "rev": "fe637c43bc70aae3",
-        "fast": "1ea92bc2e6eb028c"
+        "rev": "5895ce71085172f2",
+        "fast": "1901d251ba5d723c"
       }
     ]
   },

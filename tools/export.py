@@ -97,7 +97,7 @@ def prepare(pick):
         if n!=length or not 0<=hold<n:raise ValueError((key,k,n,length,hold))
     spec=validate_spec(spec)
     if spec['mode']=='v2v':
-        spec["timings_s"].update(act0_source=4,act1_h3_fail=9.5)
+        spec["timings_s"].update(act0_source=4,act1_h3_fail=7.5)
     spec["timings_s"]["act5_final_replay"]=length/24
     path=BUILD/key
     path.mkdir(parents=True,exist_ok=True)

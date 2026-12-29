@@ -49,7 +49,7 @@ def render_case(index):
     spec['baseline_label']='MiniMax-H3'
     spec['vcap_label']='Code as Causality'
     if spec['mode']=='v2v':
-        spec['timings_s'].update(act0_source=4,act1_h3_fail=9.5)
+        spec['timings_s'].update(act0_source=4,act1_h3_fail=7.5)
     elif spec['mode']=='i2v':
         pool=gallery.CAP/'teaser/manifests/candidate_pool_84.jsonl'
         row=next(r for r in map(json.loads,pool.read_text().splitlines()) if r['case']==case)

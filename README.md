@@ -10,10 +10,10 @@ gallery button has focus. The selected clip loops until another clip is chosen.
 Only one player runs at a time.
 
 [Review the earlier teaser collection](https://yunfeixie233.github.io/code_as_casuality/?teasers#T13).
-Both views use 720p Fast streams by default. Original switches to 1080p and
-keeps the playback position. On supported browsers, Saved filters a section
-to videos available locally. The site keeps up to 384 MiB of completed videos
-in Cache Storage. Each quality has its own content revision.
+Both views automatically play the smaller 720p stream when available. Supported
+browsers cache up to 384 MiB of completed videos for repeat viewing and offline
+playback. The cache uses per-file revisions, so replacing one clip leaves the
+other videos available.
 
 ## Build on the controller
 
@@ -50,8 +50,9 @@ checks against the public gallery.
 selects one-based lines of the recorded Python program. The older line ranges in
 the selection list are retained for compatibility.
 
-Editing examples show the input first. After the two annotated pauses, the
-failed edit moves left. The Python excerpts appear on the right while a soft
+Editing examples cut from the input to MiniMax-H3 in the same left viewport.
+The instruction moves to the header when Code as Causality appears on the right.
+The Python excerpts then replace the right panel while a soft
 wipe reveals the recorded draft on that same frame. A mosaic illustrates noise
 addition and removal using the recorded spatial map. The ending plays every
 frame of both results together and briefly shows the markers at the selected

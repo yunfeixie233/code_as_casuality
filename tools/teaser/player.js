@@ -208,11 +208,14 @@
     $("pinnedInstruction").hidden = false;
     const pLen = spec.objective_bold.length;
     $("s1InstrText").style.fontSize = pLen > 210 ? "22px" : pLen > 155 ? "25px" : "28px";
+    if (!state.generation) $("s1InstrText").style.fontSize = pLen > 130 ? "34px" : "40px";
     $("finalLabel").textContent = "Code as Causality";
     $("tzFig").style.setProperty("--video-aspect", state.vidW / state.vidH);
 
     const defects = spec.failure.defects?.length ? spec.failure.defects : [spec.failure];
     state.defects = defects;
+    $("s1View").classList.toggle("generation", state.generation);
+    $("s1View").classList.toggle("editing", !state.generation);
     $("s1View").classList.toggle("portrait", state.vidW < state.vidH);
     $("s1View").classList.toggle("square", state.vidW === state.vidH);
     $("leftLabel").textContent = state.generation ? "MiniMax-H3" : "Input video";
@@ -289,7 +292,7 @@
     $("replay").hidden = true;
     const condition = frameManifest.streams.condition_image?.[0];
     $("condition").hidden = !condition;
-    $("s1ArrowBox").hidden = !!condition;
+    $("s1ArrowBox").hidden = !!condition || spec.mode === "v2v";
     if (condition) {
       $("conditionImage").src = condition;
       await $("conditionImage").decode();
@@ -356,7 +359,16 @@
   }
 
   function positionInstruction(act, f) {
-    const move = state.generation ? 1 : 0;
+    if (!state.generation) {
+      // Cut directly between the instruction card and its header position.
+      const pinned = act > 1 || (act === 1 && f >= RESULT_START);
+      $("pinnedInstruction").hidden = !pinned;
+      $("openingHeading").style.opacity = pinned ? 0 : 1;
+      $("promptBackdrop").hidden = true;
+      $("roadmap").style.opacity = 1;
+      return;
+    }
+    const move = 1;
     const remaining = (1 - f) * state.spec.timings_s[ACT_KEYS[move]];
     const p = act < move ? 0 : act === move ? clamp01(1 - remaining / .875) : 1;
     const pin = $("pinnedInstruction"), bg = $("promptBackdrop");
@@ -428,33 +440,41 @@
     $("rmHead23").classList.toggle("lit", p23 > 0.85);
   }
 
-  // The input gives way to the correction while the failed edit stays frozen.
-  // Travel in separate arcs so neither frame obscures the other during the swap.
+  // The left viewport is shared by the input, failed edit and code draft.
+  // The right viewport holds the instruction until the baseline has paused.
+  const RESULT_START = .45;
+
+  function previewDuration(tFail) {
+    return Math.min(.28, (tFail + 1) / 24 / state.spec.timings_s.act1_h3_fail);
+  }
+
+  function renderEditIntro(act, f, tFail) {
+    const input = act === 0;
+    const duration = previewDuration(tFail);
+    const index = input ? Math.floor(f * state.frames.source.length) :
+      Math.round(tFail * clamp01(f / duration));
+    $("leftLabel").textContent = input ? "Input video" : "MiniMax-H3";
+    drawTo("s1SrcCanvas", getFrame(input ? "source" : "h3", index));
+    const ring = input ? 0 : ease((f - duration) / .055);
+    $("leftMarkers").style.opacity = Math.min(1, ring * 4);
+    $("leftMarkers").style.setProperty("--sweep", (100 * ring) + "%");
+    $("leftReasons").style.opacity = ring;
+  }
+
   function renderPair(replay, f, tFail) {
-    const base = $("baseColumn"), corrected = $("finalColumn");
-    const swap = replay ? 1 : ease((f - .765) / .11);
-    const arc = Math.sin(swap * Math.PI);
-    const distance = (corrected.offsetLeft - base.offsetLeft) * (1 - swap);
-    const showResult = replay || f >= .37;
-    $("finalLabel").textContent = showResult ? "Code as Causality" : "Input video";
-    corrected.classList.toggle("correct", showResult);
     const idx = Math.floor(f * state.numFrames + 1e-7);
-    const focus = Math.max(0, 1 - Math.abs(idx - tFail) / 15);
-    for (const [column, sign, color] of [[base, 1, "red"], [corrected, -1, "green"]]) {
-      const start = sign === 1 ? 0 : .37;
-      const until = Math.min(.235, (tFail + 1) / 24 / state.spec.timings_s.act1_h3_fail);
-      const frame = Math.round(tFail * clamp01((f - start) / until));
-      const stream = sign === 1 ? "h3" : showResult ? "final" : "source";
-      drawTo(sign === 1 ? "baselineReplay" : "finalReplay",
-             getFrame(stream, replay ? idx : stream === "source" ? tFail : frame));
-      const ring = replay ? ease(focus * 2.3) : ease((f - start - until) / .045);
+    const focus = ease((1 - Math.abs(idx - tFail) / 15) * 2.3);
+    const duration = previewDuration(tFail);
+    const progress = f - RESULT_START;
+    const corrected = Math.round(tFail * clamp01(progress / duration));
+    drawTo("baselineReplay", getFrame("h3", replay ? idx : tFail));
+    drawTo("finalReplay", getFrame("final", replay ? idx : corrected));
+    for (const color of ["red", "green"]) {
+      const ring = replay ? focus : color === "red" ? 1 : ease((progress - duration) / .055);
       const marks = $(color + "Replay");
       marks.style.opacity = replay ? ring : Math.min(1, ring * 4);
       marks.style.setProperty("--sweep", (replay ? 100 : ring * 100) + "%");
-      $(color + "Reasons").style.opacity = replay ? 0 : ring * (1 - ease(arc * 1.8));
-      column.style.transform = swap === 1 ? "" :
-        `translate(${sign * distance}px,${-sign * arc * 190}px) scale(${1 - .52 * arc})`;
-      column.style.opacity = sign === 1 || replay ? 1 : ease(Math.abs(f - start) / .035);
+      $(color + "Reasons").style.opacity = replay ? 0 : ring;
     }
   }
 
@@ -492,7 +512,7 @@
     positionInstruction(act, f);
     const isStage1 = act <= 1;
     const replay = act === ACT_KEYS.length - 1;
-    const editing = !state.generation && act === 1;
+    const editing = !state.generation && act === 1 && f >= RESULT_START;
     $("s1View").hidden = !isStage1 || editing;
     $("s23View").hidden = isStage1 || replay;
     $("replay").hidden = !replay && !editing;
@@ -509,37 +529,25 @@
     }
 
     if (isStage1) {
-      // ==================== STAGE 1: Source (Left) -> Instruction + Animated Arrow (Middle) -> MiniMax-H3 (Right) ====================
-      // Begin an edit with the input and baseline. Then compare both methods
-      // on a common clock, using matched red/green annotations on every task.
-      const preview = !state.generation && act === 0;
-      $("leftLabel").textContent = preview ? "Input video" : "MiniMax-H3";
-      $("rightLabel").textContent = preview ? "MiniMax-H3" : "Code as Causality";
-      $("s1View").classList.toggle("generation", !preview);
-      const t = spec.timings_s;
-      const elapsed = timeSec - (state.generation ? 0 : t.act0_source);
-      const available = t.act1_h3_fail + (state.generation ? t.act0_source : 0);
-      const playTime = Math.max(.01, Math.min(available - 3.475, (tFail + 1) / 24));
-      const i = Math.round(tFail * clamp01(elapsed / playTime));
-      if (preview) {
-        const frame = 0;
-        drawTo("s1SrcCanvas", getFrame("source", Math.round(clamp01(f / .78) * (state.frames.source.length - 1))));
-        drawTo("s1H3Canvas", getFrame("h3", frame));
-      } else {
-        drawTo("s1SrcCanvas", getFrame("h3", i));
-        drawTo("s1H3Canvas", getFrame("final", i));
+      if (!state.generation) {
+        renderEditIntro(act, f, tFail);
+        return;
       }
-      const opacity = preview ? 0 : ease((elapsed - playTime) / .28);
+      const t = spec.timings_s;
+      const available = t.act1_h3_fail + t.act0_source;
+      const playTime = Math.max(.01, Math.min(available - 3.475, (tFail + 1) / 24));
+      const i = Math.round(tFail * clamp01(timeSec / playTime));
+      drawTo("s1SrcCanvas", getFrame("h3", i));
+      drawTo("s1H3Canvas", getFrame("final", i));
+      const opacity = ease((timeSec - playTime) / .28);
       for (const id of ["leftMarkers", "baselineMarkers", "leftReasons", "reasons"]) {
         $(id).style.opacity = opacity.toFixed(3);
       }
       for (const id of ["s1SourceCard", "s1H3Card"]) {
         $(id).classList.toggle("on-red", opacity > .5);
       }
-      const flow = preview ? ease((f - .17) / .28) : 1;
-      $("s1H3Card").parentElement.style.opacity = Number($("s1SourceCard").parentElement.style.opacity) * flow;
-      $("s1ArrFill").style.strokeDasharray = (244 * flow) + " 300";
-      $("s1ArrHead").classList.toggle("lit", flow > .94);
+      $("s1ArrFill").style.strokeDasharray = "244 300";
+      $("s1ArrHead").classList.add("lit");
       return;
     }
 

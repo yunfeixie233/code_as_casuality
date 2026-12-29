@@ -55,6 +55,7 @@ def cycle(browser, url, width, height, number, partial):
     page.on('response', lambda r: errors.append((r.status,r.url)) if r.status>=400 else None)
     page.goto(url)
     page.wait_for_selector('video')
+    assert page.locator(".saved, .playback, [data-quality]").count() == 0
     groups = page.evaluate("carousels.map(item=>[item.section.id, item.clips.map(c=>c.id)])")
     if not partial:
         assert page.locator('.placeholder').count()==0

@@ -1,6 +1,6 @@
 "use strict";
 const collection = new URLSearchParams(location.search).has("teasers");
-const catalogURL = collection ? "teasers.json?v=8" : "cases.json?v=9";
+const catalogURL = collection ? "teasers.json?v=12" : "cases.json?v=12";
 const main = document.querySelector("main");
 const template = document.querySelector("#gallery");
 const carousels = [];
@@ -17,7 +17,7 @@ async function enableCache() {
   navigator.serviceWorker.addEventListener("message", event => {
     if (event.data?.saved) {
       saved = new Set(event.data.saved);
-      for (const item of carousels) item.updateControls();
+      if (!navigator.onLine) schedule();
     }
   });
   const cache = await caches.open(mediaCache);
@@ -88,13 +88,9 @@ function makeCarousel(group) {
   section.setAttribute("aria-labelledby", title.id);
   title.textContent = group.title;
   video.muted = true;
-  const quality = [...section.querySelectorAll("[data-quality]")];
-  const filter = section.querySelector(".saved");
-  let high = false, onlySaved = false;
-  let all = group.clips;
-  const item = {section, video, userPaused:false, load, select, refresh, updateControls,
-                canPlay:()=>navigator.onLine || cached(item.clips[selected]),
-                clips:group.clips, get all(){return all;}};
+  const item = {section, video, userPaused:false, load, select, refresh,
+                canPlay:()=>navigator.onLine || saved.has(stream(item.clips[selected])),
+                clips:group.clips};
   function url(clip, suffix) {
     const rev = suffix === "-fast.mp4" ? clip.fast : clip.rev;
     return new URL("media/" + clip.id + suffix + "?v=" + rev, galleryBase).href;
@@ -112,49 +108,13 @@ function makeCarousel(group) {
     button.addEventListener("click", () => select(index));
     return button;
   }
-  function available(clip, original) {
-    return (original || clip.fast) && saved.has(url(clip, original ? ".mp4" : "-fast.mp4"));
+  // Prefer the smaller stream. Older offline visits may have cached only 1080p.
+  function stream(clip) {
+    const lightweight = clip.fast && url(clip, "-fast.mp4");
+    if (lightweight && (navigator.onLine || saved.has(lightweight))) return lightweight;
+    return url(clip, ".mp4");
   }
-  function cached(clip) { return available(clip,true) || available(clip,false); }
-  function original(clip) {
-    return !clip.fast || ((!navigator.onLine || onlySaved) && cached(clip)
-      ? !available(clip, false) || high && available(clip,true) : high);
-  }
-  function updateControls() {
-    const clip = item.clips[selected];
-    filter.hidden = !onlySaved && !all.some(cached);
-    filter.setAttribute("aria-pressed",String(onlySaved));
-    filter.title = "Show saved videos in this section";
-    quality[0].parentNode.hidden = !clip.fast;
-    for (const button of quality) {
-      const full = button.dataset.quality === "original";
-      button.setAttribute("aria-pressed",String(original(clip) === full));
-      button.disabled = (onlySaved || !navigator.onLine) && !available(clip,full);
-    }
-  }
-  filter.onclick = () => {
-    onlySaved = !onlySaved;
-    refresh(all);
-    activate(item);
-  };
-  for (const button of quality) button.onclick = () => {
-    const next = button.dataset.quality === "original";
-    if (next === original(item.clips[selected])) return;
-    high = next;
-    const position = video.currentTime, paused = item.userPaused;
-    load();
-    const src = video.src;
-    video.addEventListener("loadedmetadata", () => {
-      if (video.src === src) video.currentTime = position;
-    }, {once:true});
-    item.userPaused = paused;
-    updateControls();
-    activate(item);
-  };
   function refresh(clips) {
-    all = clips;
-    if (onlySaved && !clips.some(cached)) onlySaved = false;
-    if (onlySaved) clips = clips.filter(cached);
     const old = item.clips[selected];
     const restoreFocus = choices.contains(document.activeElement);
     item.clips = clips;
@@ -174,7 +134,7 @@ function makeCarousel(group) {
       video.load();
       return;
     }
-    video.src = url(clip, original(clip) ? ".mp4" : "-fast.mp4");
+    video.src = stream(clip);
   }
   function select(index, manual = true) {
     const n = buttons.length;
@@ -183,12 +143,11 @@ function makeCarousel(group) {
     const changed = selected !== next;
     selected = next;
     for (const [i, btn] of buttons.entries()) btn.setAttribute("aria-pressed", String(i === selected));
-    updateControls();
     video.poster = url(clip, ".jpg");
     video.setAttribute("aria-label", clip.title);
     section.dataset.case = clip.id;
     live.textContent = (selected + 1) + " of " + n + ". " + clip.title;
-    if (video.hasAttribute("src") && (changed || video.src !== url(clip, original(clip) ? ".mp4" : "-fast.mp4"))) {
+    if (video.hasAttribute("src") && (changed || video.src !== stream(clip))) {
       load();
       if (active === item) activate(item);
     }
@@ -201,7 +160,7 @@ function makeCarousel(group) {
   section.querySelector(".prev").onclick = () => select(selected - 1);
   section.querySelector(".next").onclick = () => select(selected + 1);
   section.addEventListener("keydown", e => {
-    if (e.target.closest(".playback") || e.target === video || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target === video || e.altKey || e.ctrlKey || e.metaKey) return;
     const targets = {ArrowLeft:selected-1,ArrowRight:selected+1,Home:0,End:buttons.length-1};
     if (!Object.hasOwn(targets,e.key)) return;
     e.preventDefault();
@@ -249,9 +208,6 @@ function makeCarousel(group) {
 function followLink() {
   const id = location.hash.slice(1);
   for (const item of carousels) {
-    if (item.all.some(clip => clip.id === id) && !item.clips.some(clip => clip.id === id)) {
-      item.section.querySelector(".saved").click();
-    }
     const index = item.clips.findIndex(clip => clip.id === id);
     if (index < 0) continue;
     item.select(index, false);
@@ -272,7 +228,7 @@ async function syncCatalog() {
       const item = makeCarousel(group);
       main.insertBefore(item.section, existing?.section ?? null);
       carousels.splice(i, 0, item);
-    } else if (JSON.stringify(existing.all) !== JSON.stringify(group.clips)) {
+    } else if (JSON.stringify(existing.clips) !== JSON.stringify(group.clips)) {
       existing.refresh(group.clips);
     }
   }
@@ -289,10 +245,7 @@ async function poll() {
 async function init() {
   const cacheReady = enableCache().catch(() => {});
   await Promise.race([cacheReady, new Promise(resolve => setTimeout(resolve, 2200))]);
-  for (const event of ["online","offline"]) addEventListener(event, () => {
-    for (const item of carousels) item.updateControls();
-    schedule();
-  });
+  for (const event of ["online","offline"]) addEventListener(event, schedule);
   await syncCatalog();
   setTimeout(poll, 60000);
   await document.fonts.ready;
