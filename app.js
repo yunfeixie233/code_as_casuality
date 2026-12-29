@@ -38,6 +38,7 @@ function deactivate() {
   }
 }
 function activate(item) {
+  if (!item.canPlay()) return;
   if (active !== item) {
     deactivate();
     active = item;
@@ -55,6 +56,8 @@ function focusVisible() {
   if (document.hidden || document.fullscreenElement) return;
   let best = null, score = 0;
   for (const item of carousels) {
+    // Resizing can expose the next section while a saved clip is playing.
+    if (!item.canPlay()) continue;
     const b = item.video.getBoundingClientRect();
     const height = Math.max(0, Math.min(b.bottom, innerHeight) - Math.max(0, b.top));
     const visible = height / Math.min(innerHeight, b.height);
@@ -90,6 +93,7 @@ function makeCarousel(group) {
   let high = false, onlySaved = false;
   let all = group.clips;
   const item = {section, video, userPaused:false, load, select, refresh, updateControls,
+                canPlay:()=>navigator.onLine || cached(item.clips[selected]),
                 clips:group.clips, get all(){return all;}};
   function url(clip, suffix) {
     const rev = suffix === "-fast.mp4" ? clip.fast : clip.rev;
@@ -164,6 +168,12 @@ function makeCarousel(group) {
   }
   function load() {
     const clip = item.clips[selected];
+    if (!item.canPlay()) {
+      if (active === item) deactivate();
+      video.removeAttribute("src");
+      video.load();
+      return;
+    }
     video.src = url(clip, original(clip) ? ".mp4" : "-fast.mp4");
   }
   function select(index, manual = true) {
@@ -281,6 +291,7 @@ async function init() {
   await Promise.race([cacheReady, new Promise(resolve => setTimeout(resolve, 2200))]);
   for (const event of ["online","offline"]) addEventListener(event, () => {
     for (const item of carousels) item.updateControls();
+    schedule();
   });
   await syncCatalog();
   setTimeout(poll, 60000);
