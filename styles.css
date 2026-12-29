@@ -80,3 +80,9 @@ header:has(+ main .placeholder){padding-block:clamp(20px,3.4svh,52px) clamp(16px
   .placeholder + section .screen{width:min(100%,max(530px,calc(101svh - 142px)))}
   .picker{margin-top:16px}
 }
+
+/* Leave room for the quality toggle and all five thumbnails on a laptop. */
+@media(min-width:651px){
+  header:has(+ main > #G:first-child){padding-block:clamp(24px,3.4svh,52px) clamp(22px,3.4svh,46px)}
+  #G:first-child .screen{width:min(100%,max(560px,calc(101svh - 52px)))}
+}

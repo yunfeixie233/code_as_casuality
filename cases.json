@@ -1,5 +1,51 @@
 [
   {
+    "id": "G",
+    "title": "General Editing",
+    "clips": [
+      {
+        "id": "G18",
+        "title": "Make every dart hit the bullseye",
+        "case": "Re_Spatial_reasoning_editing_04",
+        "mode": "v2v",
+        "rev": "0ce34f1439d34d2a",
+        "fast": "921f1d8de162637c"
+      },
+      {
+        "id": "G20",
+        "title": "Make the apple hit the globe",
+        "case": "Re_Hypothetical_reasoning_editing_03",
+        "mode": "v2v",
+        "rev": "e783a582f5c2e481",
+        "fast": "462e48856697b7a2"
+      },
+      {
+        "id": "G16",
+        "title": "Bring the water around the eggs to a boil",
+        "case": "Te_Gradual_state_change_01",
+        "mode": "v2v",
+        "rev": "c05e725e4ec46245",
+        "fast": "07a88ea58650f593"
+      },
+      {
+        "id": "G07",
+        "title": "Pull a gold nugget from the soil instead of roots",
+        "case": "cove_571",
+        "mode": "v2v",
+        "rev": "c4c73fd31aeaf33e",
+        "fast": "87de538a73e6940c"
+      },
+      {
+        "id": "G04",
+        "title": "Keep both motorcycle wheels on the road",
+        "case": "Te_Motion_deletion_06",
+        "mode": "v2v",
+        "rev": "33ba3c775b1a8594",
+        "fast": "0f2aacecc68fd0a5"
+      }
+    ]
+  },
+  {
     "id": "P",
     "title": "Real-World Physical Laws",
     "clips": [
