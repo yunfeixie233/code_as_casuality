@@ -1,8 +1,8 @@
 # Code as Causality: Language Model Programs for Video World Modeling
 
-The gallery runs inside the controller’s existing Video CaP Studio at
-`/static/causality/index.html`. Open that path through a private Studio forward.
-Use a fragment such as `#R19` to share a specific example through the same forward.
+[Open the gallery](https://yunfeixie233.github.io/code_as_casuality/) on GitHub Pages.
+Append a case fragment to link directly to an example, such as
+[matching colors](https://yunfeixie233.github.io/code_as_casuality/#R19).
 
 Each section has a single player. Choose a thumbnail, swipe across the picture, or
 use the previous and next buttons. The arrow keys, Home and End also work when a
@@ -14,7 +14,9 @@ Only one player runs at a time.
 Set `VIDEO_CAP_ROOT` to the Video CaP checkout if it is not next to this repository.
 The build uses its Python environment, teaser exporter, benchmark manifests, final
 MiniMax-H3 and Video CaP v20.48 outputs, recorded drafts and Python programs.
-Videos and review frames stay on the controller and are ignored by Git.
+Raw experiments and review frames stay on the controller. The `gh-pages` branch
+contains the static site, finished comparison videos, posters and thumbnails.
+The `main` branch contains the source and selection data.
 
 ```sh
 tools/run.sh --audit P05
@@ -23,7 +25,9 @@ tools/run.sh --deploy
 ../video-cap-v1/work/venv/bin/python tools/review.py --loops 2
 ```
 
-The build publishes completed teasers individually to Studio. Use `--force P05`
+The build publishes each finished teaser to the private Studio preview at
+`/static/causality/index.html`. The public site updates only when the
+`gh-pages` branch is pushed. Use `--force P05`
 to replace one. Use `--deploy` on its own after changing the gallery UI.
 Review captures are under `.build/review/` for desktop and emulated phone widths.
 
