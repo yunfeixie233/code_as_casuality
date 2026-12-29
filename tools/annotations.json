@@ -1,0 +1,187 @@
+{
+  "G18": {
+    "prompt": "Make every dart hit the bullseye, one throw at a time.",
+    "bold": [
+      "every dart",
+      "bullseye"
+    ],
+    "steps": [
+      [
+        282,
+        "Measure time since this dart struck the board."
+      ],
+      [
+        284,
+        "Place the tip inside the bullseye."
+      ],
+      [
+        285,
+        "Follow the board as the camera moves."
+      ]
+    ],
+    "pairs": [
+      [
+        [
+          0.62,
+          0.78,
+          0.095
+        ],
+        "One dart lands on the outer rings.",
+        [
+          0.552,
+          0.52,
+          0.095
+        ],
+        "Both dart tips are inside the bullseye."
+      ]
+    ]
+  },
+  "G16": {
+    "prompt": "Make the water in the pot gradually come to a boil around the eggs.",
+    "bold": [
+      "gradually",
+      "come to a boil"
+    ],
+    "steps": [
+      [
+        176,
+        "Track each bubble in the pot."
+      ],
+      [
+        181,
+        "Increase the rise speed as the water heats."
+      ],
+      [
+        183,
+        "Move the bubble toward the surface."
+      ]
+    ],
+    "pairs": [
+      [
+        [
+          0.52,
+          0.47,
+          0.17
+        ],
+        "The water stays still around the eggs.",
+        [
+          0.52,
+          0.47,
+          0.17
+        ],
+        "More bubbles rise as the water heats up."
+      ]
+    ]
+  },
+  "G20": {
+    "prompt": "Show what happens when the thrown apple hits the globe on the right.",
+    "bold": [
+      "thrown apple",
+      "hits the globe"
+    ],
+    "steps": [
+      [
+        146,
+        "Compute the impulse at contact."
+      ],
+      [
+        150,
+        "Change the apple’s sideways velocity."
+      ],
+      [
+        153,
+        "Transfer some of the motion to the globe."
+      ]
+    ],
+    "pairs": [
+      [
+        [
+          0.413,
+          0.762,
+          0.101
+        ],
+        "The apple rolls along the table.",
+        [
+          0.46,
+          0.388,
+          0.101
+        ],
+        "The apple hits the globe and bounces back."
+      ]
+    ]
+  },
+  "G04": {
+    "prompt": "Remove the wheelie so the rider drives steadily with both wheels on the road.",
+    "bold": [
+      "Remove the wheelie",
+      "both wheels on the road"
+    ],
+    "steps": [
+      [
+        325,
+        "Measure the distance between the axles."
+      ],
+      [
+        326,
+        "Locate the bottom of the rear tire."
+      ],
+      [
+        327,
+        "Locate the bottom of the front tire."
+      ]
+    ],
+    "pairs": [
+      [
+        [
+          0.268,
+          0.529,
+          0.115
+        ],
+        "The front wheel lifts off the road.",
+        [
+          0.539,
+          0.572,
+          0.096
+        ],
+        "Both wheels stay on the road."
+      ]
+    ]
+  },
+  "G07": {
+    "prompt": "Replace the roots being pulled from the soil with a shiny gold nugget.",
+    "bold": [
+      "pulled from the soil",
+      "gold nugget"
+    ],
+    "steps": [
+      [
+        60,
+        "Locate the fingers and the stick."
+      ],
+      [
+        155,
+        "Darken the surface near the fingers."
+      ],
+      [
+        158,
+        "Apply the contact shadow to the gold."
+      ]
+    ],
+    "pairs": [
+      [
+        [
+          0.49,
+          0.58,
+          0.222
+        ],
+        "The gold sits on a plate in a different scene.",
+        [
+          0.52,
+          0.53,
+          0.14
+        ],
+        "The hand lifts the nugget from the soil."
+      ]
+    ]
+  }
+}

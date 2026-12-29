@@ -1,4 +1,9 @@
 [
+  ["G18","Make every dart hit the bullseye",150,281,285,"Anchor each dart inside the moving bullseye."],
+  ["G20","Make the apple hit the globe",92,150,153,"Calculate the rebound and the globe’s spin."],
+  ["G16","Bring the water around the eggs to a boil",230,181,184,"Raise the bubbles faster as the water heats."],
+  ["G07","Pull a gold nugget from the soil instead of roots",37,154,158,"Shade the gold beneath the fingers."],
+  ["G04","Keep both motorcycle wheels on the road",4,325,328,"Find where both tires touch the road."],
   ["P05","Tip the first block with the rotating stick",56,161,164,"Transfer motion from the stick to the blocks."],
   ["P08","Keep pouring into a full glass",102,64,67,"Track the liquid arriving at the rim."],
   ["P19","Release the blue block on the overhang",58,106,109,"Update the blocks after the gripper lets go."],
