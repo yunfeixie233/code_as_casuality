@@ -137,12 +137,22 @@
         <div class="reasons" id="redReasons"></div>
       </div>
       <div class="replay-col" id="finalColumn">
-        <h2 class="panel-title" id="finalLabel">Code as Causality</h2>
+        <div class="output-heading">
+          <h2 class="panel-title" id="finalLabel">Code as Causality</h2>
+          <span id="noiseLabel" hidden></span>
+        </div>
         <div class="replay-fit">
           <canvas id="finalReplay"></canvas>
           <div class="markers" id="greenReplay"></div>
         </div>
         <div class="reasons" id="greenReasons"></div>
+      </div>
+    </section>
+    <section id="stepPanel" hidden>
+      <h2 class="panel-title">Python program</h2>
+      <div>
+        <div id="stepNote" class="code-note"></div>
+        <div id="stepCode" class="code-text"></div>
       </div>
     </section>
   </main>

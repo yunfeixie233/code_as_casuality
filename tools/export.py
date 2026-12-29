@@ -31,6 +31,16 @@ PICKS = json.loads((TOOLS / "cases.json").read_text())
 MANIFESTS = ["shortlist80_640p/manifests/all_80_640p.jsonl",
              "shortlist20_genedit_640p/manifests/all_20_genedit_640p.jsonl"]
 
+def time_source_comparisons(spec):
+    if spec['mode'] != 't2v':
+        # Hold each annotation for at least two seconds, even for late failures.
+        frames = min(72, max(24, spec['failure']['pause_frame'] + 1))
+        # Three 24 fps frames are exactly 125 ms. Preserve the frame boundary
+        # when the teaser schema serializes durations to milliseconds.
+        seconds = 2 + ((frames + 2) // 3) / 8
+        spec['timings_s'].update(act0_source=seconds, act1_h3_fail=seconds)
+
+
 def sources(key):
     general = key.startswith('G')
     manifest = CAP / 'work' / MANIFESTS[general]
@@ -96,8 +106,7 @@ def prepare(pick):
         if k=='h3_baseline': length=n
         if n!=length or not 0<=hold<n:raise ValueError((key,k,n,length,hold))
     spec=validate_spec(spec)
-    if spec['mode']=='v2v':
-        spec["timings_s"].update(act0_source=4,act1_h3_fail=7.5)
+    time_source_comparisons(spec)
     spec["timings_s"]["act5_final_replay"]=length/24
     path=BUILD/key
     path.mkdir(parents=True,exist_ok=True)

@@ -48,9 +48,8 @@ def render_case(index):
     assert all(d['correction'] for d in failure['defects'])
     spec['baseline_label']='MiniMax-H3'
     spec['vcap_label']='Code as Causality'
-    if spec['mode']=='v2v':
-        spec['timings_s'].update(act0_source=4,act1_h3_fail=7.5)
-    elif spec['mode']=='i2v':
+    gallery.time_source_comparisons(spec)
+    if spec['mode']=='i2v':
         pool=gallery.CAP/'teaser/manifests/candidate_pool_84.jsonl'
         row=next(r for r in map(json.loads,pool.read_text().splitlines()) if r['case']==case)
         assert row['cond_use_last_frame']
@@ -60,6 +59,7 @@ def render_case(index):
         v.release()
         assert ok and cv2.imwrite(str(base/'condition.png'),frame)
         spec['media']['condition_image']=str(base/'condition.png')
+        spec['media'].pop('source', None)
     timing=spec['timings_s']
     v=cv2.VideoCapture(spec['media']['final'])
     timing['act5_final_replay']=int(v.get(7))/24

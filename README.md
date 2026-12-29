@@ -50,13 +50,14 @@ checks against the public gallery.
 selects one-based lines of the recorded Python program. The older line ranges in
 the selection list are retained for compatibility.
 
-Editing examples cut from the input to MiniMax-H3 in the same left viewport.
-The instruction moves to the header when Code as Causality appears on the right.
-The Python excerpts then replace the right panel while a soft
-wipe reveals the recorded draft on that same frame. A mosaic illustrates noise
-addition and removal using the recorded spatial map. The ending plays every
-frame of both results together and briefly shows the markers at the selected
-moment. These are qualitative examples.
+Video edits keep the source video on the left. Image-conditioned examples keep
+the condition image there. The right side shows MiniMax-H3 first, then Code as
+Causality. Both previews pause at the same frame for red and green callouts.
+The instruction stays above the comparison. Python excerpts appear below it
+as a soft wipe reveals the recorded draft on the right. A mosaic illustrates
+noise addition and removal using the recorded spatial map. The final replay
+shows the full corrected video alongside its source. Text-only examples compare
+MiniMax-H3 and Code as Causality directly.
 
 ## Sources
 

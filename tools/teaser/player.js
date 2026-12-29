@@ -197,6 +197,20 @@
     $("caseTitle").textContent = spec.title;
     const instruction = formatInstructionHtml(spec.objective_bold, spec.bold_phrases);
     state.generation = spec.mode !== "v2v";
+    state.paired = spec.mode !== "t2v";
+    state.condition = state.generation && !$("condition").hidden ? $("conditionImage") : null;
+    if (state.paired && !state.condition && !state.frames.source.length) {
+      throw new Error("A source video or condition image is required for " + spec.case_id);
+    }
+    $("appRoot").classList.toggle("paired", state.paired);
+    $("stepPanel").hidden = $("noiseLabel").hidden = true;
+    $("stageMain").hidden = $("stageVeil").hidden = false;
+    $("baseLabel").textContent = !state.paired ? "MiniMax-H3" : state.condition ? "Condition image" : "Input video";
+    const output = $("finalReplay").parentElement;
+    const failed = state.paired ? $("finalColumn") : $("baseColumn");
+    failed.querySelector(".replay-fit").append($("redReplay"));
+    failed.append($("redReasons"));
+    (state.paired ? output : $("stageFit")).append($("stageMain"), $("stageVeil"));
     const task = state.generation ? "Video generation" : "Video editing";
     $("taskType").textContent = `${task} (${spec.mode.toUpperCase()})`;
     $("taskType").classList.toggle("generation", state.generation);
@@ -204,6 +218,7 @@
     const words = instruction.replace(/<[^>]+>|[^<\s]+/g, token =>
       token.startsWith("<") ? token : `<span class="word">${token}</span>`);
     $("s1InstrText").innerHTML = words;
+    $("pinnedInstruction").dataset.label = $("s1Eyebrow").textContent;
     $("pinnedInstruction").innerHTML = `<span>${words}</span>`;
     $("pinnedInstruction").hidden = false;
     const pLen = spec.objective_bold.length;
@@ -215,7 +230,7 @@
     const defects = spec.failure.defects?.length ? spec.failure.defects : [spec.failure];
     state.defects = defects;
     $("s1View").classList.toggle("generation", state.generation);
-    $("s1View").classList.toggle("editing", !state.generation);
+
     $("s1View").classList.toggle("portrait", state.vidW < state.vidH);
     $("s1View").classList.toggle("square", state.vidW === state.vidH);
     $("leftLabel").textContent = state.generation ? "MiniMax-H3" : "Input video";
@@ -359,13 +374,11 @@
   }
 
   function positionInstruction(act, f) {
-    if (!state.generation) {
-      // Cut directly between the instruction card and its header position.
-      const pinned = act > 1 || (act === 1 && f >= RESULT_START);
-      $("pinnedInstruction").hidden = !pinned;
-      $("openingHeading").style.opacity = pinned ? 0 : 1;
-      $("promptBackdrop").hidden = true;
+    if (state.paired) {
+      $("openingHeading").style.opacity = 1;
       $("roadmap").style.opacity = 1;
+      $("promptBackdrop").hidden = true;
+      $("pinnedInstruction").hidden = false;
       return;
     }
     const move = 1;
@@ -440,41 +453,49 @@
     $("rmHead23").classList.toggle("lit", p23 > 0.85);
   }
 
-  // The left viewport is shared by the input, failed edit and code draft.
-  // The right viewport holds the instruction until the baseline has paused.
-  const RESULT_START = .45;
-
-  function previewDuration(tFail) {
-    return Math.min(.28, (tFail + 1) / 24 / state.spec.timings_s.act1_h3_fail);
-  }
-
-  function renderEditIntro(act, f, tFail) {
-    const input = act === 0;
-    const duration = previewDuration(tFail);
-    const index = input ? Math.floor(f * state.frames.source.length) :
-      Math.round(tFail * clamp01(f / duration));
-    $("leftLabel").textContent = input ? "Input video" : "MiniMax-H3";
-    drawTo("s1SrcCanvas", getFrame(input ? "source" : "h3", index));
-    const ring = input ? 0 : ease((f - duration) / .055);
-    $("leftMarkers").style.opacity = Math.min(1, ring * 4);
-    $("leftMarkers").style.setProperty("--sweep", (100 * ring) + "%");
-    $("leftReasons").style.opacity = ring;
-  }
-
-  function renderPair(replay, f, tFail) {
-    const idx = Math.floor(f * state.numFrames + 1e-7);
-    const focus = ease((1 - Math.abs(idx - tFail) / 15) * 2.3);
-    const duration = previewDuration(tFail);
-    const progress = f - RESULT_START;
-    const corrected = Math.round(tFail * clamp01(progress / duration));
-    drawTo("baselineReplay", getFrame("h3", replay ? idx : tFail));
-    drawTo("finalReplay", getFrame("final", replay ? idx : corrected));
+  // Source-based comparisons share one fixed pair of viewports for every act.
+  function renderComparison(act, f, tFail) {
+    const replay = act === ACT_KEYS.length - 1;
+    const intro = act < 2;
+    const processing = !intro && !replay;
+    const duration = state.spec.timings_s[ACT_KEYS[act]];
+    const play = Math.max(.1, Math.min(duration - 2, (tFail + 1) / 24));
+    const index = replay ? Math.floor(f * state.numFrames + 1e-7) :
+      intro ? Math.round(tFail * clamp01(f * duration / play)) : tFail;
+    const baseline = act === 0 || (act === 2 && f < .33);
+    const focus = ease((1 - Math.abs(index - tFail) / 15) * 2.3);
+    const ring = intro ? ease((f * duration - play) / .36) : 0;
+    $("stageMain").hidden = $("stageVeil").hidden = state.paired && !processing;
+    $("finalReplay").hidden = processing;
+    $("finalColumn").classList.toggle("baseline", baseline);
+    $("finalLabel").textContent = baseline ? "MiniMax-H3" : "Code as Causality";
+    $("stepPanel").hidden = !(state.paired && (act === 2 || act === 3));
+    $("noiseLabel").hidden = !(state.paired && act === 4);
+    if (state.paired) {
+      drawTo("baselineReplay", state.condition || getFrame("source", index));
+    } else {
+      drawTo("baselineReplay", getFrame("h3", index));
+    }
+    if (!processing) drawTo("finalReplay", getFrame(baseline ? "h3" : "final", index));
     for (const color of ["red", "green"]) {
-      const ring = replay ? focus : color === "red" ? 1 : ease((progress - duration) / .055);
+      const shown = color === "red" ? (baseline || !state.paired) : !baseline;
       const marks = $(color + "Replay");
-      marks.style.opacity = replay ? ring : Math.min(1, ring * 4);
+      marks.style.opacity = shown ? (replay ? focus : Math.min(1, ring * 4)) : 0;
       marks.style.setProperty("--sweep", (replay ? 100 : ring * 100) + "%");
-      $(color + "Reasons").style.opacity = replay ? 0 : ring;
+      $(color + "Reasons").style.opacity = shown ? ring : 0;
+    }
+    if (!$("stepPanel").hidden) {
+      const lines = state.lines;
+      const position = act === 2 ? f * lines.length : lines.length;
+      const i = Math.min(lines.length - 1, Math.floor(position));
+      const line = lines[i];
+      if (!line) throw new Error("Missing Python explanation");
+      $("stepNote").textContent = line.note;
+      const take = Math.ceil(clamp01((position - i) * 1.65) * line.code.length);
+      $("stepCode").innerHTML = (i ? "…  " : "") + highlightPy(line.code.slice(0, take));
+    }
+    if (!$("noiseLabel").hidden) {
+      $("noiseLabel").textContent = f < .28 ? "Diffusion · Adding noise" : "Diffusion · Denoising";
     }
   }
 
@@ -512,10 +533,9 @@
     positionInstruction(act, f);
     const isStage1 = act <= 1;
     const replay = act === ACT_KEYS.length - 1;
-    const editing = !state.generation && act === 1 && f >= RESULT_START;
-    $("s1View").hidden = !isStage1 || editing;
-    $("s23View").hidden = isStage1 || replay;
-    $("replay").hidden = !replay && !editing;
+    $("s1View").hidden = !isStage1 || state.paired;
+    $("s23View").hidden = state.paired || isStage1 || replay;
+    $("replay").hidden = !replay && !state.paired;
     fig.dataset.phase = isStage1 ? "stage1" : replay ? "replay" : "code";
 
     const ctrl = $("controls");
@@ -523,16 +543,12 @@
       $("scrubber").value = String(Math.round((timeSec / state.duration) * 1000));
       $("ctrlTime").textContent = `${timeSec.toFixed(1)}s / ${state.duration.toFixed(1)}s`;
     }
-    if (replay || editing) {
-      renderPair(replay, f, tFail);
-      return;
+    if (state.paired || replay) {
+      renderComparison(act, f, tFail);
+      if (isStage1 || replay) return;
     }
 
     if (isStage1) {
-      if (!state.generation) {
-        renderEditIntro(act, f, tFail);
-        return;
-      }
       const t = spec.timings_s;
       const available = t.act1_h3_fail + t.act0_source;
       const playTime = Math.max(.01, Math.min(available - 3.475, (tFail + 1) / 24));
@@ -555,7 +571,7 @@
     const lines = state.lines;
     const writing = act === 2;
     const position = writing ? f * lines.length : lines.length;
-    $("codeRows").querySelectorAll(".code-row").forEach((row, i) => {
+    if (!state.paired) $("codeRows").querySelectorAll(".code-row").forEach((row, i) => {
       const code = lines[i].code;
       const take = Math.ceil(clamp01((position - i) * 1.5) * code.length);
       row.classList.toggle("active-line", writing && Math.floor(position) === i);
@@ -565,7 +581,7 @@
     // Hold the same timestamp through code, noise addition and denoising.
     const diffusion = act === 4;
     $("denoiseTrack").hidden = !diffusion;
-    $("codeMarkers").hidden = !writing;
+    $("codeMarkers").hidden = !writing || state.paired;
     $("codeMarkers").style.opacity = 1 - ease((f - .28) / .18);
     if (!diffusion) {
       paintMaskedVeil(0, 0);

@@ -412,9 +412,9 @@ html, body {
 .replay-fit canvas { display: block; width: 100%; height: 100%; }
 #finalColumn { --mark-color: #087951; }
 #greenReasons, #finalColumn h2 { color: #076345; }
-#replay .reasons, .editing .reasons { top: calc(100% + 16px); justify-items: center; }
-#replay .reason, .editing .reason { justify-content: center; }
-#replay .mark, .editing .mark {
+#replay .reasons { top: calc(100% + 16px); justify-items: center; }
+#replay .reason { justify-content: center; }
+#replay .mark {
   mask: conic-gradient(black var(--sweep, 100%), transparent 0);
   mask-clip: no-clip;
 }
@@ -521,22 +521,55 @@ html, body {
 #scrubber { flex: 1; }
 .ctrl-time { font: 600 13px/1 var(--mono); color: var(--ink2); font-variant-numeric: tabular-nums; }
 
-/* Match the edit's left panel to the comparison and code views. */
-.s1-view.editing {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+/* A source and one result stay side by side, including during the walkthrough. */
+.paired #pinnedInstruction {
+  top: 230px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+.paired #pinnedInstruction::before {
+  content: attr(data-label);
+  white-space: nowrap;
+  font: 700 29px/1.3 var(--display);
+  color: #15499f;
+  padding-right: 28px;
+  border-right: 2px solid #bacceb;
+}
+.paired .replay { align-content: start; padding: 100px 0 0; }
+.paired .replay-col { gap: 16px; }
+.paired .replay-fit { width: min(100%, calc(478px * var(--video-aspect))); }
+.paired #stageVeil { position: absolute; inset: 0; }
+.paired #redReplay, .paired #redReasons { --mark-color: #e52337; }
+.paired #finalColumn.baseline h2 { color: var(--ink); }
+.output-heading { display: flex; justify-content: center; align-items: center; gap: 34px; }
+#noiseLabel {
+  position: relative;
+  font: 680 28px/1.25 var(--display);
+  color: #15499f;
+}
+#noiseLabel::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -8px;
+  height: 5px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--blue) var(--progress), #d8e2f2 var(--progress));
+}
+#stepPanel {
+  position: absolute;
+  inset: auto 0 12px;
+  height: 150px;
+  padding: 18px 40px;
+  display: grid;
+  grid-template-columns: auto 1fr;
   gap: 40px;
-  padding-bottom: 38px;
+  align-items: center;
+  background: #f0f5ff;
+  border-radius: 20px;
 }
-.editing .s1-h3 { display: none; }
-.editing .s1-col { gap: 24px; }
-.editing .s1-card {
-  width: min(100%, calc(660px * var(--video-aspect)));
-  max-height: 660px;
-}
-.editing .s1-mid {
-  margin-top: 66px;
-  padding: 48px;
-  text-align: left;
-}
-.editing .prompt-eyebrow { margin-bottom: 20px; }
-.editing .s1-instr-text { line-height: 1.3; text-wrap: balance; }
+#stepPanel h2 { color: #15499f; font-size: 32px; }
+#stepNote { font-size: 34px; }
+#stepCode { font-size: 26px; }
