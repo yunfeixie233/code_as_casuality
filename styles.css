@@ -57,32 +57,6 @@ button:active{transform:scale(.95)}
 }
 @media(prefers-reduced-motion:reduce){button, .choice, .round{transition:none}}
 
-/* Keep the first working player in view while General Editing is pending. */
-header:has(+ main .placeholder){padding-block:clamp(20px,3.4svh,52px) clamp(16px,2.7svh,38px)}
-.placeholder{padding-bottom:clamp(22px,3.8svh,54px)}
-.placeholder h2{display:inline-flex;align-items:center;gap:.46em;margin:0;
-  padding:.52em 1em;border-radius:100px;background:var(--band);color:#55555b;
-  font-size:clamp(15px,1.7svh,19px);font-weight:550;letter-spacing:-.017em}
-.placeholder svg{width:1.12em;height:1.12em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
 @media(min-width:651px){
-  .placeholder + section .screen{width:min(100%,max(560px,calc(101svh - 62px)))}
-}
-
-.playback {display:flex;align-items:center;justify-content:center;gap:12px;margin:12px auto 0}
-.playback button {color:#495364;background:transparent;border-radius:16px;padding:7px 15px;font:600 14px var(--display)}
-.quality,.playback .saved {border-radius:18px;background:#f0f2f6}
-.quality {padding:3px;display:flex;gap:4px}
-.quality button[aria-pressed=true]{background:white;color:#164caa;box-shadow:0 1px 4px #1423451c}
-.playback .saved[aria-pressed=true]{background:#1d5fd6;color:white}
-.playback button:disabled{opacity:.5;cursor:default}
-[hidden]{display:none!important}
-@media(min-width:651px){
-  .placeholder + section .screen{width:min(100%,max(530px,calc(101svh - 142px)))}
-  .picker{margin-top:16px}
-}
-
-/* Leave room for the quality toggle and all five thumbnails on a laptop. */
-@media(min-width:651px){
-  header:has(+ main > :is(#G,#E):first-child){padding-block:clamp(24px,3.4svh,52px) clamp(22px,3.4svh,46px)}
-  :is(#G,#E):first-child .screen{width:min(100%,max(560px,calc(101svh - 52px)))}
+  header{padding-block:clamp(24px,3.4svh,52px) clamp(22px,3.4svh,46px)}
 }
