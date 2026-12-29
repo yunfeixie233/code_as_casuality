@@ -9,33 +9,53 @@ use the previous and next buttons. The arrow keys, Home and End also work when a
 gallery button has focus. The selected clip loops until another clip is chosen.
 Only one player runs at a time.
 
+[Review the earlier teaser collection](https://yunfeixie233.github.io/code_as_casuality/?teasers#T13).
+Both views use 720p Fast streams by default. Original switches to 1080p and
+keeps the playback position. On supported browsers, Saved filters a section
+to videos available locally. The site keeps up to 384 MiB of completed videos
+in Cache Storage. Each quality has its own content revision.
+
 ## Build on the controller
 
-Set `VIDEO_CAP_ROOT` to the Video CaP checkout if it is not next to this repository.
-The build uses its Python environment, teaser exporter, benchmark manifests, final
-MiniMax-H3 and Video CaP v20.48 outputs, recorded drafts and Python programs.
-Raw experiments and review frames stay on the controller. The `gh-pages` branch
-contains the static site, finished comparison videos, posters and thumbnails.
-The `main` branch contains the source and selection data.
+Set `VIDEO_CAP_ROOT` to the Video CaP checkout if it is in a different location.
+The build uses its Python environment, Playwright Chromium, the teaser exporter,
+benchmark manifests and recorded results. Raw experiments and inspection frames
+stay on the controller. The following commands rebuild two cases and both
+playback qualities. The last command refreshes the local website catalog.
 
 ```sh
-tools/run.sh --audit P05
-tools/run.sh --jobs 3
+tools/run.sh --audit P07 P08
+tools/run.sh --force --jobs 2 P07 P08
+python3 tools/fast.py P07 P08
 tools/run.sh --deploy
-../video-cap-v1/work/venv/bin/python tools/review.py --loops 2
 ```
 
-The build publishes each finished teaser to the private Studio preview at
-`/static/causality/index.html`. The public site updates only when the
-`gh-pages` branch is pushed. Use `--force P05`
-to replace one. Use `--deploy` on its own after changing the gallery UI.
-Review captures are under `.build/review/` for desktop and emulated phone widths.
+To rebuild the earlier collection, run
+`../video-cap-v1/work/venv/bin/python tools/collection.py`. The collection uses the
+reviewed specs in `work/teaser_50/clarity-v5/specs` and separate comparison points
+for the corrected results. To update one existing example, pass its number,
+such as `13` for T13.
 
-Rows in `tools/cases.json` give the shortlist ID, task, zero-based comparison
-frame, inclusive one-based program line range, and code caption. The two output
-panels share a playback clock. The comparison pauses at the selected frame before
-showing the recorded draft, a program excerpt, and a replay. Timing is condensed
-for presentation. These are qualitative selections.
+Review the frames under `.build/<ID>/audit/`. The catalog and every referenced
+stream, poster and thumbnail go to the root of the `gh-pages` worktree along with
+the static files from `gallery/`. Push that branch to publish. Bump matching
+asset revisions in the HTML, script and service worker when making shell changes.
+Run `../video-cap-v1/work/venv/bin/python tools/review.py --loops 1` for browser
+checks against the public gallery.
+
+## How the animation works
+
+`tools/cases.json` identifies each main selection and its zero-based pause frame.
+`tools/annotations.json` pairs the red and green markers with explanations and
+selects one-based lines of the recorded Python program. The older line ranges in
+the selection list are retained for compatibility.
+
+Editing examples show the input first. After the two annotated pauses, the
+failed edit moves left. The Python excerpts appear on the right while a soft
+wipe reveals the recorded draft on that same frame. A mosaic illustrates noise
+addition and removal using the recorded spatial map. The ending plays every
+frame of both results together and briefly shows the markers at the selected
+moment. These are qualitative examples.
 
 ## Sources
 

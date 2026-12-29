@@ -1,79 +1,645 @@
-// Web adapter for teaser.render.export_mp4. Each requested sample is decoded before capture.
-const byId = id => document.getElementById(id);
-let spec, streams, acts, duration;
-function writeCode(lines) {
-  const pre = byId("program");
-  const n = Math.max(...lines.map(l => l.code.length));
-  pre.style.fontSize = Math.min(37, 1410 / n) + "px";
-  for (const {code} of lines) {
-    const row = document.createElement("div");
-    for (const token of code.split(/(\b(?:for|in|return|if|else|while|break|continue|def|is|None|and|not|or)\b|\b\d+(?:\.\d*)?\b)/g)) {
-      const part = document.createElement(/^\d/.test(token) ? "em" : /^[a-zA-Z]+$/.test(token) ? "b" : "span");
-      part.textContent = token;
-      row.append(part);
+/* Deterministic Code-as-Pixels Video Correction Diffusion Player (3-Stage Roadmap Layout) */
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const ease = (t) => {
+    const c = clamp01(t);
+    return c * c * (3 - 2 * c);
+  };
+
+  const ACT_KEYS = [
+    "act0_source",
+    "act1_h3_fail",
+    "act2_code",
+    "act3_draft",
+    "act4_diffusion",
+    "act5_final_replay",
+  ];
+
+  const state = {
+    spec: null,
+    manifest: null,
+    frames: { source: [], h3: [], draft: [], final: [] },
+    vidW: 640,
+    vidH: 384,
+    numFrames: 96,
+    duration: 21.4,
+    playing: false,
+    playT0: 0,
+    playBase: 0,
+    raf: 0,
+  };
+
+  function escapeHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  /* Render instruction with explicit bolded keywords so edits are clear at a glance */
+  function formatInstructionHtml(text, boldPhrases) {
+    let html = escapeHtml(text || "");
+    const phrases = (boldPhrases || [])
+      .filter((p) => p && p.trim().length >= 3)
+      .slice()
+      .sort((a, b) => b.length - a.length);
+    for (const raw of phrases) {
+      const esc = escapeHtml(raw.trim()).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      try {
+        html = html.replace(new RegExp(`(${esc})`, "i"), "<strong>$1</strong>");
+      } catch (_) {}
     }
-    pre.append(row);
+    return html;
   }
-}
-async function loadCase(config, manifest) {
-  spec = config;
-  streams = manifest.streams;
-  duration = 0;
-  acts = {};
-  // Some versions of the exporter fold the one-second wipe into the draft.
-  const timing = spec.timings_s;
-  const wipe = timing.act4_diffusion ?? 1;
-  const draft = timing.act3_draft - (timing.act4_diffusion ? 0 : wipe);
-  const timeline = {...timing, act3_draft:draft, act4_diffusion:wipe};
-  for (const key of Object.keys(timeline).sort()) {
-    const interval = timeline[key];
-    acts[key] = {start:duration, mid:duration + interval/2, end:duration + interval};
-    duration += interval;
+
+  function highlightPy(code) {
+    let h = escapeHtml(code);
+    h = h.replace(
+      /\b(for|in|if|else|elif|def|return|import|from|and|or|not|True|False|None|range)\b/g,
+      '<span class="kw">$1</span>'
+    );
+    h = h.replace(/\b([a-zA-Z_][a-zA-Z0-9_]*)(?=\()/g, '<span class="fn">$1</span>');
+    h = h.replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="num">$1</span>');
+    return h;
   }
-  document.body.classList.toggle("square", manifest.width === manifest.height);
-  byId("task").textContent = spec.title;
-  writeCode(spec.code_panel.lines);
-  await document.fonts.ready;
-  await renderAt(0);
-  return {duration};
-}
-async function draw(id, key, fraction) {
-  const img = byId(id);
-  const frames = streams[key];
-  const url = frames[Math.round(Math.min(1, Math.max(0, fraction)) * (frames.length - 1))];
-  if (!url) throw Error("Missing " + key);
-  if (img.src !== url) img.src = url;
-  await img.decode();
-}
-async function renderAt(t) {
-  const names = Object.keys(acts);
-  const i = names.findIndex(k => t < acts[k].end);
-  const act = acts[names[i]];
-  const u = (t - act.start) / (act.end - act.start);
-  const hold = spec.failure.pause_frame / (streams.final.length - 1);
-  const v2v = spec.mode === "v2v";
-  const source = i === 2 && v2v;
-  const code = (i === 2 && !v2v) || i === 3;
-  const wipe = i === 4;
-  byId("program").hidden = !code;
-  byId("before").hidden = code;
-  byId("wipe").hidden = !wipe;
-  byId("left").textContent = source ? "Source video" : code ? "Python program" : "MiniMax-H3";
-  byId("right").textContent = source || code ? "Code draft" : "MiniMax-H3 + Video CaP";
-  byId("task").textContent = code ? spec.diffusion.value_callout : spec.title;
-  const f = i === 0 ? u : i === 1 || wipe ? hold :
-    i === 5 ? Math.min(1, u / .87) : source || v2v ? u :
-    (t - acts.act2_code.start) / (acts.act3_draft.end - acts.act2_code.start);
-  const jobs = [draw("after", source || code ? "draft" : "final", f)];
-  if (!code) jobs.push(draw("before", source ? "source" : "h3_baseline", f));
-  if (wipe) {
-    byId("wipe").style.clipPath = 'inset(0 0 0 ' + (100 * u * u * (3 - 2*u)) + '%)';
-    jobs.push(draw("wipe", "draft", hold));
+
+  function sigmaAtProgress(p, sigmaStart, shift = 12.0) {
+    const bTop = sigmaStart / (shift - (shift - 1.0) * sigmaStart);
+    const b = bTop * (1.0 - clamp01(p));
+    if (b <= 1e-6) return 0.0;
+    return (shift * b) / (1.0 + (shift - 1.0) * b);
   }
-  await Promise.all(jobs);
-  for (const el of document.querySelectorAll('header,pre:not([hidden])')) {
-    if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.parentElement.clientHeight)
-      throw Error('Clipped teaser content: ' + el.id);
+
+  function buildNoisePattern(seed, w = 160, h = 96) {
+    const cv = document.createElement("canvas");
+    cv.width = w;
+    cv.height = h;
+    const ctx = cv.getContext("2d");
+    const img = ctx.createImageData(w, h);
+    let a = (Number(seed) || 7591) + 0x9e3779b9;
+    const rnd = () => {
+      a |= 0;
+      a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    for (let i = 0; i < img.data.length; i += 4) {
+      for (let c = 0; c < 3; c++) {
+        img.data[i + c] = Math.max(0, Math.min(255, Math.round(128 + (rnd() + rnd() + rnd() - 1.5) * 165)));
+      }
+      img.data[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    return cv;
   }
-}
-window.__TEASER__ = {loadCase, renderAt, getActMidpoints: () => acts};
+
+  function paintMaskedVeil(amount, frameIdx) {
+    const el = $("stageVeil");
+    if (amount <= 0.008 || !state.veilNoise) {
+      $("tzFig").style.setProperty("--veil", "0");
+      return;
+    }
+    const vw = state.veilNoise.width;
+    const vh = state.veilNoise.height;
+    if (el.width !== vw || el.height !== vh) {
+      el.width = vw;
+      el.height = vh;
+    }
+    const ctx = el.getContext("2d");
+    ctx.clearRect(0, 0, vw, vh);
+    const offX = (frameIdx * 17) % vw;
+    const offY = (frameIdx * 11) % vh;
+    ctx.globalCompositeOperation = "source-over";
+    ctx.drawImage(state.veilNoise, -offX, -offY);
+    ctx.drawImage(state.veilNoise, vw - offX, -offY);
+    ctx.drawImage(state.veilNoise, -offX, vh - offY);
+    ctx.drawImage(state.veilNoise, vw - offX, vh - offY);
+
+    const alphaSrc = state.noiseMap;
+    if (alphaSrc) {
+      const mCv = document.createElement("canvas");
+      mCv.width = vw;
+      mCv.height = vh;
+      const mCtx = mCv.getContext("2d");
+      mCtx.drawImage(alphaSrc, 0, 0, vw, vh);
+      const d = mCtx.getImageData(0, 0, vw, vh).data;
+      const vData = ctx.getImageData(0, 0, vw, vh);
+      const v = vData.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const lum = d[i];
+        v[i + 3] = lum > 12 ? Math.min(255, Math.round(lum * 1.15)) : 0;
+      }
+      ctx.putImageData(vData, 0, 0);
+    }
+    $("tzFig").style.setProperty("--veil", clamp01(amount).toFixed(3));
+  }
+
+  function fitBox(cardId, fitId, canvasIds) {
+    const card = $(cardId);
+    const fit = $(fitId);
+    if (!card || !fit) return;
+    const sw = card.clientWidth || 720;
+    const sh = card.clientHeight || 540;
+    const aspect = state.vidW / Math.max(1, state.vidH);
+    let fw = sw;
+    let fh = sw / aspect;
+    if (fh > sh) {
+      fh = sh;
+      fw = sh * aspect;
+    }
+    fit.style.width = `${Math.round(fw)}px`;
+    fit.style.height = `${Math.round(fh)}px`;
+    for (const id of canvasIds) {
+      const cv = $(id);
+      if (cv && (cv.width !== state.vidW || cv.height !== state.vidH)) {
+        cv.width = state.vidW;
+        cv.height = state.vidH;
+      }
+    }
+  }
+
+  function getFrame(stream, idx) {
+    const arr = state.frames[stream];
+    if (!arr || !arr.length) return null;
+    return arr[Math.max(0, Math.min(arr.length - 1, Math.round(idx)))];
+  }
+
+  function drawTo(canvasId, img) {
+    if (!img) return;
+    const cv = $(canvasId);
+    if (!cv) return;
+    const ctx = cv.getContext("2d");
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(img, 0, 0, cv.width, cv.height);
+  }
+
+  function numberLabel(i) {
+    return state.defects.length > 1 ? `<span class="marker-num">${i + 1}</span>` : "";
+  }
+
+  function placeMarkers(id) {
+    const box = $(id);
+    const w = box.clientWidth, h = box.clientHeight;
+    const corrected = id === "baselineMarkers" || id === "greenReplay";
+    box.innerHTML = state.defects.map((d, i) => {
+      const roi = corrected ? d.correct_roi || d.roi : d.roi;
+      const top = state.defects.length > 1 ? 26 : 8;
+      const r = Math.min(roi.radius_norm * w, (h - top - 8) / 2);
+      const x = Math.min(w - r - 8, Math.max(r + 8, w * roi.cx));
+      const y = Math.min(h - r - 8, Math.max(r + top, h * roi.cy));
+      return `<div class="mark" style="left:${x}px;top:${y}px;width:${2*r}px">${numberLabel(i)}</div>`;
+    }).join("");
+  }
+
+  function populateFromSpec(spec) {
+    $("caseTitle").textContent = spec.title;
+    const instruction = formatInstructionHtml(spec.objective_bold, spec.bold_phrases);
+    state.generation = spec.mode !== "v2v";
+    const task = state.generation ? "Video generation" : "Video editing";
+    $("taskType").textContent = `${task} (${spec.mode.toUpperCase()})`;
+    $("taskType").classList.toggle("generation", state.generation);
+    $("s1Eyebrow").textContent = state.generation ? "Generation prompt" : "Editing instruction";
+    const words = instruction.replace(/<[^>]+>|[^<\s]+/g, token =>
+      token.startsWith("<") ? token : `<span class="word">${token}</span>`);
+    $("s1InstrText").innerHTML = words;
+    $("pinnedInstruction").innerHTML = `<span>${words}</span>`;
+    $("pinnedInstruction").hidden = false;
+    const pLen = spec.objective_bold.length;
+    $("s1InstrText").style.fontSize = pLen > 210 ? "22px" : pLen > 155 ? "25px" : "28px";
+    $("finalLabel").textContent = "Code as Causality";
+    $("tzFig").style.setProperty("--video-aspect", state.vidW / state.vidH);
+
+    const defects = spec.failure.defects?.length ? spec.failure.defects : [spec.failure];
+    state.defects = defects;
+    $("s1View").classList.toggle("portrait", state.vidW < state.vidH);
+    $("s1View").classList.toggle("square", state.vidW === state.vidH);
+    $("leftLabel").textContent = state.generation ? "MiniMax-H3" : "Input video";
+    $("rightLabel").textContent = state.generation ? $("finalLabel").textContent : "MiniMax-H3";
+    const reasons = field => defects.map((d, i) =>
+      `<div class="reason">${numberLabel(i)}<span>${escapeHtml(d[field])}</span></div>`
+    ).join("");
+    $("leftReasons").innerHTML = reasons("caption");
+    $("reasons").innerHTML = reasons("correction");
+    $("redReasons").innerHTML = reasons("caption");
+    $("greenReasons").innerHTML = reasons("correction");
+    $("leftMarkers").hidden = false;
+    $("s1SourceCard").classList.remove("on-red");
+
+    // Keep the excerpts in execution order and omit diffusion bookkeeping.
+    const lines = spec.code_panel.lines.filter(l =>
+      !/\b(?:write_mask|write|noise_strength|denoise_mask|sigma)\b/i.test(l.code) &&
+      !/diffusion|quantitative calculation/i.test(l.note)
+    ).slice(0, 3);
+    state.lines = lines;
+    $("codeRows").innerHTML = lines.map((l, i) => `
+      ${i ? '<div class="code-gap" aria-hidden="true">…</div>' : ""}
+      <div class="code-row">
+        ${l.note ? `<div class="code-note">${escapeHtml(l.note)}</div>` : ""}
+        <div class="code-text"></div>
+      </div>`).join("");
+
+    const t = spec.timings_s;
+    state.duration = ACT_KEYS.reduce((acc, k) => acc + Number(t[k] || 2.5), 0);
+  }
+
+  async function loadImage(url) {
+    return new Promise((resolve, reject) => {
+      const im = new Image();
+      im.crossOrigin = "anonymous";
+      im.onload = () => resolve(im);
+      im.onerror = () => reject(new Error(`Failed to load ${url}`));
+      im.src = url;
+    });
+  }
+
+  async function loadStream(urls) {
+    if (!urls || !urls.length) return [];
+    const out = new Array(urls.length);
+    const batch = 16;
+    for (let i = 0; i < urls.length; i += batch) {
+      const imgs = await Promise.all(urls.slice(i, i + batch).map(loadImage));
+      for (let j = 0; j < imgs.length; j++) out[i + j] = imgs[j];
+    }
+    return out;
+  }
+
+  async function loadCase(spec, frameManifest) {
+    state.spec = spec;
+    state.manifest = frameManifest;
+    state.vidW = frameManifest.width || 640;
+    state.vidH = frameManifest.height || 384;
+    state.numFrames = frameManifest.num_frames || 96;
+
+    const [source, h3, draft, final] = await Promise.all([
+      loadStream(frameManifest.streams.source),
+      loadStream(frameManifest.streams.h3_baseline),
+      loadStream(frameManifest.streams.draft),
+      loadStream(frameManifest.streams.final),
+    ]);
+    state.frames = { source, h3, draft, final };
+    const map = frameManifest.streams.noise_strength?.at(-1) || frameManifest.streams.write_mask?.at(-1);
+    state.noiseMap = map ? await loadImage(map) : null;
+    state.veilNoise = buildNoisePattern(7591, 160, Math.max(72, Math.round(160 * state.vidH / state.vidW)));
+    for (const id of ["baselineReplay", "finalReplay"]) {
+      $(id).width = state.vidW;
+      $(id).height = state.vidH;
+    }
+    $("replay").hidden = true;
+    const condition = frameManifest.streams.condition_image?.[0];
+    $("condition").hidden = !condition;
+    $("s1ArrowBox").hidden = !!condition;
+    if (condition) {
+      $("conditionImage").src = condition;
+      await $("conditionImage").decode();
+    }
+    populateFromSpec(spec);
+
+    await document.fonts.ready;
+    // Measure both Stage 1 and Stage 2/3 viewports cleanly before starting
+    $("s1View").hidden = false;
+    $("s23View").hidden = true;
+    const objective = $("s1InstrText");
+    while (objective.closest(".s1-mid").offsetHeight > $("s1View").clientHeight - 120
+           && parseFloat(objective.style.fontSize) > 18) {
+      objective.style.fontSize = (parseFloat(objective.style.fontSize) - 1) + "px";
+    }
+    measureInstruction();
+    fitBox("s1SourceCard", "s1SrcFit", ["s1SrcCanvas"]);
+    fitBox("s1H3Card", "s1H3Fit", ["s1H3Canvas"]);
+
+    placeMarkers("baselineMarkers");
+    placeMarkers("leftMarkers");
+    $("s1View").hidden = true;
+    $("s23View").hidden = false;
+    $("tzModel").textContent = "MiniMax-H3";
+    fitBox("tzStage", "stageFit", ["stageMain"]);
+    placeMarkers("codeMarkers");
+    $("s23View").hidden = true;
+    $("replay").hidden = false;
+    placeMarkers("redReplay");
+    placeMarkers("greenReplay");
+
+    renderAt(0);
+    return {
+      duration: state.duration,
+      numFrames: state.numFrames,
+      width: state.vidW,
+      height: state.vidH,
+    };
+  }
+
+  // Measure both endpoints once, after the font loads. Interpolation uses the
+  // export clock so seeking forwards or backwards produces the same frame.
+  function measureInstruction() {
+    const source = $("s1InstrText"), pinned = $("pinnedInstruction");
+    const line = pinned.firstElementChild;
+    let size = 38;
+    pinned.style.fontSize = size + "px";
+    while (size > 18 && (line.offsetHeight > 82 ||
+           (size > 31 && line.offsetHeight > size * 1.2) ||
+           pinned.scrollWidth > pinned.clientWidth)) {
+      pinned.style.fontSize = --size + "px";
+    }
+    const targets = pinned.querySelectorAll(".word");
+    state.prompt = {
+      card: source.closest(".s1-mid"),
+      scale: size / parseFloat(source.style.fontSize),
+      start: source.closest(".s1-mid").getBoundingClientRect(),
+      text: source.getBoundingClientRect(),
+      end: pinned.getBoundingClientRect(),
+      words: Array.from(source.querySelectorAll(".word"), (word, i) => ({
+        word, from: word.getBoundingClientRect(), to: targets[i].getBoundingClientRect()
+      }))
+    };
+  }
+
+  function positionInstruction(act, f) {
+    const move = state.generation ? 1 : 0;
+    const remaining = (1 - f) * state.spec.timings_s[ACT_KEYS[move]];
+    const p = act < move ? 0 : act === move ? clamp01(1 - remaining / .875) : 1;
+    const pin = $("pinnedInstruction"), bg = $("promptBackdrop");
+    const {card, start, end, scale, words} = state.prompt;
+    const fade = 1 - ease(p / .25);
+    $("openingHeading").style.opacity = fade;
+    pin.hidden = p < 1;
+    bg.hidden = p === 0 || p === 1;
+    // Leave a clear path between the two layouts. The text stays fully opaque.
+    $("roadmap").style.opacity = 1 - ease((p - .26) / .22) + ease((p - .94) / .06);
+    for (const el of $("s1View").querySelectorAll(".s1-col, .prompt-eyebrow, .s1-arrow-box, #condition")) {
+      el.style.opacity = fade;
+    }
+    card.style.background = p === 0 ? "" : "transparent";
+    if (p === 1) return;
+    // Spread each line across the header before bringing the lines together.
+    const x = ease((p - .17) / .49), y = ease(p);
+    const z = 1 + (scale - 1) * x;
+    const collapse = ease((p - .61) / .28);
+    const center = state.prompt.text.top + state.prompt.text.height / 2;
+    const dest = end.top + end.height / 2;
+    let top = center + (dest - center) * y, bottom = top;
+    for (const {word, from, to} of words) {
+      const dx = (to.left - from.left) * x;
+      const row = (from.top + from.height / 2 - center) * z;
+      const dy = center + (dest - center) * y + row * (1 - collapse)
+                 + (to.top + to.height / 2 - dest) * collapse - from.height * z / 2 - from.top;
+      word.style.transform = p ? `translate(${dx}px,${dy}px) scale(${z})` : "";
+      top = Math.min(top, from.top + dy);
+      bottom = Math.max(bottom, from.top + dy + from.height * z);
+    }
+    if (!p) return;
+    const width = start.width + (end.width - start.width) * x;
+    const pad = (end.height - words[0].to.height) / 2;
+    const upper = Math.min(top - 18, top - pad, start.top + (end.top - start.top) * y);
+    const lower = Math.max(bottom + 18, bottom + pad, start.bottom + (end.bottom - start.bottom) * y);
+    Object.assign(bg.style, {left: (1920 - width) / 2 + "px", width: width + "px",
+                             top: upper + "px", height: lower - upper + "px"});
+  }
+
+  function actAt(timeSec) {
+    const t = state.spec.timings_s;
+    let rem = Math.max(0, Math.min(state.duration - 1e-5, timeSec));
+    for (let i = 0; i < ACT_KEYS.length; i++) {
+      const dur = Number(t[ACT_KEYS[i]]);
+      if (rem < dur - 1e-8 || i === ACT_KEYS.length - 1) {
+        return { act: i, f: clamp01(rem / Math.max(0.001, dur)), localSec: rem };
+      }
+      rem -= dur;
+    }
+    return { act: ACT_KEYS.length - 1, f: 1, localSec: 0 };
+  }
+
+  /* Update the prominent full-width 3-stage connected roadmap header */
+  function updateRoadmap(act, f) {
+    const advancing = act === 1 && (1 - f) * state.spec.timings_s.act1_h3_fail < .25;
+    const stageIdx = act <= 1 && !advancing ? 1 : act <= 3 ? 2 : 3;
+    for (const s of [1, 2, 3]) {
+      const el = $(`rmStage${s}`);
+      el.classList.toggle("active", s === stageIdx);
+      el.classList.toggle("done", s < stageIdx);
+    }
+    // Connected roadmap arrows between Stage 1 -> Stage 2 -> Stage 3
+    const p12 = act < 2 ? (act === 1 && f > 0.78 ? ease((f - 0.78) / 0.22) : 0) : 1;
+    const p23 = act < 4 ? (act === 3 && f > 0.78 ? ease((f - 0.78) / 0.22) : 0) : 1;
+    $("rmLine12").style.strokeDasharray = `${(52 * p12).toFixed(1)} 80`;
+    $("rmHead12").classList.toggle("lit", p12 > 0.85);
+    $("rmLine23").style.strokeDasharray = `${(52 * p23).toFixed(1)} 80`;
+    $("rmHead23").classList.toggle("lit", p23 > 0.85);
+  }
+
+  // The input gives way to the correction while the failed edit stays frozen.
+  // Travel in separate arcs so neither frame obscures the other during the swap.
+  function renderPair(replay, f, tFail) {
+    const base = $("baseColumn"), corrected = $("finalColumn");
+    const swap = replay ? 1 : ease((f - .765) / .11);
+    const arc = Math.sin(swap * Math.PI);
+    const distance = (corrected.offsetLeft - base.offsetLeft) * (1 - swap);
+    const showResult = replay || f >= .37;
+    $("finalLabel").textContent = showResult ? "Code as Causality" : "Input video";
+    corrected.classList.toggle("correct", showResult);
+    const idx = Math.floor(f * state.numFrames + 1e-7);
+    const focus = Math.max(0, 1 - Math.abs(idx - tFail) / 15);
+    for (const [column, sign, color] of [[base, 1, "red"], [corrected, -1, "green"]]) {
+      const start = sign === 1 ? 0 : .37;
+      const until = Math.min(.235, (tFail + 1) / 24 / state.spec.timings_s.act1_h3_fail);
+      const frame = Math.round(tFail * clamp01((f - start) / until));
+      const stream = sign === 1 ? "h3" : showResult ? "final" : "source";
+      drawTo(sign === 1 ? "baselineReplay" : "finalReplay",
+             getFrame(stream, replay ? idx : stream === "source" ? tFail : frame));
+      const ring = replay ? ease(focus * 2.3) : ease((f - start - until) / .045);
+      const marks = $(color + "Replay");
+      marks.style.opacity = replay ? ring : Math.min(1, ring * 4);
+      marks.style.setProperty("--sweep", (replay ? 100 : ring * 100) + "%");
+      $(color + "Reasons").style.opacity = replay ? 0 : ring * (1 - ease(arc * 1.8));
+      column.style.transform = swap === 1 ? "" :
+        `translate(${sign * distance}px,${-sign * arc * 190}px) scale(${1 - .52 * arc})`;
+      column.style.opacity = sign === 1 || replay ? 1 : ease(Math.abs(f - start) / .035);
+    }
+  }
+
+  // Reveal the recorded draft over the paused frame with a soft moving edge.
+  function revealDraft(frame, amount) {
+    drawTo("stageMain", getFrame("h3", frame));
+    const draft = getFrame("draft", frame);
+    if (!draft || !amount) return;
+    const cv = $("stageMain"), ctx = cv.getContext("2d");
+    const layer = state.layer ||= document.createElement("canvas");
+    layer.width = cv.width;
+    layer.height = cv.height;
+    const paint = layer.getContext("2d");
+    paint.drawImage(draft, 0, 0, cv.width, cv.height);
+    const edge = cv.height * (1.14 - 1.28 * amount);
+    const gradient = paint.createLinearGradient(0, edge - cv.height * .14, 0, edge + cv.height * .14);
+    gradient.addColorStop(0, "transparent");
+    gradient.addColorStop(1, "black");
+    paint.globalCompositeOperation = "destination-in";
+    paint.fillStyle = gradient;
+    paint.fillRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(layer, 0, 0);
+  }
+
+  function renderAt(timeSec) {
+    if (!state.spec) return;
+    const spec = state.spec;
+    const fig = $("tzFig");
+    const setVar = (k, v) => fig.style.setProperty(k, String(v));
+
+    const { act, f } = actAt(timeSec);
+    const nF = Math.max(1, state.numFrames - 1);
+    const tFail = Math.max(0, Math.min(nF, spec.failure.pause_frame));
+    updateRoadmap(act, f);
+    positionInstruction(act, f);
+    const isStage1 = act <= 1;
+    const replay = act === ACT_KEYS.length - 1;
+    const editing = !state.generation && act === 1;
+    $("s1View").hidden = !isStage1 || editing;
+    $("s23View").hidden = isStage1 || replay;
+    $("replay").hidden = !replay && !editing;
+    fig.dataset.phase = isStage1 ? "stage1" : replay ? "replay" : "code";
+
+    const ctrl = $("controls");
+    if (!ctrl.hidden) {
+      $("scrubber").value = String(Math.round((timeSec / state.duration) * 1000));
+      $("ctrlTime").textContent = `${timeSec.toFixed(1)}s / ${state.duration.toFixed(1)}s`;
+    }
+    if (replay || editing) {
+      renderPair(replay, f, tFail);
+      return;
+    }
+
+    if (isStage1) {
+      // ==================== STAGE 1: Source (Left) -> Instruction + Animated Arrow (Middle) -> MiniMax-H3 (Right) ====================
+      // Begin an edit with the input and baseline. Then compare both methods
+      // on a common clock, using matched red/green annotations on every task.
+      const preview = !state.generation && act === 0;
+      $("leftLabel").textContent = preview ? "Input video" : "MiniMax-H3";
+      $("rightLabel").textContent = preview ? "MiniMax-H3" : "Code as Causality";
+      $("s1View").classList.toggle("generation", !preview);
+      const t = spec.timings_s;
+      const elapsed = timeSec - (state.generation ? 0 : t.act0_source);
+      const available = t.act1_h3_fail + (state.generation ? t.act0_source : 0);
+      const playTime = Math.max(.01, Math.min(available - 3.475, (tFail + 1) / 24));
+      const i = Math.round(tFail * clamp01(elapsed / playTime));
+      if (preview) {
+        const frame = 0;
+        drawTo("s1SrcCanvas", getFrame("source", Math.round(clamp01(f / .78) * (state.frames.source.length - 1))));
+        drawTo("s1H3Canvas", getFrame("h3", frame));
+      } else {
+        drawTo("s1SrcCanvas", getFrame("h3", i));
+        drawTo("s1H3Canvas", getFrame("final", i));
+      }
+      const opacity = preview ? 0 : ease((elapsed - playTime) / .28);
+      for (const id of ["leftMarkers", "baselineMarkers", "leftReasons", "reasons"]) {
+        $(id).style.opacity = opacity.toFixed(3);
+      }
+      for (const id of ["s1SourceCard", "s1H3Card"]) {
+        $(id).classList.toggle("on-red", opacity > .5);
+      }
+      const flow = preview ? ease((f - .17) / .28) : 1;
+      $("s1H3Card").parentElement.style.opacity = Number($("s1SourceCard").parentElement.style.opacity) * flow;
+      $("s1ArrFill").style.strokeDasharray = (244 * flow) + " 300";
+      $("s1ArrHead").classList.toggle("lit", flow > .94);
+      return;
+    }
+
+    // Keep every explanation visible while the matching code appears.
+    const lines = state.lines;
+    const writing = act === 2;
+    const position = writing ? f * lines.length : lines.length;
+    $("codeRows").querySelectorAll(".code-row").forEach((row, i) => {
+      const code = lines[i].code;
+      const take = Math.ceil(clamp01((position - i) * 1.5) * code.length);
+      row.classList.toggle("active-line", writing && Math.floor(position) === i);
+      row.querySelector(".code-text").innerHTML = highlightPy(code.slice(0, take));
+    });
+
+    // Hold the same timestamp through code, noise addition and denoising.
+    const diffusion = act === 4;
+    $("denoiseTrack").hidden = !diffusion;
+    $("codeMarkers").hidden = !writing;
+    $("codeMarkers").style.opacity = 1 - ease((f - .28) / .18);
+    if (!diffusion) {
+      paintMaskedVeil(0, 0);
+      $("pythonLabel").textContent = "Python program";
+      $("tzModel").textContent = writing && f < .52 ? "MiniMax-H3" : "Code draft";
+      revealDraft(tFail, writing ? ease((f - .33) / .64) : 1);
+      return;
+    }
+    const {sigma_start: sigma, shift} = spec.diffusion;
+    const adding = f < .28;
+    const progress = clamp01((f - .28) / .66);
+    $("tzModel").textContent = adding ? "Code draft" : "Code as Causality";
+    $("pythonLabel").textContent = adding ? "Diffusion · Adding noise" : "Diffusion · Denoising";
+    setVar("--progress", (100 * clamp01(f / .94)) + "%");
+    drawTo("stageMain", getFrame("draft", tFail));
+    const final = getFrame("final", tFail);
+    if (!adding && final) {
+      const cv = $("stageMain"), ctx = cv.getContext("2d");
+      ctx.save();
+      ctx.globalAlpha = ease((progress - .12) / .72);
+      ctx.drawImage(final, 0, 0, cv.width, cv.height);
+      ctx.restore();
+    }
+    const strength = adding ? ease(f / .28) : sigmaAtProgress(progress, sigma, shift) / sigma;
+    paintMaskedVeil(Math.min(.92, (.35 + .65 * sigma) * strength), Math.floor(f * (adding ? 36 : 48)));
+  }
+
+  function stepPlay(now) {
+    if (!state.playing) return;
+    let t = state.playBase + (now - state.playT0) / 1000;
+    if (t >= state.duration) {
+      state.playBase = 0;
+      state.playT0 = now;
+      t = 0;
+    }
+    renderAt(t);
+    state.raf = requestAnimationFrame(stepPlay);
+  }
+
+  function setupInteractive() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("mode") === "export") {
+      document.body.classList.add("export-mode");
+      return;
+    }
+    $("controls").hidden = false;
+    $("playBtn").addEventListener("click", () => {
+      state.playing = !state.playing;
+      $("playBtn").textContent = state.playing ? "Pause" : "Play";
+      if (state.playing) {
+        state.playT0 = performance.now();
+        state.raf = requestAnimationFrame(stepPlay);
+      } else {
+        cancelAnimationFrame(state.raf);
+      }
+    });
+    $("scrubber").addEventListener("input", (ev) => {
+      state.playing = false;
+      $("playBtn").textContent = "Play";
+      cancelAnimationFrame(state.raf);
+      const t = (Number(ev.target.value) / 1000) * state.duration;
+      state.playBase = t;
+      renderAt(t);
+    });
+  }
+
+  window.__TEASER__ = {
+    loadCase,
+    renderAt,
+    getDuration: () => state.duration,
+    getActMidpoints: () => {
+      const t = state.spec.timings_s;
+      let acc = 0;
+      const pts = {};
+      for (const k of ACT_KEYS) {
+        const d = Number(t[k]);
+        pts[k] = { start: acc, mid: acc + d * 0.5, end: acc + d };
+        acc += d;
+      }
+      return pts;
+    },
+  };
+
+  window.addEventListener("DOMContentLoaded", setupInteractive);
+})();

@@ -6,17 +6,17 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / '.build' / 'review'
 TITLE = 'Code as Causality: Language Model Programs for Video World Modeling'
-URL = 'http://127.0.0.1:3000/static/causality/index.html'
+URL = 'https://yunfeixie233.github.io/code_as_casuality/'
 
 def playing(page, key):
     page.wait_for_function("""key => {
         const videos = [...document.querySelectorAll('video')].filter(v => !v.paused);
         if (videos.length !== 1) return false;
         const v = videos[0], s = v.closest('section');
-        return s.dataset.case === key && v.currentSrc.includes('/'+key+'.mp4')
+        return s.dataset.case === key && v.currentSrc && ['.mp4','-fast.mp4'].some(ext=>new URL(v.currentSrc).pathname.endsWith('/'+key+ext))
           && v.currentTime > 0.08 && !v.error && v.readyState >= 2
-          && v.videoWidth === 1920 && v.videoHeight === 1080 && v.muted && v.loop
-          && s.querySelectorAll('[aria-pressed=true]').length === 1;
+          && [1280,1920].includes(v.videoWidth) && v.videoHeight*16 === v.videoWidth*9 && v.muted && v.loop
+          && s.querySelectorAll('.choice[aria-pressed=true]').length === 1;
     }""", arg=key, timeout=12000)
 
 def layout(page):
@@ -27,7 +27,7 @@ def layout(page):
         const r = s.querySelector('video').getBoundingClientRect();
         if (Math.abs(r.x + r.width/2 - innerWidth/2) > 1) bad.push('center '+s.id);
         let last = 0;
-        for (const b of s.querySelectorAll('button')) {
+        for (const b of s.querySelectorAll('.picker button')) {
           const x = b.getBoundingClientRect();
           if (x.width < 30 || x.left < last || x.right > innerWidth) bad.push('control '+s.id);
           last = x.right;

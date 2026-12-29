@@ -1,9 +1,34 @@
 "use strict";
+const collection = new URLSearchParams(location.search).has("teasers");
+const catalogURL = collection ? "teasers.json?v=8" : "cases.json?v=9";
 const main = document.querySelector("main");
 const template = document.querySelector("#gallery");
 const carousels = [];
 let active = null;
 let pending = false;
+let saved = new Set();
+const galleryBase = new URL("./", location.href);
+const mediaCache = "causality-" + galleryBase.pathname + "media";
+const supported = "serviceWorker" in navigator && "caches" in window;
+
+async function enableCache() {
+  if (!supported) return;
+  await navigator.serviceWorker.register("./sw.js", {scope:"./",updateViaCache:"none"});
+  navigator.serviceWorker.addEventListener("message", event => {
+    if (event.data?.saved) {
+      saved = new Set(event.data.saved);
+      for (const item of carousels) item.updateControls();
+    }
+  });
+  const cache = await caches.open(mediaCache);
+  saved = new Set((await cache.keys()).map(key => key.url));
+  if (!navigator.serviceWorker.controller) {
+    await navigator.serviceWorker.ready;
+    if (!navigator.serviceWorker.controller)
+      await new Promise(resolve => navigator.serviceWorker.addEventListener("controllerchange", resolve, {once:true}));
+  }
+}
+
 
 function deactivate() {
   if (active) {
@@ -60,9 +85,15 @@ function makeCarousel(group) {
   section.setAttribute("aria-labelledby", title.id);
   title.textContent = group.title;
   video.muted = true;
-  const item = {section, video, userPaused:false, load, select, refresh, clips:group.clips};
+  const quality = [...section.querySelectorAll("[data-quality]")];
+  const filter = section.querySelector(".saved");
+  let high = false, onlySaved = false;
+  let all = group.clips;
+  const item = {section, video, userPaused:false, load, select, refresh, updateControls,
+                clips:group.clips, get all(){return all;}};
   function url(clip, suffix) {
-    return "media/" + clip.id + suffix + "?v=" + clip.rev;
+    const rev = suffix === "-fast.mp4" ? clip.fast : clip.rev;
+    return new URL("media/" + clip.id + suffix + "?v=" + rev, galleryBase).href;
   }
   let selected = -1;
   let buttons;
@@ -77,7 +108,49 @@ function makeCarousel(group) {
     button.addEventListener("click", () => select(index));
     return button;
   }
+  function available(clip, original) {
+    return (original || clip.fast) && saved.has(url(clip, original ? ".mp4" : "-fast.mp4"));
+  }
+  function cached(clip) { return available(clip,true) || available(clip,false); }
+  function original(clip) {
+    return !clip.fast || ((!navigator.onLine || onlySaved) && cached(clip)
+      ? !available(clip, false) || high && available(clip,true) : high);
+  }
+  function updateControls() {
+    const clip = item.clips[selected];
+    filter.hidden = !onlySaved && !all.some(cached);
+    filter.setAttribute("aria-pressed",String(onlySaved));
+    filter.title = "Show saved videos in this section";
+    quality[0].parentNode.hidden = !clip.fast;
+    for (const button of quality) {
+      const full = button.dataset.quality === "original";
+      button.setAttribute("aria-pressed",String(original(clip) === full));
+      button.disabled = (onlySaved || !navigator.onLine) && !available(clip,full);
+    }
+  }
+  filter.onclick = () => {
+    onlySaved = !onlySaved;
+    refresh(all);
+    activate(item);
+  };
+  for (const button of quality) button.onclick = () => {
+    const next = button.dataset.quality === "original";
+    if (next === original(item.clips[selected])) return;
+    high = next;
+    const position = video.currentTime, paused = item.userPaused;
+    load();
+    const src = video.src;
+    video.addEventListener("loadedmetadata", () => {
+      if (video.src === src) video.currentTime = position;
+    }, {once:true});
+    item.userPaused = paused;
+    updateControls();
+    activate(item);
+  };
   function refresh(clips) {
+    all = clips;
+    if (onlySaved && !clips.some(cached)) onlySaved = false;
+    if (onlySaved) clips = clips.filter(cached);
     const old = item.clips[selected];
     const restoreFocus = choices.contains(document.activeElement);
     item.clips = clips;
@@ -85,12 +158,13 @@ function makeCarousel(group) {
     choices.replaceChildren(...buttons);
     const index = Math.max(0, clips.findIndex(c => c.id === old?.id));
     // When another thumbnail arrives, keep the current clip playing uninterrupted.
-    selected = old && old.id === clips[index].id && old.rev === clips[index].rev ? index : -1;
+    selected = old && old.id === clips[index].id && old.rev === clips[index].rev && old.fast === clips[index].fast ? index : -1;
     select(index, false);
     if (restoreFocus) buttons[index].focus({preventScroll:true});
   }
   function load() {
-    video.src = url(item.clips[selected], ".mp4");
+    const clip = item.clips[selected];
+    video.src = url(clip, original(clip) ? ".mp4" : "-fast.mp4");
   }
   function select(index, manual = true) {
     const n = buttons.length;
@@ -99,11 +173,12 @@ function makeCarousel(group) {
     const changed = selected !== next;
     selected = next;
     for (const [i, btn] of buttons.entries()) btn.setAttribute("aria-pressed", String(i === selected));
+    updateControls();
     video.poster = url(clip, ".jpg");
     video.setAttribute("aria-label", clip.title);
     section.dataset.case = clip.id;
     live.textContent = (selected + 1) + " of " + n + ". " + clip.title;
-    if (changed && video.hasAttribute("src")) {
+    if (video.hasAttribute("src") && (changed || video.src !== url(clip, original(clip) ? ".mp4" : "-fast.mp4"))) {
       load();
       if (active === item) activate(item);
     }
@@ -116,7 +191,7 @@ function makeCarousel(group) {
   section.querySelector(".prev").onclick = () => select(selected - 1);
   section.querySelector(".next").onclick = () => select(selected + 1);
   section.addEventListener("keydown", e => {
-    if (e.target === video || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target.closest(".playback") || e.target === video || e.altKey || e.ctrlKey || e.metaKey) return;
     const targets = {ArrowLeft:selected-1,ArrowRight:selected+1,Home:0,End:buttons.length-1};
     if (!Object.hasOwn(targets,e.key)) return;
     e.preventDefault();
@@ -164,6 +239,9 @@ function makeCarousel(group) {
 function followLink() {
   const id = location.hash.slice(1);
   for (const item of carousels) {
+    if (item.all.some(clip => clip.id === id) && !item.clips.some(clip => clip.id === id)) {
+      item.section.querySelector(".saved").click();
+    }
     const index = item.clips.findIndex(clip => clip.id === id);
     if (index < 0) continue;
     item.select(index, false);
@@ -175,21 +253,16 @@ function followLink() {
   schedule();
 }
 async function syncCatalog() {
-  const response = await fetch("cases.json", {cache:"no-cache"});
+  const response = await fetch(catalogURL, {cache:"no-cache"});
   if (!response.ok) throw Error("Gallery index unavailable");
   const groups = await response.json();
-  // The first section opens as a gallery once its five comparisons are ready.
-  if (groups.some(group => group.id === "G" && group.clips.length === 5)) {
-    main.querySelector(".placeholder")?.remove();
-  }
-  const complete = groups.filter(group => group.id !== "G" || group.clips.length === 5);
-  for (const [i, group] of complete.entries()) {
+  for (const [i, group] of groups.entries()) {
     const existing = carousels[i];
     if (existing?.section.id !== group.id) {
       const item = makeCarousel(group);
       main.insertBefore(item.section, existing?.section ?? null);
       carousels.splice(i, 0, item);
-    } else if (JSON.stringify(existing.clips) !== JSON.stringify(group.clips)) {
+    } else if (JSON.stringify(existing.all) !== JSON.stringify(group.clips)) {
       existing.refresh(group.clips);
     }
   }
@@ -198,14 +271,19 @@ async function poll() {
   try {
     if (!document.hidden) await syncCatalog();
   } catch {
-    // A temporary loss of the private forward should not discard playable videos.
+    // Continue playing the current selection if a refresh fails.
   } finally {
-    setTimeout(poll, 5000);
+    setTimeout(poll, 60000);
   }
 }
 async function init() {
+  const cacheReady = enableCache().catch(() => {});
+  await Promise.race([cacheReady, new Promise(resolve => setTimeout(resolve, 2200))]);
+  for (const event of ["online","offline"]) addEventListener(event, () => {
+    for (const item of carousels) item.updateControls();
+  });
   await syncCatalog();
-  setTimeout(poll, 5000);
+  setTimeout(poll, 60000);
   await document.fonts.ready;
   followLink();
   for (const event of ["scroll","resize","pageshow","fullscreenchange"]) addEventListener(event,schedule,{passive:true});

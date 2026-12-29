@@ -8,40 +8,40 @@
         "title": "Make every dart hit the bullseye",
         "case": "Re_Spatial_reasoning_editing_04",
         "mode": "v2v",
-        "rev": "0ce34f1439d34d2a",
-        "fast": "921f1d8de162637c"
+        "rev": "b326980a43236b0c",
+        "fast": "738522ce8a907ce9"
       },
       {
         "id": "G20",
         "title": "Make the apple hit the globe",
         "case": "Re_Hypothetical_reasoning_editing_03",
         "mode": "v2v",
-        "rev": "e783a582f5c2e481",
-        "fast": "462e48856697b7a2"
+        "rev": "a10ea12aecefa951",
+        "fast": "31697957dd1c9737"
       },
       {
         "id": "G16",
         "title": "Bring the water around the eggs to a boil",
         "case": "Te_Gradual_state_change_01",
         "mode": "v2v",
-        "rev": "c05e725e4ec46245",
-        "fast": "07a88ea58650f593"
+        "rev": "7143ed08e6d11bfc",
+        "fast": "b5f77dc478f85f2f"
       },
       {
         "id": "G07",
         "title": "Pull a gold nugget from the soil instead of roots",
         "case": "cove_571",
         "mode": "v2v",
-        "rev": "c4c73fd31aeaf33e",
-        "fast": "87de538a73e6940c"
+        "rev": "8401b02e16528e72",
+        "fast": "a56e627491e300fe"
       },
       {
         "id": "G04",
         "title": "Keep both motorcycle wheels on the road",
         "case": "Te_Motion_deletion_06",
         "mode": "v2v",
-        "rev": "33ba3c775b1a8594",
-        "fast": "0f2aacecc68fd0a5"
+        "rev": "37dafdb156c5551c",
+        "fast": "0b9753bc734d1e6b"
       }
     ]
   },
@@ -53,31 +53,41 @@
         "id": "P05",
         "title": "Tip the first block with the rotating stick",
         "case": "piq_0035_perspective-center_take-1_trimmed-block-domino",
-        "rev": "18f5adaebdeb58fd"
+        "mode": "i2v",
+        "rev": "829bae668bf4f0f6",
+        "fast": "c81543c55621d509"
       },
       {
         "id": "P08",
         "title": "Keep pouring into a full glass",
         "case": "piq_0089_perspective-center_take-1_trimmed-liquid-overfill",
-        "rev": "18f5adaf04224ed4"
+        "mode": "i2v",
+        "rev": "2961c1e98ea48017",
+        "fast": "6a3d7de1da7e4569"
       },
       {
         "id": "P19",
         "title": "Release the blue block on the overhang",
         "case": "piq_0182_perspective-center_take-1_trimmed-unstable-block-stack",
-        "rev": "18f5adae9e81eb04"
+        "mode": "i2v",
+        "rev": "46e1a2d1b65f7eff",
+        "fast": "a7d54194e98d7abc"
       },
       {
         "id": "P01",
         "title": "Remove the stationary ball",
         "case": "real__orange_ball_ramp_collision__edit_remove_stationary_ball",
-        "rev": "18f5adbd234bf6be"
+        "mode": "v2v",
+        "rev": "9675867037bc50ac",
+        "fast": "235235f06f2cadd2"
       },
       {
         "id": "P07",
         "title": "Remove the falling bottle",
         "case": "real__bottle_cup_knockdown__edit_remove_red_bottle",
-        "rev": "18f5adbd2c985978"
+        "mode": "v2v",
+        "rev": "fe637c43bc70aae3",
+        "fast": "1ea92bc2e6eb028c"
       }
     ]
   },
@@ -89,31 +99,41 @@
         "id": "R19",
         "title": "Connect matching colors without crossing",
         "case": "vbvr_G-54_connecting_color_00000",
-        "rev": "18f5adbbc43925b5"
+        "mode": "i2v",
+        "rev": "344c6cf036076ae9",
+        "fast": "78e3820a537776b8"
       },
       {
         "id": "R14",
         "title": "Solve the sliding puzzle in 11 moves",
         "case": "vbvr_O-47_sliding_puzzle_00000",
-        "rev": "18f5adc98c016a73"
+        "mode": "i2v",
+        "rev": "6b4b8f8eeac16f25",
+        "fast": "070537790d740e4c"
       },
       {
         "id": "R16",
         "title": "Rotate the pipes to form a loop",
         "case": "vbvr_O-44_rotation_puzzle_00000",
-        "rev": "18f5adcab6912b27"
+        "mode": "i2v",
+        "rev": "3491e8ca54df0a56",
+        "fast": "505f6241b1476a7c"
       },
       {
         "id": "R02",
         "title": "Only the green liquid is denser than the objects",
         "case": "vbvr_G-273_high_density_liquid_00000",
-        "rev": "18f5adcb0e2fbaa2"
+        "mode": "i2v",
+        "rev": "e271bcbd0589bb49",
+        "fast": "9e1f7a631b8d0762"
       },
       {
         "id": "R01",
         "title": "Stop the domino chain at the gap",
         "case": "vbvr_O-24_domino_chain_gap_analysis_00000",
-        "rev": "18f5add5cc15d6a9"
+        "mode": "i2v",
+        "rev": "96aeaa75390d8cae",
+        "fast": "09ff6097cfd77a5b"
       }
     ]
   },
@@ -125,31 +145,41 @@
         "id": "S03",
         "title": "Lift a warm hand from the desk",
         "case": "scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800",
-        "rev": "18f5adda0d771546"
+        "mode": "t2v",
+        "rev": "f8229b95cea823ba",
+        "fast": "3c18a4fa35c0ac82"
       },
       {
         "id": "S02",
         "title": "Add iodine to an apple and a potato",
         "case": "scivb_32469fea04cfec14cead34ad6e7b79bfaef1ff5e",
-        "rev": "18f5addafb594d10"
+        "mode": "t2v",
+        "rev": "1a644f28be777927",
+        "fast": "349df3a95fd656bc"
       },
       {
         "id": "S08",
         "title": "Heat chocolate in a pan",
         "case": "scivb_846f70a69b6166e88915d2a992a41b662463b019",
-        "rev": "18f5ade562065576"
+        "mode": "t2v",
+        "rev": "5508fbd0976ddbc7",
+        "fast": "324f0cb8564fe110"
       },
       {
         "id": "S06",
         "title": "Shake both jars with soap only in the right one",
         "case": "scivb_802b9762e66efd255afd20840b4bf4f626acef5c",
-        "rev": "18f5adea07eb8762"
+        "mode": "t2v",
+        "rev": "a3c5a06d9fb0a4d6",
+        "fast": "d8f1537b97556988"
       },
       {
         "id": "S17",
         "title": "Move a magnet over a nail, copper and aluminum",
         "case": "scivb_c42e7145ffc814029700f7a03aedaffa9add6bc59",
-        "rev": "18f5adea6bff3417"
+        "mode": "t2v",
+        "rev": "e13efbcc9d819a9e",
+        "fast": "8a62f7e58eb187bc"
       }
     ]
   },
@@ -161,31 +191,41 @@
         "id": "A02",
         "title": "Double the number of coins at every split",
         "case": "pwb_anti_345_2",
-        "rev": "18f5adf380f3731e"
+        "mode": "t2v",
+        "rev": "3d2db7f286bdcbb4",
+        "fast": "d87ae601723b46f2"
       },
       {
         "id": "A05",
         "title": "Let the two cars pass through each other",
         "case": "pwb_anti_333_2",
-        "rev": "18f5adf81050d11b"
+        "mode": "t2v",
+        "rev": "05d6b7294c7abd05",
+        "fast": "a585764f7799f2f1"
       },
       {
         "id": "A12",
         "title": "Move the books to the ceiling one by one",
         "case": "pwb_anti_318_2",
-        "rev": "18f5adf94f52664a"
+        "mode": "t2v",
+        "rev": "f1b78bcfd1b46357",
+        "fast": "31fe0788df5c8372"
       },
       {
         "id": "A14",
         "title": "Erase each footprint with a backward step",
         "case": "pwb_anti_343_2",
-        "rev": "18f5ae02df5c5205"
+        "mode": "t2v",
+        "rev": "60024acffd07d5c1",
+        "fast": "a45a41064da9cc55"
       },
       {
         "id": "A20",
         "title": "Regrow the loaf after every cut",
         "case": "pwb_anti_348_2",
-        "rev": "18f5ae0692a9e38e"
+        "mode": "t2v",
+        "rev": "e039ff19bb187eab",
+        "fast": "4d4b0c94685d6f99"
       }
     ]
   }

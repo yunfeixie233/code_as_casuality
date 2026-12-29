@@ -1,12 +1,159 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
-<title>Code as Causality</title>
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>Video CaP — Correction Diffusion Teaser</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="styles.css">
-<header id="task"></header>
-<main>
-  <section><h2 id="left"></h2><div class="screen"><img id="before" alt=""><pre hidden id="program"></pre></div></section>
-  <section><h2 id="right"></h2><div class="screen"><img id="after" alt=""><img id="wipe" hidden alt=""></div></section>
-</main>
+</head>
+<body>
+<div class="canvas" id="appRoot">
+  <div id="promptBackdrop" hidden></div>
+  <header class="hdr" id="hdr">
+    <div class="opening-heading" id="openingHeading">
+      <span class="task-type" id="taskType"></span>
+      <h1 class="case-title" id="caseTitle"></h1>
+    </div>
+    <p id="pinnedInstruction" class="s1-instr-text" hidden></p>
+    <nav class="roadmap" id="roadmap" aria-label="Correction diffusion stages">
+      <div class="rm-stage" id="rmStage1" data-stage="1">
+        <div class="rm-head">
+          <span class="rm-num">Stage One</span>
+          <span class="rm-title">Generation</span>
+        </div>
+      </div>
+
+      <div class="rm-conn" id="rmConn12" aria-hidden="true">
+        <svg viewBox="0 0 64 24">
+          <line class="rm-line-bg" x1="2" y1="12" x2="54" y2="12"/>
+          <line class="rm-line-fg" id="rmLine12" x1="2" y1="12" x2="54" y2="12"/>
+          <path class="rm-arrow-head" id="rmHead12" d="M46 5 L58 12 L46 19"/>
+        </svg>
+      </div>
+
+      <div class="rm-stage" id="rmStage2" data-stage="2">
+        <div class="rm-head">
+          <span class="rm-num">Stage Two</span>
+          <span class="rm-title">Code Correction</span>
+        </div>
+      </div>
+
+      <div class="rm-conn" id="rmConn23" aria-hidden="true">
+        <svg viewBox="0 0 64 24">
+          <line class="rm-line-bg" x1="2" y1="12" x2="54" y2="12"/>
+          <line class="rm-line-fg" id="rmLine23" x1="2" y1="12" x2="54" y2="12"/>
+          <path class="rm-arrow-head" id="rmHead23" d="M46 5 L58 12 L46 19"/>
+        </svg>
+      </div>
+
+      <div class="rm-stage" id="rmStage3" data-stage="3">
+        <div class="rm-head">
+          <span class="rm-num">Stage Three</span>
+          <span class="rm-title">Diffusion</span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="tz-fig" id="tzFig" data-phase="stage1">
+    <!-- ==================== STAGE 1 VIEW: Source (Left) -> Instruction + Arrow (Middle) -> MiniMax-H3 (Right) ==================== -->
+    <section class="s1-view" id="s1View">
+      <!-- Left: Source Input Video -->
+      <div class="s1-col s1-source">
+        <h2 class="panel-title" id="leftLabel">Input video</h2>
+        <div class="s1-card" id="s1SourceCard">
+          <div class="stage-fit" id="s1SrcFit">
+            <canvas id="s1SrcCanvas"></canvas>
+            <div class="markers" id="leftMarkers"></div>
+          </div>
+        </div>
+        <div class="reasons" id="leftReasons"></div>
+      </div>
+
+      <!-- Middle: Bold-Keyword Editing Instruction + Animated Flow Arrow -->
+      <div class="s1-mid">
+        <div class="s1-instr-card" id="s1InstrCard">
+          <span class="prompt-eyebrow" id="s1Eyebrow">EDITING INSTRUCTION</span>
+          <p class="s1-instr-text" id="s1InstrText"></p>
+        </div>
+
+        <div id="condition" hidden>
+          <span class="prompt-eyebrow">Condition image</span>
+          <img id="conditionImage" alt="Condition image">
+        </div>
+        <div class="s1-arrow-box" id="s1ArrowBox">
+          <svg class="s1-arrow-svg" viewBox="0 0 280 54" aria-hidden="true">
+            <line class="s1-arr-track" x1="10" y1="27" x2="254" y2="27"/>
+            <line class="s1-arr-fill" id="s1ArrFill" x1="10" y1="27" x2="254" y2="27"/>
+            <circle class="s1-arr-pulse" id="s1ArrDot" cx="10" cy="27" r="7"/>
+            <path class="s1-arr-head" id="s1ArrHead" d="M240 13 L264 27 L240 41"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Right: MiniMax-H3 Baseline Output + Failure Stamp -->
+      <div class="s1-col s1-h3">
+        <h2 class="panel-title" id="rightLabel">MiniMax-H3</h2>
+        <div class="s1-card" id="s1H3Card">
+          <div class="stage-fit" id="s1H3Fit">
+            <canvas id="s1H3Canvas"></canvas>
+            <div class="markers" id="baselineMarkers"></div>
+          </div>
+        </div>
+        <div class="reasons" id="reasons"></div>
+      </div>
+    </section>
+
+    <section class="s23-view" id="s23View" hidden>
+      <div class="tz-agent">
+        <div class="model-heading">
+          <h2 class="panel-title" id="pythonLabel">Python program</h2>
+          <div class="denoise-track" id="denoiseTrack" hidden><i></i></div>
+        </div>
+        <div class="tz-code" id="codeBody">
+          <div class="code-rows" id="codeRows"></div>
+        </div>
+      </div>
+      <div class="tz-model">
+        <h2 class="panel-title" id="tzModel"></h2>
+        <div class="tz-stage" id="tzStage">
+          <div class="stage-fit" id="stageFit">
+            <canvas id="stageMain"></canvas>
+            <canvas id="stageVeil"></canvas>
+            <div class="markers" id="codeMarkers"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="replay" id="replay" hidden>
+      <div class="replay-col" id="baseColumn">
+        <h2 class="panel-title" id="baseLabel">MiniMax-H3</h2>
+        <div class="replay-fit">
+          <canvas id="baselineReplay"></canvas>
+          <div class="markers" id="redReplay"></div>
+        </div>
+        <div class="reasons" id="redReasons"></div>
+      </div>
+      <div class="replay-col" id="finalColumn">
+        <h2 class="panel-title" id="finalLabel">Code as Causality</h2>
+        <div class="replay-fit">
+          <canvas id="finalReplay"></canvas>
+          <div class="markers" id="greenReplay"></div>
+        </div>
+        <div class="reasons" id="greenReasons"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="controls" id="controls" hidden>
+    <button id="playBtn" class="ctrl-btn" type="button">Play</button>
+    <input id="scrubber" type="range" min="0" max="1000" value="0" aria-label="Timeline scrubber">
+    <span class="ctrl-time" id="ctrlTime">0.0s / 21.4s</span>
+  </footer>
+</div>
+
 <script src="player.js"></script>
+</body>
 </html>
