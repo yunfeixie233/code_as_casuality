@@ -2,6 +2,8 @@
 const collection = new URLSearchParams(location.search).has("teasers");
 const catalogURL = collection ? "teasers.json?v=15" : "cases.json?v=15";
 const main = document.querySelector("main");
+const game = document.getElementById("interactive-demo");
+if (collection && game) game.hidden = true;
 const template = document.querySelector("#gallery");
 const carousels = [];
 let active = null;
@@ -54,6 +56,14 @@ function activate(item) {
 function focusVisible() {
   pending = false;
   if (document.hidden || document.fullscreenElement) return;
+  // Keep the gallery paused while the game occupies the main part of the screen.
+  if (game && !game.hidden) {
+    const box = game.getBoundingClientRect();
+    if (Math.min(box.bottom, innerHeight) - Math.max(0, box.top) > .5 * Math.min(box.height, innerHeight)) {
+      deactivate();
+      return;
+    }
+  }
   let best = null, score = 0;
   for (const item of carousels) {
     // Resizing can expose the next section while a saved clip is playing.
@@ -207,6 +217,9 @@ function makeCarousel(group) {
 }
 function followLink() {
   const id = location.hash.slice(1);
+  if (game && !game.hidden && ['interactive-demo', 'pusht'].includes(id)) {
+    game.scrollIntoView({block:"center"});
+  }
   for (const item of carousels) {
     const index = item.clips.findIndex(clip => clip.id === id);
     if (index < 0) continue;

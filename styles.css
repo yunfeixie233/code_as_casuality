@@ -13,6 +13,8 @@ html{-webkit-text-size-adjust:100%;scroll-padding-block:24px}
 body{margin:0;background:var(--page);color:var(--ink);font-family:var(--display);text-align:center;
   -webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
 .wrap{width:min(var(--wide), calc(100% - 2 * var(--gut)));margin-inline:auto}
+.demo-wrap [data-pusht]{margin-bottom:clamp(60px,10svh,110px)}
+.demo-wrap [data-pusht]:empty{min-height:60svh}
 header{padding:clamp(24px,4.6svh,76px) 0 clamp(30px,5.2svh,82px)}
 h1,h2{margin:0 auto;font-weight:650;line-height:1.08;text-wrap:balance}
 h1{font-size:clamp(25px,min(3.55vw,4.8svh),44px);letter-spacing:-.04em}

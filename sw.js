@@ -1,10 +1,15 @@
 // Scope every entry to this project, even on a shared github.io origin.
 const ROOT = new URL(self.registration.scope);
 const PREFIX = 'causality-' + ROOT.pathname;
-const SHELL = PREFIX + 'shell-10';
+const SHELL = PREFIX + 'shell-11';
 const MEDIA = PREFIX + 'media';
 const LIMIT = 384 * 1024 * 1024;
-const files = ['./', 'index.html', 'app.js?v=15', 'styles.css?v=11', 'inter.woff2', 'cases.json?v=15', 'teasers.json?v=15'];
+const gameFiles = [
+  'index.html', 'play.js?v=1', 'play.css?v=1', 'goal.js', 'world.js', 'scene.js',
+  'vendor/planck.min.js', 'vendor/inter.woff2', 'scene/scene.json',
+  'scene/plate.png', 'scene/left.png', 'scene/right.png', 'scene/block.png'
+].map(file => 'pusht/' + file);
+const files = ['./', 'index.html', 'app.js?v=16', 'styles.css?v=12', 'inter.woff2', 'cases.json?v=15', 'teasers.json?v=15', ...gameFiles];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -95,7 +100,10 @@ async function video(request, event) {
 async function asset(request, path, event) {
   const cache = await caches.open(SHELL);
   const navigation = request.mode === 'navigate';
-  const key = navigation ? ROOT.href : request.url;
+  // An offline game navigation must never overwrite the gallery document.
+  const gameDocument = path === 'pusht/' || path === 'pusht/index.html';
+  const key = gameDocument ? new URL('pusht/index.html', ROOT).href :
+    navigation ? ROOT.href : request.url;
   const hit = await cache.match(key);
   const catalog = path === 'cases.json' || path === 'teasers.json';
   if (hit && !navigation && !catalog) return hit;
@@ -115,7 +123,8 @@ self.addEventListener('fetch', event => {
   const path = new URL(req.url).pathname.slice(ROOT.pathname.length);
   if (/^media\/[A-Z]\d+(-fast)?\.mp4$/.test(path)) {
     event.respondWith(video(req,event).catch(() => fetch(req)));
-  } else if (['','index.html','cases.json','teasers.json','app.js','styles.css','inter.woff2'].includes(path) ||
+  } else if (path === 'pusht/' || gameFiles.some(file => file.split('?')[0] === path) ||
+             ['','index.html','cases.json','teasers.json','app.js','styles.css','inter.woff2'].includes(path) ||
              /^media\/[A-Z]\d+(-thumb)?\.jpg$/.test(path)) {
     event.respondWith(asset(req, path, event).catch(() => fetch(req)));
   }
