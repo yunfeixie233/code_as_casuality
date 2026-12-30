@@ -64,6 +64,12 @@ def cycle(browser, url, width, height, number, partial):
         assert page.locator('.placeholder h2').inner_text().startswith('General Editing')
     assert page.locator('h1').inner_text().replace('\n',' ').split() == TITLE.split()
     first = groups[0][1][0]
+    game = page.locator('[data-pusht]')
+    if game.is_visible():
+        page.wait_for_selector('[data-pusht][data-ready=true]')
+        assert game.locator('canvas').count() == 1
+        assert page.evaluate("Array.from(document.querySelectorAll('video')).every(v=>v.paused)")
+        page.locator("video").first.evaluate("v=>v.scrollIntoView({block:'center'})")
     playing(page,first)
     page.wait_for_function('Array.from(document.images).every(img=>img.complete && img.naturalWidth)')
     layout(page)
@@ -116,6 +122,9 @@ def cycle(browser, url, width, height, number, partial):
     video.evaluate('v=>v.pause()')
     page.wait_for_timeout(120)
     page.evaluate('window.scrollTo(0,0)')
+    if game.is_visible():
+        page.wait_for_function("Array.from(document.querySelectorAll('video')).every(v=>v.paused)")
+        page.locator('video').first.evaluate("v=>v.scrollIntoView({block:'center'})")
     playing(page,first)
     page.evaluate('window.scrollTo(0,document.body.scrollHeight)')
     page.wait_for_timeout(280)
