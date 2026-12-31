@@ -29,7 +29,7 @@ window.SITE = {
   world: [
     {
       id: "waves", title: "Waves and light",
-      text: "Watch the flame peaks hold still, a phone screen go dark and a laser bend upward.",
+      text: "Watch the flame peaks hold still, a laser bend upward and sound waves draw closer together.",
       clips: [
         { id: "W01", chip: "Flame peaks", ask: "Hold two flame peaks in place",
           law: ["Set the wave at each gas jet.", "mode = np.sin(2*np.pi*coord/wavelength)"],
@@ -47,15 +47,15 @@ window.SITE = {
           law: ["Blend the lower end into the surrounding oil.", "mixed = src + coverage[..., None] * (target - src)"],
           base: "The rod keeps a thick, dark outline below the oil surface.",
           ours: "The submerged end nearly disappears. The top stays visible." },
-        { id: "W05", chip: "Candle flame", ask: "Pass a laser beam just above a flame",
-          law: ["Raise the beam to clear the flame.", "lift = np.maximum(lift,source_y-safe)"],
-          base: "The beam cuts through the bright part of the flame.",
-          ours: "A narrow gap separates the beam from the tip of the flame." }
+        { id: "W06", chip: "Sound waves", ask: "Raise the pitch at a fixed amplitude",
+          law: ["Draw every peak at the same height.", "ys = cy-amplitude*np.cos(phase)"],
+          base: "The peaks grow so tall that they almost touch the top of the screen.",
+          ours: "The peaks move closer together and stay at their original height." }
       ]
     },
     {
       id: "micro", title: "Molecules and reactions",
-      text: "Watch two atoms bond, a solution turn red and a spot of black ink separate into three colors.",
+      text: "Watch atoms bond, black ink separate into colors and a yellow sample turn deep blue.",
       clips: [
         { id: "M02", chip: "Acetylene", ask: "Join two carbon atoms in acetylene",
           law: ["Bring the carbon atoms together.", "separation=mix(420.,260.,approach)"],
@@ -73,15 +73,15 @@ window.SITE = {
           law: ["Move each dye up the strip at its own rate.", "yc = origin-rf*travel"],
           base: "A large black blot starts under the liquid and stays there.",
           ours: "The dot starts above the liquid. The dyes rise into separate bands." },
-        { id: "M05", chip: "Milk curds", ask: "Stir vinegar into hot milk",
-          law: ["Spread the acid as the spoon moves.", "acid=blur(acid,1.35+stir*1.8)"],
-          base: "Even after stirring, the milk still looks smooth.",
-          ours: "Small white curds form across the surface of the milk." }
+        { id: "M06", chip: "Vitamin A", ask: "Test fish liver oil for vitamin A",
+          law: ["Deepen the blue as the reaction progresses.", "blue = b+(base_blue-b)*(1.-np.exp(-4.*strength))"],
+          base: "The liquid stays yellow after the reagent goes in.",
+          ours: "The reaction turns the liquid deep blue as the two solutions mix." }
       ]
     },
     {
       id: "laws", title: "Physical laws",
-      text: "Compare when the balls land, how many weights hang from the springs and which way the water bends.",
+      text: "Check when the balls land, how many weights the springs hold and which bulb lights up.",
       clips: [
         { id: "L03", chip: "Free fall", ask: "Release two balls at the same height",
           law: ["Use one height for both balls.", "y=vertical(float(t))"],
@@ -95,10 +95,10 @@ window.SITE = {
           law: ["Let it dip briefly when it lands.", "dip=scale*80*(1-math.exp(-age/.85))*math.exp(-age/3.2)"],
           base: "The metal sinks almost to the bottom of the beaker.",
           ours: "The lighter metal floats and shrinks at the surface." },
-        { id: "L01", chip: "Density", ask: "Stack red hot water above blue cold water",
-          law: ["Let the blue dye spread gradually.", "broaden=blur(transported,1.1+1.35*math.sqrt(dt))"],
-          base: "A thick black band appears below the join and obscures the blue dye.",
-          ours: "The warmer red water stays above the cooler blue water." },
+        { id: "L06", chip: "Conductivity", ask: "Compare pure water and salt water",
+          law: ["Keep the bulb beside pure water dark.", "put(t,x0,y0,unlit,a,0.24)"],
+          base: "The left bulb glows even though pure water barely conducts.",
+          ours: "Only the salt water conducts enough current to light its bulb." },
         { id: "L02", chip: "Static charge", ask: "Bring a charged comb near running water",
           law: ["Bend the stream toward the comb.", "target[t] = base+dx"],
           base: "As the comb approaches from the right, the water bends left, away from it.",
@@ -242,16 +242,16 @@ window.SITE = {
     ["W02", "Turn a polarizer over a white screen"],
     ["W03", "Bend a beam in a negative-index slab"],
     ["W04", "Dip a clear rod into oil"],
-    ["W05", "Pass a laser beam just above a flame"],
+    ["W06", "Raise the pitch at a fixed amplitude"],
     ["M02", "Join two carbon atoms in acetylene"],
     ["M01", "Build a methane molecule"],
     ["M03", "Shake a yellow indicator solution"],
     ["M04", "Keep the ink above the solvent"],
-    ["M05", "Stir vinegar into hot milk"],
+    ["M06", "Test fish liver oil for vitamin A"],
     ["L03", "Release two balls at the same height"],
     ["L05", "Connect two springs end to end"],
     ["L04", "Follow sodium on water"],
-    ["L01", "Stack red hot water above blue cold water"],
+    ["L06", "Compare pure water and salt water"],
     ["L02", "Bring a charged comb near running water"],
     ["H01", "Move the hiker to snowy mountains"],
     ["H02", "Change the yellow dress to navy"],

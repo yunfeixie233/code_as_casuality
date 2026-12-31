@@ -13,7 +13,7 @@
         "benchmark": "videoscience_bench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_14.mp4",
           "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_14.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
@@ -55,7 +55,7 @@
         "benchmark": "videoscience_bench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_169.mp4",
           "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_169.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
@@ -97,7 +97,7 @@
         "benchmark": "videoscience_bench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_182.mp4",
           "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_182.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
@@ -139,7 +139,7 @@
         "benchmark": "videoscience_bench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_218.mp4",
           "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_218.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
@@ -172,82 +172,118 @@
         }
       },
       {
-        "id": "W05",
-        "title": "Pass a laser beam just above a flame",
+        "id": "W06",
+        "title": "Raise the pitch at a fixed amplitude",
         "mode": "t2v",
-        "rev": "80e501074f31eb1b",
-        "fast": "555a88ab396e7e70",
-        "case": "vsb_physics_164",
-        "benchmark": "videoscience_bench",
+        "rev": "44eb4a39bc12563d",
+        "fast": "721846f726ba150f",
+        "case": "scivb_61e18b4103ce3119add20f5af338f0bce277a858",
+        "benchmark": "sci_vbench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
-          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_164.mp4",
-          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_164.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 124,
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "sci_vbench/minimax_h3_768p/scivb_61e18b4103ce3119add20f5af338f0bce277a858.mp4",
+          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_61e18b4103ce3119add20f5af338f0bce277a858.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
+          "width": 1344,
+          "height": 768,
+          "frames": 362,
           "fps": 24.0
         },
         "program": {
-          "path": "vsb_physics_164/edit_video.py",
+          "path": "scivb_61e18b4103ce3119add20f5af338f0bce277a858/edit_video.py",
           "lines": [
-            96,
-            102,
-            263
+            15,
+            89,
+            92
           ],
-          "highlight": 102
+          "highlight": 92
         },
         "comparison": {
-          "frame": 108,
+          "frame": 361,
           "baseline": {
-            "cx": 0.499,
-            "cy": 0.455,
-            "radius_norm": 0.105
+            "cx": 0.326,
+            "cy": 0.207,
+            "radius_norm": 0.099
           },
           "guided": {
-            "cx": 0.499,
-            "cy": 0.289,
-            "radius_norm": 0.102
+            "cx": 0.326,
+            "cy": 0.346,
+            "radius_norm": 0.099
           },
           "tracks": {
             "baseline": [
               [
                 [
                   0,
-                  0.499,
-                  0.268
+                  0.369,
+                  0.346
                 ],
                 [
-                  42,
-                  0.499,
-                  0.268
+                  88,
+                  0.369,
+                  0.346
                 ],
                 [
-                  53,
-                  0.499,
-                  0.272
+                  145,
+                  0.343,
+                  0.277
                 ],
                 [
-                  72,
-                  0.499,
-                  0.405
+                  193,
+                  0.325,
+                  0.242
                 ],
                 [
-                  92,
-                  0.499,
-                  0.438
+                  234,
+                  0.337,
+                  0.216
                 ],
                 [
-                  123,
-                  0.499,
-                  0.454
+                  280,
+                  0.326,
+                  0.204
+                ],
+                [
+                  361,
+                  0.326,
+                  0.207
                 ]
               ]
             ],
             "final": [
-              []
+              [
+                [
+                  0,
+                  0.369,
+                  0.346
+                ],
+                [
+                  88,
+                  0.369,
+                  0.346
+                ],
+                [
+                  145,
+                  0.345,
+                  0.346
+                ],
+                [
+                  193,
+                  0.325,
+                  0.346
+                ],
+                [
+                  258,
+                  0.326,
+                  0.346
+                ],
+                [
+                  361,
+                  0.326,
+                  0.346
+                ]
+              ]
             ]
           }
         }
@@ -268,7 +304,7 @@
         "benchmark": "worldreasonbench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "worldreasonbench/minimax_h3_768p/wrb_spatial_geometry_3-b-24.mp4",
           "guided": "worldreasonbench/video_cap_v20_48_astra/wrb_spatial_geometry_3-b-24.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/worldreasonbench_trajectories.tar.gz",
@@ -310,7 +346,7 @@
         "benchmark": "worldreasonbench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "worldreasonbench/minimax_h3_768p/wrb_spatial_geometry_3-b-22.mp4",
           "guided": "worldreasonbench/video_cap_v20_48_astra/wrb_spatial_geometry_3-b-22.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/worldreasonbench_trajectories.tar.gz",
@@ -417,7 +453,7 @@
         "benchmark": "videoscience_bench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "videoscience_bench/minimax_h3_768p/vsb_chemistry_124.mp4",
           "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_chemistry_124.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
@@ -509,7 +545,7 @@
         "benchmark": "videoscience_bench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_53.mp4",
           "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_53.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
@@ -571,44 +607,134 @@
         }
       },
       {
-        "id": "M05",
-        "title": "Stir vinegar into hot milk",
+        "id": "M06",
+        "title": "Test fish liver oil for vitamin A",
         "mode": "t2v",
-        "rev": "279903a05150e44d",
-        "fast": "f28438587ec2b042",
-        "case": "vsb_chemistry_141",
-        "benchmark": "videoscience_bench",
+        "rev": "25e5a4094eaa4283",
+        "fast": "c8f77679e054af3d",
+        "case": "scivb_39691e15c62cb0b9ba072532e82eb91ca1f20d31f",
+        "benchmark": "sci_vbench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
-          "baseline": "videoscience_bench/minimax_h3_768p/vsb_chemistry_141.mp4",
-          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_chemistry_141.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 124,
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "sci_vbench/minimax_h3_768p/scivb_39691e15c62cb0b9ba072532e82eb91ca1f20d31f.mp4",
+          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_39691e15c62cb0b9ba072532e82eb91ca1f20d31f.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
+          "width": 1344,
+          "height": 768,
+          "frames": 362,
           "fps": 24.0
         },
         "program": {
-          "path": "vsb_chemistry_141/edit_video.py",
+          "path": "scivb_39691e15c62cb0b9ba072532e82eb91ca1f20d31f/edit_video.py",
           "lines": [
-            123,
-            228,
-            233
+            73,
+            77,
+            183
           ],
-          "highlight": 228
+          "highlight": 183
         },
         "comparison": {
-          "frame": 123,
+          "frame": 271,
           "baseline": {
-            "cx": 0.628,
-            "cy": 0.648,
-            "radius_norm": 0.112
+            "cx": 0.495,
+            "cy": 0.765,
+            "radius_norm": 0.116
           },
           "guided": {
-            "cx": 0.628,
-            "cy": 0.648,
-            "radius_norm": 0.112
+            "cx": 0.495,
+            "cy": 0.765,
+            "radius_norm": 0.116
+          },
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.495,
+                  0.756
+                ],
+                [
+                  213,
+                  0.495,
+                  0.77
+                ],
+                [
+                  301,
+                  0.49,
+                  0.765
+                ],
+                [
+                  312,
+                  0.516,
+                  0.49
+                ],
+                [
+                  320,
+                  0.456,
+                  0.46
+                ],
+                [
+                  331,
+                  0.45,
+                  0.476
+                ],
+                [
+                  345,
+                  0.49,
+                  0.65
+                ],
+                [
+                  361,
+                  0.49,
+                  0.754
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.495,
+                  0.756
+                ],
+                [
+                  213,
+                  0.495,
+                  0.77
+                ],
+                [
+                  301,
+                  0.49,
+                  0.765
+                ],
+                [
+                  312,
+                  0.516,
+                  0.49
+                ],
+                [
+                  320,
+                  0.456,
+                  0.46
+                ],
+                [
+                  331,
+                  0.45,
+                  0.476
+                ],
+                [
+                  345,
+                  0.49,
+                  0.65
+                ],
+                [
+                  361,
+                  0.49,
+                  0.754
+                ]
+              ]
+            ]
           }
         }
       }
@@ -628,7 +754,7 @@
         "benchmark": "videoscience_bench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_147.mp4",
           "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_147.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
@@ -790,7 +916,7 @@
         "benchmark": "videoscience_bench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_167.mp4",
           "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_167.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
@@ -912,7 +1038,7 @@
         "benchmark": "videoscience_bench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "videoscience_bench/minimax_h3_768p/vsb_chemistry_115.mp4",
           "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_chemistry_115.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
@@ -1030,44 +1156,44 @@
         }
       },
       {
-        "id": "L01",
-        "title": "Stack red hot water above blue cold water",
+        "id": "L06",
+        "title": "Compare pure water and salt water",
         "mode": "t2v",
-        "rev": "d624d005cef6f0e5",
-        "fast": "1670f9b20e15e6da",
-        "case": "vsb_physics_227",
-        "benchmark": "videoscience_bench",
+        "rev": "49fb47eabd9718e7",
+        "fast": "4a32fbde57b9cc73",
+        "case": "scivb_480345c61c54db1bef58a2fa481acf509f4d9c08",
+        "benchmark": "sci_vbench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
-          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_227.mp4",
-          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_227.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 124,
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "sci_vbench/minimax_h3_768p/scivb_480345c61c54db1bef58a2fa481acf509f4d9c08.mp4",
+          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_480345c61c54db1bef58a2fa481acf509f4d9c08.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
+          "width": 1344,
+          "height": 768,
+          "frames": 362,
           "fps": 24.0
         },
         "program": {
-          "path": "vsb_physics_227/edit_video.py",
+          "path": "scivb_480345c61c54db1bef58a2fa481acf509f4d9c08/edit_video.py",
           "lines": [
-            185,
-            204,
-            206
+            60,
+            88,
+            158
           ],
-          "highlight": 204
+          "highlight": 158
         },
         "comparison": {
-          "frame": 123,
+          "frame": 241,
           "baseline": {
-            "cx": 0.592,
-            "cy": 0.469,
-            "radius_norm": 0.103
+            "cx": 0.119,
+            "cy": 0.433,
+            "radius_norm": 0.086
           },
           "guided": {
-            "cx": 0.592,
-            "cy": 0.469,
-            "radius_norm": 0.103
+            "cx": 0.119,
+            "cy": 0.433,
+            "radius_norm": 0.086
           }
         }
       },
@@ -1081,7 +1207,7 @@
         "benchmark": "videoscience_bench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_117.mp4",
           "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_117.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
@@ -1129,7 +1255,7 @@
         "benchmark": "openve_bench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "openve_bench/minimax_h3_768p/openve_0140.mp4",
           "guided": "openve_bench/video_cap_v20_40a_r6_astra/openve_0140.mp4",
           "trajectory": "trajectories/video_cap_v20_40a_r6_astra/openve_bench_trajectories.tar.gz",
@@ -1171,7 +1297,7 @@
         "benchmark": "openve_bench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "openve_bench/minimax_h3_768p/openve_0098.mp4",
           "guided": "openve_bench/video_cap_v20_40a_r6_astra/openve_0098.mp4",
           "trajectory": "trajectories/video_cap_v20_40a_r6_astra/openve_bench_trajectories.tar.gz",
@@ -1213,7 +1339,7 @@
         "benchmark": "covebench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "covebench/minimax_h3_base/cove_78.mp4",
           "guided": "covebench/video_cap_v1_sol/cove_78.mp4",
           "trajectory": "trajectories/video_cap_v1_sol/covebench_trajectories.tar.gz",
@@ -1289,7 +1415,7 @@
         "benchmark": "openve_bench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "openve_bench/minimax_h3_768p/openve_0113.mp4",
           "guided": "openve_bench/video_cap_v20_40a_r6_astra/openve_0113.mp4",
           "trajectory": "trajectories/video_cap_v20_40a_r6_astra/openve_bench_trajectories.tar.gz",
@@ -1331,7 +1457,7 @@
         "benchmark": "covebench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "covebench/minimax_h3_base/cove_83.mp4",
           "guided": "covebench/video_cap_v1_sol/cove_83.mp4",
           "trajectory": "trajectories/video_cap_v1_sol/covebench_trajectories.tar.gz",
@@ -1434,7 +1560,7 @@
         "benchmark": "phycove_real",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "phycove_real/minimax_h3_768p/real__basketball_fridge_door__edit_remove_basketball.mp4",
           "guided": "phycove_real/video_cap_v20_48_astra/real__basketball_fridge_door__edit_remove_basketball.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/phycove_real_trajectories.tar.gz",
@@ -1526,7 +1652,7 @@
         "benchmark": "phycove_real",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "phycove_real/minimax_h3_768p/real__bottle_cup_knockdown__edit_remove_red_bottle.mp4",
           "guided": "phycove_real/video_cap_v20_48_astra/real__bottle_cup_knockdown__edit_remove_red_bottle.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/phycove_real_trajectories.tar.gz",
@@ -1608,7 +1734,7 @@
         "benchmark": "phycove_real",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "phycove_real/minimax_h3_768p/real__orange_ball_ramp_collision__edit_remove_stationary_ball.mp4",
           "guided": "phycove_real/video_cap_v20_48_astra/real__orange_ball_ramp_collision__edit_remove_stationary_ball.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/phycove_real_trajectories.tar.gz",
@@ -1731,7 +1857,7 @@
         "benchmark": "phycove_real",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "phycove_real/minimax_h3_768p/real__bottle_target_collision__edit_remove_bottle_and_toy.mp4",
           "guided": "phycove_real/video_cap_v20_48_astra/real__bottle_target_collision__edit_remove_bottle_and_toy.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/phycove_real_trajectories.tar.gz",
@@ -1808,7 +1934,7 @@
         "benchmark": "phycove_real",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "phycove_real/minimax_h3_768p/real__basketball_trash_bin_drop__edit_remove_trash_bin.mp4",
           "guided": "phycove_real/video_cap_v20_48_astra/real__basketball_trash_bin_drop__edit_remove_trash_bin.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/phycove_real_trajectories.tar.gz",
@@ -1937,7 +2063,7 @@
         "benchmark": "vbvr_pro",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "vbvr_pro/minimax_h3_768p/vbvr_G-250_color_triple_intersection_red_00004.mp4",
           "guided": "vbvr_pro/video_cap_v20_48_astra/vbvr_G-250_color_triple_intersection_red_00004.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/vbvr_pro_trajectories.tar.gz",
@@ -1979,7 +2105,7 @@
         "benchmark": "vbvr_pro",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "vbvr_pro/minimax_h3_768p/vbvr_O-39_maze_00002.mp4",
           "guided": "vbvr_pro/video_cap_v20_48_astra/vbvr_O-39_maze_00002.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/vbvr_pro_trajectories.tar.gz",
@@ -2021,7 +2147,7 @@
         "benchmark": "vbvr_pro",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "vbvr_pro/minimax_h3_768p/vbvr_O-43_object_subtraction_00000.mp4",
           "guided": "vbvr_pro/video_cap_v20_48_astra/vbvr_O-43_object_subtraction_00000.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/vbvr_pro_trajectories.tar.gz",
@@ -2063,7 +2189,7 @@
         "benchmark": "vbvr_pro",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "vbvr_pro/minimax_h3_768p/vbvr_G-25_seperate_object_spinning_00003.mp4",
           "guided": "vbvr_pro/video_cap_v20_48_astra/vbvr_G-25_seperate_object_spinning_00003.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/vbvr_pro_trajectories.tar.gz",
@@ -2105,7 +2231,7 @@
         "benchmark": "vbvr_pro",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "vbvr_pro/minimax_h3_768p/vbvr_O-36_grid_shift_00000.mp4",
           "guided": "vbvr_pro/video_cap_v20_48_astra/vbvr_O-36_grid_shift_00000.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/vbvr_pro_trajectories.tar.gz",
@@ -2153,7 +2279,7 @@
         "benchmark": "rbench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "rbench/minimax_h3_768p/rbench__common_manipulation_0039.mp4",
           "guided": "rbench/video_cap_v20_48_astra/rbench__common_manipulation_0039.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/rbench_trajectories.tar.gz",
@@ -2255,7 +2381,7 @@
         "benchmark": "rbench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "rbench/minimax_h3_768p/rbench__common_manipulation_0025.mp4",
           "guided": "rbench/video_cap_v20_48_astra/rbench__common_manipulation_0025.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/rbench_trajectories.tar.gz",
@@ -2297,7 +2423,7 @@
         "benchmark": "videoscience_bench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_143.mp4",
           "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_143.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
@@ -2649,7 +2775,7 @@
         "benchmark": "phyworldbench_antiphysics",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "phyworldbench_antiphysics/minimax_h3_768p/pwb_anti_330_1.mp4",
           "guided": "phyworldbench_antiphysics/video_cap_v20_48_astra/pwb_anti_330_1.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/phyworldbench_antiphysics_trajectories.tar.gz",
@@ -2720,7 +2846,7 @@
         "benchmark": "phyworldbench_antiphysics",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "phyworldbench_antiphysics/minimax_h3_768p/pwb_anti_348_2.mp4",
           "guided": "phyworldbench_antiphysics/video_cap_v20_48_astra/pwb_anti_348_2.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/phyworldbench_antiphysics_trajectories.tar.gz",
@@ -2768,7 +2894,7 @@
         "benchmark": "phyworldbench_antiphysics",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "phyworldbench_antiphysics/minimax_h3_768p/pwb_anti_325_1.mp4",
           "guided": "phyworldbench_antiphysics/video_cap_v20_48_astra/pwb_anti_325_1.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/phyworldbench_antiphysics_trajectories.tar.gz",
@@ -2810,7 +2936,7 @@
         "benchmark": "phyworldbench_antiphysics",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "phyworldbench_antiphysics/minimax_h3_768p/pwb_anti_335_1.mp4",
           "guided": "phyworldbench_antiphysics/video_cap_v20_48_astra/pwb_anti_335_1.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/phyworldbench_antiphysics_trajectories.tar.gz",
@@ -2852,7 +2978,7 @@
         "benchmark": "phyworldbench_antiphysics",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "phyworldbench_antiphysics/minimax_h3_768p/pwb_anti_344_1.mp4",
           "guided": "phyworldbench_antiphysics/video_cap_v20_48_astra/pwb_anti_344_1.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/phyworldbench_antiphysics_trajectories.tar.gz",
@@ -2894,7 +3020,7 @@
         "benchmark": "phyworldbench_antiphysics",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "phyworldbench_antiphysics/minimax_h3_768p/pwb_anti_350_1.mp4",
           "guided": "phyworldbench_antiphysics/video_cap_v20_48_astra/pwb_anti_350_1.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/phyworldbench_antiphysics_trajectories.tar.gz",
@@ -2936,7 +3062,7 @@
         "benchmark": "phyworldbench_antiphysics",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "42f86377a2d8a86bac93283d7dcae31f020ce0e7",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
           "baseline": "phyworldbench_antiphysics/minimax_h3_768p/pwb_anti_336_1.mp4",
           "guided": "phyworldbench_antiphysics/video_cap_v20_48_astra/pwb_anti_336_1.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/phyworldbench_antiphysics_trajectories.tar.gz",

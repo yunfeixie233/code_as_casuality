@@ -32,11 +32,11 @@
         "fast": "d272bb92d27eb3d2"
       },
       {
-        "id": "W05",
-        "title": "Pass a laser beam just above a flame",
+        "id": "W06",
+        "title": "Raise the pitch at a fixed amplitude",
         "mode": "t2v",
-        "rev": "80e501074f31eb1b",
-        "fast": "555a88ab396e7e70"
+        "rev": "44eb4a39bc12563d",
+        "fast": "721846f726ba150f"
       }
     ]
   },
@@ -73,11 +73,11 @@
         "fast": "b68b2b33b747513e"
       },
       {
-        "id": "M05",
-        "title": "Stir vinegar into hot milk",
+        "id": "M06",
+        "title": "Test fish liver oil for vitamin A",
         "mode": "t2v",
-        "rev": "279903a05150e44d",
-        "fast": "f28438587ec2b042"
+        "rev": "25e5a4094eaa4283",
+        "fast": "c8f77679e054af3d"
       }
     ]
   },
@@ -107,11 +107,11 @@
         "fast": "69d901aa92bd6d56"
       },
       {
-        "id": "L01",
-        "title": "Stack red hot water above blue cold water",
+        "id": "L06",
+        "title": "Compare pure water and salt water",
         "mode": "t2v",
-        "rev": "d624d005cef6f0e5",
-        "fast": "1670f9b20e15e6da"
+        "rev": "49fb47eabd9718e7",
+        "fast": "4a32fbde57b9cc73"
       },
       {
         "id": "L02",
