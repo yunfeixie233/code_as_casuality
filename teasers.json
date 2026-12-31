@@ -45,11 +45,11 @@
     "title": "Portrait editing",
     "clips": [
       {
-        "id": "H06",
-        "title": "Put a fireplace behind the woman",
+        "id": "H08",
+        "title": "Put the presenter in a digital command center",
         "mode": "v2v",
-        "rev": "fc4d0e2a6706165f",
-        "fast": "74c51acb60e8a65b"
+        "rev": "900fc4a51833c487",
+        "fast": "b1268a1af0e930a3"
       },
       {
         "id": "H02",

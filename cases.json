@@ -295,46 +295,116 @@
     "title": "Portrait editing",
     "clips": [
       {
-        "id": "H06",
-        "title": "Put a fireplace behind the woman",
+        "id": "H08",
+        "title": "Put the presenter in a digital command center",
         "mode": "v2v",
-        "rev": "fc4d0e2a6706165f",
-        "fast": "74c51acb60e8a65b",
-        "case": "openve_0149",
+        "rev": "900fc4a51833c487",
+        "fast": "b1268a1af0e930a3",
+        "case": "openve_0166",
         "benchmark": "openve_bench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
           "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "openve_bench/minimax_h3_768p/openve_0149.mp4",
-          "guided": "openve_bench/video_cap_v20_40a_r6_astra/openve_0149.mp4",
+          "baseline": "openve_bench/minimax_h3_768p/openve_0166.mp4",
+          "guided": "openve_bench/video_cap_v20_40a_r6_astra/openve_0166.mp4",
           "trajectory": "trajectories/video_cap_v20_40a_r6_astra/openve_bench_trajectories.tar.gz",
           "width": 1280,
           "height": 704,
-          "frames": 73,
+          "frames": 93,
           "fps": 29.97
         },
         "program": {
-          "path": "openve_0149/edit_video.py",
+          "path": "openve_0166/edit_video.py",
           "lines": [
-            32,
-            188,
-            222
+            256,
+            281,
+            291
           ],
-          "highlight": 222
+          "highlight": 291
         },
         "comparison": {
-          "frame": 43,
+          "frame": 27,
           "baseline": {
-            "cx": 0.742,
-            "cy": 0.342,
-            "radius_norm": 0.142
+            "cx": 0.524,
+            "cy": 0.293,
+            "radius_norm": 0.158
           },
           "guided": {
-            "cx": 0.742,
-            "cy": 0.342,
-            "radius_norm": 0.142
+            "cx": 0.524,
+            "cy": 0.293,
+            "radius_norm": 0.158
           },
-          "inputFrame": 43
+          "inputFrame": 27,
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.546,
+                  0.293
+                ],
+                [
+                  19,
+                  0.535,
+                  0.293
+                ],
+                [
+                  32,
+                  0.51,
+                  0.299
+                ],
+                [
+                  54,
+                  0.475,
+                  0.3
+                ],
+                [
+                  74,
+                  0.464,
+                  0.304
+                ],
+                [
+                  92,
+                  0.464,
+                  0.302
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.546,
+                  0.293
+                ],
+                [
+                  19,
+                  0.535,
+                  0.293
+                ],
+                [
+                  32,
+                  0.51,
+                  0.299
+                ],
+                [
+                  54,
+                  0.475,
+                  0.3
+                ],
+                [
+                  74,
+                  0.464,
+                  0.304
+                ],
+                [
+                  92,
+                  0.464,
+                  0.302
+                ]
+              ]
+            ]
+          }
         }
       },
       {

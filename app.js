@@ -625,7 +625,7 @@
   }
   addEventListener("hashchange", follow);
 
-  Promise.all([fetch("outlines.json?v=37").then(r => r.json()), fetch("cuts.json?v=37").then(r => r.json())])
+  Promise.all([fetch("outlines.json?v=38").then(r => r.json()), fetch("cuts.json?v=38").then(r => r.json())])
     .then(([outlines, cuts]) => {
       hero(outlines, cuts);
       why(outlines, cuts);
