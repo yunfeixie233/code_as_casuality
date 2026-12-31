@@ -1,13 +1,33 @@
 # Code as Causality: Language Model Programs for Video World Modeling
 
-[Open the gallery](https://yunfeixie233.github.io/code_as_casuality/) on GitHub Pages.
-Append a case fragment to link directly to an example, such as
-[matching colors](https://yunfeixie233.github.io/code_as_casuality/#R19).
+[Open the project page](https://yunfeixie233.github.io/code_as_casuality/) on GitHub Pages.
 
-Each section has a single player. Choose a thumbnail, swipe across the picture, or
-use the previous and next buttons. The arrow keys, Home and End also work when a
-gallery button has focus. The selected clip loops until another clip is chosen.
-Only one player runs at a time.
+The page has five parts. The teaser plays the pipeline for one generation case and
+one editing case: first pass or input video, SAM 3 tracks, the program, the render.
+Three stills state the insight. The world model section compares MiniMax-H3 with
+Code as Causality for physical laws, causality, motion simulation and microscopic
+dynamics, with the program line that carries each law. The playable T-pushing scene
+is mounted from `pusht/`, which is kept on the `gh-pages` branch. The last grid opens
+every full walkthrough.
+
+`gallery/sw.js` serves the page files cache-first. After changing one, raise its
+`?v=` number in `gallery/index.html` and `gallery/sw.js`, and raise `SHELL`.
+
+## Page clips
+
+The page reads its clips from `gallery/media/cut/`, cut from the finished teasers.
+Copy and case selection are in `gallery/data.js`.
+
+```sh
+python3 tools/cut.py            # comparison clips and teaser stages, writes gallery/cuts.json
+python3 tools/cut.py P05 G20    # selected teasers only
+python3 tools/outline.py        # teaser object outlines, writes gallery/outlines.json
+```
+
+`tools/cut.py` needs `ffmpeg`, NumPy and OpenCV. It finds the panels in each teaser
+by their layout. White-canvas clips need a rectangle in `MANUAL`. The outlines in
+`gallery/outlines.json` are traced from colour on the teaser frames. They stand in
+for the recorded SAM 3 masks, which stay on the controller.
 
 ## Build on the controller
 
@@ -39,6 +59,6 @@ for presentation. These are qualitative selections.
 
 ## Sources
 
-The gallery adapts the [Code as Pixels](https://github.com/hongyang-du/code_as_pixels)
+The page adapts the [Code as Pixels](https://github.com/hongyang-du/code_as_pixels)
 design for [Video CaP benchmark](https://github.com/yunfeixie233/videocap-bench15)
 comparisons. See `LICENSE-Code-as-Pixels` and `gallery/inter-license.txt`.

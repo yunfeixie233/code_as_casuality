@@ -140,8 +140,8 @@ def deploy():
     for file in SITE.iterdir():
         if file.is_file() and not file.name.startswith('.'):
             link(file,STUDIO/file.name)
-    for file in (SITE/'media').glob('*'):
-        if file.is_file():link(file,STUDIO/'media'/file.name)
+    for file in (SITE/'media').rglob('*'):
+        if file.is_file():link(file,STUDIO/file.relative_to(SITE))
 
 def publish(key):
     base=BUILD/key
