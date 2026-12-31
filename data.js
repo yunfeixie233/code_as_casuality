@@ -228,7 +228,6 @@ window.SITE = {
       text: "Watch what happens when the gripper opens. The block tower tips over, but the flowers stay in the vase.",
       clips: [
         { id: "E12", chip: "Unstable tower", ask: "Release the blue block on the overhang",
-          baselineNote: "Physics-IQ image and prompt",
           law: ["Apply gravity to the blocks.", "space.gravity=(0.,-24800.)"],
           base: "The stack stays upright even with the weight past the red support.",
           ours: "The yellow and blue blocks topple together. The red block stays upright." },

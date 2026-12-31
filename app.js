@@ -829,7 +829,7 @@
   }
   addEventListener("hashchange", follow);
 
-  Promise.all([fetch("outlines.json?v=44").then(r => r.json()), fetch("cuts.json?v=44").then(r => r.json())])
+  Promise.all([fetch("outlines.json?v=45").then(r => r.json()), fetch("cuts.json?v=45").then(r => r.json())])
     .then(([outlines, cuts]) => {
       for (const [id, cut] of Object.entries(cuts)) if (cut.rev) revisions.set(id, cut.rev);
       hero(outlines, cuts);
