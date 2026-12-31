@@ -111,7 +111,8 @@
                 119
               ]
             ]
-          }
+          },
+          "circles": false
         }
       },
       {
@@ -322,7 +323,8 @@
                 191
               ]
             ]
-          }
+          },
+          "circles": true
         }
       },
       {
@@ -616,7 +618,8 @@
                 95
               ]
             ]
-          }
+          },
+          "circles": true
         }
       },
       {
@@ -793,7 +796,8 @@
             "cx": 0.502,
             "cy": 0.49867,
             "radius_norm": 0.088
-          }
+          },
+          "circles": false
         }
       },
       {
@@ -870,7 +874,8 @@
                 ]
               ]
             ]
-          }
+          },
+          "circles": false
         }
       }
     ]
@@ -1038,7 +1043,8 @@
             "cx": 0.51838,
             "cy": 0.30177,
             "radius_norm": 0.159
-          }
+          },
+          "circles": false
         }
       },
       {
@@ -1195,7 +1201,8 @@
                 ]
               ]
             ]
-          }
+          },
+          "circles": false
         }
       },
       {
@@ -1407,7 +1414,8 @@
             "cx": 0.2957,
             "cy": 0.5551,
             "radius_norm": 0.173
-          }
+          },
+          "circles": false
         }
       },
       {
@@ -1534,7 +1542,8 @@
                 ]
               ]
             ]
-          }
+          },
+          "circles": false
         }
       },
       {
@@ -1798,7 +1807,8 @@
                 0.19
               ]
             ]
-          }
+          },
+          "circles": false
         }
       }
     ]
@@ -1823,7 +1833,11 @@
           "width": 640,
           "height": 352,
           "frames": 362,
-          "fps": 24.0
+          "fps": 24.0,
+          "comparison_raw": {
+            "baseline": "video-cap-v1 work/runs/s80_640p_minimax_h3/results/scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800/minimax_h3_final.mp4",
+            "guided": "video-cap-v1 work/runs/s80_640p_vcap_v2048/results/scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800/video_cap_final.mp4"
+          }
         },
         "program": {
           "path": "scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800/edit_video.py",
@@ -1845,7 +1859,8 @@
             "cx": 0.59,
             "cy": 0.56,
             "radius_norm": 0.181
-          }
+          },
+          "circles": false
         }
       },
       {
@@ -2119,7 +2134,8 @@
                 0.076
               ]
             ]
-          }
+          },
+          "circles": true
         }
       },
       {
@@ -2241,7 +2257,8 @@
                 ]
               ]
             ]
-          }
+          },
+          "circles": true
         }
       },
       {
@@ -2283,7 +2300,8 @@
             "cx": 0.119,
             "cy": 0.433,
             "radius_norm": 0.086
-          }
+          },
+          "circles": true
         }
       },
       {
@@ -2380,7 +2398,8 @@
                 ]
               ]
             ]
-          }
+          },
+          "circles": true
         }
       }
     ]
@@ -2706,7 +2725,8 @@
                 42
               ]
             ]
-          }
+          },
+          "circles": true
         }
       },
       {
@@ -2858,7 +2878,8 @@
             "cx": 0.52369,
             "cy": 0.40531,
             "radius_norm": 0.125
-          }
+          },
+          "circles": true
         }
       },
       {
@@ -3015,7 +3036,8 @@
             "cx": 0.497,
             "cy": 0.54375,
             "radius_norm": 0.107
-          }
+          },
+          "circles": true
         }
       },
       {
@@ -3267,7 +3289,8 @@
             "cx": 0.49773,
             "cy": 0.65955,
             "radius_norm": 0.062
-          }
+          },
+          "circles": true
         }
       },
       {
@@ -3404,7 +3427,8 @@
             "cx": 0.549,
             "cy": 0.503,
             "radius_norm": 0.104
-          }
+          },
+          "circles": false
         }
       }
     ]
@@ -3532,7 +3556,8 @@
                 ]
               ]
             ]
-          }
+          },
+          "circles": false
         }
       },
       {
@@ -3608,7 +3633,8 @@
                 123
               ]
             ]
-          }
+          },
+          "circles": false
         }
       },
       {
@@ -3720,7 +3746,8 @@
                 ]
               ]
             ]
-          }
+          },
+          "circles": false
         }
       },
       {
@@ -3836,7 +3863,8 @@
                 123
               ]
             ]
-          }
+          },
+          "circles": false
         }
       },
       {
@@ -3967,7 +3995,8 @@
                 361
               ]
             ]
-          }
+          },
+          "circles": false
         }
       }
     ]
@@ -4060,7 +4089,8 @@
                 ]
               ]
             ]
-          }
+          },
+          "circles": false
         }
       },
       {
@@ -4221,7 +4251,8 @@
                 123
               ]
             ]
-          }
+          },
+          "circles": false
         }
       },
       {
@@ -4428,7 +4459,8 @@
                 ]
               ]
             ]
-          }
+          },
+          "circles": false
         }
       },
       {
@@ -4589,7 +4621,8 @@
                 123
               ]
             ]
-          }
+          },
+          "circles": true
         }
       },
       {
@@ -4721,7 +4754,8 @@
                 ]
               ]
             ]
-          }
+          },
+          "circles": false
         }
       }
     ]
@@ -4769,7 +4803,8 @@
             "cx": 0.49,
             "cy": 0.475,
             "radius_norm": 0.152
-          }
+          },
+          "circles": false
         }
       },
       {
@@ -4811,7 +4846,8 @@
             "cx": 0.154,
             "cy": 0.17,
             "radius_norm": 0.13
-          }
+          },
+          "circles": false
         }
       },
       {
@@ -4853,7 +4889,8 @@
             "cx": 0.711,
             "cy": 0.809,
             "radius_norm": 0.144
-          }
+          },
+          "circles": true
         }
       },
       {
@@ -4895,7 +4932,8 @@
             "cx": 0.73,
             "cy": 0.497,
             "radius_norm": 0.273
-          }
+          },
+          "circles": false
         }
       },
       {
@@ -4937,7 +4975,8 @@
             "cx": 0.116,
             "cy": 0.719,
             "radius_norm": 0.106
-          }
+          },
+          "circles": false
         }
       }
     ]
@@ -5050,7 +5089,8 @@
                 ]
               ]
             ]
-          }
+          },
+          "circles": false
         }
       },
       {
@@ -5267,7 +5307,8 @@
                 ]
               ]
             ]
-          }
+          },
+          "circles": true
         }
       },
       {
@@ -5369,7 +5410,8 @@
                 ]
               ]
             ]
-          }
+          },
+          "circles": false
         }
       },
       {
@@ -5531,7 +5573,8 @@
                 ]
               ]
             ]
-          }
+          },
+          "circles": true
         }
       },
       {
@@ -5813,7 +5856,8 @@
                 ]
               ]
             ]
-          }
+          },
+          "circles": true
         }
       }
     ]
@@ -5861,7 +5905,8 @@
             "cx": 0.586,
             "cy": 0.329,
             "radius_norm": 0.179
-          }
+          },
+          "circles": false
         }
       },
       {
@@ -6036,7 +6081,8 @@
                 0.224
               ]
             ]
-          }
+          },
+          "circles": false
         }
       },
       {
@@ -6168,7 +6214,8 @@
                 ]
               ]
             ]
-          }
+          },
+          "circles": false
         }
       },
       {
@@ -6255,7 +6302,8 @@
                 ]
               ]
             ]
-          }
+          },
+          "circles": false
         }
       },
       {
@@ -6472,7 +6520,8 @@
                 108
               ]
             ]
-          }
+          },
+          "circles": false
         }
       }
     ]

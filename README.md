@@ -48,6 +48,15 @@ preview picture) are public. Keep them where they are.
 3. Run `node tools/audit.mjs`. It fails if the page asks for a file that is not there.
 4. Run `node tools/bump.mjs`.
 
+## Circles on a comparison
+
+A red and a blue circle are drawn into a case's comparison clip (and a green one into its original video)
+only when the difference sits in one small place that is easy to miss: a bulb at the edge of the frame,
+keys in a dark room, a ball among clutter. When the difference fills the frame, or the circle would only
+ring the subject, the clip carries none. `comparison.circles` in `data/sources/cases.json` records the
+choice for each case. `python3 tools/plain-cut.py RAW_ROOT ID` cuts a clip without circles from the raw
+results.
+
 ## Weight
 
 GitHub Pages serves at most 1 GB per site. `node tools/audit.mjs` prints the weight of each folder and how
