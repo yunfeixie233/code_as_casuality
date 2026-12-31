@@ -66,9 +66,18 @@ img,video{display:block;max-width:100%}
 .tz-by{margin:20px auto 0;max-width:33em;font:400 19px/1.5 var(--text);text-wrap:balance}
 @media (min-width:735px){.tz-by{font-size:21px}}
 .hz-pick{margin-top:36px}
+@media (max-width:960px){
+  #hzSeg{display:inline-grid;grid-template-columns:repeat(4,1fr)}
+  #hzSeg button{padding:9px 14px;line-height:1.3}
+  #hzSeg span{display:block;font-size:.92em;font-weight:500;color:var(--ink2)}
+}
+@media (max-width:680px){
+  #hzSeg{grid-template-columns:repeat(2,1fr);width:min(100%,390px);border-radius:28px}
+  #hzSeg button{padding:8px 4px;font-size:clamp(12px,3.6vw,14px)}
+}
 .hz{position:relative;display:grid;gap:14px 40px;grid-template-columns:minmax(0,1fr);grid-template-areas:"rail" "ask" "m" "cm" "code" "ca" "desc";max-width:760px;margin:30px auto 0;text-align:left;--s:0}
 .hz-rail{grid-area:rail}
-.tz-prompt{grid-area:ask}
+.tz-prompt{grid-area:ask;text-wrap:balance}
 .hz-code{grid-area:code}
 .hz-model{grid-area:m}
 .tz-ca{grid-area:ca}
@@ -105,6 +114,10 @@ img,video{display:block;max-width:100%}
 .hz-steps{display:grid;gap:16px;margin:18px 0 0;padding:0 0 0 2ch;list-style:none}
 .hz-steps b{display:block;width:fit-content;max-width:100%;font:600 17px/1.3 var(--display);letter-spacing:-.008em}
 .hz-steps code{display:block;width:fit-content;max-width:100%;min-height:1.7em;margin-top:3px;font:400 13px/1.7 var(--mono);letter-spacing:0;color:var(--ink2);white-space:pre-wrap;overflow-wrap:anywhere}
+@media (min-width:1200px){
+  .hz-code{padding-inline:20px}
+  .hz-steps code{font-size:clamp(12px,1vw,12.5px)}
+}
 @media (max-width:365px){
   .nav{gap:5px;padding:0 8px}
   .nav-title{font-size:16px}
@@ -122,6 +135,7 @@ img,video{display:block;max-width:100%}
 .hz-stage{position:relative;width:100%;aspect-ratio:var(--ar,890/488);border-radius:28px;overflow:hidden;background:var(--band);opacity:var(--stage,1);transition:opacity .35s var(--ease)}
 .hz-stage>video,.hz-stage>img,.hz-stage>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #hzHold,#hzRender,#hzOurs,#hzFinal{opacity:0}
+.hz-stage.held #hzHold{transition:opacity .25s var(--ease)}
 .hz-stage.held #hzHold,.hz-stage.rendering #hzRender,.hz-stage.replay #hzOurs,.hz-stage.final #hzFinal{opacity:1}
 #hzDraft{clip-path:inset(0 calc(100% - var(--wipe,0) * 100%) 0 0)}
 .hz-edge{position:absolute;top:0;bottom:0;left:calc(var(--wipe,0) * 100% - 1px);width:2px;background:#fff;opacity:var(--wiping,0)}
@@ -130,10 +144,17 @@ img,video{display:block;max-width:100%}
 .hz-stage.tracked #hzSvg path{fill-opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .7s var(--ease) calc(var(--i) * 90ms),fill-opacity .5s var(--ease) calc(var(--i) * 90ms + .35s)}
 #hzLabs span{position:absolute;transform:translate(-50%,calc(-100% - 8px)) scale(.9);padding:5px 9px;border-radius:999px;background:var(--ink);color:#fff;font:500 12px/1 var(--mono);letter-spacing:0;white-space:nowrap;opacity:0;transition:opacity .2s var(--ease),transform .2s var(--ease)}
 .hz-stage.tracked #hzLabs span{opacity:1;transform:translate(-50%,calc(-100% - 8px));transition-delay:.7s}
+#hzLabs span.beside{transform:translate(8px,0) scale(.9);transform-origin:left}
+.hz-stage.tracked #hzLabs span.beside{transform:translate(8px,0)}
 .hz-tag{position:absolute;left:14px;top:14px;max-width:calc(100% - 28px);padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);font:600 13px/1.2 var(--text);letter-spacing:-.005em;color:var(--ink)}
 .hz-tag:empty{display:none}
 .hz-stage .bd{right:18px;bottom:18px;--bd:40px;--c:var(--blue);box-shadow:0 0 0 3px #fff;opacity:0;transform:scale(.6);transition:opacity .3s var(--ease),transform .3s var(--ease)}
 .hz-stage.done .bd{opacity:1;transform:none}
+@media (max-width:560px){
+  .hz-tag{left:10px;top:10px;padding:6px 9px;font-size:11px}
+  #hzLabs span{font-size:10px;padding:4px 7px}
+  .hz-stage .bd{right:12px;bottom:12px;--bd:28px}
+}
 
 /* ---------- insight ---------- */
 .why{padding-top:var(--sec);text-align:center}

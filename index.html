@@ -7,11 +7,11 @@
 <meta name="description" content="A coding agent writes the physics of a video as Python over SAM 3 object tracks. A frozen video model renders it.">
 <meta property="og:title" content="Code as Causality">
 <meta property="og:description" content="A coding agent writes the physics of a video as Python over SAM 3 object tracks. A frozen video model renders it.">
-<meta property="og:image" content="https://yunfeixie233.github.io/code_as_casuality/media/cut/W01-final.jpg">
+<meta property="og:image" content="https://yunfeixie233.github.io/code_as_casuality/media/cut/E02-final.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=36">
+<link rel="stylesheet" href="styles.css?v=37">
 <link rel="stylesheet" href="pusht/play.css?v=1">
 <script type="module" src="pusht/play.js?v=1"></script>
 </head>
@@ -40,8 +40,10 @@
 
     <div class="hz-pick">
       <div class="fseg" id="hzSeg" role="group" aria-label="Task">
-        <button type="button" data-mode="gen" aria-pressed="true">Video generation</button>
-        <button type="button" data-mode="edit" aria-pressed="false">Video editing</button>
+        <button type="button" data-mode="gen-object" aria-pressed="true">Video generation <span>(object)</span></button>
+        <button type="button" data-mode="gen-character" aria-pressed="false">Video generation <span>(character)</span></button>
+        <button type="button" data-mode="edit-object" aria-pressed="false">Video editing <span>(object)</span></button>
+        <button type="button" data-mode="edit-character" aria-pressed="false">Video editing <span>(character)</span></button>
       </div>
     </div>
 
@@ -124,7 +126,7 @@
   <button id="filmClose" class="film-btn film-x" type="button" aria-label="Close" autofocus><svg viewBox="0 0 16 16"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></button>
 </dialog>
 
-<script src="data.js?v=36"></script>
-<script src="app.js?v=36" defer></script>
+<script src="data.js?v=37"></script>
+<script src="app.js?v=37" defer></script>
 </body>
 </html>

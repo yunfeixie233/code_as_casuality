@@ -291,6 +291,313 @@
     ]
   },
   {
+    "id": "H",
+    "title": "Portrait editing",
+    "clips": [
+      {
+        "id": "H06",
+        "title": "Put a fireplace behind the woman",
+        "mode": "v2v",
+        "rev": "fc4d0e2a6706165f",
+        "fast": "74c51acb60e8a65b",
+        "case": "openve_0149",
+        "benchmark": "openve_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "openve_bench/minimax_h3_768p/openve_0149.mp4",
+          "guided": "openve_bench/video_cap_v20_40a_r6_astra/openve_0149.mp4",
+          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/openve_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 73,
+          "fps": 29.97
+        },
+        "program": {
+          "path": "openve_0149/edit_video.py",
+          "lines": [
+            32,
+            188,
+            222
+          ],
+          "highlight": 222
+        },
+        "comparison": {
+          "frame": 43,
+          "baseline": {
+            "cx": 0.742,
+            "cy": 0.342,
+            "radius_norm": 0.142
+          },
+          "guided": {
+            "cx": 0.742,
+            "cy": 0.342,
+            "radius_norm": 0.142
+          },
+          "inputFrame": 43
+        }
+      },
+      {
+        "id": "H02",
+        "title": "Change the yellow dress to navy",
+        "mode": "v2v",
+        "rev": "706d0dfb46022060",
+        "fast": "f7e28e2ca8706eca",
+        "case": "openve_0098",
+        "benchmark": "openve_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "openve_bench/minimax_h3_768p/openve_0098.mp4",
+          "guided": "openve_bench/video_cap_v20_40a_r6_astra/openve_0098.mp4",
+          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/openve_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 77,
+          "fps": 29.97
+        },
+        "program": {
+          "path": "openve_0098/edit_video.py",
+          "lines": [
+            70,
+            122,
+            134
+          ],
+          "highlight": 134
+        },
+        "comparison": {
+          "frame": 23,
+          "baseline": {
+            "cx": 0.198,
+            "cy": 0.395,
+            "radius_norm": 0.145
+          },
+          "guided": {
+            "cx": 0.198,
+            "cy": 0.395,
+            "radius_norm": 0.145
+          }
+        }
+      },
+      {
+        "id": "H03",
+        "title": "Remove one worker and blur the machinery",
+        "mode": "v2v",
+        "rev": "486b68356f1926f5",
+        "fast": "f680b2bacf6858fc",
+        "case": "cove_78",
+        "benchmark": "covebench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "covebench/minimax_h3_base/cove_78.mp4",
+          "guided": "covebench/video_cap_v1_sol/cove_78.mp4",
+          "trajectory": "trajectories/video_cap_v1_sol/covebench_trajectories.tar.gz",
+          "width": 640,
+          "height": 384,
+          "frames": 130,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "cove_78/edit_video.py",
+          "lines": [
+            17,
+            80,
+            88
+          ],
+          "highlight": 80
+        },
+        "comparison": {
+          "frame": 116,
+          "baseline": {
+            "cx": 0.292,
+            "cy": 0.591,
+            "radius_norm": 0.173
+          },
+          "guided": {
+            "cx": 0.292,
+            "cy": 0.591,
+            "radius_norm": 0.173
+          },
+          "tracks": {
+            "baseline": [
+              []
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.36,
+                  0.579
+                ],
+                [
+                  26,
+                  0.385,
+                  0.595
+                ],
+                [
+                  51,
+                  0.279,
+                  0.57
+                ],
+                [
+                  90,
+                  0.228,
+                  0.55
+                ],
+                [
+                  129,
+                  0.303,
+                  0.575
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "id": "H07",
+        "title": "Add black cat-eye sunglasses",
+        "mode": "v2v",
+        "rev": "04961d798d0f2d47",
+        "fast": "fe8015b53eb6af75",
+        "case": "openve_0078",
+        "benchmark": "openve_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "openve_bench/minimax_h3_768p/openve_0078.mp4",
+          "guided": "openve_bench/video_cap_v20_40a_r6_astra/openve_0078.mp4",
+          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/openve_bench_trajectories.tar.gz",
+          "width": 704,
+          "height": 1280,
+          "frames": 89,
+          "fps": 30.0
+        },
+        "program": {
+          "path": "openve_0078/edit_video.py",
+          "lines": [
+            34,
+            99,
+            112
+          ],
+          "highlight": 112
+        },
+        "comparison": {
+          "frame": 53,
+          "baseline": {
+            "cx": 0.511,
+            "cy": 0.403,
+            "radius_norm": 0.34
+          },
+          "guided": {
+            "cx": 0.645,
+            "cy": 0.362,
+            "radius_norm": 0.241
+          },
+          "inputFrame": 53
+        }
+      },
+      {
+        "id": "H05",
+        "title": "Move the man to the right",
+        "mode": "v2v",
+        "rev": "0d46fe0aaf4a642c",
+        "fast": "4a07d7b2e4c4eb8d",
+        "case": "cove_83",
+        "benchmark": "covebench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "covebench/minimax_h3_base/cove_83.mp4",
+          "guided": "covebench/video_cap_v1_sol/cove_83.mp4",
+          "trajectory": "trajectories/video_cap_v1_sol/covebench_trajectories.tar.gz",
+          "width": 640,
+          "height": 384,
+          "frames": 150,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "cove_83/edit_video.py",
+          "lines": [
+            65,
+            74,
+            111
+          ],
+          "highlight": 65
+        },
+        "comparison": {
+          "frame": 89,
+          "baseline": {
+            "cx": 0.406,
+            "cy": 0.466,
+            "radius_norm": 0.139
+          },
+          "guided": {
+            "cx": 0.737,
+            "cy": 0.456,
+            "radius_norm": 0.139
+          },
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.51,
+                  0.41
+                ],
+                [
+                  42,
+                  0.516,
+                  0.41
+                ],
+                [
+                  72,
+                  0.441,
+                  0.435
+                ],
+                [
+                  105,
+                  0.364,
+                  0.45
+                ],
+                [
+                  117,
+                  0.369,
+                  0.43
+                ],
+                [
+                  149,
+                  0.554,
+                  0.418
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.735,
+                  0.434
+                ],
+                [
+                  46,
+                  0.759,
+                  0.428
+                ],
+                [
+                  149,
+                  0.742,
+                  0.432
+                ]
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
     "id": "M",
     "title": "Molecules and reactions",
     "clips": [
@@ -1777,313 +2084,6 @@
             "radius_norm": 0.12
           },
           "inputFrame": 57
-        }
-      }
-    ]
-  },
-  {
-    "id": "H",
-    "title": "Portrait editing",
-    "clips": [
-      {
-        "id": "H06",
-        "title": "Put a fireplace behind the woman",
-        "mode": "v2v",
-        "rev": "fc4d0e2a6706165f",
-        "fast": "74c51acb60e8a65b",
-        "case": "openve_0149",
-        "benchmark": "openve_bench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "openve_bench/minimax_h3_768p/openve_0149.mp4",
-          "guided": "openve_bench/video_cap_v20_40a_r6_astra/openve_0149.mp4",
-          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/openve_bench_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 73,
-          "fps": 29.97
-        },
-        "program": {
-          "path": "openve_0149/edit_video.py",
-          "lines": [
-            32,
-            188,
-            222
-          ],
-          "highlight": 222
-        },
-        "comparison": {
-          "frame": 43,
-          "baseline": {
-            "cx": 0.742,
-            "cy": 0.342,
-            "radius_norm": 0.142
-          },
-          "guided": {
-            "cx": 0.742,
-            "cy": 0.342,
-            "radius_norm": 0.142
-          },
-          "inputFrame": 43
-        }
-      },
-      {
-        "id": "H02",
-        "title": "Change the yellow dress to navy",
-        "mode": "v2v",
-        "rev": "706d0dfb46022060",
-        "fast": "f7e28e2ca8706eca",
-        "case": "openve_0098",
-        "benchmark": "openve_bench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "openve_bench/minimax_h3_768p/openve_0098.mp4",
-          "guided": "openve_bench/video_cap_v20_40a_r6_astra/openve_0098.mp4",
-          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/openve_bench_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 77,
-          "fps": 29.97
-        },
-        "program": {
-          "path": "openve_0098/edit_video.py",
-          "lines": [
-            70,
-            122,
-            134
-          ],
-          "highlight": 134
-        },
-        "comparison": {
-          "frame": 23,
-          "baseline": {
-            "cx": 0.198,
-            "cy": 0.395,
-            "radius_norm": 0.145
-          },
-          "guided": {
-            "cx": 0.198,
-            "cy": 0.395,
-            "radius_norm": 0.145
-          }
-        }
-      },
-      {
-        "id": "H03",
-        "title": "Remove one worker and blur the machinery",
-        "mode": "v2v",
-        "rev": "486b68356f1926f5",
-        "fast": "f680b2bacf6858fc",
-        "case": "cove_78",
-        "benchmark": "covebench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "covebench/minimax_h3_base/cove_78.mp4",
-          "guided": "covebench/video_cap_v1_sol/cove_78.mp4",
-          "trajectory": "trajectories/video_cap_v1_sol/covebench_trajectories.tar.gz",
-          "width": 640,
-          "height": 384,
-          "frames": 130,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "cove_78/edit_video.py",
-          "lines": [
-            17,
-            80,
-            88
-          ],
-          "highlight": 80
-        },
-        "comparison": {
-          "frame": 116,
-          "baseline": {
-            "cx": 0.292,
-            "cy": 0.591,
-            "radius_norm": 0.173
-          },
-          "guided": {
-            "cx": 0.292,
-            "cy": 0.591,
-            "radius_norm": 0.173
-          },
-          "tracks": {
-            "baseline": [
-              []
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.36,
-                  0.579
-                ],
-                [
-                  26,
-                  0.385,
-                  0.595
-                ],
-                [
-                  51,
-                  0.279,
-                  0.57
-                ],
-                [
-                  90,
-                  0.228,
-                  0.55
-                ],
-                [
-                  129,
-                  0.303,
-                  0.575
-                ]
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "id": "H07",
-        "title": "Add black cat-eye sunglasses",
-        "mode": "v2v",
-        "rev": "04961d798d0f2d47",
-        "fast": "fe8015b53eb6af75",
-        "case": "openve_0078",
-        "benchmark": "openve_bench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "openve_bench/minimax_h3_768p/openve_0078.mp4",
-          "guided": "openve_bench/video_cap_v20_40a_r6_astra/openve_0078.mp4",
-          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/openve_bench_trajectories.tar.gz",
-          "width": 704,
-          "height": 1280,
-          "frames": 89,
-          "fps": 30.0
-        },
-        "program": {
-          "path": "openve_0078/edit_video.py",
-          "lines": [
-            34,
-            99,
-            112
-          ],
-          "highlight": 112
-        },
-        "comparison": {
-          "frame": 53,
-          "baseline": {
-            "cx": 0.511,
-            "cy": 0.403,
-            "radius_norm": 0.34
-          },
-          "guided": {
-            "cx": 0.645,
-            "cy": 0.362,
-            "radius_norm": 0.241
-          },
-          "inputFrame": 53
-        }
-      },
-      {
-        "id": "H05",
-        "title": "Move the man to the right",
-        "mode": "v2v",
-        "rev": "0d46fe0aaf4a642c",
-        "fast": "4a07d7b2e4c4eb8d",
-        "case": "cove_83",
-        "benchmark": "covebench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "covebench/minimax_h3_base/cove_83.mp4",
-          "guided": "covebench/video_cap_v1_sol/cove_83.mp4",
-          "trajectory": "trajectories/video_cap_v1_sol/covebench_trajectories.tar.gz",
-          "width": 640,
-          "height": 384,
-          "frames": 150,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "cove_83/edit_video.py",
-          "lines": [
-            65,
-            74,
-            111
-          ],
-          "highlight": 65
-        },
-        "comparison": {
-          "frame": 89,
-          "baseline": {
-            "cx": 0.406,
-            "cy": 0.466,
-            "radius_norm": 0.139
-          },
-          "guided": {
-            "cx": 0.737,
-            "cy": 0.456,
-            "radius_norm": 0.139
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.51,
-                  0.41
-                ],
-                [
-                  42,
-                  0.516,
-                  0.41
-                ],
-                [
-                  72,
-                  0.441,
-                  0.435
-                ],
-                [
-                  105,
-                  0.364,
-                  0.45
-                ],
-                [
-                  117,
-                  0.369,
-                  0.43
-                ],
-                [
-                  149,
-                  0.554,
-                  0.418
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.735,
-                  0.434
-                ],
-                [
-                  46,
-                  0.759,
-                  0.428
-                ],
-                [
-                  149,
-                  0.742,
-                  0.432
-                ]
-              ]
-            ]
-          }
         }
       }
     ]

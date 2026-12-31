@@ -41,6 +41,47 @@
     ]
   },
   {
+    "id": "H",
+    "title": "Portrait editing",
+    "clips": [
+      {
+        "id": "H06",
+        "title": "Put a fireplace behind the woman",
+        "mode": "v2v",
+        "rev": "fc4d0e2a6706165f",
+        "fast": "74c51acb60e8a65b"
+      },
+      {
+        "id": "H02",
+        "title": "Change the yellow dress to navy",
+        "mode": "v2v",
+        "rev": "706d0dfb46022060",
+        "fast": "f7e28e2ca8706eca"
+      },
+      {
+        "id": "H03",
+        "title": "Remove one worker and blur the machinery",
+        "mode": "v2v",
+        "rev": "486b68356f1926f5",
+        "fast": "f680b2bacf6858fc"
+      },
+      {
+        "id": "H07",
+        "title": "Add black cat-eye sunglasses",
+        "mode": "v2v",
+        "rev": "04961d798d0f2d47",
+        "fast": "fe8015b53eb6af75"
+      },
+      {
+        "id": "H05",
+        "title": "Move the man to the right",
+        "mode": "v2v",
+        "rev": "0d46fe0aaf4a642c",
+        "fast": "4a07d7b2e4c4eb8d"
+      }
+    ]
+  },
+  {
     "id": "M",
     "title": "Molecules and reactions",
     "clips": [
@@ -160,47 +201,6 @@
         "mode": "v2v",
         "rev": "4d04c138abe87454",
         "fast": "7c1f43d6e49e360d"
-      }
-    ]
-  },
-  {
-    "id": "H",
-    "title": "Portrait editing",
-    "clips": [
-      {
-        "id": "H06",
-        "title": "Put a fireplace behind the woman",
-        "mode": "v2v",
-        "rev": "fc4d0e2a6706165f",
-        "fast": "74c51acb60e8a65b"
-      },
-      {
-        "id": "H02",
-        "title": "Change the yellow dress to navy",
-        "mode": "v2v",
-        "rev": "706d0dfb46022060",
-        "fast": "f7e28e2ca8706eca"
-      },
-      {
-        "id": "H03",
-        "title": "Remove one worker and blur the machinery",
-        "mode": "v2v",
-        "rev": "486b68356f1926f5",
-        "fast": "f680b2bacf6858fc"
-      },
-      {
-        "id": "H07",
-        "title": "Add black cat-eye sunglasses",
-        "mode": "v2v",
-        "rev": "04961d798d0f2d47",
-        "fast": "fe8015b53eb6af75"
-      },
-      {
-        "id": "H05",
-        "title": "Move the man to the right",
-        "mode": "v2v",
-        "rev": "0d46fe0aaf4a642c",
-        "fast": "4a07d7b2e4c4eb8d"
       }
     ]
   },

@@ -1,19 +1,33 @@
 /* Paired Hugging Face outputs plus the original thermal handprint from 3c24295. See cases.json for sources and program lines. */
 window.SITE = {
   hero: {
-    gen: {
-      id: "W01",
-      ask: "Show a standing wave on a row of flames. Keep the peaks in place as the flames flicker.",
+    "gen-object": {
+      id: "E02",
+      ask: "Turn the chair 180 degrees so it faces the robot.",
       stops: [["Generate", "frozen video model"], ["Track", "SAM 3"], ["Program", "coding agent"], ["Render", "frozen video model"]],
-      tags: ["The peaks move along the tube", "SAM 3 tracks the flames", "The program’s draft", "Rendered by the same model"],
-      steps: [["Set the wave at each gas jet.", "mode = np.sin(2*np.pi*coord/wavelength)"], ["Vary the pressure over time.", "pressure = mode*math.sin(2*math.pi*freq*sec)"], ["Set each flame’s height and flicker.", "target = sy*(78+286*exposure[t])*(1+flicker)"]]
+      tags: ["The chair stops halfway", "SAM 3 tracks the chair", "The program’s draft", "Rendered by the same model"],
+      steps: [["Set the angle for this frame.", "a=angle(t)"], ["Move the grip with the chair.", "dest=contact(t)"], ["Finish the turn at 180 degrees.", "final=render(math.pi)"]]
     },
-    edit: {
-      id: "C02",
-      ask: "Remove the falling red-capped bottle. Keep the cup beside it upright.",
+    "gen-character": {
+      id: "N07",
+      ask: "Make wine flow back up over the rim and leave the glass empty.",
+      stops: [["Generate", "frozen video model"], ["Track", "SAM 3"], ["Program", "coding agent"], ["Render", "frozen video model"]],
+      tags: ["The glass fills up", "SAM 3 tracks the glass", "The program’s draft", "Rendered by the same model"],
+      steps: [["Clear the wine that pooled in the glass.", "draft[holes] = clean[holes]"], ["Curve the stream back toward the rim.", "yy = lip+dep*(2.*q-q*q)"], ["Accelerate loose droplets upward.", "dy = sy+svy*a-.5*grav*a*a"]]
+    },
+    "edit-object": {
+      id: "F11",
+      ask: "Make a bowling ball resurface in a pool by doubling the liquid density.",
       stops: [["Input", "your video"], ["Track", "SAM 3"], ["Program", "coding agent"], ["Render", "frozen video model"]],
-      tags: ["Input video", "SAM 3 tracks the bottle", "The program’s draft", "Rendered by the video model"],
-      steps: [["Find a clear view before the impact.", "ref = max(valid or safe, key=sharpness)"], ["Fill the space behind the falling bottle.", "draft[t][h] = filled[t][h]"], ["Restore the edges of the upright objects.", "draft[t][edge] = still[edge]"]]
+      tags: ["Input video", "SAM 3 tracks the ball", "The program’s draft", "Rendered by the video model"],
+      steps: [["Double the density of the pool liquid.", "rho=2.*1000."], ["Calculate the drag on the moving ball.", "drag=.5*rho*.48*area*wetted(z)*vel*abs(vel)"], ["Start a new ripple as the ball resurfaces.", "events.append((emerge-2,6.5,155.,25.))"]]
+    },
+    "edit-character": {
+      id: "H02",
+      ask: "Change the yellow dress to navy. Keep all three presenters in view.",
+      stops: [["Input", "your video"], ["Track", "SAM 3"], ["Program", "coding agent"], ["Render", "frozen video model"]],
+      tags: ["Input video", "SAM 3 tracks the dress", "The program’s draft", "Rendered by the video model"],
+      steps: [["Protect the hair and exposed skin.", "protected = erode(hair_roi, k3) | erode(skin, k3)"], ["Shade the navy fabric along its folds.", "fabric = light[...,None]*navy+sheen[...,None]*satin"], ["Change only the selected dress pixels.", "draft_roi[changed] = out[changed]"]]
     }
   },
 
@@ -51,6 +65,32 @@ window.SITE = {
           law: ["Draw every peak at the same height.", "ys = cy-amplitude*np.cos(phase)"],
           base: "The peaks grow so tall that they almost touch the top of the screen.",
           ours: "The peaks move closer together and stay at their original height." }
+      ]
+    },
+    {
+      id: "portrait", title: "Portrait editing",
+      text: "Watch the fire flicker behind the woman by the tree. Check how the sunglasses follow a slight turn of the head.",
+      clips: [
+        { id: "H06", edit: true, chip: "Background swap", ask: "Put a fireplace behind the woman",
+          law: ["Keep the foreground pixels from the first frame.", "draft[t][fixed]=frames[0][fixed]"],
+          base: "The fireplace fills the shot. The woman and the tree disappear.",
+          ours: "The fire flickers behind the woman as she holds the red ornament." },
+        { id: "H02", edit: true, chip: "Wardrobe", ask: "Change the yellow dress to navy",
+          law: ["Change only the selected dress pixels.", "draft_roi[changed] = out[changed]"],
+          base: "The dress changes, but a close-up cuts both colleagues out of the shot.",
+          ours: "The dress turns navy and all three presenters stay in view." },
+        { id: "H03", edit: true, chip: "Selective focus", ask: "Remove one worker and blur the machinery",
+          law: ["Blur the distant machinery.", "far = background_blur(11.0)"],
+          base: "Both men disappear and the equipment stays in focus.",
+          ours: "The speaker stays sharp. The man in white is gone and the machinery blurs." },
+        { id: "H07", edit: true, chip: "Sunglasses", ask: "Add black cat-eye sunglasses",
+          law: ["Follow the tilt and position of her head.", "tx,ty,angle,scale = motion[t]"],
+          base: "The camera cuts to a close-up that crops out her hair and blazer.",
+          ours: "The glasses follow her eyes. Her hair and white blazer stay in view." },
+        { id: "H05", edit: true, chip: "Framing", ask: "Move the man to the right",
+          law: ["Smooth the target position over time.", "target = gaussian_filter1d(target, 1.2, mode='nearest')"],
+          base: "The colors fade, but the man stays near the middle of the shot.",
+          ours: "The man moves to the right, leaving the hills visible on the left." }
       ]
     },
     {
@@ -129,32 +169,6 @@ window.SITE = {
           law: ["Widen the jet as the flow increases.", "radial_gain = math.sqrt(discharge/velocity_gain)"],
           base: "The stream stays thin and barely splashes as it hits the apple.",
           ours: "A wider jet hits the apple and sends droplets out to both sides." }
-      ]
-    },
-    {
-      id: "portrait", title: "Portrait editing",
-      text: "Watch the fire flicker behind the woman by the tree. Check how the sunglasses follow a slight turn of the head.",
-      clips: [
-        { id: "H06", edit: true, chip: "Background swap", ask: "Put a fireplace behind the woman",
-          law: ["Keep the foreground pixels from the first frame.", "draft[t][fixed]=frames[0][fixed]"],
-          base: "The fireplace fills the shot. The woman and the tree disappear.",
-          ours: "The fire flickers behind the woman as she holds the red ornament." },
-        { id: "H02", edit: true, chip: "Wardrobe", ask: "Change the yellow dress to navy",
-          law: ["Change only the selected dress pixels.", "draft_roi[changed] = out[changed]"],
-          base: "The dress changes, but a close-up cuts both colleagues out of the shot.",
-          ours: "The dress turns navy and all three presenters stay in view." },
-        { id: "H03", edit: true, chip: "Selective focus", ask: "Remove one worker and blur the machinery",
-          law: ["Blur the distant machinery.", "far = background_blur(11.0)"],
-          base: "Both men disappear and the equipment stays in focus.",
-          ours: "The speaker stays sharp. The man in white is gone and the machinery blurs." },
-        { id: "H07", edit: true, chip: "Sunglasses", ask: "Add black cat-eye sunglasses",
-          law: ["Follow the tilt and position of her head.", "tx,ty,angle,scale = motion[t]"],
-          base: "The camera cuts to a close-up that crops out her hair and blazer.",
-          ours: "The glasses follow her eyes. Her hair and white blazer stay in view." },
-        { id: "H05", edit: true, chip: "Framing", ask: "Move the man to the right",
-          law: ["Smooth the target position over time.", "target = gaussian_filter1d(target, 1.2, mode='nearest')"],
-          base: "The colors fade, but the man stays near the middle of the shot.",
-          ours: "The man moves to the right, leaving the hills visible on the left." }
       ]
     },
     {
@@ -269,6 +283,11 @@ window.SITE = {
     ["W03", "Bend a beam in a negative-index slab"],
     ["W04", "Dip a clear rod into oil"],
     ["W06", "Raise the pitch at a fixed amplitude"],
+    ["H06", "Put a fireplace behind the woman"],
+    ["H02", "Change the yellow dress to navy"],
+    ["H03", "Remove one worker and blur the machinery"],
+    ["H07", "Add black cat-eye sunglasses"],
+    ["H05", "Move the man to the right"],
     ["M02", "Join two carbon atoms in acetylene"],
     ["M01", "Build a methane molecule"],
     ["M03", "Shake a yellow indicator solution"],
@@ -284,11 +303,6 @@ window.SITE = {
     ["F11", "Make a bowling ball resurface in a pool"],
     ["C08", "Make the toy duck heavier"],
     ["F07", "Turn up the water over the apple"],
-    ["H06", "Put a fireplace behind the woman"],
-    ["H02", "Change the yellow dress to navy"],
-    ["H03", "Remove one worker and blur the machinery"],
-    ["H07", "Add black cat-eye sunglasses"],
-    ["H05", "Move the man to the right"],
     ["C03", "Remove the ball resting on the table"],
     ["C11", "Make the towel slip off the cabinet door"],
     ["C01", "Remove the rolling basketball"],

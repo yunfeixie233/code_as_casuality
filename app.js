@@ -24,22 +24,24 @@
 
   function outline(svg, shapes, size) {
     svg.setAttribute("viewBox", `0 0 ${size.w} ${size.h}`);
+    const contour = points => "M" + points.map(([x, y]) => `${(x * size.w).toFixed(1)} ${(y * size.h).toFixed(1)}`).join("L") + "Z";
     svg.replaceChildren(...shapes.map((shape, i) => {
       const path = document.createElementNS(NS, "path");
-      path.setAttribute("d", "M" + shape.points.map(([x, y]) => `${(x * size.w).toFixed(1)} ${(y * size.h).toFixed(1)}`).join("L") + "Z");
+      // A single tracked object can have disconnected parts, such as a sleeve behind hair.
+      path.setAttribute("d", [shape.points, ...(shape.parts || [])].map(contour).join(" "));
       path.setAttribute("pathLength", "1");
       path.style.setProperty("--i", i);
       return path;
     }));
   }
 
-  // One label per object name, above the topmost outline of that name.
+  // Use a side label when the space above an object contains a face or the stream of wine.
   function labels(shapes) {
     const groups = new Map();
     for (const shape of shapes) {
       const top = shape.points.reduce((a, b) => (b[1] < a[1] ? b : a));
       const xs = shape.points.map(p => p[0]);
-      const entry = groups.get(shape.name) || { n: 0, x0: 1, x1: 0, y: 1 };
+      const entry = groups.get(shape.name) || { n: 0, x0: 1, x1: 0, y: 1, side: shape.side };
       entry.n += 1;
       entry.x0 = Math.min(entry.x0, ...xs);
       entry.x1 = Math.max(entry.x1, ...xs);
@@ -48,8 +50,14 @@
     }
     return [...groups].map(([name, g]) => {
       const tag = el("span", { text: g.n > 1 ? `${name} × ${g.n}` : name });
-      tag.style.left = ((g.x0 + g.x1) / 2 * 100).toFixed(2) + "%";
-      tag.style.top = Math.max(g.y * 100, 13).toFixed(2) + "%";
+      if (g.side) {
+        tag.className = "beside";
+        tag.style.left = (g.x1 * 100).toFixed(2) + "%";
+        tag.style.top = Math.max(g.y * 100, 29).toFixed(2) + "%";
+      } else {
+        tag.style.left = ((g.x0 + g.x1) / 2 * 100).toFixed(2) + "%";
+        tag.style.top = Math.max(g.y * 100, 13).toFixed(2) + "%";
+      }
       return tag;
     });
   }
@@ -59,7 +67,9 @@
     const root = $("#how"), stage = $("#hzStage"), seg = $("#hzSeg");
     const first = $("#hzFirst"), render = $("#hzRender"), ours = $("#hzOurs");
     const steps = $$("#hzSteps li"), stops = $$("#hzRail li");
-    let mode = "gen", picked = false, visible = false, token = { live: false };
+    const choices = $$("button", seg);
+    let choice = choices[0], picked = false, visible = false, token = { live: false };
+    const current = () => SITE.hero[choice.dataset.mode];
 
     const STOP = Symbol("stop");
     const wait = (ms, tok) => new Promise((res, rej) => setTimeout(() => (tok.live ? res() : rej(STOP)), ms));
@@ -67,13 +77,22 @@
 
     function playThrough(video, tok) {
       return new Promise((res, rej) => {
-        const limit = setTimeout(done, ((video.duration || 3) + 1.5) * 1000);
+        // The new clip's metadata may still be loading when a button is pressed.
+        let limit = setTimeout(done, 15000);
+        function playing() {
+          clearTimeout(limit);
+          limit = setTimeout(done, ((video.duration || 6) + 1.5) * 1000);
+        }
         function done() {
           clearTimeout(limit);
+          video.removeEventListener("playing", playing);
           video.removeEventListener("ended", done);
+          video.removeEventListener("error", done);
           tok.live ? res() : rej(STOP);
         }
+        video.addEventListener("playing", playing);
         video.addEventListener("ended", done);
+        video.addEventListener("error", done);
         try { video.currentTime = 0; } catch (err) { /* not seekable yet */ }
         const started = video.play();
         if (started) started.catch(done);
@@ -93,7 +112,6 @@
     }
 
     function mark(step) {
-      const cfg = SITE.hero[mode];
       root.dataset.step = step;
       root.style.setProperty("--s", step);
       stops.forEach((li, i) => {
@@ -104,11 +122,11 @@
     }
 
     function label(i) {
-      $("#hzTag").textContent = SITE.hero[mode].tags[i] || "";
+      $("#hzTag").textContent = current().tags[i] || "";
     }
 
     function write(count) {
-      const cfg = SITE.hero[mode];
+      const cfg = current();
       steps.forEach((li, i) => {
         li.classList.toggle("on", i < count);
         li.classList.remove("typing");
@@ -132,12 +150,16 @@
     }
 
     function load() {
-      const cfg = SITE.hero[mode], id = cfg.id, size = cuts[id].stage;
+      const cfg = current(), id = cfg.id, size = cuts[id].stage;
       stage.style.setProperty("--ar", `${size.w}/${size.h}`);
-      first.src = cut(id, "first.mp4");
-      render.src = cut(id, "render.mp4");
-      ours.src = cut(id, "ours.mp4");
       first.poster = cut(id, "first.jpg");
+      render.poster = cut(id, "draft.jpg");
+      ours.poster = cut(id, "final.jpg");
+      if (!still) {
+        first.src = cut(id, "first.mp4");
+        render.src = cut(id, "render.mp4");
+        ours.src = cut(id, "ours.mp4");
+      }
       $("#hzHold").src = cut(id, "first.jpg");
       $("#hzDraft").src = cut(id, "draft.jpg");
       $("#hzFinal").src = cut(id, "final.jpg");
@@ -149,7 +171,7 @@
         $("span", li).textContent = cfg.stops[i][1];
       });
       steps.forEach((li, i) => { $("b", li).textContent = cfg.steps[i][0]; });
-      $$("button", seg).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+      choices.forEach(b => b.setAttribute("aria-pressed", String(b === choice)));
     }
 
     async function type(li, text, tok) {
@@ -165,7 +187,7 @@
     async function run(from) {
       token.live = false;
       const tok = token = { live: true };
-      const cfg = SITE.hero[mode];
+      const cfg = current();
       try {
         settle(from - 1);
         if (from <= 0) {
@@ -209,7 +231,7 @@
         if (!picked) {
           stage.style.setProperty("--stage", 0);
           await wait(360, tok);
-          mode = mode === "gen" ? "edit" : "gen";
+          choice = choices[(choices.indexOf(choice) + 1) % choices.length];
           load();
           settle(-1, false);
           await wait(120, tok);
@@ -226,10 +248,12 @@
       run(step);
     }
 
-    $$("button", seg).forEach(button => button.addEventListener("click", () => {
+    choices.forEach(button => button.addEventListener("click", () => {
       picked = true;
-      mode = button.dataset.mode;
-      load();
+      if (choice !== button) {
+        choice = button;
+        load();
+      }
       go(still ? 3 : 0);
     }));
     stops.forEach((li, i) => $("button", li).addEventListener("click", () => { picked = true; go(i); }));
@@ -601,7 +625,7 @@
   }
   addEventListener("hashchange", follow);
 
-  Promise.all([fetch("outlines.json?v=36").then(r => r.json()), fetch("cuts.json?v=36").then(r => r.json())])
+  Promise.all([fetch("outlines.json?v=37").then(r => r.json()), fetch("cuts.json?v=37").then(r => r.json())])
     .then(([outlines, cuts]) => {
       hero(outlines, cuts);
       why(outlines, cuts);
