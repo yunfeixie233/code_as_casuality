@@ -1,100 +1,423 @@
 [
   {
-    "id": "W",
-    "title": "Waves and light",
+    "id": "F",
+    "title": "Fluid Mechanics",
     "clips": [
       {
-        "id": "W01",
-        "title": "Hold two flame peaks in place",
-        "mode": "t2v",
-        "rev": "7d534d9b205394b5",
-        "fast": "1dba291b2171ea93",
-        "case": "vsb_physics_14",
-        "benchmark": "videoscience_bench",
+        "id": "F09",
+        "title": "Keep pouring into a full glass",
+        "mode": "i2v",
+        "rev": "2b48ff6ce496ba19",
+        "fast": "7a9cb87ac9032161",
+        "case": "piq_0089_perspective-center_take-1_trimmed-liquid-overfill",
+        "benchmark": "physics_iq",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
           "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_14.mp4",
-          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_14.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 124,
+          "baseline": "physics_iq/minimax_h3_768p/piq_0089_perspective-center_take-1_trimmed-liquid-overfill.mp4",
+          "guided": "physics_iq/video_cap_v20_48_astra/piq_0089_perspective-center_take-1_trimmed-liquid-overfill.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/physics_iq_trajectories.tar.gz",
+          "width": 1344,
+          "height": 768,
+          "frames": 120,
           "fps": 24.0
         },
         "program": {
-          "path": "vsb_physics_14/edit_video.py",
+          "path": "piq_0089_perspective-center_take-1_trimmed-liquid-overfill/edit_video.py",
           "lines": [
-            115,
-            129,
-            142
+            61,
+            72,
+            158
           ],
-          "highlight": 115
+          "highlight": 158
         },
         "comparison": {
-          "frame": 55,
+          "frame": 113,
           "baseline": {
-            "cx": 0.5,
-            "cy": 0.49718,
-            "radius_norm": 0.112
+            "cx": 0.599,
+            "cy": 0.633,
+            "radius_norm": 0.142
           },
           "guided": {
-            "cx": 0.496,
-            "cy": 0.67809,
-            "radius_norm": 0.097
+            "cx": 0.60055,
+            "cy": 0.689,
+            "radius_norm": 0.18255
           },
           "tracks": {
             "baseline": [
               [
                 [
                   0,
-                  0.5,
-                  0.535
+                  0.599,
+                  0.633
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.605,
+                  0.644
                 ],
                 [
-                  53,
-                  0.5,
-                  0.505
+                  51,
+                  0.604,
+                  0.648
+                ],
+                [
+                  79,
+                  0.598,
+                  0.672
+                ],
+                [
+                  119,
+                  0.601,
+                  0.692
+                ]
+              ]
+            ]
+          },
+          "radii": {
+            "final": [
+              [
+                0,
+                0.151
+              ],
+              [
+                51,
+                0.151
+              ],
+              [
+                79,
+                0.163
+              ],
+              [
+                119,
+                0.186
+              ]
+            ]
+          },
+          "visibleFrames": {
+            "baseline": [
+              [
+                45,
+                119
+              ]
+            ],
+            "final": [
+              [
+                45,
+                119
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "id": "F06",
+        "title": "Drop one boulder beside a waterfall",
+        "mode": "v2v",
+        "rev": "7fb620096bd1313e",
+        "fast": "422c846ac86d6c8f",
+        "case": "CoW-0087",
+        "benchmark": "cow_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "cow_bench/minimax_h3_768p/CoW-0087.mp4",
+          "guided": "cow_bench/video_cap_v20_40a_r6_astra/CoW-0087.mp4",
+          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/cow_bench_trajectories.tar.gz",
+          "width": 864,
+          "height": 480,
+          "frames": 192,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "CoW-0087/edit_video.py",
+          "lines": [
+            150,
+            153,
+            181
+          ],
+          "highlight": 181
+        },
+        "comparison": {
+          "frame": 123,
+          "baseline": {
+            "cx": 0.606,
+            "cy": 0.303,
+            "radius_norm": 0.139
+          },
+          "guided": {
+            "cx": 0.67037,
+            "cy": 0.81491,
+            "radius_norm": 0.086
+          },
+          "inputFrame": 123,
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  52,
+                  0.439,
+                  0.026
+                ],
+                [
+                  61,
+                  0.445,
+                  0.122
+                ],
+                [
+                  70,
+                  0.456,
+                  0.318
+                ],
+                [
+                  80,
+                  0.461,
+                  0.511
+                ],
+                [
+                  90,
+                  0.501,
+                  0.551
+                ],
+                [
+                  106,
+                  0.506,
+                  0.569
+                ],
+                [
+                  114,
+                  0.657,
+                  0.026
+                ],
+                [
+                  117,
+                  0.63,
+                  0.14
+                ],
+                [
+                  123,
+                  0.606,
+                  0.303
+                ],
+                [
+                  130,
+                  0.574,
+                  0.446
+                ],
+                [
+                  136,
+                  0.545,
+                  0.582
+                ],
+                [
+                  144,
+                  0.499,
+                  0.607
+                ],
+                [
+                  161,
+                  0.472,
+                  0.592
+                ],
+                [
+                  178,
+                  0.46,
+                  0.605
+                ],
+                [
+                  191,
+                  0.441,
+                  0.615
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  19,
+                  0.449,
+                  0.015
+                ],
+                [
+                  25,
+                  0.48,
+                  0.083
+                ],
+                [
+                  34,
+                  0.518,
+                  0.206
+                ],
+                [
+                  42,
+                  0.561,
+                  0.354
+                ],
+                [
+                  51,
+                  0.595,
+                  0.544
+                ],
+                [
+                  57,
+                  0.62,
+                  0.673
                 ],
                 [
                   64,
-                  0.5,
-                  0.462
+                  0.664,
+                  0.81
                 ],
                 [
-                  72,
-                  0.5,
-                  0.54
+                  76,
+                  0.672,
+                  0.819
                 ],
                 [
-                  82,
-                  0.5,
-                  0.655
+                  191,
+                  0.668,
+                  0.809
+                ]
+              ]
+            ],
+            "source": [
+              [
+                [
+                  0,
+                  0.659,
+                  0.817
+                ]
+              ]
+            ]
+          },
+          "input": {
+            "cx": 0.659,
+            "cy": 0.817,
+            "radius_norm": 0.096
+          },
+          "visibleFrames": {
+            "baseline": [
+              [
+                53,
+                106
+              ],
+              [
+                114,
+                191
+              ]
+            ],
+            "final": [
+              [
+                19,
+                191
+              ]
+            ],
+            "source": [
+              [
+                50,
+                191
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "id": "F11",
+        "title": "Make a bowling ball resurface in a pool",
+        "mode": "v2v",
+        "rev": "ee071c7fe6970ebb",
+        "fast": "bc8452af3b50217d",
+        "case": "sim__bowling_ball_pool_drop__edit_high_density_liquid",
+        "benchmark": "phycove",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "phycove/minimax_h3_768p/sim__bowling_ball_pool_drop__edit_high_density_liquid.mp4",
+          "guided": "phycove/video_cap_v20_48_astra/sim__bowling_ball_pool_drop__edit_high_density_liquid.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 96,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "sim__bowling_ball_pool_drop__edit_high_density_liquid/edit_video.py",
+          "lines": [
+            42,
+            65,
+            181
+          ],
+          "highlight": 42
+        },
+        "comparison": {
+          "frame": 95,
+          "baseline": {
+            "cx": 0.56,
+            "cy": 0.863,
+            "radius_norm": 0.073
+          },
+          "guided": {
+            "cx": 0.501,
+            "cy": 0.756,
+            "radius_norm": 0.079
+          },
+          "inputFrame": 95,
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  28,
+                  0.554,
+                  0.31
                 ],
                 [
-                  89,
-                  0.5,
-                  0.675
+                  30,
+                  0.554,
+                  0.453
                 ],
                 [
-                  98,
-                  0.5,
-                  0.65
+                  32,
+                  0.554,
+                  0.559
                 ],
                 [
-                  104,
-                  0.5,
-                  0.616
+                  34,
+                  0.555,
+                  0.634
                 ],
                 [
-                  113,
-                  0.5,
-                  0.52
+                  36,
+                  0.556,
+                  0.697
                 ],
                 [
-                  123,
-                  0.5,
-                  0.49
+                  40,
+                  0.557,
+                  0.755
+                ],
+                [
+                  45,
+                  0.557,
+                  0.791
+                ],
+                [
+                  54,
+                  0.556,
+                  0.816
+                ],
+                [
+                  71,
+                  0.554,
+                  0.835
+                ],
+                [
+                  95,
+                  0.56,
+                  0.863
                 ]
               ]
             ],
@@ -102,177 +425,273 @@
               [
                 [
                   0,
-                  0.496,
-                  0.528
+                  0.498,
+                  0.249
                 ],
                 [
-                  7,
-                  0.496,
-                  0.623
+                  4,
+                  0.499,
+                  0.678
+                ],
+                [
+                  8,
+                  0.501,
+                  0.854
                 ],
                 [
                   16,
-                  0.496,
-                  0.677
+                  0.501,
+                  0.945
                 ],
                 [
-                  123,
-                  0.496,
-                  0.68
-                ]
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "id": "W02",
-        "title": "Turn a polarizer over a white screen",
-        "mode": "t2v",
-        "rev": "03e88ca0abacc359",
-        "fast": "0e9bca4be6689ceb",
-        "case": "vsb_physics_169",
-        "benchmark": "videoscience_bench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_169.mp4",
-          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_169.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 124,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "vsb_physics_169/edit_video.py",
-          "lines": [
-            81,
-            84,
-            120
-          ],
-          "highlight": 120
-        },
-        "comparison": {
-          "frame": 123,
-          "baseline": {
-            "cx": 0.466,
-            "cy": 0.502,
-            "radius_norm": 0.144
-          },
-          "guided": {
-            "cx": 0.466,
-            "cy": 0.502,
-            "radius_norm": 0.144
-          },
-          "tracks": {
-            "baseline": [
-              [
+                  24,
+                  0.5,
+                  0.93
+                ],
                 [
-                  0,
-                  0.466,
-                  0.502
+                  31,
+                  0.5,
+                  0.858
+                ],
+                [
+                  36,
+                  0.499,
+                  0.781
+                ],
+                [
+                  41,
+                  0.498,
+                  0.727
+                ],
+                [
+                  45,
+                  0.5,
+                  0.729
+                ],
+                [
+                  49,
+                  0.5,
+                  0.75
+                ],
+                [
+                  54,
+                  0.499,
+                  0.78
+                ],
+                [
+                  59,
+                  0.499,
+                  0.744
+                ],
+                [
+                  68,
+                  0.5,
+                  0.769
+                ],
+                [
+                  78,
+                  0.5,
+                  0.761
+                ],
+                [
+                  89,
+                  0.502,
+                  0.765
+                ],
+                [
+                  95,
+                  0.501,
+                  0.756
                 ]
               ]
             ],
-            "final": [
+            "source": [
               [
                 [
                   0,
-                  0.466,
-                  0.502
+                  0.5,
+                  0.249
+                ],
+                [
+                  4,
+                  0.5,
+                  0.681
+                ],
+                [
+                  6,
+                  0.5,
+                  0.795
+                ],
+                [
+                  8,
+                  0.5,
+                  0.858
+                ],
+                [
+                  14,
+                  0.5,
+                  0.937
+                ],
+                [
+                  22,
+                  0.498,
+                  0.94
+                ],
+                [
+                  32,
+                  0.497,
+                  0.941
+                ],
+                [
+                  40,
+                  0.496,
+                  0.947
+                ],
+                [
+                  65,
+                  0.501,
+                  0.948
+                ],
+                [
+                  95,
+                  0.5,
+                  0.947
                 ]
+              ]
+            ]
+          },
+          "input": {
+            "cx": 0.5,
+            "cy": 0.947,
+            "radius_norm": 0.052
+          },
+          "radii": {
+            "source": [
+              [
+                0,
+                0.063
+              ],
+              [
+                4,
+                0.063
+              ],
+              [
+                6,
+                0.063
+              ],
+              [
+                8,
+                0.063
+              ],
+              [
+                14,
+                0.052
+              ],
+              [
+                22,
+                0.052
+              ],
+              [
+                32,
+                0.052
+              ],
+              [
+                40,
+                0.052
+              ],
+              [
+                65,
+                0.052
+              ],
+              [
+                95,
+                0.052
               ]
             ]
           },
           "visibleFrames": {
             "baseline": [
               [
-                32,
-                123
-              ]
-            ],
-            "final": [
-              [
-                32,
-                123
+                28,
+                95
               ]
             ]
           }
         }
       },
       {
-        "id": "W03",
-        "title": "Bend a beam in a negative-index slab",
-        "mode": "t2v",
-        "rev": "4070bf9995c15d8e",
-        "fast": "9050dce24c0d4a8a",
-        "case": "vsb_physics_182",
-        "benchmark": "videoscience_bench",
+        "id": "C08",
+        "title": "Make the toy duck heavier",
+        "mode": "v2v",
+        "rev": "d4915f5d660d8bb3",
+        "fast": "ec5e094357b3dd45",
+        "case": "sim__elastic_fluid_duck__edit_heavy_duck",
+        "benchmark": "phycove",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
           "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_182.mp4",
-          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_182.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "baseline": "phycove/minimax_h3_768p/sim__elastic_fluid_duck__edit_heavy_duck.mp4",
+          "guided": "phycove/video_cap_v20_48_astra/sim__elastic_fluid_duck__edit_heavy_duck.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_trajectories.tar.gz",
           "width": 1280,
           "height": 704,
-          "frames": 124,
+          "frames": 96,
           "fps": 24.0
         },
         "program": {
-          "path": "vsb_physics_182/edit_video.py",
+          "path": "sim__elastic_fluid_duck__edit_heavy_duck/edit_video.py",
           "lines": [
-            62,
-            63,
-            167
+            123,
+            141,
+            142
           ],
-          "highlight": 62
+          "highlight": 123
         },
         "comparison": {
-          "frame": 123,
+          "frame": 83,
           "baseline": {
-            "cx": 0.559,
-            "cy": 0.613,
-            "radius_norm": 0.126
+            "cx": 0.5,
+            "cy": 0.531,
+            "radius_norm": 0.102
           },
           "guided": {
-            "cx": 0.558,
-            "cy": 0.349,
-            "radius_norm": 0.127
+            "cx": 0.495,
+            "cy": 0.656,
+            "radius_norm": 0.095
           },
+          "inputFrame": 83,
           "tracks": {
             "baseline": [
               [
                 [
                   0,
-                  0.312,
-                  0.482
+                  0.493,
+                  0.44
                 ],
                 [
-                  26,
-                  0.337,
-                  0.49
+                  14,
+                  0.505,
+                  0.481
                 ],
                 [
-                  52,
-                  0.431,
-                  0.543
+                  33,
+                  0.496,
+                  0.511
                 ],
                 [
-                  74,
-                  0.512,
-                  0.587
+                  65,
+                  0.502,
+                  0.531
                 ],
                 [
-                  92,
-                  0.549,
-                  0.604
+                  83,
+                  0.5,
+                  0.531
                 ],
                 [
-                  123,
-                  0.559,
-                  0.613
+                  95,
+                  0.501,
+                  0.534
                 ]
               ]
             ],
@@ -280,106 +699,156 @@
               [
                 [
                   0,
-                  0.312,
+                  0.491,
+                  0.155
+                ],
+                [
+                  6,
+                  0.495,
+                  0.263
+                ],
+                [
+                  11,
+                  0.494,
+                  0.492
+                ],
+                [
+                  17,
+                  0.495,
+                  0.666
+                ],
+                [
+                  83,
+                  0.495,
+                  0.656
+                ],
+                [
+                  95,
+                  0.495,
+                  0.656
+                ]
+              ]
+            ],
+            "source": [
+              [
+                [
+                  0,
+                  0.492,
+                  0.156
+                ],
+                [
+                  5,
+                  0.493,
+                  0.248
+                ],
+                [
+                  10,
+                  0.493,
+                  0.465
+                ],
+                [
+                  13,
+                  0.491,
+                  0.544
+                ],
+                [
+                  18,
+                  0.493,
+                  0.515
+                ],
+                [
+                  25,
+                  0.495,
+                  0.472
+                ],
+                [
+                  35,
+                  0.49,
+                  0.528
+                ],
+                [
+                  48,
+                  0.494,
                   0.48
                 ],
                 [
-                  26,
-                  0.34,
-                  0.464
+                  62,
+                  0.494,
+                  0.48
                 ],
                 [
-                  52,
-                  0.441,
-                  0.412
+                  77,
+                  0.502,
+                  0.49
                 ],
                 [
-                  74,
-                  0.519,
-                  0.374
-                ],
-                [
-                  92,
-                  0.555,
-                  0.349
-                ],
-                [
-                  123,
-                  0.558,
-                  0.349
+                  95,
+                  0.502,
+                  0.516
                 ]
               ]
             ]
+          },
+          "input": {
+            "cx": 0.502,
+            "cy": 0.49867,
+            "radius_norm": 0.088
           }
         }
       },
       {
-        "id": "W04",
-        "title": "Dip a clear rod into oil",
-        "mode": "t2v",
-        "rev": "c1e7e369537ef06b",
-        "fast": "0cbd7af4603f6c14",
-        "case": "vsb_physics_218",
-        "benchmark": "videoscience_bench",
+        "id": "F07",
+        "title": "Turn up the water over the apple",
+        "mode": "v2v",
+        "rev": "dc000ab08a3a0574",
+        "fast": "120fd421c3f5c455",
+        "case": "real__apple_sink_water_flow__edit_increase_water_flow",
+        "benchmark": "phycove_real",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
           "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_218.mp4",
-          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_218.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "baseline": "phycove_real/minimax_h3_768p/real__apple_sink_water_flow__edit_increase_water_flow.mp4",
+          "guided": "phycove_real/video_cap_v20_48_astra/real__apple_sink_water_flow__edit_increase_water_flow.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_real_trajectories.tar.gz",
           "width": 1280,
           "height": 704,
-          "frames": 124,
+          "frames": 96,
           "fps": 24.0
         },
         "program": {
-          "path": "vsb_physics_218/edit_video.py",
+          "path": "real__apple_sink_water_flow__edit_increase_water_flow/edit_video.py",
           "lines": [
-            25,
-            75,
-            80
+            68,
+            187,
+            220
           ],
-          "highlight": 80
+          "highlight": 68
         },
         "comparison": {
-          "frame": 74,
+          "frame": 57,
           "baseline": {
-            "cx": 0.498,
-            "cy": 0.65672,
-            "radius_norm": 0.165
+            "cx": 0.601,
+            "cy": 0.366,
+            "radius_norm": 0.117
           },
           "guided": {
-            "cx": 0.5,
-            "cy": 0.65492,
-            "radius_norm": 0.165
+            "cx": 0.602,
+            "cy": 0.369,
+            "radius_norm": 0.117
+          },
+          "inputFrame": 57,
+          "input": {
+            "cx": 0.602,
+            "cy": 0.368,
+            "radius_norm": 0.117
           },
           "tracks": {
             "baseline": [
               [
                 [
                   0,
-                  0.498,
-                  0.404
-                ],
-                [
-                  26,
-                  0.498,
-                  0.407
-                ],
-                [
-                  42,
-                  0.498,
-                  0.525
-                ],
-                [
-                  62,
-                  0.498,
-                  0.652
-                ],
-                [
-                  123,
-                  0.498,
-                  0.676
+                  0.601,
+                  0.366
                 ]
               ]
             ],
@@ -387,174 +856,18 @@
               [
                 [
                   0,
-                  0.5,
-                  0.402
-                ],
-                [
-                  26,
-                  0.5,
-                  0.405
-                ],
-                [
-                  42,
-                  0.5,
-                  0.526
-                ],
-                [
-                  62,
-                  0.5,
-                  0.65
-                ],
-                [
-                  123,
-                  0.5,
-                  0.675
+                  0.602,
+                  0.369
                 ]
               ]
-            ]
-          },
-          "visibleFrames": {
-            "baseline": [
-              [
-                23,
-                123
-              ]
             ],
-            "final": [
-              [
-                23,
-                123
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "id": "W06",
-        "title": "Raise the pitch at a fixed amplitude",
-        "mode": "t2v",
-        "rev": "27a1a77741dcce6e",
-        "fast": "e366c63598f4f10b",
-        "case": "scivb_61e18b4103ce3119add20f5af338f0bce277a858",
-        "benchmark": "sci_vbench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "sci_vbench/minimax_h3_768p/scivb_61e18b4103ce3119add20f5af338f0bce277a858.mp4",
-          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_61e18b4103ce3119add20f5af338f0bce277a858.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
-          "width": 1344,
-          "height": 768,
-          "frames": 362,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "scivb_61e18b4103ce3119add20f5af338f0bce277a858/edit_video.py",
-          "lines": [
-            15,
-            89,
-            92
-          ],
-          "highlight": 92
-        },
-        "comparison": {
-          "frame": 361,
-          "baseline": {
-            "cx": 0.326,
-            "cy": 0.207,
-            "radius_norm": 0.099
-          },
-          "guided": {
-            "cx": 0.326,
-            "cy": 0.346,
-            "radius_norm": 0.099
-          },
-          "tracks": {
-            "baseline": [
+            "source": [
               [
                 [
                   0,
-                  0.369,
-                  0.346
-                ],
-                [
-                  88,
-                  0.369,
-                  0.346
-                ],
-                [
-                  145,
-                  0.343,
-                  0.277
-                ],
-                [
-                  193,
-                  0.325,
-                  0.242
-                ],
-                [
-                  234,
-                  0.337,
-                  0.216
-                ],
-                [
-                  280,
-                  0.326,
-                  0.204
-                ],
-                [
-                  361,
-                  0.326,
-                  0.207
+                  0.602,
+                  0.368
                 ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.369,
-                  0.346
-                ],
-                [
-                  88,
-                  0.369,
-                  0.346
-                ],
-                [
-                  145,
-                  0.345,
-                  0.346
-                ],
-                [
-                  193,
-                  0.325,
-                  0.346
-                ],
-                [
-                  258,
-                  0.326,
-                  0.346
-                ],
-                [
-                  361,
-                  0.326,
-                  0.346
-                ]
-              ]
-            ]
-          },
-          "visibleFrames": {
-            "baseline": [
-              [
-                18,
-                361
-              ]
-            ],
-            "final": [
-              [
-                18,
-                361
               ]
             ]
           }
@@ -1491,760 +1804,6 @@
     ]
   },
   {
-    "id": "M",
-    "title": "Molecules and reactions",
-    "clips": [
-      {
-        "id": "M02",
-        "title": "Join two carbon atoms in acetylene",
-        "mode": "i2v",
-        "rev": "31189fdeaf2a58e7",
-        "fast": "3db50be7e6a8f0c5",
-        "case": "wrb_spatial_geometry_3-b-24",
-        "benchmark": "worldreasonbench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "worldreasonbench/minimax_h3_768p/wrb_spatial_geometry_3-b-24.mp4",
-          "guided": "worldreasonbench/video_cap_v20_48_astra/wrb_spatial_geometry_3-b-24.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/worldreasonbench_trajectories.tar.gz",
-          "width": 1344,
-          "height": 736,
-          "frames": 124,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "wrb_spatial_geometry_3-b-24/edit_video.py",
-          "lines": [
-            155,
-            186,
-            187
-          ],
-          "highlight": 155
-        },
-        "comparison": {
-          "frame": 123,
-          "baseline": {
-            "cx": 0.265,
-            "cy": 0.625,
-            "radius_norm": 0.166
-          },
-          "guided": {
-            "cx": 0.325,
-            "cy": 0.55,
-            "radius_norm": 0.188
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.265,
-                  0.625
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.247,
-                  0.602
-                ],
-                [
-                  23,
-                  0.229,
-                  0.599
-                ],
-                [
-                  47,
-                  0.251,
-                  0.563
-                ],
-                [
-                  72,
-                  0.307,
-                  0.557
-                ],
-                [
-                  106,
-                  0.323,
-                  0.555
-                ],
-                [
-                  123,
-                  0.325,
-                  0.55
-                ]
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "id": "M01",
-        "title": "Build a methane molecule",
-        "mode": "i2v",
-        "rev": "a791f06ea9a6fea0",
-        "fast": "fd22d076590ac6ef",
-        "case": "wrb_spatial_geometry_3-b-22",
-        "benchmark": "worldreasonbench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "worldreasonbench/minimax_h3_768p/wrb_spatial_geometry_3-b-22.mp4",
-          "guided": "worldreasonbench/video_cap_v20_48_astra/wrb_spatial_geometry_3-b-22.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/worldreasonbench_trajectories.tar.gz",
-          "width": 1216,
-          "height": 800,
-          "frames": 124,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "wrb_spatial_geometry_3-b-22/edit_video.py",
-          "lines": [
-            103,
-            106,
-            108
-          ],
-          "highlight": 103
-        },
-        "comparison": {
-          "frame": 111,
-          "baseline": {
-            "cx": 0.282,
-            "cy": 0.50541,
-            "radius_norm": 0.095
-          },
-          "guided": {
-            "cx": 0.3712,
-            "cy": 0.61867,
-            "radius_norm": 0.095
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  30,
-                  0.372,
-                  0.723
-                ],
-                [
-                  53,
-                  0.377,
-                  0.717
-                ],
-                [
-                  63,
-                  0.372,
-                  0.69
-                ],
-                [
-                  72,
-                  0.342,
-                  0.64
-                ],
-                [
-                  80,
-                  0.308,
-                  0.583
-                ],
-                [
-                  88,
-                  0.292,
-                  0.544
-                ],
-                [
-                  96,
-                  0.282,
-                  0.515
-                ],
-                [
-                  106,
-                  0.282,
-                  0.506
-                ],
-                [
-                  123,
-                  0.282,
-                  0.504
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  30,
-                  0.354,
-                  0.666
-                ],
-                [
-                  34,
-                  0.337,
-                  0.62
-                ],
-                [
-                  41,
-                  0.302,
-                  0.552
-                ],
-                [
-                  48,
-                  0.276,
-                  0.503
-                ],
-                [
-                  62,
-                  0.268,
-                  0.502
-                ],
-                [
-                  72,
-                  0.294,
-                  0.528
-                ],
-                [
-                  81,
-                  0.322,
-                  0.568
-                ],
-                [
-                  97,
-                  0.36,
-                  0.6
-                ],
-                [
-                  112,
-                  0.372,
-                  0.62
-                ],
-                [
-                  123,
-                  0.376,
-                  0.623
-                ]
-              ]
-            ]
-          },
-          "visibleFrames": {
-            "baseline": [
-              [
-                32,
-                123
-              ]
-            ],
-            "final": [
-              [
-                32,
-                123
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "id": "M03",
-        "title": "Shake a yellow indicator solution",
-        "mode": "t2v",
-        "rev": "d2a05e9a34aa753c",
-        "fast": "d31905a733e53a38",
-        "case": "vsb_chemistry_124",
-        "benchmark": "videoscience_bench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "videoscience_bench/minimax_h3_768p/vsb_chemistry_124.mp4",
-          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_chemistry_124.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 124,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "vsb_chemistry_124/edit_video.py",
-          "lines": [
-            55,
-            56,
-            122
-          ],
-          "highlight": 55
-        },
-        "comparison": {
-          "frame": 105,
-          "baseline": {
-            "cx": 0.54614,
-            "cy": 0.65086,
-            "radius_norm": 0.148
-          },
-          "guided": {
-            "cx": 0.538,
-            "cy": 0.649,
-            "radius_norm": 0.149
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.552,
-                  0.828
-                ],
-                [
-                  35,
-                  0.552,
-                  0.83
-                ],
-                [
-                  43,
-                  0.584,
-                  0.728
-                ],
-                [
-                  48,
-                  0.509,
-                  0.651
-                ],
-                [
-                  54,
-                  0.52,
-                  0.664
-                ],
-                [
-                  60,
-                  0.57,
-                  0.667
-                ],
-                [
-                  66,
-                  0.521,
-                  0.65
-                ],
-                [
-                  72,
-                  0.49,
-                  0.657
-                ],
-                [
-                  78,
-                  0.54,
-                  0.648
-                ],
-                [
-                  84,
-                  0.562,
-                  0.659
-                ],
-                [
-                  91,
-                  0.528,
-                  0.636
-                ],
-                [
-                  97,
-                  0.49,
-                  0.625
-                ],
-                [
-                  102,
-                  0.532,
-                  0.656
-                ],
-                [
-                  109,
-                  0.565,
-                  0.644
-                ],
-                [
-                  115,
-                  0.509,
-                  0.643
-                ],
-                [
-                  123,
-                  0.527,
-                  0.655
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.55,
-                  0.831
-                ],
-                [
-                  35,
-                  0.55,
-                  0.832
-                ],
-                [
-                  43,
-                  0.58,
-                  0.725
-                ],
-                [
-                  50,
-                  0.505,
-                  0.643
-                ],
-                [
-                  55,
-                  0.521,
-                  0.662
-                ],
-                [
-                  60,
-                  0.567,
-                  0.667
-                ],
-                [
-                  68,
-                  0.502,
-                  0.654
-                ],
-                [
-                  75,
-                  0.524,
-                  0.647
-                ],
-                [
-                  84,
-                  0.566,
-                  0.642
-                ],
-                [
-                  93,
-                  0.511,
-                  0.641
-                ],
-                [
-                  98,
-                  0.49,
-                  0.629
-                ],
-                [
-                  105,
-                  0.538,
-                  0.649
-                ],
-                [
-                  109,
-                  0.564,
-                  0.635
-                ],
-                [
-                  117,
-                  0.51,
-                  0.639
-                ],
-                [
-                  123,
-                  0.528,
-                  0.66
-                ]
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "id": "L04",
-        "title": "Follow sodium on water",
-        "mode": "t2v",
-        "rev": "2640cccdbb13de1f",
-        "fast": "375fd0a27b9b7d19",
-        "case": "vsb_chemistry_115",
-        "benchmark": "videoscience_bench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "videoscience_bench/minimax_h3_768p/vsb_chemistry_115.mp4",
-          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_chemistry_115.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 124,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "vsb_chemistry_115/edit_video.py",
-          "lines": [
-            47,
-            64,
-            69
-          ],
-          "highlight": 69
-        },
-        "comparison": {
-          "frame": 23,
-          "baseline": {
-            "cx": 0.516,
-            "cy": 0.787,
-            "radius_norm": 0.089
-          },
-          "guided": {
-            "cx": 0.504,
-            "cy": 0.461,
-            "radius_norm": 0.088
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  3,
-                  0.497,
-                  0.414
-                ],
-                [
-                  5,
-                  0.496,
-                  0.623
-                ],
-                [
-                  9,
-                  0.497,
-                  0.738
-                ],
-                [
-                  16,
-                  0.504,
-                  0.797
-                ],
-                [
-                  23,
-                  0.516,
-                  0.787
-                ],
-                [
-                  37,
-                  0.547,
-                  0.69
-                ],
-                [
-                  64,
-                  0.598,
-                  0.56
-                ],
-                [
-                  90,
-                  0.65,
-                  0.51
-                ],
-                [
-                  110,
-                  0.649,
-                  0.497
-                ],
-                [
-                  123,
-                  0.586,
-                  0.553
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  1,
-                  0.503,
-                  0.119
-                ],
-                [
-                  3,
-                  0.505,
-                  0.378
-                ],
-                [
-                  6,
-                  0.506,
-                  0.483
-                ],
-                [
-                  10,
-                  0.505,
-                  0.475
-                ],
-                [
-                  23,
-                  0.504,
-                  0.461
-                ],
-                [
-                  37,
-                  0.497,
-                  0.486
-                ],
-                [
-                  64,
-                  0.533,
-                  0.502
-                ],
-                [
-                  90,
-                  0.568,
-                  0.498
-                ],
-                [
-                  123,
-                  0.576,
-                  0.5
-                ]
-              ]
-            ]
-          },
-          "visibleFrames": {
-            "baseline": [
-              [
-                3,
-                123
-              ]
-            ],
-            "final": [
-              [
-                1,
-                123
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "id": "M06",
-        "title": "Test fish liver oil for vitamin A",
-        "mode": "t2v",
-        "rev": "25e5a4094eaa4283",
-        "fast": "c8f77679e054af3d",
-        "case": "scivb_39691e15c62cb0b9ba072532e82eb91ca1f20d31f",
-        "benchmark": "sci_vbench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "sci_vbench/minimax_h3_768p/scivb_39691e15c62cb0b9ba072532e82eb91ca1f20d31f.mp4",
-          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_39691e15c62cb0b9ba072532e82eb91ca1f20d31f.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
-          "width": 1344,
-          "height": 768,
-          "frames": 362,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "scivb_39691e15c62cb0b9ba072532e82eb91ca1f20d31f/edit_video.py",
-          "lines": [
-            73,
-            77,
-            183
-          ],
-          "highlight": 183
-        },
-        "comparison": {
-          "frame": 271,
-          "baseline": {
-            "cx": 0.495,
-            "cy": 0.765,
-            "radius_norm": 0.116
-          },
-          "guided": {
-            "cx": 0.495,
-            "cy": 0.765,
-            "radius_norm": 0.116
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.495,
-                  0.756
-                ],
-                [
-                  213,
-                  0.495,
-                  0.77
-                ],
-                [
-                  301,
-                  0.49,
-                  0.765
-                ],
-                [
-                  312,
-                  0.516,
-                  0.49
-                ],
-                [
-                  320,
-                  0.456,
-                  0.46
-                ],
-                [
-                  331,
-                  0.45,
-                  0.476
-                ],
-                [
-                  345,
-                  0.49,
-                  0.65
-                ],
-                [
-                  361,
-                  0.49,
-                  0.754
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.495,
-                  0.756
-                ],
-                [
-                  213,
-                  0.495,
-                  0.77
-                ],
-                [
-                  301,
-                  0.49,
-                  0.765
-                ],
-                [
-                  312,
-                  0.516,
-                  0.49
-                ],
-                [
-                  320,
-                  0.456,
-                  0.46
-                ],
-                [
-                  331,
-                  0.45,
-                  0.476
-                ],
-                [
-                  345,
-                  0.49,
-                  0.65
-                ],
-                [
-                  361,
-                  0.49,
-                  0.754
-                ]
-              ]
-            ]
-          }
-        }
-      }
-    ]
-  },
-  {
     "id": "L",
     "title": "Physical laws",
     "clips": [
@@ -2818,882 +2377,6 @@
                   123,
                   0.51,
                   0.672
-                ]
-              ]
-            ]
-          }
-        }
-      }
-    ]
-  },
-  {
-    "id": "F",
-    "title": "Fluid Mechanics",
-    "clips": [
-      {
-        "id": "F09",
-        "title": "Keep pouring into a full glass",
-        "mode": "i2v",
-        "rev": "2b48ff6ce496ba19",
-        "fast": "7a9cb87ac9032161",
-        "case": "piq_0089_perspective-center_take-1_trimmed-liquid-overfill",
-        "benchmark": "physics_iq",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "physics_iq/minimax_h3_768p/piq_0089_perspective-center_take-1_trimmed-liquid-overfill.mp4",
-          "guided": "physics_iq/video_cap_v20_48_astra/piq_0089_perspective-center_take-1_trimmed-liquid-overfill.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/physics_iq_trajectories.tar.gz",
-          "width": 1344,
-          "height": 768,
-          "frames": 120,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "piq_0089_perspective-center_take-1_trimmed-liquid-overfill/edit_video.py",
-          "lines": [
-            61,
-            72,
-            158
-          ],
-          "highlight": 158
-        },
-        "comparison": {
-          "frame": 113,
-          "baseline": {
-            "cx": 0.599,
-            "cy": 0.633,
-            "radius_norm": 0.142
-          },
-          "guided": {
-            "cx": 0.60055,
-            "cy": 0.689,
-            "radius_norm": 0.18255
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.599,
-                  0.633
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.605,
-                  0.644
-                ],
-                [
-                  51,
-                  0.604,
-                  0.648
-                ],
-                [
-                  79,
-                  0.598,
-                  0.672
-                ],
-                [
-                  119,
-                  0.601,
-                  0.692
-                ]
-              ]
-            ]
-          },
-          "radii": {
-            "final": [
-              [
-                0,
-                0.151
-              ],
-              [
-                51,
-                0.151
-              ],
-              [
-                79,
-                0.163
-              ],
-              [
-                119,
-                0.186
-              ]
-            ]
-          },
-          "visibleFrames": {
-            "baseline": [
-              [
-                45,
-                119
-              ]
-            ],
-            "final": [
-              [
-                45,
-                119
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "id": "F06",
-        "title": "Drop one boulder beside a waterfall",
-        "mode": "v2v",
-        "rev": "7fb620096bd1313e",
-        "fast": "422c846ac86d6c8f",
-        "case": "CoW-0087",
-        "benchmark": "cow_bench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "cow_bench/minimax_h3_768p/CoW-0087.mp4",
-          "guided": "cow_bench/video_cap_v20_40a_r6_astra/CoW-0087.mp4",
-          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/cow_bench_trajectories.tar.gz",
-          "width": 864,
-          "height": 480,
-          "frames": 192,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "CoW-0087/edit_video.py",
-          "lines": [
-            150,
-            153,
-            181
-          ],
-          "highlight": 181
-        },
-        "comparison": {
-          "frame": 123,
-          "baseline": {
-            "cx": 0.606,
-            "cy": 0.303,
-            "radius_norm": 0.139
-          },
-          "guided": {
-            "cx": 0.67037,
-            "cy": 0.81491,
-            "radius_norm": 0.086
-          },
-          "inputFrame": 123,
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  52,
-                  0.439,
-                  0.026
-                ],
-                [
-                  61,
-                  0.445,
-                  0.122
-                ],
-                [
-                  70,
-                  0.456,
-                  0.318
-                ],
-                [
-                  80,
-                  0.461,
-                  0.511
-                ],
-                [
-                  90,
-                  0.501,
-                  0.551
-                ],
-                [
-                  106,
-                  0.506,
-                  0.569
-                ],
-                [
-                  114,
-                  0.657,
-                  0.026
-                ],
-                [
-                  117,
-                  0.63,
-                  0.14
-                ],
-                [
-                  123,
-                  0.606,
-                  0.303
-                ],
-                [
-                  130,
-                  0.574,
-                  0.446
-                ],
-                [
-                  136,
-                  0.545,
-                  0.582
-                ],
-                [
-                  144,
-                  0.499,
-                  0.607
-                ],
-                [
-                  161,
-                  0.472,
-                  0.592
-                ],
-                [
-                  178,
-                  0.46,
-                  0.605
-                ],
-                [
-                  191,
-                  0.441,
-                  0.615
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  19,
-                  0.449,
-                  0.015
-                ],
-                [
-                  25,
-                  0.48,
-                  0.083
-                ],
-                [
-                  34,
-                  0.518,
-                  0.206
-                ],
-                [
-                  42,
-                  0.561,
-                  0.354
-                ],
-                [
-                  51,
-                  0.595,
-                  0.544
-                ],
-                [
-                  57,
-                  0.62,
-                  0.673
-                ],
-                [
-                  64,
-                  0.664,
-                  0.81
-                ],
-                [
-                  76,
-                  0.672,
-                  0.819
-                ],
-                [
-                  191,
-                  0.668,
-                  0.809
-                ]
-              ]
-            ],
-            "source": [
-              [
-                [
-                  0,
-                  0.659,
-                  0.817
-                ]
-              ]
-            ]
-          },
-          "input": {
-            "cx": 0.659,
-            "cy": 0.817,
-            "radius_norm": 0.096
-          },
-          "visibleFrames": {
-            "baseline": [
-              [
-                53,
-                106
-              ],
-              [
-                114,
-                191
-              ]
-            ],
-            "final": [
-              [
-                19,
-                191
-              ]
-            ],
-            "source": [
-              [
-                50,
-                191
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "id": "F11",
-        "title": "Make a bowling ball resurface in a pool",
-        "mode": "v2v",
-        "rev": "ee071c7fe6970ebb",
-        "fast": "bc8452af3b50217d",
-        "case": "sim__bowling_ball_pool_drop__edit_high_density_liquid",
-        "benchmark": "phycove",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "phycove/minimax_h3_768p/sim__bowling_ball_pool_drop__edit_high_density_liquid.mp4",
-          "guided": "phycove/video_cap_v20_48_astra/sim__bowling_ball_pool_drop__edit_high_density_liquid.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 96,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "sim__bowling_ball_pool_drop__edit_high_density_liquid/edit_video.py",
-          "lines": [
-            42,
-            65,
-            181
-          ],
-          "highlight": 42
-        },
-        "comparison": {
-          "frame": 95,
-          "baseline": {
-            "cx": 0.56,
-            "cy": 0.863,
-            "radius_norm": 0.073
-          },
-          "guided": {
-            "cx": 0.501,
-            "cy": 0.756,
-            "radius_norm": 0.079
-          },
-          "inputFrame": 95,
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  28,
-                  0.554,
-                  0.31
-                ],
-                [
-                  30,
-                  0.554,
-                  0.453
-                ],
-                [
-                  32,
-                  0.554,
-                  0.559
-                ],
-                [
-                  34,
-                  0.555,
-                  0.634
-                ],
-                [
-                  36,
-                  0.556,
-                  0.697
-                ],
-                [
-                  40,
-                  0.557,
-                  0.755
-                ],
-                [
-                  45,
-                  0.557,
-                  0.791
-                ],
-                [
-                  54,
-                  0.556,
-                  0.816
-                ],
-                [
-                  71,
-                  0.554,
-                  0.835
-                ],
-                [
-                  95,
-                  0.56,
-                  0.863
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.498,
-                  0.249
-                ],
-                [
-                  4,
-                  0.499,
-                  0.678
-                ],
-                [
-                  8,
-                  0.501,
-                  0.854
-                ],
-                [
-                  16,
-                  0.501,
-                  0.945
-                ],
-                [
-                  24,
-                  0.5,
-                  0.93
-                ],
-                [
-                  31,
-                  0.5,
-                  0.858
-                ],
-                [
-                  36,
-                  0.499,
-                  0.781
-                ],
-                [
-                  41,
-                  0.498,
-                  0.727
-                ],
-                [
-                  45,
-                  0.5,
-                  0.729
-                ],
-                [
-                  49,
-                  0.5,
-                  0.75
-                ],
-                [
-                  54,
-                  0.499,
-                  0.78
-                ],
-                [
-                  59,
-                  0.499,
-                  0.744
-                ],
-                [
-                  68,
-                  0.5,
-                  0.769
-                ],
-                [
-                  78,
-                  0.5,
-                  0.761
-                ],
-                [
-                  89,
-                  0.502,
-                  0.765
-                ],
-                [
-                  95,
-                  0.501,
-                  0.756
-                ]
-              ]
-            ],
-            "source": [
-              [
-                [
-                  0,
-                  0.5,
-                  0.249
-                ],
-                [
-                  4,
-                  0.5,
-                  0.681
-                ],
-                [
-                  6,
-                  0.5,
-                  0.795
-                ],
-                [
-                  8,
-                  0.5,
-                  0.858
-                ],
-                [
-                  14,
-                  0.5,
-                  0.937
-                ],
-                [
-                  22,
-                  0.498,
-                  0.94
-                ],
-                [
-                  32,
-                  0.497,
-                  0.941
-                ],
-                [
-                  40,
-                  0.496,
-                  0.947
-                ],
-                [
-                  65,
-                  0.501,
-                  0.948
-                ],
-                [
-                  95,
-                  0.5,
-                  0.947
-                ]
-              ]
-            ]
-          },
-          "input": {
-            "cx": 0.5,
-            "cy": 0.947,
-            "radius_norm": 0.052
-          },
-          "radii": {
-            "source": [
-              [
-                0,
-                0.063
-              ],
-              [
-                4,
-                0.063
-              ],
-              [
-                6,
-                0.063
-              ],
-              [
-                8,
-                0.063
-              ],
-              [
-                14,
-                0.052
-              ],
-              [
-                22,
-                0.052
-              ],
-              [
-                32,
-                0.052
-              ],
-              [
-                40,
-                0.052
-              ],
-              [
-                65,
-                0.052
-              ],
-              [
-                95,
-                0.052
-              ]
-            ]
-          },
-          "visibleFrames": {
-            "baseline": [
-              [
-                28,
-                95
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "id": "C08",
-        "title": "Make the toy duck heavier",
-        "mode": "v2v",
-        "rev": "d4915f5d660d8bb3",
-        "fast": "ec5e094357b3dd45",
-        "case": "sim__elastic_fluid_duck__edit_heavy_duck",
-        "benchmark": "phycove",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "phycove/minimax_h3_768p/sim__elastic_fluid_duck__edit_heavy_duck.mp4",
-          "guided": "phycove/video_cap_v20_48_astra/sim__elastic_fluid_duck__edit_heavy_duck.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 96,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "sim__elastic_fluid_duck__edit_heavy_duck/edit_video.py",
-          "lines": [
-            123,
-            141,
-            142
-          ],
-          "highlight": 123
-        },
-        "comparison": {
-          "frame": 83,
-          "baseline": {
-            "cx": 0.5,
-            "cy": 0.531,
-            "radius_norm": 0.102
-          },
-          "guided": {
-            "cx": 0.495,
-            "cy": 0.656,
-            "radius_norm": 0.095
-          },
-          "inputFrame": 83,
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.493,
-                  0.44
-                ],
-                [
-                  14,
-                  0.505,
-                  0.481
-                ],
-                [
-                  33,
-                  0.496,
-                  0.511
-                ],
-                [
-                  65,
-                  0.502,
-                  0.531
-                ],
-                [
-                  83,
-                  0.5,
-                  0.531
-                ],
-                [
-                  95,
-                  0.501,
-                  0.534
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.491,
-                  0.155
-                ],
-                [
-                  6,
-                  0.495,
-                  0.263
-                ],
-                [
-                  11,
-                  0.494,
-                  0.492
-                ],
-                [
-                  17,
-                  0.495,
-                  0.666
-                ],
-                [
-                  83,
-                  0.495,
-                  0.656
-                ],
-                [
-                  95,
-                  0.495,
-                  0.656
-                ]
-              ]
-            ],
-            "source": [
-              [
-                [
-                  0,
-                  0.492,
-                  0.156
-                ],
-                [
-                  5,
-                  0.493,
-                  0.248
-                ],
-                [
-                  10,
-                  0.493,
-                  0.465
-                ],
-                [
-                  13,
-                  0.491,
-                  0.544
-                ],
-                [
-                  18,
-                  0.493,
-                  0.515
-                ],
-                [
-                  25,
-                  0.495,
-                  0.472
-                ],
-                [
-                  35,
-                  0.49,
-                  0.528
-                ],
-                [
-                  48,
-                  0.494,
-                  0.48
-                ],
-                [
-                  62,
-                  0.494,
-                  0.48
-                ],
-                [
-                  77,
-                  0.502,
-                  0.49
-                ],
-                [
-                  95,
-                  0.502,
-                  0.516
-                ]
-              ]
-            ]
-          },
-          "input": {
-            "cx": 0.502,
-            "cy": 0.49867,
-            "radius_norm": 0.088
-          }
-        }
-      },
-      {
-        "id": "F07",
-        "title": "Turn up the water over the apple",
-        "mode": "v2v",
-        "rev": "dc000ab08a3a0574",
-        "fast": "120fd421c3f5c455",
-        "case": "real__apple_sink_water_flow__edit_increase_water_flow",
-        "benchmark": "phycove_real",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "phycove_real/minimax_h3_768p/real__apple_sink_water_flow__edit_increase_water_flow.mp4",
-          "guided": "phycove_real/video_cap_v20_48_astra/real__apple_sink_water_flow__edit_increase_water_flow.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_real_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 96,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "real__apple_sink_water_flow__edit_increase_water_flow/edit_video.py",
-          "lines": [
-            68,
-            187,
-            220
-          ],
-          "highlight": 68
-        },
-        "comparison": {
-          "frame": 57,
-          "baseline": {
-            "cx": 0.601,
-            "cy": 0.366,
-            "radius_norm": 0.117
-          },
-          "guided": {
-            "cx": 0.602,
-            "cy": 0.369,
-            "radius_norm": 0.117
-          },
-          "inputFrame": 57,
-          "input": {
-            "cx": 0.602,
-            "cy": 0.368,
-            "radius_norm": 0.117
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.601,
-                  0.366
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.602,
-                  0.369
-                ]
-              ]
-            ],
-            "source": [
-              [
-                [
-                  0,
-                  0.602,
-                  0.368
                 ]
               ]
             ]
@@ -4721,6 +3404,1323 @@
             "cx": 0.549,
             "cy": 0.503,
             "radius_norm": 0.104
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "W",
+    "title": "Waves and light",
+    "clips": [
+      {
+        "id": "W01",
+        "title": "Hold two flame peaks in place",
+        "mode": "t2v",
+        "rev": "7d534d9b205394b5",
+        "fast": "1dba291b2171ea93",
+        "case": "vsb_physics_14",
+        "benchmark": "videoscience_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_14.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_14.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 124,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "vsb_physics_14/edit_video.py",
+          "lines": [
+            115,
+            129,
+            142
+          ],
+          "highlight": 115
+        },
+        "comparison": {
+          "frame": 55,
+          "baseline": {
+            "cx": 0.5,
+            "cy": 0.49718,
+            "radius_norm": 0.112
+          },
+          "guided": {
+            "cx": 0.496,
+            "cy": 0.67809,
+            "radius_norm": 0.097
+          },
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.5,
+                  0.535
+                ],
+                [
+                  53,
+                  0.5,
+                  0.505
+                ],
+                [
+                  64,
+                  0.5,
+                  0.462
+                ],
+                [
+                  72,
+                  0.5,
+                  0.54
+                ],
+                [
+                  82,
+                  0.5,
+                  0.655
+                ],
+                [
+                  89,
+                  0.5,
+                  0.675
+                ],
+                [
+                  98,
+                  0.5,
+                  0.65
+                ],
+                [
+                  104,
+                  0.5,
+                  0.616
+                ],
+                [
+                  113,
+                  0.5,
+                  0.52
+                ],
+                [
+                  123,
+                  0.5,
+                  0.49
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.496,
+                  0.528
+                ],
+                [
+                  7,
+                  0.496,
+                  0.623
+                ],
+                [
+                  16,
+                  0.496,
+                  0.677
+                ],
+                [
+                  123,
+                  0.496,
+                  0.68
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "id": "W02",
+        "title": "Turn a polarizer over a white screen",
+        "mode": "t2v",
+        "rev": "03e88ca0abacc359",
+        "fast": "0e9bca4be6689ceb",
+        "case": "vsb_physics_169",
+        "benchmark": "videoscience_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_169.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_169.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 124,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "vsb_physics_169/edit_video.py",
+          "lines": [
+            81,
+            84,
+            120
+          ],
+          "highlight": 120
+        },
+        "comparison": {
+          "frame": 123,
+          "baseline": {
+            "cx": 0.466,
+            "cy": 0.502,
+            "radius_norm": 0.144
+          },
+          "guided": {
+            "cx": 0.466,
+            "cy": 0.502,
+            "radius_norm": 0.144
+          },
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.466,
+                  0.502
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.466,
+                  0.502
+                ]
+              ]
+            ]
+          },
+          "visibleFrames": {
+            "baseline": [
+              [
+                32,
+                123
+              ]
+            ],
+            "final": [
+              [
+                32,
+                123
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "id": "W03",
+        "title": "Bend a beam in a negative-index slab",
+        "mode": "t2v",
+        "rev": "4070bf9995c15d8e",
+        "fast": "9050dce24c0d4a8a",
+        "case": "vsb_physics_182",
+        "benchmark": "videoscience_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_182.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_182.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 124,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "vsb_physics_182/edit_video.py",
+          "lines": [
+            62,
+            63,
+            167
+          ],
+          "highlight": 62
+        },
+        "comparison": {
+          "frame": 123,
+          "baseline": {
+            "cx": 0.559,
+            "cy": 0.613,
+            "radius_norm": 0.126
+          },
+          "guided": {
+            "cx": 0.558,
+            "cy": 0.349,
+            "radius_norm": 0.127
+          },
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.312,
+                  0.482
+                ],
+                [
+                  26,
+                  0.337,
+                  0.49
+                ],
+                [
+                  52,
+                  0.431,
+                  0.543
+                ],
+                [
+                  74,
+                  0.512,
+                  0.587
+                ],
+                [
+                  92,
+                  0.549,
+                  0.604
+                ],
+                [
+                  123,
+                  0.559,
+                  0.613
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.312,
+                  0.48
+                ],
+                [
+                  26,
+                  0.34,
+                  0.464
+                ],
+                [
+                  52,
+                  0.441,
+                  0.412
+                ],
+                [
+                  74,
+                  0.519,
+                  0.374
+                ],
+                [
+                  92,
+                  0.555,
+                  0.349
+                ],
+                [
+                  123,
+                  0.558,
+                  0.349
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "id": "W04",
+        "title": "Dip a clear rod into oil",
+        "mode": "t2v",
+        "rev": "c1e7e369537ef06b",
+        "fast": "0cbd7af4603f6c14",
+        "case": "vsb_physics_218",
+        "benchmark": "videoscience_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_218.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_218.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 124,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "vsb_physics_218/edit_video.py",
+          "lines": [
+            25,
+            75,
+            80
+          ],
+          "highlight": 80
+        },
+        "comparison": {
+          "frame": 74,
+          "baseline": {
+            "cx": 0.498,
+            "cy": 0.65672,
+            "radius_norm": 0.165
+          },
+          "guided": {
+            "cx": 0.5,
+            "cy": 0.65492,
+            "radius_norm": 0.165
+          },
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.498,
+                  0.404
+                ],
+                [
+                  26,
+                  0.498,
+                  0.407
+                ],
+                [
+                  42,
+                  0.498,
+                  0.525
+                ],
+                [
+                  62,
+                  0.498,
+                  0.652
+                ],
+                [
+                  123,
+                  0.498,
+                  0.676
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.5,
+                  0.402
+                ],
+                [
+                  26,
+                  0.5,
+                  0.405
+                ],
+                [
+                  42,
+                  0.5,
+                  0.526
+                ],
+                [
+                  62,
+                  0.5,
+                  0.65
+                ],
+                [
+                  123,
+                  0.5,
+                  0.675
+                ]
+              ]
+            ]
+          },
+          "visibleFrames": {
+            "baseline": [
+              [
+                23,
+                123
+              ]
+            ],
+            "final": [
+              [
+                23,
+                123
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "id": "W06",
+        "title": "Raise the pitch at a fixed amplitude",
+        "mode": "t2v",
+        "rev": "27a1a77741dcce6e",
+        "fast": "e366c63598f4f10b",
+        "case": "scivb_61e18b4103ce3119add20f5af338f0bce277a858",
+        "benchmark": "sci_vbench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "sci_vbench/minimax_h3_768p/scivb_61e18b4103ce3119add20f5af338f0bce277a858.mp4",
+          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_61e18b4103ce3119add20f5af338f0bce277a858.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
+          "width": 1344,
+          "height": 768,
+          "frames": 362,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "scivb_61e18b4103ce3119add20f5af338f0bce277a858/edit_video.py",
+          "lines": [
+            15,
+            89,
+            92
+          ],
+          "highlight": 92
+        },
+        "comparison": {
+          "frame": 361,
+          "baseline": {
+            "cx": 0.326,
+            "cy": 0.207,
+            "radius_norm": 0.099
+          },
+          "guided": {
+            "cx": 0.326,
+            "cy": 0.346,
+            "radius_norm": 0.099
+          },
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.369,
+                  0.346
+                ],
+                [
+                  88,
+                  0.369,
+                  0.346
+                ],
+                [
+                  145,
+                  0.343,
+                  0.277
+                ],
+                [
+                  193,
+                  0.325,
+                  0.242
+                ],
+                [
+                  234,
+                  0.337,
+                  0.216
+                ],
+                [
+                  280,
+                  0.326,
+                  0.204
+                ],
+                [
+                  361,
+                  0.326,
+                  0.207
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.369,
+                  0.346
+                ],
+                [
+                  88,
+                  0.369,
+                  0.346
+                ],
+                [
+                  145,
+                  0.345,
+                  0.346
+                ],
+                [
+                  193,
+                  0.325,
+                  0.346
+                ],
+                [
+                  258,
+                  0.326,
+                  0.346
+                ],
+                [
+                  361,
+                  0.326,
+                  0.346
+                ]
+              ]
+            ]
+          },
+          "visibleFrames": {
+            "baseline": [
+              [
+                18,
+                361
+              ]
+            ],
+            "final": [
+              [
+                18,
+                361
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "M",
+    "title": "Molecules and reactions",
+    "clips": [
+      {
+        "id": "M02",
+        "title": "Join two carbon atoms in acetylene",
+        "mode": "i2v",
+        "rev": "31189fdeaf2a58e7",
+        "fast": "3db50be7e6a8f0c5",
+        "case": "wrb_spatial_geometry_3-b-24",
+        "benchmark": "worldreasonbench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "worldreasonbench/minimax_h3_768p/wrb_spatial_geometry_3-b-24.mp4",
+          "guided": "worldreasonbench/video_cap_v20_48_astra/wrb_spatial_geometry_3-b-24.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/worldreasonbench_trajectories.tar.gz",
+          "width": 1344,
+          "height": 736,
+          "frames": 124,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "wrb_spatial_geometry_3-b-24/edit_video.py",
+          "lines": [
+            155,
+            186,
+            187
+          ],
+          "highlight": 155
+        },
+        "comparison": {
+          "frame": 123,
+          "baseline": {
+            "cx": 0.265,
+            "cy": 0.625,
+            "radius_norm": 0.166
+          },
+          "guided": {
+            "cx": 0.325,
+            "cy": 0.55,
+            "radius_norm": 0.188
+          },
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.265,
+                  0.625
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.247,
+                  0.602
+                ],
+                [
+                  23,
+                  0.229,
+                  0.599
+                ],
+                [
+                  47,
+                  0.251,
+                  0.563
+                ],
+                [
+                  72,
+                  0.307,
+                  0.557
+                ],
+                [
+                  106,
+                  0.323,
+                  0.555
+                ],
+                [
+                  123,
+                  0.325,
+                  0.55
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "id": "M01",
+        "title": "Build a methane molecule",
+        "mode": "i2v",
+        "rev": "a791f06ea9a6fea0",
+        "fast": "fd22d076590ac6ef",
+        "case": "wrb_spatial_geometry_3-b-22",
+        "benchmark": "worldreasonbench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "worldreasonbench/minimax_h3_768p/wrb_spatial_geometry_3-b-22.mp4",
+          "guided": "worldreasonbench/video_cap_v20_48_astra/wrb_spatial_geometry_3-b-22.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/worldreasonbench_trajectories.tar.gz",
+          "width": 1216,
+          "height": 800,
+          "frames": 124,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "wrb_spatial_geometry_3-b-22/edit_video.py",
+          "lines": [
+            103,
+            106,
+            108
+          ],
+          "highlight": 103
+        },
+        "comparison": {
+          "frame": 111,
+          "baseline": {
+            "cx": 0.282,
+            "cy": 0.50541,
+            "radius_norm": 0.095
+          },
+          "guided": {
+            "cx": 0.3712,
+            "cy": 0.61867,
+            "radius_norm": 0.095
+          },
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  30,
+                  0.372,
+                  0.723
+                ],
+                [
+                  53,
+                  0.377,
+                  0.717
+                ],
+                [
+                  63,
+                  0.372,
+                  0.69
+                ],
+                [
+                  72,
+                  0.342,
+                  0.64
+                ],
+                [
+                  80,
+                  0.308,
+                  0.583
+                ],
+                [
+                  88,
+                  0.292,
+                  0.544
+                ],
+                [
+                  96,
+                  0.282,
+                  0.515
+                ],
+                [
+                  106,
+                  0.282,
+                  0.506
+                ],
+                [
+                  123,
+                  0.282,
+                  0.504
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  30,
+                  0.354,
+                  0.666
+                ],
+                [
+                  34,
+                  0.337,
+                  0.62
+                ],
+                [
+                  41,
+                  0.302,
+                  0.552
+                ],
+                [
+                  48,
+                  0.276,
+                  0.503
+                ],
+                [
+                  62,
+                  0.268,
+                  0.502
+                ],
+                [
+                  72,
+                  0.294,
+                  0.528
+                ],
+                [
+                  81,
+                  0.322,
+                  0.568
+                ],
+                [
+                  97,
+                  0.36,
+                  0.6
+                ],
+                [
+                  112,
+                  0.372,
+                  0.62
+                ],
+                [
+                  123,
+                  0.376,
+                  0.623
+                ]
+              ]
+            ]
+          },
+          "visibleFrames": {
+            "baseline": [
+              [
+                32,
+                123
+              ]
+            ],
+            "final": [
+              [
+                32,
+                123
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "id": "M03",
+        "title": "Shake a yellow indicator solution",
+        "mode": "t2v",
+        "rev": "d2a05e9a34aa753c",
+        "fast": "d31905a733e53a38",
+        "case": "vsb_chemistry_124",
+        "benchmark": "videoscience_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_chemistry_124.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_chemistry_124.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 124,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "vsb_chemistry_124/edit_video.py",
+          "lines": [
+            55,
+            56,
+            122
+          ],
+          "highlight": 55
+        },
+        "comparison": {
+          "frame": 105,
+          "baseline": {
+            "cx": 0.54614,
+            "cy": 0.65086,
+            "radius_norm": 0.148
+          },
+          "guided": {
+            "cx": 0.538,
+            "cy": 0.649,
+            "radius_norm": 0.149
+          },
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.552,
+                  0.828
+                ],
+                [
+                  35,
+                  0.552,
+                  0.83
+                ],
+                [
+                  43,
+                  0.584,
+                  0.728
+                ],
+                [
+                  48,
+                  0.509,
+                  0.651
+                ],
+                [
+                  54,
+                  0.52,
+                  0.664
+                ],
+                [
+                  60,
+                  0.57,
+                  0.667
+                ],
+                [
+                  66,
+                  0.521,
+                  0.65
+                ],
+                [
+                  72,
+                  0.49,
+                  0.657
+                ],
+                [
+                  78,
+                  0.54,
+                  0.648
+                ],
+                [
+                  84,
+                  0.562,
+                  0.659
+                ],
+                [
+                  91,
+                  0.528,
+                  0.636
+                ],
+                [
+                  97,
+                  0.49,
+                  0.625
+                ],
+                [
+                  102,
+                  0.532,
+                  0.656
+                ],
+                [
+                  109,
+                  0.565,
+                  0.644
+                ],
+                [
+                  115,
+                  0.509,
+                  0.643
+                ],
+                [
+                  123,
+                  0.527,
+                  0.655
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.55,
+                  0.831
+                ],
+                [
+                  35,
+                  0.55,
+                  0.832
+                ],
+                [
+                  43,
+                  0.58,
+                  0.725
+                ],
+                [
+                  50,
+                  0.505,
+                  0.643
+                ],
+                [
+                  55,
+                  0.521,
+                  0.662
+                ],
+                [
+                  60,
+                  0.567,
+                  0.667
+                ],
+                [
+                  68,
+                  0.502,
+                  0.654
+                ],
+                [
+                  75,
+                  0.524,
+                  0.647
+                ],
+                [
+                  84,
+                  0.566,
+                  0.642
+                ],
+                [
+                  93,
+                  0.511,
+                  0.641
+                ],
+                [
+                  98,
+                  0.49,
+                  0.629
+                ],
+                [
+                  105,
+                  0.538,
+                  0.649
+                ],
+                [
+                  109,
+                  0.564,
+                  0.635
+                ],
+                [
+                  117,
+                  0.51,
+                  0.639
+                ],
+                [
+                  123,
+                  0.528,
+                  0.66
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "id": "L04",
+        "title": "Follow sodium on water",
+        "mode": "t2v",
+        "rev": "2640cccdbb13de1f",
+        "fast": "375fd0a27b9b7d19",
+        "case": "vsb_chemistry_115",
+        "benchmark": "videoscience_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_chemistry_115.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_chemistry_115.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 124,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "vsb_chemistry_115/edit_video.py",
+          "lines": [
+            47,
+            64,
+            69
+          ],
+          "highlight": 69
+        },
+        "comparison": {
+          "frame": 23,
+          "baseline": {
+            "cx": 0.516,
+            "cy": 0.787,
+            "radius_norm": 0.089
+          },
+          "guided": {
+            "cx": 0.504,
+            "cy": 0.461,
+            "radius_norm": 0.088
+          },
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  3,
+                  0.497,
+                  0.414
+                ],
+                [
+                  5,
+                  0.496,
+                  0.623
+                ],
+                [
+                  9,
+                  0.497,
+                  0.738
+                ],
+                [
+                  16,
+                  0.504,
+                  0.797
+                ],
+                [
+                  23,
+                  0.516,
+                  0.787
+                ],
+                [
+                  37,
+                  0.547,
+                  0.69
+                ],
+                [
+                  64,
+                  0.598,
+                  0.56
+                ],
+                [
+                  90,
+                  0.65,
+                  0.51
+                ],
+                [
+                  110,
+                  0.649,
+                  0.497
+                ],
+                [
+                  123,
+                  0.586,
+                  0.553
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  1,
+                  0.503,
+                  0.119
+                ],
+                [
+                  3,
+                  0.505,
+                  0.378
+                ],
+                [
+                  6,
+                  0.506,
+                  0.483
+                ],
+                [
+                  10,
+                  0.505,
+                  0.475
+                ],
+                [
+                  23,
+                  0.504,
+                  0.461
+                ],
+                [
+                  37,
+                  0.497,
+                  0.486
+                ],
+                [
+                  64,
+                  0.533,
+                  0.502
+                ],
+                [
+                  90,
+                  0.568,
+                  0.498
+                ],
+                [
+                  123,
+                  0.576,
+                  0.5
+                ]
+              ]
+            ]
+          },
+          "visibleFrames": {
+            "baseline": [
+              [
+                3,
+                123
+              ]
+            ],
+            "final": [
+              [
+                1,
+                123
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "id": "M06",
+        "title": "Test fish liver oil for vitamin A",
+        "mode": "t2v",
+        "rev": "25e5a4094eaa4283",
+        "fast": "c8f77679e054af3d",
+        "case": "scivb_39691e15c62cb0b9ba072532e82eb91ca1f20d31f",
+        "benchmark": "sci_vbench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "sci_vbench/minimax_h3_768p/scivb_39691e15c62cb0b9ba072532e82eb91ca1f20d31f.mp4",
+          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_39691e15c62cb0b9ba072532e82eb91ca1f20d31f.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
+          "width": 1344,
+          "height": 768,
+          "frames": 362,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "scivb_39691e15c62cb0b9ba072532e82eb91ca1f20d31f/edit_video.py",
+          "lines": [
+            73,
+            77,
+            183
+          ],
+          "highlight": 183
+        },
+        "comparison": {
+          "frame": 271,
+          "baseline": {
+            "cx": 0.495,
+            "cy": 0.765,
+            "radius_norm": 0.116
+          },
+          "guided": {
+            "cx": 0.495,
+            "cy": 0.765,
+            "radius_norm": 0.116
+          },
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.495,
+                  0.756
+                ],
+                [
+                  213,
+                  0.495,
+                  0.77
+                ],
+                [
+                  301,
+                  0.49,
+                  0.765
+                ],
+                [
+                  312,
+                  0.516,
+                  0.49
+                ],
+                [
+                  320,
+                  0.456,
+                  0.46
+                ],
+                [
+                  331,
+                  0.45,
+                  0.476
+                ],
+                [
+                  345,
+                  0.49,
+                  0.65
+                ],
+                [
+                  361,
+                  0.49,
+                  0.754
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.495,
+                  0.756
+                ],
+                [
+                  213,
+                  0.495,
+                  0.77
+                ],
+                [
+                  301,
+                  0.49,
+                  0.765
+                ],
+                [
+                  312,
+                  0.516,
+                  0.49
+                ],
+                [
+                  320,
+                  0.456,
+                  0.46
+                ],
+                [
+                  331,
+                  0.45,
+                  0.476
+                ],
+                [
+                  345,
+                  0.49,
+                  0.65
+                ],
+                [
+                  361,
+                  0.49,
+                  0.754
+                ]
+              ]
+            ]
           }
         }
       }

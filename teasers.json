@@ -1,42 +1,42 @@
 [
   {
-    "id": "W",
-    "title": "Waves and light",
+    "id": "F",
+    "title": "Fluid Mechanics",
     "clips": [
       {
-        "id": "W01",
-        "title": "Hold two flame peaks in place",
-        "mode": "t2v",
-        "rev": "7d534d9b205394b5",
-        "fast": "1dba291b2171ea93"
+        "id": "F09",
+        "title": "Keep pouring into a full glass",
+        "mode": "i2v",
+        "rev": "2b48ff6ce496ba19",
+        "fast": "7a9cb87ac9032161"
       },
       {
-        "id": "W02",
-        "title": "Turn a polarizer over a white screen",
-        "mode": "t2v",
-        "rev": "03e88ca0abacc359",
-        "fast": "0e9bca4be6689ceb"
+        "id": "F06",
+        "title": "Drop one boulder beside a waterfall",
+        "mode": "v2v",
+        "rev": "7fb620096bd1313e",
+        "fast": "422c846ac86d6c8f"
       },
       {
-        "id": "W03",
-        "title": "Bend a beam in a negative-index slab",
-        "mode": "t2v",
-        "rev": "4070bf9995c15d8e",
-        "fast": "9050dce24c0d4a8a"
+        "id": "F11",
+        "title": "Make a bowling ball resurface in a pool",
+        "mode": "v2v",
+        "rev": "ee071c7fe6970ebb",
+        "fast": "bc8452af3b50217d"
       },
       {
-        "id": "W04",
-        "title": "Dip a clear rod into oil",
-        "mode": "t2v",
-        "rev": "c1e7e369537ef06b",
-        "fast": "0cbd7af4603f6c14"
+        "id": "C08",
+        "title": "Make the toy duck heavier",
+        "mode": "v2v",
+        "rev": "d4915f5d660d8bb3",
+        "fast": "ec5e094357b3dd45"
       },
       {
-        "id": "W06",
-        "title": "Raise the pitch at a fixed amplitude",
-        "mode": "t2v",
-        "rev": "27a1a77741dcce6e",
-        "fast": "e366c63598f4f10b"
+        "id": "F07",
+        "title": "Turn up the water over the apple",
+        "mode": "v2v",
+        "rev": "dc000ab08a3a0574",
+        "fast": "120fd421c3f5c455"
       }
     ]
   },
@@ -82,47 +82,6 @@
     ]
   },
   {
-    "id": "M",
-    "title": "Molecules and reactions",
-    "clips": [
-      {
-        "id": "M02",
-        "title": "Join two carbon atoms in acetylene",
-        "mode": "i2v",
-        "rev": "31189fdeaf2a58e7",
-        "fast": "3db50be7e6a8f0c5"
-      },
-      {
-        "id": "M01",
-        "title": "Build a methane molecule",
-        "mode": "i2v",
-        "rev": "a791f06ea9a6fea0",
-        "fast": "fd22d076590ac6ef"
-      },
-      {
-        "id": "M03",
-        "title": "Shake a yellow indicator solution",
-        "mode": "t2v",
-        "rev": "d2a05e9a34aa753c",
-        "fast": "d31905a733e53a38"
-      },
-      {
-        "id": "L04",
-        "title": "Follow sodium on water",
-        "mode": "t2v",
-        "rev": "2640cccdbb13de1f",
-        "fast": "375fd0a27b9b7d19"
-      },
-      {
-        "id": "M06",
-        "title": "Test fish liver oil for vitamin A",
-        "mode": "t2v",
-        "rev": "25e5a4094eaa4283",
-        "fast": "c8f77679e054af3d"
-      }
-    ]
-  },
-  {
     "id": "L",
     "title": "Physical laws",
     "clips": [
@@ -164,47 +123,6 @@
     ]
   },
   {
-    "id": "F",
-    "title": "Fluid Mechanics",
-    "clips": [
-      {
-        "id": "F09",
-        "title": "Keep pouring into a full glass",
-        "mode": "i2v",
-        "rev": "2b48ff6ce496ba19",
-        "fast": "7a9cb87ac9032161"
-      },
-      {
-        "id": "F06",
-        "title": "Drop one boulder beside a waterfall",
-        "mode": "v2v",
-        "rev": "7fb620096bd1313e",
-        "fast": "422c846ac86d6c8f"
-      },
-      {
-        "id": "F11",
-        "title": "Make a bowling ball resurface in a pool",
-        "mode": "v2v",
-        "rev": "ee071c7fe6970ebb",
-        "fast": "bc8452af3b50217d"
-      },
-      {
-        "id": "C08",
-        "title": "Make the toy duck heavier",
-        "mode": "v2v",
-        "rev": "d4915f5d660d8bb3",
-        "fast": "ec5e094357b3dd45"
-      },
-      {
-        "id": "F07",
-        "title": "Turn up the water over the apple",
-        "mode": "v2v",
-        "rev": "dc000ab08a3a0574",
-        "fast": "120fd421c3f5c455"
-      }
-    ]
-  },
-  {
     "id": "C",
     "title": "Causality",
     "clips": [
@@ -242,6 +160,88 @@
         "mode": "v2v",
         "rev": "a8773525b3542637",
         "fast": "3f39dfb9ac05a04d"
+      }
+    ]
+  },
+  {
+    "id": "W",
+    "title": "Waves and light",
+    "clips": [
+      {
+        "id": "W01",
+        "title": "Hold two flame peaks in place",
+        "mode": "t2v",
+        "rev": "7d534d9b205394b5",
+        "fast": "1dba291b2171ea93"
+      },
+      {
+        "id": "W02",
+        "title": "Turn a polarizer over a white screen",
+        "mode": "t2v",
+        "rev": "03e88ca0abacc359",
+        "fast": "0e9bca4be6689ceb"
+      },
+      {
+        "id": "W03",
+        "title": "Bend a beam in a negative-index slab",
+        "mode": "t2v",
+        "rev": "4070bf9995c15d8e",
+        "fast": "9050dce24c0d4a8a"
+      },
+      {
+        "id": "W04",
+        "title": "Dip a clear rod into oil",
+        "mode": "t2v",
+        "rev": "c1e7e369537ef06b",
+        "fast": "0cbd7af4603f6c14"
+      },
+      {
+        "id": "W06",
+        "title": "Raise the pitch at a fixed amplitude",
+        "mode": "t2v",
+        "rev": "27a1a77741dcce6e",
+        "fast": "e366c63598f4f10b"
+      }
+    ]
+  },
+  {
+    "id": "M",
+    "title": "Molecules and reactions",
+    "clips": [
+      {
+        "id": "M02",
+        "title": "Join two carbon atoms in acetylene",
+        "mode": "i2v",
+        "rev": "31189fdeaf2a58e7",
+        "fast": "3db50be7e6a8f0c5"
+      },
+      {
+        "id": "M01",
+        "title": "Build a methane molecule",
+        "mode": "i2v",
+        "rev": "a791f06ea9a6fea0",
+        "fast": "fd22d076590ac6ef"
+      },
+      {
+        "id": "M03",
+        "title": "Shake a yellow indicator solution",
+        "mode": "t2v",
+        "rev": "d2a05e9a34aa753c",
+        "fast": "d31905a733e53a38"
+      },
+      {
+        "id": "L04",
+        "title": "Follow sodium on water",
+        "mode": "t2v",
+        "rev": "2640cccdbb13de1f",
+        "fast": "375fd0a27b9b7d19"
+      },
+      {
+        "id": "M06",
+        "title": "Test fish liver oil for vitamin A",
+        "mode": "t2v",
+        "rev": "25e5a4094eaa4283",
+        "fast": "c8f77679e054af3d"
       }
     ]
   },
