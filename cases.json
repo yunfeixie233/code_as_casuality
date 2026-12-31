@@ -1441,92 +1441,113 @@
         }
       },
       {
-        "id": "F10",
-        "title": "Stack hot red water over cold blue water",
-        "mode": "t2v",
-        "rev": "a56932056675a2b3",
-        "fast": "dfbf0aa5a6650e54",
-        "case": "vsb_physics_227",
-        "benchmark": "videoscience_bench",
+        "id": "F11",
+        "title": "Make a bowling ball resurface in a pool",
+        "mode": "v2v",
+        "rev": "0e69eaf329717f8f",
+        "fast": "f8b4e6bc7245161d",
+        "case": "sim__bowling_ball_pool_drop__edit_high_density_liquid",
+        "benchmark": "phycove",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
           "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_227.mp4",
-          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_227.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "baseline": "phycove/minimax_h3_768p/sim__bowling_ball_pool_drop__edit_high_density_liquid.mp4",
+          "guided": "phycove/video_cap_v20_48_astra/sim__bowling_ball_pool_drop__edit_high_density_liquid.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_trajectories.tar.gz",
           "width": 1280,
           "height": 704,
-          "frames": 124,
+          "frames": 96,
           "fps": 24.0
         },
         "program": {
-          "path": "vsb_physics_227/edit_video.py",
+          "path": "sim__bowling_ball_pool_drop__edit_high_density_liquid/edit_video.py",
           "lines": [
-            185,
-            196,
-            204
+            42,
+            65,
+            181
           ],
-          "highlight": 204
+          "highlight": 42
         },
         "comparison": {
-          "frame": 123,
+          "frame": 95,
           "baseline": {
-            "cx": 0.592,
-            "cy": 0.476,
-            "radius_norm": 0.105
+            "cx": 0.561,
+            "cy": 0.866,
+            "radius_norm": 0.079
           },
           "guided": {
-            "cx": 0.592,
-            "cy": 0.476,
-            "radius_norm": 0.105
+            "cx": 0.501,
+            "cy": 0.756,
+            "radius_norm": 0.079
           },
+          "inputFrame": 95,
           "tracks": {
             "baseline": [
               [
                 [
                   0,
-                  0.593,
-                  0.36
+                  0.538,
+                  0.48
                 ],
                 [
-                  15,
-                  0.593,
-                  0.423
+                  6,
+                  0.549,
+                  0.34
                 ],
                 [
-                  34,
-                  0.593,
-                  0.517
+                  21,
+                  0.55,
+                  0.32
                 ],
                 [
-                  48,
-                  0.593,
-                  0.572
+                  28,
+                  0.55,
+                  0.345
                 ],
                 [
-                  70,
-                  0.593,
-                  0.594
+                  30,
+                  0.55,
+                  0.46
                 ],
                 [
-                  82,
-                  0.593,
-                  0.421
+                  33,
+                  0.555,
+                  0.615
                 ],
                 [
-                  101,
-                  0.593,
-                  0.413
+                  36,
+                  0.555,
+                  0.69
                 ],
                 [
-                  112,
-                  0.593,
-                  0.411
+                  40,
+                  0.556,
+                  0.757
                 ],
                 [
-                  118,
-                  0.593,
-                  0.456
+                  46,
+                  0.557,
+                  0.8
+                ],
+                [
+                  53,
+                  0.554,
+                  0.82
+                ],
+                [
+                  60,
+                  0.551,
+                  0.827
+                ],
+                [
+                  74,
+                  0.554,
+                  0.834
+                ],
+                [
+                  87,
+                  0.559,
+                  0.851
                 ]
               ]
             ],
@@ -1534,48 +1555,78 @@
               [
                 [
                   0,
-                  0.593,
-                  0.36
+                  0.498,
+                  0.249
                 ],
                 [
-                  15,
-                  0.593,
-                  0.423
+                  4,
+                  0.499,
+                  0.678
                 ],
                 [
-                  34,
-                  0.593,
-                  0.517
+                  8,
+                  0.501,
+                  0.854
                 ],
                 [
-                  48,
-                  0.593,
-                  0.572
+                  16,
+                  0.501,
+                  0.945
                 ],
                 [
-                  70,
-                  0.593,
-                  0.594
+                  24,
+                  0.5,
+                  0.93
                 ],
                 [
-                  82,
-                  0.593,
-                  0.421
+                  31,
+                  0.5,
+                  0.858
                 ],
                 [
-                  101,
-                  0.593,
-                  0.413
+                  36,
+                  0.499,
+                  0.781
                 ],
                 [
-                  112,
-                  0.593,
-                  0.411
+                  41,
+                  0.498,
+                  0.727
                 ],
                 [
-                  118,
-                  0.593,
-                  0.456
+                  45,
+                  0.5,
+                  0.729
+                ],
+                [
+                  49,
+                  0.5,
+                  0.75
+                ],
+                [
+                  54,
+                  0.499,
+                  0.78
+                ],
+                [
+                  59,
+                  0.499,
+                  0.744
+                ],
+                [
+                  68,
+                  0.5,
+                  0.769
+                ],
+                [
+                  78,
+                  0.5,
+                  0.761
+                ],
+                [
+                  89,
+                  0.502,
+                  0.765
                 ]
               ]
             ]
