@@ -630,6 +630,7 @@
         return { video, cap, note, node: el("figure", { class: `duo-side ${side}` },
           el("div", { class: "duo-name" }, el("b", { text: name }), note), el("div", { class: "tile" }, video), cap) };
       });
+      const defaultBaselineNote = [...base.note.childNodes];
       const law = el("div", { class: "law" }, lawTitle, lawCode), pointer = arrow();
       const flow = el("div", { class: "agent-flow" }, law, pointer);
       const agent = el("div", { class: "agent" },
@@ -664,6 +665,7 @@
         ask.textContent = clip.ask;
         lawTitle.textContent = clip.law[0];
         lawCode.replaceChildren(codeText(clip.law[1], 0, clip.law[1].length));
+        base.note.replaceChildren(...(clip.baselineNote ? [clip.baselineNote] : defaultBaselineNote));
         base.cap.textContent = clip.base;
         ours.cap.textContent = clip.ours;
       }
@@ -826,7 +828,7 @@
   }
   addEventListener("hashchange", follow);
 
-  Promise.all([fetch("outlines.json?v=41").then(r => r.json()), fetch("cuts.json?v=41").then(r => r.json())])
+  Promise.all([fetch("outlines.json?v=41-tower").then(r => r.json()), fetch("cuts.json?v=41-tower").then(r => r.json())])
     .then(([outlines, cuts]) => {
       hero(outlines, cuts);
       why(outlines, cuts);

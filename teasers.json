@@ -291,11 +291,11 @@
     "title": "Embodied manipulation",
     "clips": [
       {
-        "id": "E11",
-        "title": "Peel a cucumber with two grippers",
+        "id": "E12",
+        "title": "Release the blue block on the overhang",
         "mode": "i2v",
-        "rev": "29874de0292ad154",
-        "fast": "f89d61e5d3edafc5"
+        "rev": "46efebc169ff7c47",
+        "fast": "1ac70832138ad1ba"
       },
       {
         "id": "E10",

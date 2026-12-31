@@ -2958,122 +2958,62 @@
     "title": "Embodied manipulation",
     "clips": [
       {
-        "id": "E11",
-        "title": "Peel a cucumber with two grippers",
+        "id": "E12",
+        "title": "Release the blue block on the overhang",
         "mode": "i2v",
-        "rev": "29874de0292ad154",
-        "fast": "f89d61e5d3edafc5",
-        "case": "rbench__common_manipulation_0006",
-        "benchmark": "rbench",
+        "rev": "46efebc169ff7c47",
+        "fast": "1ac70832138ad1ba",
+        "case": "piq_0181_perspective-left_take-1_trimmed-unstable-block-stack",
+        "benchmark": "physics_iq",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
           "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "rbench/minimax_h3_768p/rbench__common_manipulation_0006.mp4",
-          "guided": "rbench/video_cap_v20_48_astra/rbench__common_manipulation_0006.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/rbench_trajectories.tar.gz",
-          "width": 640,
-          "height": 352,
+          "baseline": "physics_iq/minimax_h3_768p/piq_0181_perspective-left_take-1_trimmed-unstable-block-stack.mp4",
+          "guided": "physics_iq/video_cap_v20_40a_r6_astra/piq_0181_perspective-left_take-1_trimmed-unstable-block-stack.mp4",
+          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/physics_iq_trajectories.tar.gz",
+          "width": 1344,
+          "height": 768,
           "frames": 120,
           "fps": 24.0
         },
         "program": {
-          "path": "rbench__common_manipulation_0006/edit_video.py",
+          "path": "piq_0181_perspective-left_take-1_trimmed-unstable-block-stack/edit_video.py",
           "lines": [
-            119,
-            148,
-            149
+            14,
+            140,
+            191
           ],
-          "highlight": 119
+          "highlight": 140
         },
         "comparison": {
-          "frame": 26,
+          "frame": 81,
           "baseline": {
-            "cx": 0.573,
-            "cy": 0.847,
-            "radius_norm": 0.079
+            "cx": 0.664,
+            "cy": 0.354,
+            "radius_norm": 0.193
           },
           "guided": {
-            "cx": 0.58,
-            "cy": 0.85,
-            "radius_norm": 0.079
+            "cx": 0.793,
+            "cy": 0.651,
+            "radius_norm": 0.165
           },
           "tracks": {
             "baseline": [
               [
                 [
                   0,
-                  0.523,
-                  0.825
+                  0.673,
+                  0.342
                 ],
                 [
-                  8,
-                  0.532,
-                  0.83
-                ],
-                [
-                  16,
-                  0.552,
-                  0.837
-                ],
-                [
-                  21,
-                  0.57,
-                  0.845
-                ],
-                [
-                  30,
-                  0.594,
-                  0.85
-                ],
-                [
-                  36,
-                  0.598,
-                  0.855
-                ],
-                [
-                  43,
-                  0.585,
-                  0.87
-                ],
-                [
-                  52,
-                  0.535,
-                  0.837
-                ],
-                [
-                  63,
-                  0.519,
-                  0.795
-                ],
-                [
-                  77,
-                  0.516,
-                  0.79
-                ],
-                [
-                  87,
-                  0.545,
-                  0.8
-                ],
-                [
-                  96,
-                  0.571,
-                  0.822
-                ],
-                [
-                  104,
-                  0.595,
-                  0.834
-                ],
-                [
-                  112,
-                  0.608,
-                  0.861
+                  55,
+                  0.67,
+                  0.347
                 ],
                 [
                   119,
-                  0.595,
-                  0.872
+                  0.664,
+                  0.354
                 ]
               ]
             ],
@@ -3081,78 +3021,43 @@
               [
                 [
                   0,
-                  0.523,
-                  0.825
+                  0.688,
+                  0.32
                 ],
                 [
-                  8,
-                  0.532,
-                  0.83
+                  55,
+                  0.688,
+                  0.32
                 ],
                 [
-                  16,
-                  0.552,
-                  0.837
+                  57,
+                  0.69,
+                  0.34
                 ],
                 [
-                  21,
-                  0.57,
-                  0.845
+                  59,
+                  0.7,
+                  0.46
                 ],
                 [
-                  30,
-                  0.594,
-                  0.85
+                  61,
+                  0.705,
+                  0.536
                 ],
                 [
-                  36,
-                  0.598,
-                  0.855
+                  64,
+                  0.75,
+                  0.571
                 ],
                 [
-                  43,
-                  0.585,
-                  0.87
-                ],
-                [
-                  52,
-                  0.535,
-                  0.837
-                ],
-                [
-                  63,
-                  0.519,
-                  0.795
-                ],
-                [
-                  77,
-                  0.516,
-                  0.79
-                ],
-                [
-                  87,
-                  0.545,
-                  0.8
-                ],
-                [
-                  96,
-                  0.571,
-                  0.822
-                ],
-                [
-                  104,
-                  0.595,
-                  0.834
-                ],
-                [
-                  112,
-                  0.608,
-                  0.861
+                  67,
+                  0.79,
+                  0.65
                 ],
                 [
                   119,
-                  0.595,
-                  0.872
+                  0.793,
+                  0.651
                 ]
               ]
             ]
