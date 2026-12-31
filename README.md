@@ -58,8 +58,11 @@ A red and a blue circle are drawn into a case's comparison clip (and a green one
 only when the difference sits in one small place that is easy to miss: a bulb at the edge of the frame,
 keys in a dark room, a ball among clutter. When the difference fills the frame, or the circle would only
 ring the subject, the clip carries none. `comparison.circles` in `data/sources/cases.json` records the
-choice for each case. `python3 tools/plain-cut.py RAW_ROOT ID` cuts a clip without circles from the raw
-results.
+choice for each case, and the case's walkthrough film follows it: circles in both or in neither.
+`python3 tools/plain-cut.py RAW_ROOT ID` cuts a clip without circles from the raw results.
+
+The page asks for a case's clips and its film as `...?v=<rev>`, with `rev` from `data/cuts.json`. Give
+the case a new `rev` whenever one of those files is replaced, or returning visitors keep the old one.
 
 ## Weight
 

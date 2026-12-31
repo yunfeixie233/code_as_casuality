@@ -7,8 +7,8 @@
         "id": "F09",
         "title": "Keep pouring into a full glass",
         "mode": "i2v",
-        "rev": "2b48ff6ce496ba19",
-        "fast": "7a9cb87ac9032161"
+        "rev": "d9b98c31966f4917",
+        "fast": "23174c6b7148da12"
       },
       {
         "id": "F06",
@@ -28,15 +28,15 @@
         "id": "C08",
         "title": "Make the toy duck heavier",
         "mode": "v2v",
-        "rev": "d4915f5d660d8bb3",
-        "fast": "ec5e094357b3dd45"
+        "rev": "df50146363d5627e",
+        "fast": "6c2a391620f0753b"
       },
       {
         "id": "F07",
         "title": "Turn up the water over the apple",
         "mode": "v2v",
-        "rev": "dc000ab08a3a0574",
-        "fast": "120fd421c3f5c455"
+        "rev": "47c991066dde9663",
+        "fast": "c2619cbdf7c6b13f"
       }
     ]
   },
@@ -48,36 +48,36 @@
         "id": "H08",
         "title": "Put the presenter in a digital command center",
         "mode": "v2v",
-        "rev": "d875bcd384052de7",
-        "fast": "561d82f5e9e820c7"
+        "rev": "e48d52143c51a692",
+        "fast": "c4828c48eb32c9c2"
       },
       {
         "id": "H02",
         "title": "Change the yellow dress to navy",
         "mode": "v2v",
-        "rev": "c171245a9d1ef31e",
-        "fast": "8c0cbadc7a47d116"
+        "rev": "4be108fb0993c40c",
+        "fast": "b93138787445a2b5"
       },
       {
         "id": "H03",
         "title": "Remove one worker and blur the machinery",
         "mode": "v2v",
-        "rev": "06178593de820cf6",
-        "fast": "0a79aafe98d4b84c"
+        "rev": "f32266083a9071be",
+        "fast": "0c68334a49386bd8"
       },
       {
         "id": "H07",
         "title": "Add black cat-eye sunglasses",
         "mode": "v2v",
-        "rev": "4400e61d8d48c922",
-        "fast": "e3ed617ccabce0cc"
+        "rev": "2afc0c09e521e1da",
+        "fast": "6064ff741a535aab"
       },
       {
         "id": "H05",
         "title": "Move the man to the right",
         "mode": "v2v",
-        "rev": "7bf143ce7d468190",
-        "fast": "ddb7c355c41812e3"
+        "rev": "a9a61003003616ec",
+        "fast": "ffb2a3369a9654aa"
       }
     ]
   },
@@ -89,8 +89,8 @@
         "id": "S03",
         "title": "Lift a warm hand from the desk",
         "mode": "t2v",
-        "rev": "c3a334b89476d51a",
-        "fast": "8692ea93d5727038"
+        "rev": "53faf09d92b61fcf",
+        "fast": "38689fff2d26ccac"
       },
       {
         "id": "L03",
@@ -158,8 +158,8 @@
         "id": "C02",
         "title": "Remove the falling red-capped bottle",
         "mode": "v2v",
-        "rev": "a8773525b3542637",
-        "fast": "3f39dfb9ac05a04d"
+        "rev": "74d64c0dfdff014e",
+        "fast": "93da141a9e553173"
       }
     ]
   },
@@ -171,36 +171,36 @@
         "id": "W01",
         "title": "Hold two flame peaks in place",
         "mode": "t2v",
-        "rev": "7d534d9b205394b5",
-        "fast": "1dba291b2171ea93"
+        "rev": "e5ad9cd35c4885dd",
+        "fast": "66acc3ee695298b1"
       },
       {
         "id": "W02",
         "title": "Turn a polarizer over a white screen",
         "mode": "t2v",
-        "rev": "03e88ca0abacc359",
-        "fast": "0e9bca4be6689ceb"
+        "rev": "95a478e84fd158f7",
+        "fast": "9196f25c7f48a53d"
       },
       {
         "id": "W03",
         "title": "Bend a beam in a negative-index slab",
         "mode": "t2v",
-        "rev": "4070bf9995c15d8e",
-        "fast": "9050dce24c0d4a8a"
+        "rev": "159dd608bdfb6771",
+        "fast": "94fa33c3f2844f75"
       },
       {
         "id": "W04",
         "title": "Dip a clear rod into oil",
         "mode": "t2v",
-        "rev": "c1e7e369537ef06b",
-        "fast": "0cbd7af4603f6c14"
+        "rev": "e73e1e1bb97c3cce",
+        "fast": "c01725ff5a4c14f4"
       },
       {
         "id": "W06",
         "title": "Raise the pitch at a fixed amplitude",
         "mode": "t2v",
-        "rev": "27a1a77741dcce6e",
-        "fast": "e366c63598f4f10b"
+        "rev": "91130bfe1ae7699c",
+        "fast": "0949826ea3faea33"
       }
     ]
   },
@@ -212,22 +212,22 @@
         "id": "M02",
         "title": "Join two carbon atoms in acetylene",
         "mode": "i2v",
-        "rev": "31189fdeaf2a58e7",
-        "fast": "3db50be7e6a8f0c5"
+        "rev": "1b4b29f692f110b5",
+        "fast": "95b52eedaa45ebc1"
       },
       {
         "id": "M01",
         "title": "Build a methane molecule",
         "mode": "i2v",
-        "rev": "a791f06ea9a6fea0",
-        "fast": "fd22d076590ac6ef"
+        "rev": "22bce447daf5fac4",
+        "fast": "ce15aa86c3b08c74"
       },
       {
         "id": "M03",
         "title": "Shake a yellow indicator solution",
         "mode": "t2v",
-        "rev": "d2a05e9a34aa753c",
-        "fast": "d31905a733e53a38"
+        "rev": "40b251927d476f2c",
+        "fast": "5fbb153604efe936"
       },
       {
         "id": "L04",
@@ -240,8 +240,8 @@
         "id": "M06",
         "title": "Test fish liver oil for vitamin A",
         "mode": "t2v",
-        "rev": "25e5a4094eaa4283",
-        "fast": "c8f77679e054af3d"
+        "rev": "c9df49bab3d91bd8",
+        "fast": "430589b2ad956f1a"
       }
     ]
   },
@@ -253,15 +253,15 @@
         "id": "V01",
         "title": "Color only the three-way overlap",
         "mode": "i2v",
-        "rev": "b80ce0e3d03c7cc3",
-        "fast": "2d1f09711d856385"
+        "rev": "a0374cff834a03a0",
+        "fast": "b3bd2c2727c1330b"
       },
       {
         "id": "V02",
         "title": "Trace one path through the maze",
         "mode": "i2v",
-        "rev": "64b849859410e32e",
-        "fast": "a16b55e126b60780"
+        "rev": "5eb8738572a001f3",
+        "fast": "fa007afede87e012"
       },
       {
         "id": "V03",
@@ -274,15 +274,15 @@
         "id": "V04",
         "title": "Move each shape onto its outline",
         "mode": "i2v",
-        "rev": "ef9805e2a248c88e",
-        "fast": "f4375abf8756b911"
+        "rev": "0c0de4c5e7c055ff",
+        "fast": "3e3dbd83000589c3"
       },
       {
         "id": "V05",
         "title": "Move every block two cells right",
         "mode": "i2v",
-        "rev": "89c169cd2d55aa60",
-        "fast": "27493786213b0997"
+        "rev": "37ed3df13754eeb3",
+        "fast": "46186317b17be0ab"
       }
     ]
   },
@@ -294,8 +294,8 @@
         "id": "E12",
         "title": "Release the blue block on the overhang",
         "mode": "i2v",
-        "rev": "46efebc169ff7c47",
-        "fast": "1ac70832138ad1ba"
+        "rev": "5ee6877977b9c138",
+        "fast": "3df2f1e96f9af50f"
       },
       {
         "id": "E10",
@@ -308,8 +308,8 @@
         "id": "E02",
         "title": "Turn the chair 180 degrees",
         "mode": "i2v",
-        "rev": "05dc306ae70226b1",
-        "fast": "1c2364ef64ab1a83"
+        "rev": "d9dd4505218e2a7a",
+        "fast": "9e1f5a97d2e5ff00"
       },
       {
         "id": "E07",
@@ -335,36 +335,36 @@
         "id": "N01",
         "title": "Make a bicycle pedal itself",
         "mode": "t2v",
-        "rev": "81bed843f929d824",
-        "fast": "8fe85086e9cb4412"
+        "rev": "5b5ed53c738ef3ac",
+        "fast": "9c1f119210194979"
       },
       {
         "id": "N03",
         "title": "Fill the shelf with copies of one book",
         "mode": "t2v",
-        "rev": "d95fb095282dd691",
-        "fast": "da11d0612d7f2cbd"
+        "rev": "52a30008e6807551",
+        "fast": "870ac9277a058cfc"
       },
       {
         "id": "N06",
         "title": "Make a split apple whole again",
         "mode": "t2v",
-        "rev": "3cc8971da1f9a560",
-        "fast": "2a114cba19ce5027"
+        "rev": "da5247990888a318",
+        "fast": "fe4abdc64edc1ba3"
       },
       {
         "id": "N07",
         "title": "Make wine flow back up",
         "mode": "t2v",
-        "rev": "0be2217ac2d650eb",
-        "fast": "5b508a5f20e72846"
+        "rev": "65ab1f6ec2689d95",
+        "fast": "2de9489f39a388a7"
       },
       {
         "id": "N08",
         "title": "Drop a glass through a solid table",
         "mode": "t2v",
-        "rev": "0885453ba65b5f93",
-        "fast": "f63cac57d09308c0"
+        "rev": "cf3b964354908e60",
+        "fast": "b9fe6c83a3936a7d"
       }
     ]
   }
