@@ -9,6 +9,8 @@
   const cut = (id, leaf) => `media/cut/${id}-${leaf}` +
     (/^(cmp|src)\./.test(leaf) ? version(id) : "");
   const NS = "http://www.w3.org/2000/svg";
+  // Every prompt on the page is the same two lines: which kind it is, then the prompt.
+  const kindOf = clip => clip.edit ? "Editing prompt" : "Generation prompt";
 
   function el(tag, props = {}, ...kids) {
     const node = document.createElement(tag);
@@ -154,6 +156,10 @@
     // Every visit opens on one of the four at random. The others follow in order.
     let index = Math.floor(Math.random() * cases.length), visible = false, token = { live: false };
     const current = () => cases[index];
+    const fillAsk = (box, cfg) => {
+      $(".ask-kind", box).textContent = kindOf(cfg);
+      $(".ask-text", box).textContent = cfg.ask;
+    };
 
     // One size for all four, so the page below stays put when the case changes.
     const RATIO = 1280 / 704;
@@ -292,7 +298,7 @@
       $("#hzFinal").src = cut(id, "final.jpg");
       outline($("#hzSvg"), outlines[id], size);
       $("#hzLabs").replaceChildren(...labels(outlines[id], RATIO * size.h / size.w));
-      prompt.textContent = cfg.ask;
+      fillAsk(prompt, cfg);
       stops.forEach((li, i) => {
         $("b", li).textContent = cfg.stops[i][0];
         $("span", li).textContent = cfg.stops[i][1];
@@ -414,7 +420,7 @@
     // Keep room for the longest prompt and program, so a new case never moves the page.
     function reserve() {
       const fill = [
-        ["--ask", prompt, (box, cfg) => { box.textContent = cfg.ask; }],
+        ["--ask", prompt, fillAsk],
         ["--code", code, (box, cfg) => $$("li", box).forEach((li, i) => {
           li.className = "on";
           $("b", li).textContent = cfg.steps[i][0];
@@ -604,7 +610,7 @@
       const groups = row.groups || [{ name: "", clips: row.clips }];
       const clips = groups.flatMap(group => group.clips);
       const lawTitle = el("b"), lawCode = el("code");
-      const kind = el("span", { class: "duo-task" }), ask = el("p", { class: "duo-ask" });
+      const kind = el("span", { class: "ask-kind" }), ask = el("p", { class: "ask-text" });
       // The two results read the same file: one shows its left half, the other its right half.
       // An editing case also shows the video it starts from.
       const [source, base, ours] = [
@@ -629,7 +635,7 @@
       const full = el("button", { class: "btn", type: "button" });
       full.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8L10.4 6z" fill="currentColor"/></svg>Watch the walkthrough';
       const duo = el("div", { class: "duo" }, el("div", { class: "duo-trio" },
-        el("div", { class: "duo-top" }, el("div", { class: "duo-prompt" }, kind, ask), full),
+        el("div", { class: "duo-top" }, el("div", { class: "duo-prompt ask bubble" }, kind, ask), full),
         source.node, base.node, agent, ours.node));
       const tile = $(".tile", ours.node), rival = $(".tile", base.node);
       const point = () => aim(pointer, flow, law, tile, rival, base.note);
@@ -651,7 +657,7 @@
         duo.classList.toggle("edit", Boolean(clip.edit));
         duo.style.setProperty("--ar", `584/${h}`);
         duo.style.setProperty("--fit", Math.min(1, LIMIT / h).toFixed(4));
-        kind.textContent = `Video ${task(clip).toLowerCase()} prompt`;
+        kind.textContent = kindOf(clip);
         ask.textContent = clip.ask;
         lawTitle.textContent = clip.law[0];
         lawCode.replaceChildren(codeText(clip.law[1], 0, clip.law[1].length));
