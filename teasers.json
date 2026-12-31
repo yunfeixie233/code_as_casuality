@@ -7,36 +7,36 @@
         "id": "W01",
         "title": "Hold two flame peaks in place",
         "mode": "t2v",
-        "rev": "96545bed6eba8dc9",
-        "fast": "d93a9017b0079b5f"
+        "rev": "7d534d9b205394b5",
+        "fast": "1dba291b2171ea93"
       },
       {
         "id": "W02",
         "title": "Turn a polarizer over a white screen",
         "mode": "t2v",
-        "rev": "e10c855258743c3f",
-        "fast": "8502522b33065449"
+        "rev": "03e88ca0abacc359",
+        "fast": "0e9bca4be6689ceb"
       },
       {
         "id": "W03",
         "title": "Bend a beam in a negative-index slab",
         "mode": "t2v",
-        "rev": "6e12cc40f7cfa6bf",
-        "fast": "33df7ea97a46de9f"
+        "rev": "4070bf9995c15d8e",
+        "fast": "9050dce24c0d4a8a"
       },
       {
         "id": "W04",
         "title": "Dip a clear rod into oil",
         "mode": "t2v",
-        "rev": "9b637c7c93914549",
-        "fast": "d272bb92d27eb3d2"
+        "rev": "c1e7e369537ef06b",
+        "fast": "0cbd7af4603f6c14"
       },
       {
         "id": "W06",
         "title": "Raise the pitch at a fixed amplitude",
         "mode": "t2v",
-        "rev": "44eb4a39bc12563d",
-        "fast": "721846f726ba150f"
+        "rev": "27a1a77741dcce6e",
+        "fast": "e366c63598f4f10b"
       }
     ]
   },
@@ -48,36 +48,36 @@
         "id": "H08",
         "title": "Put the presenter in a digital command center",
         "mode": "v2v",
-        "rev": "900fc4a51833c487",
-        "fast": "b1268a1af0e930a3"
+        "rev": "d875bcd384052de7",
+        "fast": "561d82f5e9e820c7"
       },
       {
         "id": "H02",
         "title": "Change the yellow dress to navy",
         "mode": "v2v",
-        "rev": "706d0dfb46022060",
-        "fast": "f7e28e2ca8706eca"
+        "rev": "c171245a9d1ef31e",
+        "fast": "8c0cbadc7a47d116"
       },
       {
         "id": "H03",
         "title": "Remove one worker and blur the machinery",
         "mode": "v2v",
-        "rev": "486b68356f1926f5",
-        "fast": "f680b2bacf6858fc"
+        "rev": "06178593de820cf6",
+        "fast": "0a79aafe98d4b84c"
       },
       {
         "id": "H07",
         "title": "Add black cat-eye sunglasses",
         "mode": "v2v",
-        "rev": "04961d798d0f2d47",
-        "fast": "fe8015b53eb6af75"
+        "rev": "4400e61d8d48c922",
+        "fast": "e3ed617ccabce0cc"
       },
       {
         "id": "H05",
         "title": "Move the man to the right",
         "mode": "v2v",
-        "rev": "0d46fe0aaf4a642c",
-        "fast": "4a07d7b2e4c4eb8d"
+        "rev": "7bf143ce7d468190",
+        "fast": "ddb7c355c41812e3"
       }
     ]
   },
@@ -89,29 +89,29 @@
         "id": "M02",
         "title": "Join two carbon atoms in acetylene",
         "mode": "i2v",
-        "rev": "3be97dbfc872c00e",
-        "fast": "d20d67fca631e5ac"
+        "rev": "31189fdeaf2a58e7",
+        "fast": "3db50be7e6a8f0c5"
       },
       {
         "id": "M01",
         "title": "Build a methane molecule",
         "mode": "i2v",
-        "rev": "d8d9931736a9e1d7",
-        "fast": "0e63abf518575bc7"
+        "rev": "a791f06ea9a6fea0",
+        "fast": "fd22d076590ac6ef"
       },
       {
         "id": "M03",
         "title": "Shake a yellow indicator solution",
         "mode": "t2v",
-        "rev": "e15b91f928665bd0",
-        "fast": "01cee42794266c05"
+        "rev": "d2a05e9a34aa753c",
+        "fast": "d31905a733e53a38"
       },
       {
         "id": "L04",
         "title": "Follow sodium on water",
         "mode": "t2v",
-        "rev": "d3e99b057c99bddf",
-        "fast": "69d901aa92bd6d56"
+        "rev": "2640cccdbb13de1f",
+        "fast": "375fd0a27b9b7d19"
       },
       {
         "id": "M06",
@@ -137,8 +137,8 @@
         "id": "L03",
         "title": "Release two balls at the same height",
         "mode": "t2v",
-        "rev": "fb84e8c8343f2af8",
-        "fast": "ec1cfaa750dbd28d"
+        "rev": "e1364fb60d8486fe",
+        "fast": "5f783ad1d8093c28"
       },
       {
         "id": "L05",
@@ -158,8 +158,8 @@
         "id": "L02",
         "title": "Bring a charged comb near running water",
         "mode": "t2v",
-        "rev": "7eb6fc882f2b64c9",
-        "fast": "bf7fb11e9acd8aaa"
+        "rev": "a9e7d439f5d7f116",
+        "fast": "c57d10b7fbf91ccb"
       }
     ]
   },
@@ -171,36 +171,36 @@
         "id": "F09",
         "title": "Keep pouring into a full glass",
         "mode": "i2v",
-        "rev": "df8b0ceff8af2575",
-        "fast": "c376c9eefabfb2b7"
+        "rev": "2b48ff6ce496ba19",
+        "fast": "7a9cb87ac9032161"
       },
       {
         "id": "F06",
         "title": "Drop one boulder beside a waterfall",
         "mode": "v2v",
-        "rev": "c7025e18a67d7ff2",
-        "fast": "d6c4f54730c0bae6"
+        "rev": "7fb620096bd1313e",
+        "fast": "422c846ac86d6c8f"
       },
       {
         "id": "F11",
         "title": "Make a bowling ball resurface in a pool",
         "mode": "v2v",
-        "rev": "0e69eaf329717f8f",
-        "fast": "f8b4e6bc7245161d"
+        "rev": "ee071c7fe6970ebb",
+        "fast": "bc8452af3b50217d"
       },
       {
         "id": "C08",
         "title": "Make the toy duck heavier",
         "mode": "v2v",
-        "rev": "ed1e7f00e1c3a010",
-        "fast": "659acd12c65d89a5"
+        "rev": "d4915f5d660d8bb3",
+        "fast": "ec5e094357b3dd45"
       },
       {
         "id": "F07",
         "title": "Turn up the water over the apple",
         "mode": "v2v",
-        "rev": "4d04c138abe87454",
-        "fast": "7c1f43d6e49e360d"
+        "rev": "dc000ab08a3a0574",
+        "fast": "120fd421c3f5c455"
       }
     ]
   },
@@ -212,36 +212,36 @@
         "id": "C03",
         "title": "Remove the ball resting on the table",
         "mode": "v2v",
-        "rev": "d5b83466f2f7a90f",
-        "fast": "a581460c31820fcf"
+        "rev": "2582b524daa48abd",
+        "fast": "06715128dea30afd"
       },
       {
         "id": "C11",
         "title": "Make the towel slip off the cabinet door",
         "mode": "v2v",
-        "rev": "8da61275d449c992",
-        "fast": "8563b7d95ca99238"
+        "rev": "6a9d55bed348e4a6",
+        "fast": "af6335b81ea03510"
       },
       {
         "id": "C01",
         "title": "Remove the rolling basketball",
         "mode": "v2v",
-        "rev": "db0982cc3451cb97",
-        "fast": "6ac7ed0e646510a5"
+        "rev": "b6e3b0c924b2bb1c",
+        "fast": "2003b8a7672c335c"
       },
       {
         "id": "C12",
         "title": "Make the hanging keys five times heavier",
         "mode": "v2v",
-        "rev": "d58e63f55bbdd102",
-        "fast": "9b22ae7b237ee7d1"
+        "rev": "eddc0818f0f69772",
+        "fast": "c395f2b0645f6f71"
       },
       {
         "id": "C02",
         "title": "Remove the falling red-capped bottle",
         "mode": "v2v",
-        "rev": "8d72f6512915d36a",
-        "fast": "38442d130bcced03"
+        "rev": "a8773525b3542637",
+        "fast": "3f39dfb9ac05a04d"
       }
     ]
   },
@@ -308,8 +308,8 @@
         "id": "E02",
         "title": "Turn the chair 180 degrees",
         "mode": "i2v",
-        "rev": "81d5fe2615283cd7",
-        "fast": "e55a97b74f5eff76"
+        "rev": "05dc306ae70226b1",
+        "fast": "1c2364ef64ab1a83"
       },
       {
         "id": "E07",
@@ -342,15 +342,15 @@
         "id": "N03",
         "title": "Fill the shelf with copies of one book",
         "mode": "t2v",
-        "rev": "7964394586756fb5",
-        "fast": "15e76228f6a05a55"
+        "rev": "d95fb095282dd691",
+        "fast": "da11d0612d7f2cbd"
       },
       {
         "id": "N06",
         "title": "Make a split apple whole again",
         "mode": "t2v",
-        "rev": "2ea17ff871478b5d",
-        "fast": "37913f7b3ce68174"
+        "rev": "3cc8971da1f9a560",
+        "fast": "2a114cba19ce5027"
       },
       {
         "id": "N07",
@@ -363,8 +363,8 @@
         "id": "N08",
         "title": "Drop a glass through a solid table",
         "mode": "t2v",
-        "rev": "3ff06370f88e4aa0",
-        "fast": "840c1a0c097236df"
+        "rev": "0885453ba65b5f93",
+        "fast": "f63cac57d09308c0"
       }
     ]
   }

@@ -4,7 +4,10 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const cut = (id, leaf) => `media/cut/${id}-${leaf}`;
+  const revisions = new Map();
+  const version = id => revisions.has(id) ? `?v=${revisions.get(id)}` : "";
+  const cut = (id, leaf) => `media/cut/${id}-${leaf}` +
+    (/^(cmp|src)\./.test(leaf) ? version(id) : "");
   const NS = "http://www.w3.org/2000/svg";
 
   function el(tag, props = {}, ...kids) {
@@ -796,7 +799,7 @@
 
   function film(id) {
     filmVideo.poster = `media/${id}.jpg`;
-    filmVideo.src = navigator.connection?.saveData ? `media/${id}-fast.mp4` : `media/${id}.mp4`;
+    filmVideo.src = `media/${id}${navigator.connection?.saveData ? "-fast" : ""}.mp4${version(id)}`;
     dialog.setAttribute("aria-label", titles.get(id) || "Walkthrough");
     pairs.forEach(pair => pair.videos.forEach(v => v.pause()));
     dialog.showModal();
@@ -828,8 +831,9 @@
   }
   addEventListener("hashchange", follow);
 
-  Promise.all([fetch("outlines.json?v=41-tower").then(r => r.json()), fetch("cuts.json?v=41-tower").then(r => r.json())])
+  Promise.all([fetch("outlines.json?v=43-rings").then(r => r.json()), fetch("cuts.json?v=43-rings").then(r => r.json())])
     .then(([outlines, cuts]) => {
+      for (const [id, cut] of Object.entries(cuts)) if (cut.rev) revisions.set(id, cut.rev);
       hero(outlines, cuts);
       why(outlines, cuts);
       world(cuts);
