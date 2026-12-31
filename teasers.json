@@ -168,11 +168,11 @@
     "title": "Portrait editing",
     "clips": [
       {
-        "id": "H01",
-        "title": "Move the hiker to snowy mountains",
+        "id": "H06",
+        "title": "Put a fireplace behind the woman",
         "mode": "v2v",
-        "rev": "d028d429cda49899",
-        "fast": "d84fccb156425e40"
+        "rev": "fc4d0e2a6706165f",
+        "fast": "74c51acb60e8a65b"
       },
       {
         "id": "H02",
@@ -189,11 +189,11 @@
         "fast": "f680b2bacf6858fc"
       },
       {
-        "id": "H04",
-        "title": "Add a brown fedora",
+        "id": "H07",
+        "title": "Add black cat-eye sunglasses",
         "mode": "v2v",
-        "rev": "4ec2eb4dce4bf7ae",
-        "fast": "a15ebc249de6a65c"
+        "rev": "04961d798d0f2d47",
+        "fast": "fe8015b53eb6af75"
       },
       {
         "id": "H05",

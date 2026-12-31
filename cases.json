@@ -1670,45 +1670,46 @@
     "title": "Portrait editing",
     "clips": [
       {
-        "id": "H01",
-        "title": "Move the hiker to snowy mountains",
+        "id": "H06",
+        "title": "Put a fireplace behind the woman",
         "mode": "v2v",
-        "rev": "d028d429cda49899",
-        "fast": "d84fccb156425e40",
-        "case": "openve_0140",
+        "rev": "fc4d0e2a6706165f",
+        "fast": "74c51acb60e8a65b",
+        "case": "openve_0149",
         "benchmark": "openve_bench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
           "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "openve_bench/minimax_h3_768p/openve_0140.mp4",
-          "guided": "openve_bench/video_cap_v20_40a_r6_astra/openve_0140.mp4",
+          "baseline": "openve_bench/minimax_h3_768p/openve_0149.mp4",
+          "guided": "openve_bench/video_cap_v20_40a_r6_astra/openve_0149.mp4",
           "trajectory": "trajectories/video_cap_v20_40a_r6_astra/openve_bench_trajectories.tar.gz",
           "width": 1280,
           "height": 704,
-          "frames": 77,
-          "fps": 60.0
+          "frames": 73,
+          "fps": 29.97
         },
         "program": {
-          "path": "openve_0140/edit_video.py",
+          "path": "openve_0149/edit_video.py",
           "lines": [
-            191,
-            211,
-            233
+            32,
+            188,
+            222
           ],
-          "highlight": 233
+          "highlight": 222
         },
         "comparison": {
-          "frame": 46,
+          "frame": 43,
           "baseline": {
-            "cx": 0.463,
-            "cy": 0.561,
-            "radius_norm": 0.174
+            "cx": 0.742,
+            "cy": 0.342,
+            "radius_norm": 0.142
           },
           "guided": {
-            "cx": 0.463,
-            "cy": 0.561,
-            "radius_norm": 0.174
-          }
+            "cx": 0.742,
+            "cy": 0.342,
+            "radius_norm": 0.142
+          },
+          "inputFrame": 43
         }
       },
       {
@@ -1830,45 +1831,46 @@
         }
       },
       {
-        "id": "H04",
-        "title": "Add a brown fedora",
+        "id": "H07",
+        "title": "Add black cat-eye sunglasses",
         "mode": "v2v",
-        "rev": "4ec2eb4dce4bf7ae",
-        "fast": "a15ebc249de6a65c",
-        "case": "openve_0113",
+        "rev": "04961d798d0f2d47",
+        "fast": "fe8015b53eb6af75",
+        "case": "openve_0078",
         "benchmark": "openve_bench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
           "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "openve_bench/minimax_h3_768p/openve_0113.mp4",
-          "guided": "openve_bench/video_cap_v20_40a_r6_astra/openve_0113.mp4",
+          "baseline": "openve_bench/minimax_h3_768p/openve_0078.mp4",
+          "guided": "openve_bench/video_cap_v20_40a_r6_astra/openve_0078.mp4",
           "trajectory": "trajectories/video_cap_v20_40a_r6_astra/openve_bench_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 105,
-          "fps": 23.98
+          "width": 704,
+          "height": 1280,
+          "frames": 89,
+          "fps": 30.0
         },
         "program": {
-          "path": "openve_0113/edit_video.py",
+          "path": "openve_0078/edit_video.py",
           "lines": [
-            67,
-            94,
-            113
+            34,
+            99,
+            112
           ],
-          "highlight": 94
+          "highlight": 112
         },
         "comparison": {
-          "frame": 62,
+          "frame": 53,
           "baseline": {
-            "cx": 0.194,
-            "cy": 0.393,
-            "radius_norm": 0.145
+            "cx": 0.511,
+            "cy": 0.403,
+            "radius_norm": 0.34
           },
           "guided": {
-            "cx": 0.194,
-            "cy": 0.393,
-            "radius_norm": 0.145
-          }
+            "cx": 0.645,
+            "cy": 0.362,
+            "radius_norm": 0.241
+          },
+          "inputFrame": 53
         }
       },
       {
