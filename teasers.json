@@ -127,18 +127,18 @@
     "title": "Fluid Mechanics",
     "clips": [
       {
+        "id": "F06",
+        "title": "Drop one boulder beside a waterfall",
+        "mode": "v2v",
+        "rev": "c7025e18a67d7ff2",
+        "fast": "d6c4f54730c0bae6"
+      },
+      {
         "id": "F01",
         "title": "Slow a toy boat in thicker water",
         "mode": "v2v",
         "rev": "9d1d90a02acad059",
         "fast": "096586ad95a0648f"
-      },
-      {
-        "id": "F02",
-        "title": "Send steam left across the harbor",
-        "mode": "v2v",
-        "rev": "f341c77c9d82a07b",
-        "fast": "8e5eed43e56cc6f2"
       },
       {
         "id": "F03",
@@ -148,11 +148,11 @@
         "fast": "ca3a5a788972f060"
       },
       {
-        "id": "F04",
-        "title": "Drop the wind speed on a rooftop",
+        "id": "F07",
+        "title": "Turn up the water over the apple",
         "mode": "v2v",
-        "rev": "01d0b22c72609b4d",
-        "fast": "9d081f6441cfa094"
+        "rev": "4d04c138abe87454",
+        "fast": "7c1f43d6e49e360d"
       },
       {
         "id": "F05",

@@ -1216,6 +1216,189 @@
     "title": "Fluid Mechanics",
     "clips": [
       {
+        "id": "F06",
+        "title": "Drop one boulder beside a waterfall",
+        "mode": "v2v",
+        "rev": "c7025e18a67d7ff2",
+        "fast": "d6c4f54730c0bae6",
+        "case": "CoW-0087",
+        "benchmark": "cow_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "cow_bench/minimax_h3_768p/CoW-0087.mp4",
+          "guided": "cow_bench/video_cap_v20_40a_r6_astra/CoW-0087.mp4",
+          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/cow_bench_trajectories.tar.gz",
+          "width": 864,
+          "height": 480,
+          "frames": 192,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "CoW-0087/edit_video.py",
+          "lines": [
+            150,
+            153,
+            181
+          ],
+          "highlight": 181
+        },
+        "comparison": {
+          "frame": 123,
+          "baseline": {
+            "cx": 0.606,
+            "cy": 0.303,
+            "radius_norm": 0.145
+          },
+          "guided": {
+            "cx": 0.668,
+            "cy": 0.804,
+            "radius_norm": 0.099
+          },
+          "inputFrame": 123,
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.455,
+                  0.631
+                ],
+                [
+                  44,
+                  0.455,
+                  0.631
+                ],
+                [
+                  50,
+                  0.44,
+                  0.158
+                ],
+                [
+                  56,
+                  0.445,
+                  0.102
+                ],
+                [
+                  66,
+                  0.453,
+                  0.247
+                ],
+                [
+                  73,
+                  0.456,
+                  0.384
+                ],
+                [
+                  80,
+                  0.46,
+                  0.513
+                ],
+                [
+                  93,
+                  0.51,
+                  0.55
+                ],
+                [
+                  105,
+                  0.502,
+                  0.571
+                ],
+                [
+                  109,
+                  0.65,
+                  0.265
+                ],
+                [
+                  116,
+                  0.632,
+                  0.12
+                ],
+                [
+                  120,
+                  0.617,
+                  0.204
+                ],
+                [
+                  128,
+                  0.574,
+                  0.433
+                ],
+                [
+                  136,
+                  0.545,
+                  0.582
+                ],
+                [
+                  144,
+                  0.499,
+                  0.607
+                ],
+                [
+                  161,
+                  0.472,
+                  0.592
+                ],
+                [
+                  178,
+                  0.46,
+                  0.605
+                ],
+                [
+                  191,
+                  0.441,
+                  0.615
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.43,
+                  0.103
+                ],
+                [
+                  25,
+                  0.481,
+                  0.114
+                ],
+                [
+                  34,
+                  0.512,
+                  0.201
+                ],
+                [
+                  46,
+                  0.57,
+                  0.416
+                ],
+                [
+                  57,
+                  0.621,
+                  0.664
+                ],
+                [
+                  65,
+                  0.667,
+                  0.819
+                ],
+                [
+                  84,
+                  0.664,
+                  0.797
+                ],
+                [
+                  99,
+                  0.669,
+                  0.8
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
         "id": "F01",
         "title": "Slow a toy boat in thicker water",
         "mode": "v2v",
@@ -1314,129 +1497,6 @@
         }
       },
       {
-        "id": "F02",
-        "title": "Send steam left across the harbor",
-        "mode": "v2v",
-        "rev": "f341c77c9d82a07b",
-        "fast": "8e5eed43e56cc6f2",
-        "case": "CoW-0121",
-        "benchmark": "cow_bench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "cow_bench/minimax_h3_768p/CoW-0121.mp4",
-          "guided": "cow_bench/video_cap_v20_40a_r6_astra/CoW-0121.mp4",
-          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/cow_bench_trajectories.tar.gz",
-          "width": 768,
-          "height": 1344,
-          "frames": 192,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "CoW-0121/edit_video.py",
-          "lines": [
-            90,
-            91,
-            154
-          ],
-          "highlight": 91
-        },
-        "comparison": {
-          "frame": 86,
-          "baseline": {
-            "cx": 0.55,
-            "cy": 0.671,
-            "radius_norm": 0.236
-          },
-          "guided": {
-            "cx": 0.55,
-            "cy": 0.671,
-            "radius_norm": 0.236
-          },
-          "inputFrame": 86,
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.238,
-                  0.68
-                ],
-                [
-                  30,
-                  0.311,
-                  0.68
-                ],
-                [
-                  56,
-                  0.404,
-                  0.68
-                ],
-                [
-                  96,
-                  0.61,
-                  0.67
-                ],
-                [
-                  107,
-                  0.63,
-                  0.64
-                ],
-                [
-                  119,
-                  0.61,
-                  0.5
-                ],
-                [
-                  191,
-                  0.61,
-                  0.5
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.238,
-                  0.68
-                ],
-                [
-                  30,
-                  0.311,
-                  0.68
-                ],
-                [
-                  56,
-                  0.404,
-                  0.68
-                ],
-                [
-                  113,
-                  0.756,
-                  0.67
-                ],
-                [
-                  145,
-                  0.8,
-                  0.67
-                ],
-                [
-                  168,
-                  0.84,
-                  0.67
-                ],
-                [
-                  191,
-                  0.87,
-                  0.688
-                ]
-              ]
-            ]
-          }
-        }
-      },
-      {
         "id": "F03",
         "title": "Clear a jet ski’s wake",
         "mode": "v2v",
@@ -1480,75 +1540,46 @@
         }
       },
       {
-        "id": "F04",
-        "title": "Drop the wind speed on a rooftop",
+        "id": "F07",
+        "title": "Turn up the water over the apple",
         "mode": "v2v",
-        "rev": "01d0b22c72609b4d",
-        "fast": "9d081f6441cfa094",
-        "case": "sim__wind_flag__edit_wind_drop_at_2s",
-        "benchmark": "phycove",
+        "rev": "4d04c138abe87454",
+        "fast": "7c1f43d6e49e360d",
+        "case": "real__apple_sink_water_flow__edit_increase_water_flow",
+        "benchmark": "phycove_real",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
           "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "phycove/minimax_h3_768p/sim__wind_flag__edit_wind_drop_at_2s.mp4",
-          "guided": "phycove/video_cap_v20_48_astra/sim__wind_flag__edit_wind_drop_at_2s.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_trajectories.tar.gz",
+          "baseline": "phycove_real/minimax_h3_768p/real__apple_sink_water_flow__edit_increase_water_flow.mp4",
+          "guided": "phycove_real/video_cap_v20_48_astra/real__apple_sink_water_flow__edit_increase_water_flow.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_real_trajectories.tar.gz",
           "width": 1280,
           "height": 704,
           "frames": 96,
           "fps": 24.0
         },
         "program": {
-          "path": "sim__wind_flag__edit_wind_drop_at_2s/edit_video.py",
+          "path": "real__apple_sink_water_flow__edit_increase_water_flow/edit_video.py",
           "lines": [
-            78,
-            79,
-            80
+            68,
+            187,
+            220
           ],
-          "highlight": 79
+          "highlight": 68
         },
         "comparison": {
-          "frame": 95,
+          "frame": 57,
           "baseline": {
-            "cx": 0.5,
-            "cy": 0.213,
-            "radius_norm": 0.112
+            "cx": 0.585,
+            "cy": 0.323,
+            "radius_norm": 0.12
           },
           "guided": {
-            "cx": 0.451,
-            "cy": 0.275,
-            "radius_norm": 0.113
+            "cx": 0.585,
+            "cy": 0.323,
+            "radius_norm": 0.12
           },
-          "inputFrame": 95,
-          "tracks": {
-            "baseline": [
-              []
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.502,
-                  0.211
-                ],
-                [
-                  48,
-                  0.502,
-                  0.211
-                ],
-                [
-                  58,
-                  0.49,
-                  0.232
-                ],
-                [
-                  71,
-                  0.457,
-                  0.276
-                ]
-              ]
-            ]
-          }
+          "inputFrame": 57
         }
       },
       {
