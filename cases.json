@@ -2958,18 +2958,18 @@
     "title": "Embodied manipulation",
     "clips": [
       {
-        "id": "E01",
-        "title": "Open the top compartment",
+        "id": "E09",
+        "title": "Spin a wooden bowl 180° and catch it",
         "mode": "i2v",
-        "rev": "ab21ea31fdfc9a4c",
-        "fast": "6feca4553728f062",
-        "case": "rbench__common_manipulation_0039",
+        "rev": "9065088b837880a6",
+        "fast": "aca862e753c390e8",
+        "case": "rbench__common_manipulation_0027",
         "benchmark": "rbench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
           "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "rbench/minimax_h3_768p/rbench__common_manipulation_0039.mp4",
-          "guided": "rbench/video_cap_v20_48_astra/rbench__common_manipulation_0039.mp4",
+          "baseline": "rbench/minimax_h3_768p/rbench__common_manipulation_0027.mp4",
+          "guided": "rbench/video_cap_v20_48_astra/rbench__common_manipulation_0027.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/rbench_trajectories.tar.gz",
           "width": 640,
           "height": 352,
@@ -2977,58 +2977,128 @@
           "fps": 24.0
         },
         "program": {
-          "path": "rbench__common_manipulation_0039/edit_video.py",
+          "path": "rbench__common_manipulation_0027/edit_video.py",
           "lines": [
-            162,
-            165,
-            166
+            205,
+            210,
+            252
           ],
-          "highlight": 162
+          "highlight": 210
         },
         "comparison": {
-          "frame": 119,
+          "frame": 44,
           "baseline": {
-            "cx": 0.49,
-            "cy": 0.605,
-            "radius_norm": 0.12
+            "cx": 0.334,
+            "cy": 0.16,
+            "radius_norm": 0.134
           },
           "guided": {
-            "cx": 0.708,
-            "cy": 0.466,
-            "radius_norm": 0.108
+            "cx": 0.337,
+            "cy": 0.216,
+            "radius_norm": 0.132
           },
           "tracks": {
             "baseline": [
               [
                 [
                   0,
-                  0.65,
-                  0.36
+                  0.35,
+                  0.82
+                ],
+                [
+                  32,
+                  0.35,
+                  0.815
+                ],
+                [
+                  35,
+                  0.35,
+                  0.79
+                ],
+                [
+                  37,
+                  0.35,
+                  0.625
+                ],
+                [
+                  38,
+                  0.35,
+                  0.536
+                ],
+                [
+                  40,
+                  0.343,
+                  0.31
+                ],
+                [
+                  42,
+                  0.34,
+                  0.24
+                ],
+                [
+                  46,
+                  0.333,
+                  0.08
+                ],
+                [
+                  50,
+                  0.325,
+                  0.05
+                ],
+                [
+                  54,
+                  0.327,
+                  0.051
+                ],
+                [
+                  58,
+                  0.341,
+                  0.15
+                ],
+                [
+                  60,
+                  0.35,
+                  0.244
                 ],
                 [
                   62,
-                  0.65,
-                  0.36
+                  0.37,
+                  0.39
                 ],
                 [
-                  77,
-                  0.602,
-                  0.397
+                  65,
+                  0.37,
+                  0.49
                 ],
                 [
-                  86,
-                  0.543,
-                  0.478
+                  81,
+                  0.37,
+                  0.49
                 ],
                 [
-                  98,
-                  0.49,
-                  0.595
+                  88,
+                  0.37,
+                  0.535
                 ],
                 [
-                  110,
-                  0.49,
-                  0.6
+                  95,
+                  0.37,
+                  0.63
+                ],
+                [
+                  102,
+                  0.359,
+                  0.75
+                ],
+                [
+                  107,
+                  0.35,
+                  0.806
+                ],
+                [
+                  119,
+                  0.35,
+                  0.81
                 ]
               ]
             ],
@@ -3036,23 +3106,108 @@
               [
                 [
                   0,
-                  0.705,
-                  0.383
+                  0.35,
+                  0.82
                 ],
                 [
-                  64,
-                  0.705,
-                  0.383
+                  32,
+                  0.35,
+                  0.815
                 ],
                 [
-                  83,
-                  0.701,
-                  0.398
+                  35,
+                  0.35,
+                  0.79
+                ],
+                [
+                  37,
+                  0.35,
+                  0.625
+                ],
+                [
+                  38,
+                  0.35,
+                  0.53
+                ],
+                [
+                  40,
+                  0.344,
+                  0.4
+                ],
+                [
+                  42,
+                  0.34,
+                  0.301
+                ],
+                [
+                  46,
+                  0.336,
+                  0.146
+                ],
+                [
+                  49,
+                  0.337,
+                  0.099
+                ],
+                [
+                  52,
+                  0.338,
+                  0.097
+                ],
+                [
+                  55,
+                  0.344,
+                  0.132
+                ],
+                [
+                  58,
+                  0.353,
+                  0.204
+                ],
+                [
+                  60,
+                  0.364,
+                  0.264
+                ],
+                [
+                  62,
+                  0.37,
+                  0.39
+                ],
+                [
+                  65,
+                  0.37,
+                  0.49
+                ],
+                [
+                  81,
+                  0.37,
+                  0.49
+                ],
+                [
+                  88,
+                  0.37,
+                  0.535
                 ],
                 [
                   95,
-                  0.705,
-                  0.45
+                  0.37,
+                  0.63
+                ],
+                [
+                  102,
+                  0.359,
+                  0.75
+                ],
+                [
+                  107,
+                  0.35,
+                  0.806
+                ],
+                [
+                  119,
+                  0.35,
+                  0.81
                 ]
               ]
             ]
@@ -3060,83 +3215,127 @@
         }
       },
       {
-        "id": "E06",
-        "title": "Paint with a robotic arm",
-        "mode": "v2v",
-        "rev": "43ed439b93a1adb9",
-        "fast": "de7b007fbdf72155",
-        "case": "ive_short_0135",
-        "benchmark": "ivebench_short",
+        "id": "E10",
+        "title": "Place a bouquet in a vase and let go",
+        "mode": "i2v",
+        "rev": "948b154872988994",
+        "fast": "c83c165ec865bbb5",
+        "case": "rbench__common_manipulation_0016",
+        "benchmark": "rbench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
           "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "ivebench_short/minimax_h3_base/ive_short_0135.mp4",
-          "guided": "ivebench_short/video_cap_v1_sol/ive_short_0135.mp4",
-          "trajectory": "trajectories/video_cap_v1_sol/ivebench_short_trajectories.tar.gz",
+          "baseline": "rbench/minimax_h3_768p/rbench__common_manipulation_0016.mp4",
+          "guided": "rbench/video_cap_v20_48_astra/rbench__common_manipulation_0016.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/rbench_trajectories.tar.gz",
           "width": 640,
-          "height": 384,
-          "frames": 116,
+          "height": 352,
+          "frames": 120,
           "fps": 24.0
         },
         "program": {
-          "path": "ive_short_0135/edit_video.py",
+          "path": "rbench__common_manipulation_0016/edit_video.py",
           "lines": [
-            75,
-            135,
-            215
+            83,
+            159,
+            162
           ],
-          "highlight": 135
+          "highlight": 159
         },
         "comparison": {
-          "frame": 69,
+          "frame": 116,
           "baseline": {
-            "cx": 0.49,
-            "cy": 0.431,
-            "radius_norm": 0.173
+            "cx": 0.523,
+            "cy": 0.551,
+            "radius_norm": 0.085
           },
           "guided": {
-            "cx": 0.494,
-            "cy": 0.355,
-            "radius_norm": 0.193
+            "cx": 0.585,
+            "cy": 0.493,
+            "radius_norm": 0.104
           },
-          "inputFrame": 69,
           "tracks": {
             "baseline": [
               [
                 [
                   0,
+                  0.508,
+                  0.49
+                ],
+                [
+                  12,
+                  0.561,
+                  0.457
+                ],
+                [
+                  23,
+                  0.627,
+                  0.52
+                ],
+                [
+                  33,
+                  0.648,
+                  0.57
+                ],
+                [
+                  40,
+                  0.653,
+                  0.576
+                ],
+                [
+                  45,
+                  0.66,
+                  0.58
+                ],
+                [
+                  51,
+                  0.666,
+                  0.498
+                ],
+                [
+                  57,
+                  0.637,
+                  0.412
+                ],
+                [
+                  64,
+                  0.594,
+                  0.38
+                ],
+                [
+                  70,
+                  0.553,
+                  0.363
+                ],
+                [
+                  79,
                   0.512,
-                  0.438
+                  0.39
                 ],
                 [
-                  25,
-                  0.51,
-                  0.425
+                  88,
+                  0.507,
+                  0.429
                 ],
                 [
-                  42,
-                  0.492,
-                  0.458
+                  96,
+                  0.507,
+                  0.495
                 ],
                 [
-                  82,
-                  0.488,
-                  0.405
+                  104,
+                  0.513,
+                  0.551
                 ],
                 [
-                  102,
-                  0.479,
-                  0.426
+                  110,
+                  0.519,
+                  0.55
                 ],
                 [
-                  108,
-                  0.42,
-                  0.418
-                ],
-                [
-                  115,
-                  0.241,
-                  0.403
+                  119,
+                  0.525,
+                  0.545
                 ]
               ]
             ],
@@ -3144,53 +3343,88 @@
               [
                 [
                   0,
-                  0.456,
-                  0.254
+                  0.508,
+                  0.49
                 ],
                 [
-                  14,
-                  0.47,
-                  0.229
+                  12,
+                  0.561,
+                  0.457
                 ],
                 [
-                  25,
-                  0.462,
-                  0.195
+                  23,
+                  0.627,
+                  0.52
                 ],
                 [
-                  38,
-                  0.502,
-                  0.255
+                  33,
+                  0.648,
+                  0.57
                 ],
                 [
-                  50,
-                  0.528,
-                  0.311
+                  40,
+                  0.653,
+                  0.576
                 ],
                 [
-                  66,
+                  45,
+                  0.66,
+                  0.58
+                ],
+                [
+                  51,
+                  0.666,
+                  0.498
+                ],
+                [
+                  57,
+                  0.637,
+                  0.412
+                ],
+                [
+                  64,
+                  0.594,
+                  0.38
+                ],
+                [
+                  70,
+                  0.553,
+                  0.363
+                ],
+                [
+                  79,
                   0.512,
-                  0.241
+                  0.39
                 ],
                 [
-                  81,
-                  0.496,
-                  0.26
+                  88,
+                  0.507,
+                  0.429
                 ],
                 [
-                  91,
-                  0.491,
-                  0.332
+                  96,
+                  0.507,
+                  0.495
                 ],
                 [
-                  103,
-                  0.486,
-                  0.211
+                  102,
+                  0.521,
+                  0.495
                 ],
                 [
-                  115,
-                  0.491,
-                  0.26
+                  107,
+                  0.544,
+                  0.492
+                ],
+                [
+                  112,
+                  0.571,
+                  0.495
+                ],
+                [
+                  119,
+                  0.59,
+                  0.49
                 ]
               ]
             ]

@@ -291,18 +291,18 @@
     "title": "Embodied manipulation",
     "clips": [
       {
-        "id": "E01",
-        "title": "Open the top compartment",
+        "id": "E09",
+        "title": "Spin a wooden bowl 180° and catch it",
         "mode": "i2v",
-        "rev": "ab21ea31fdfc9a4c",
-        "fast": "6feca4553728f062"
+        "rev": "9065088b837880a6",
+        "fast": "aca862e753c390e8"
       },
       {
-        "id": "E06",
-        "title": "Paint with a robotic arm",
-        "mode": "v2v",
-        "rev": "43ed439b93a1adb9",
-        "fast": "de7b007fbdf72155"
+        "id": "E10",
+        "title": "Place a bouquet in a vase and let go",
+        "mode": "i2v",
+        "rev": "948b154872988994",
+        "fast": "c83c165ec865bbb5"
       },
       {
         "id": "E02",
