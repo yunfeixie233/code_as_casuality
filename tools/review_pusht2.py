@@ -1,4 +1,4 @@
-"""End-to-end Chromium Playwright verification for PushT2 (/pusht2/) connected over public HTTPS/WSS to 2x RTX 3090."""
+"""End-to-end Chromium Playwright verification for Sub-20ms PushT2 (/pusht2/) over public HTTPS/WSS to 2x RTX 3090."""
 
 from __future__ import annotations
 
@@ -25,7 +25,6 @@ def canvas_hash(page) -> int:
 
 
 def canvas_arm_mean_abs_diff(page) -> float:
-    """Compare current canvas against stored snapshot inside arm corridor y in [140..560]."""
     return page.locator("canvas").evaluate(
         """c => {
         const cur = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
@@ -60,12 +59,26 @@ def review_pusht2(url: str) -> dict:
             ws.on("framereceived", lambda payload: _record_ws(payload))
 
         def _record_ws(payload):
-            if isinstance(payload, str) and '"type": "frame"' in payload or (isinstance(payload, str) and '"type":"frame"' in payload):
-                try:
+            try:
+                if isinstance(payload, bytes):
+                    nl = payload.find(b"\n")
+                    if nl > 0:
+                        d = json.loads(payload[:nl].decode("utf-8"))
+                        if d.get("type") == "frame":
+                            ws_frames_received.append(
+                                {
+                                    "binary": True,
+                                    "tick": d.get("tick"),
+                                    "jpeg_bytes": len(payload) - nl - 1,
+                                    "info": d.get("info"),
+                                }
+                            )
+                elif isinstance(payload, str) and '"frame"' in payload:
                     d = json.loads(payload)
-                    ws_frames_received.append({"tick": d.get("tick"), "info": d.get("info")})
-                except Exception:
-                    pass
+                    if d.get("type") == "frame":
+                        ws_frames_received.append({"binary": False, "tick": d.get("tick"), "info": d.get("info")})
+            except Exception:
+                pass
 
         page.on("websocket", on_ws)
 
@@ -73,35 +86,33 @@ def review_pusht2(url: str) -> dict:
         page.goto(url)
         page.wait_for_selector(READY, timeout=10000)
 
-        # 1. Wait for live FLUX.1 partial-denoised initial frame over cross-origin WSS tunnel
+        # 1. Wait for live sub-20ms partial-denoised initial frame over cross-origin WSS tunnel
         page.wait_for_function(
             "document.querySelector('[data-chip]')?.textContent?.includes('FLUX.1 Partial Denoise')",
-            timeout=25000,
+            timeout=20000,
         )
         init_chip = page.locator("[data-chip]").inner_text()
         init_badge = page.locator("[data-gpu-text]").inner_text()
         page.screenshot(path=str(OUT / "01_pusht2_live_initial.png"))
 
-        # 2. Drive left arm (D + W) to push & rotate pink T-block and right arm (J) inward
+        # 2. Drive left arm (D + W) to push & rotate pink T-block and right arm (J) inward continuously!
         for k, hold_ms in (("d", 520), ("w", 320), ("d", 420), ("j", 380)):
             page.keyboard.down(k)
             page.wait_for_timeout(hold_ms)
             page.keyboard.up(k)
-            page.wait_for_timeout(90)
+            page.wait_for_timeout(80)
 
-        # Wait for physics to settle and live FLUX.1 partial-denoised frame to paint onto canvas
-        prev_count = len(ws_frames_received)
         page.wait_for_function(
             """() => {
                 const chip = document.querySelector('[data-chip]')?.textContent || '';
                 const badge = document.querySelector('[data-gpu-badge]');
                 return chip.includes('FLUX.1 Partial Denoise') && badge && !badge.classList.contains('is-busy');
             }""",
-            timeout=25000,
+            timeout=15000,
         )
-        page.wait_for_timeout(250)
+        page.wait_for_timeout(180)
         pushed_flux_chip = page.locator("[data-chip]").inner_text()
-        pushed_flux_hash = canvas_hash(page)
+        pushed_flux_badge = page.locator("[data-gpu-text]").inner_text()
         page.locator("canvas").evaluate(
             "c => { window.__prevCanvasData = new Uint8ClampedArray(c.getContext('2d').getImageData(0,0,c.width,c.height).data); }"
         )
@@ -109,17 +120,17 @@ def review_pusht2(url: str) -> dict:
 
         # 3. Toggle FLUX.1 Grippers OFF -> verify immediate switch to pure code draft, then back ON
         page.click("[data-flux-toggle]")
-        page.wait_for_timeout(150)
+        page.wait_for_timeout(120)
         paused_chip = page.locator("[data-chip]").inner_text()
         assert "Code Draft Only" in paused_chip, paused_chip
         draft_vs_flux_diff = canvas_arm_mean_abs_diff(page)
-        assert draft_vs_flux_diff > 0.6, f"Expected unmistakable visual difference between FLUX and code draft, got {draft_vs_flux_diff}"
+        assert draft_vs_flux_diff > 0.6, f"Expected unmistakable visual difference between partial denoise and code draft, got {draft_vs_flux_diff}"
         page.screenshot(path=str(OUT / "03_pusht2_pushed_codedraft.png"))
 
         page.click("[data-flux-toggle]")
         page.wait_for_function(
             "document.querySelector('[data-chip]')?.textContent?.includes('FLUX.1 Partial Denoise')",
-            timeout=20000,
+            timeout=15000,
         )
 
         # 4. Open GPU Settings drawer, verify public HTTPS tunnel URL & test ultrafast preset
@@ -129,14 +140,14 @@ def review_pusht2(url: str) -> dict:
         options = page.locator("[data-profile] option").all_inner_texts()
         page.select_option("[data-profile]", "ultrafast")
         page.keyboard.press("d")
-        page.wait_for_timeout(250)
+        page.wait_for_timeout(200)
         page.wait_for_function(
             """() => {
                 const chip = document.querySelector('[data-chip]')?.textContent || '';
                 const badge = document.querySelector('[data-gpu-badge]');
                 return chip.includes('FLUX.1 Partial Denoise') && badge && !badge.classList.contains('is-busy');
             }""",
-            timeout=20000,
+            timeout=15000,
         )
         ultrafast_chip = page.locator("[data-chip]").inner_text()
         ultrafast_badge = page.locator("[data-gpu-text]").inner_text()
@@ -144,6 +155,16 @@ def review_pusht2(url: str) -> dict:
 
         assert not errors, f"Browser errors detected: {errors}"
         assert any(u.startswith("wss://") and u.endswith("/ws/render") for u in ws_urls), f"Expected wss:// tunnel connection, got {ws_urls}"
+        assert len(ws_frames_received) >= 8, f"Expected continuous high-FPS WSS streaming, got only {len(ws_frames_received)} frames"
+        assert all(f.get("binary") is True for f in ws_frames_received), "Expected binary nvJPEG WebSocket frames"
+
+        wall_times = [float(f["info"]["wall_ms"]) for f in ws_frames_received if f.get("info") and "wall_ms" in f["info"]]
+        wall_times_sorted = sorted(wall_times)
+        median_wall_ms = wall_times_sorted[len(wall_times_sorted) // 2]
+        mean_wall_ms = sum(wall_times) / len(wall_times)
+        assert median_wall_ms <= 20.0 and mean_wall_ms <= 20.0, (
+            f"Expected <= 20.0 ms GPU partial-denoising latency, got mean={mean_wall_ms:.2f}ms, p50={median_wall_ms:.2f}ms"
+        )
 
         summary = {
             "ok": True,
@@ -153,11 +174,18 @@ def review_pusht2(url: str) -> dict:
             "presets_available": options,
             "initial_badge": init_badge,
             "initial_chip": init_chip,
+            "pushed_flux_badge": pushed_flux_badge,
             "pushed_flux_chip": pushed_flux_chip,
             "ultrafast_badge": ultrafast_badge,
             "ultrafast_chip": ultrafast_chip,
             "full_canvas_flux_vs_draft_mae": round(draft_vs_flux_diff, 3),
             "ws_frames_received_count": len(ws_frames_received),
+            "gpu_wall_ms": {
+                "min": round(min(wall_times), 2),
+                "p50": round(median_wall_ms, 2),
+                "mean": round(mean_wall_ms, 2),
+                "p95": round(wall_times_sorted[int(len(wall_times_sorted) * 0.95)], 2),
+            },
             "sample_ws_frames": ws_frames_received[-3:],
             "elapsed_s": round(time.monotonic() - t0, 2),
         }
