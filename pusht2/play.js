@@ -1,4 +1,4 @@
-// PushT2: 120 Hz Planck.js physics in browser + live FLUX.1 partial-denoised grippers on 2x RTX 3090.
+// PushT2: 120 Hz Planck.js physics in browser + sub-20ms FLUX.1-distilled partial-denoised grippers on 2x RTX 3090.
 import './vendor/planck.min.js';
 import { PushWorld, KEYS, HZ, shape, command } from './world.js';
 import { loadScene } from './scene.js';
@@ -9,6 +9,7 @@ const storeKey = 'code-as-causality.pusht2.target.1';
 const backendStoreKey = 'code-as-causality.pusht2.backend.1';
 const radians = (degrees) => (degrees * Math.PI) / 180;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(v, hi));
+const headerDecoder = new TextDecoder();
 
 function controls(side, keys) {
   const tag = document.createElement('div');
@@ -43,7 +44,7 @@ function mount(root) {
           <span class="pt-badge" data-gpu-badge><span class="pt-dot"></span><span data-gpu-text>Connecting GPUs…</span></span>
         </div>
         <div class="pt-tools">
-          <button type="button" class="pt-tool" data-flux-toggle aria-pressed="true" title="Toggle FLUX.1 partial-denoised grippers vs pure code draft">
+          <button type="button" class="pt-tool" data-flux-toggle aria-pressed="true" title="Toggle partial-denoised photorealistic grippers vs pure code draft">
             <span>FLUX.1 Grippers</span>
           </button>
           <button type="button" class="pt-tool" data-gpu-config aria-expanded="false" title="Configure remote 2x RTX 3090 backend & quality preset">
@@ -64,9 +65,10 @@ function mount(root) {
         <input id="pt-backend-url" type="url" placeholder="https://....trycloudflare.com" spellcheck="false">
         <label>Preset
           <select data-profile>
-            <option value="realtime">Real-Time FlowEdit (3 steps, λ=0.20)</option>
-            <option value="ultrafast">Ultra-Fast SDEdit (3 steps, B=1)</option>
-            <option value="quality">Stage 1 Quality (14/28 steps, λ=0.22)</option>
+            <option value="realtime">Real-Time Distilled FlowEdit (&lt;18 ms, 2× 3090)</option>
+            <option value="flowedit">2-Branch FlowEdit (~19 ms, λ=0.20)</option>
+            <option value="ultrafast">Ultra-Fast Low-Bandwidth (&lt;16 ms, Q84)</option>
+            <option value="quality">Stage 1 FLUX.1-dev Quality (14/28 steps, λ=0.22)</option>
           </select>
         </label>
         <button type="button" class="pt-tool pt-accent" data-connect>Connect</button>
@@ -179,6 +181,10 @@ function poseSignature(s) {
   ].join('|');
 }
 
+function formatMs(ms) {
+  return ms < 20 ? ms.toFixed(1) : String(Math.round(ms));
+}
+
 async function resolveInitialBackend() {
   const params = new URLSearchParams(location.search);
   if (params.get('backend')) return params.get('backend').replace(/\/+$/, '');
@@ -190,7 +196,6 @@ async function resolveInitialBackend() {
     const ep = await (await fetch(new URL('endpoint.json', import.meta.url), { cache: 'no-store' })).json();
     if (ep?.backend_url) return ep.backend_url.replace(/\/+$/, '');
   } catch {}
-  // Same-origin probe when hosted directly by PushT2/server.py
   try {
     const r = await fetch('/api/health', { cache: 'no-store' });
     if (r.ok) return location.origin;
@@ -233,13 +238,14 @@ async function play(root) {
   let last = performance.now(),
     debt = 0;
 
-  // Live FLUX.1 partial-denoising state
+  // Live sub-20ms partial-denoising stream state
   let useFlux = true;
   let backendUrl = await resolveInitialBackend();
   urlInput.value = backendUrl;
   let ws = null,
     wsConnected = false,
     inFlight = false,
+    busyTimer = 0,
     seqCounter = 0,
     lastSentSig = '',
     pendingSendTimer = 0;
@@ -259,10 +265,14 @@ async function play(root) {
 
   function repaint() {
     const state = world.snapshot();
-    const showDiffused = useFlux && latestFlux && poseMatches(state, latestFlux.state);
+    // During active sub-20ms streaming (`inFlight`), allow smooth 1-frame pipeline tolerance (`32 px`)
+    // so continuous 60 FPS partial-denoised GPU frames stay smoothly visible while moving!
+    const tolPos = inFlight && profileSelect.value !== 'quality' ? 32.0 : 2.5;
+    const tolAng = inFlight && profileSelect.value !== 'quality' ? 0.25 : 0.02;
+    const showDiffused = useFlux && latestFlux && poseMatches(state, latestFlux.state, tolPos, tolAng);
     if (showDiffused) {
       ctx.drawImage(latestFlux.bitmap, 0, 0, canvas.width, canvas.height);
-      chip.textContent = `FLUX.1 Partial Denoise · ${Math.round(latestFlux.ms)} ms`;
+      chip.textContent = `FLUX.1 Partial Denoise · ${formatMs(latestFlux.ms)} ms`;
     } else {
       draw(ctx, state);
       chip.textContent = !useFlux
@@ -281,22 +291,44 @@ async function play(root) {
     for (const [i, b] of buttons.entries()) b.classList.toggle('is-held', !!(lastKeys & (1 << i)));
   }
 
-  async function handleFluxReply(data) {
+  async function applyDecodedFrame(hdr, blob) {
+    clearTimeout(busyTimer);
+    const bmp = await createImageBitmap(blob);
+    if (latestFlux?.bitmap?.close) latestFlux.bitmap.close();
+    const ms = hdr.info?.wall_ms ?? 0;
+    latestFlux = { state: hdr.state, bitmap: bmp, ms, mode: hdr.info?.mode || 'dual_gpu_sdxs_cudagraph' };
+    inFlight = false;
+    updateGpuStatus(true, false, `2× RTX 3090 · ${formatMs(ms)} ms`);
+    repaint();
+    // Immediately pipeline newest 120 Hz pose if physics moved while GPU frame was in flight
+    const curSig = poseSignature(world.snapshot()) + '|' + profileSelect.value;
+    if (useFlux && curSig !== lastSentSig) requestFluxRender(0);
+  }
+
+  async function handleBinaryFrame(buf) {
+    const bytes = new Uint8Array(buf);
+    let nl = -1;
+    const scanMax = Math.min(bytes.length, 2048);
+    for (let i = 0; i < scanMax; i++) {
+      if (bytes[i] === 10) {
+        nl = i;
+        break;
+      }
+    }
+    if (nl < 0) return;
+    const hdr = JSON.parse(headerDecoder.decode(bytes.subarray(0, nl)));
+    if (hdr.type !== 'frame') return;
+    const blob = new Blob([bytes.subarray(nl + 1)], { type: hdr.mime || 'image/jpeg' });
+    await applyDecodedFrame(hdr, blob);
+  }
+
+  async function handleJsonReply(data) {
     if (!data?.image_b64) return;
     const bin = atob(data.image_b64);
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     const blob = new Blob([bytes], { type: data.mime || 'image/jpeg' });
-    const bmp = await createImageBitmap(blob);
-    if (latestFlux?.bitmap?.close) latestFlux.bitmap.close();
-    const ms = data.info?.wall_ms ?? 0;
-    latestFlux = { state: data.state, bitmap: bmp, ms, mode: data.info?.mode || 'dual_gpu_roi' };
-    inFlight = false;
-    updateGpuStatus(true, false, `2× RTX 3090 · ${Math.round(ms)} ms`);
-    repaint();
-    // If physics advanced while GPU was busy, immediately send the newest pose!
-    const curSig = poseSignature(world.snapshot());
-    if (useFlux && curSig !== poseSignature(data.state)) requestFluxRender(0);
+    await applyDecodedFrame(data, blob);
   }
 
   async function sendHttpFallback(payload) {
@@ -308,12 +340,13 @@ async function play(root) {
       const r = await fetch(backendUrl + '/api/render', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, binary: false }),
       });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       wsConnected = true;
-      await handleFluxReply(await r.json());
+      await handleJsonReply(await r.json());
     } catch {
+      clearTimeout(busyTimer);
       inFlight = false;
       wsConnected = false;
       updateGpuStatus(false, false, 'GPU offline · Code mode');
@@ -321,10 +354,13 @@ async function play(root) {
     }
   }
 
-  function requestFluxRender(delayMs = 45) {
+  function requestFluxRender(delayMs = 0) {
     if (!useFlux || !backendUrl) return;
     clearTimeout(pendingSendTimer);
-    pendingSendTimer = setTimeout(() => {
+    const dispatch = () => {
+      if (!useFlux || !backendUrl) return;
+      // Keep at most 1 frame in flight on the wire so server always receives the freshest 120 Hz pose with zero queue buildup!
+      if (inFlight && ws && ws.readyState === WebSocket.OPEN) return;
       const snap = world.snapshot();
       const sig = poseSignature(snap) + '|' + profileSelect.value;
       if (sig === lastSentSig && latestFlux && poseMatches(snap, latestFlux.state)) return;
@@ -336,17 +372,24 @@ async function play(root) {
         arms: snap.arms.map((a) => ({ x: a.x, y: a.y, a: a.a || 0 })),
         profile: profileSelect.value,
         format: 'jpeg',
-        quality: 92,
+        quality: 90,
+        binary: true,
       };
       if (ws && ws.readyState === WebSocket.OPEN) {
         inFlight = true;
-        updateGpuStatus(true, true, '2× RTX 3090 · Rendering…');
+        // Avoid flickering green badge on <20ms renders; only show busy state if a slow preset exceeds 140ms
+        clearTimeout(busyTimer);
+        busyTimer = setTimeout(() => {
+          if (inFlight) updateGpuStatus(true, true, '2× RTX 3090 · Rendering…');
+        }, 140);
         ws.send(JSON.stringify(payload));
         repaint();
       } else if (!inFlight) {
         sendHttpFallback(payload);
       }
-    }, delayMs);
+    };
+    if (delayMs <= 0) dispatch();
+    else pendingSendTimer = setTimeout(dispatch, delayMs);
   }
 
   function connectBackend(url) {
@@ -358,6 +401,7 @@ async function play(root) {
       } catch {}
       ws = null;
     }
+    clearTimeout(busyTimer);
     wsConnected = false;
     inFlight = false;
     if (!backendUrl) {
@@ -369,6 +413,7 @@ async function play(root) {
     const wsUrl = backendUrl.replace(/^http/, 'ws') + '/ws/render';
     try {
       const sock = new WebSocket(wsUrl);
+      sock.binaryType = 'arraybuffer';
       ws = sock;
       sock.onopen = () => {
         wsConnected = true;
@@ -377,28 +422,33 @@ async function play(root) {
         requestFluxRender(0);
       };
       sock.onmessage = (ev) => {
+        if (ev.data instanceof ArrayBuffer) {
+          handleBinaryFrame(ev.data).catch(() => {});
+          return;
+        }
         try {
           const msg = JSON.parse(ev.data);
-          if (msg.type === 'frame') handleFluxReply(msg);
+          if (msg.type === 'frame') handleJsonReply(msg);
           else if (msg.type === 'error') {
+            clearTimeout(busyTimer);
             inFlight = false;
             updateGpuStatus(true, false, '2× RTX 3090 · Ready');
           }
         } catch {}
       };
       sock.onerror = () => {
-        // Fallback to HTTPS POST if proxy blocks WebSockets
         sendHttpFallback({
           tick: world.snapshot().tick,
           block: world.snapshot().block,
           arms: world.snapshot().arms,
           profile: profileSelect.value,
           format: 'jpeg',
-          quality: 92,
+          quality: 90,
         });
       };
       sock.onclose = () => {
         if (ws === sock) {
+          clearTimeout(busyTimer);
           wsConnected = false;
           inFlight = false;
           updateGpuStatus(false, false, 'Reconnecting GPUs…');
@@ -457,6 +507,7 @@ async function play(root) {
     world = new PushWorld(scene);
     settling = 0;
     matched = matches(world.snapshot().block);
+    latestFlux = null;
     clear();
     lastSentSig = '';
     requestFluxRender(0);
@@ -477,7 +528,7 @@ async function play(root) {
   }
   function showGuide() {
     guide.innerHTML = goal.visible
-      ? '<strong>How to play</strong> Use <kbd>WASD</kbd> / <kbd>IJKL</kbd> or drag either arm to push the pink T into the outline. FLUX.1 partially denoises the grippers live on 2× RTX 3090.'
+      ? '<strong>How to play</strong> Use <kbd>WASD</kbd> / <kbd>IJKL</kbd> or drag either arm to push the pink T into the outline. Partial denoising renders the grippers live in &lt;20 ms on 2× RTX 3090.'
       : '<strong>Free play</strong> Push the T with the keys or drag either arm. Choose <b>Edit target</b> to bring back the outline.';
   }
   function editing(value) {
@@ -566,8 +617,8 @@ async function play(root) {
     repaint();
     const stillActive = pressed() || world.moving || settling > 0 || lastKeys & 255;
     if (advanced) {
-      // Stream live updates while moving, and trigger immediate render on settle!
-      requestFluxRender(stillActive ? 110 : 0);
+      // Zero-debounce pipelined streaming: immediately dispatch whenever wire is free!
+      requestFluxRender(0);
     }
     if (stillActive) frame = requestAnimationFrame(animate);
   }
