@@ -503,7 +503,7 @@
 
   function film(id) {
     filmVideo.poster = `media/${id}.jpg`;
-    filmVideo.src = `media/${id}-fast.mp4`;
+    filmVideo.src = navigator.connection?.saveData ? `media/${id}-fast.mp4` : `media/${id}.mp4`;
     dialog.setAttribute("aria-label", titles.get(id) || "Walkthrough");
     pairs.forEach(pair => pair.videos.forEach(v => v.pause()));
     dialog.showModal();
@@ -535,7 +535,7 @@
   }
   addEventListener("hashchange", follow);
 
-  Promise.all([fetch("outlines.json?v=23").then(r => r.json()), fetch("cuts.json?v=23").then(r => r.json())])
+  Promise.all([fetch("outlines.json?v=24").then(r => r.json()), fetch("cuts.json?v=24").then(r => r.json())])
     .then(([outlines, cuts]) => {
       hero(outlines, cuts);
       why(outlines, cuts);

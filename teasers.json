@@ -1,117 +1,329 @@
 [
   {
-    "id": "E",
-    "title": "Editing motion and objects",
+    "id": "W",
+    "title": "Waves and light",
     "clips": [
       {
-        "id": "T01",
-        "title": "Roll a glass marble across the map",
-        "mode": "v2v",
-        "rev": "ab0a57480c9cd979",
-        "fast": "ceaba5fb7edc2b6e"
+        "id": "W01",
+        "title": "Hold two flame peaks in place",
+        "mode": "t2v",
+        "rev": "96545bed6eba8dc9",
+        "fast": "d93a9017b0079b5f"
       },
       {
-        "id": "T02",
-        "title": "Slide one abacus bead",
-        "mode": "v2v",
-        "rev": "c9f96342d2d55b94",
-        "fast": "fd5bedd596606245"
+        "id": "W02",
+        "title": "Turn a polarizer over a white screen",
+        "mode": "t2v",
+        "rev": "e10c855258743c3f",
+        "fast": "8502522b33065449"
       },
       {
-        "id": "T03",
-        "title": "Roll a ball toward the gull",
-        "mode": "v2v",
-        "rev": "ed2059ae1fc9517a",
-        "fast": "7e74a7ed298d5797"
+        "id": "W03",
+        "title": "Bend a beam in a negative-index slab",
+        "mode": "t2v",
+        "rev": "6e12cc40f7cfa6bf",
+        "fast": "33df7ea97a46de9f"
       },
       {
-        "id": "T04",
-        "title": "Replace the two ibises with swans",
-        "mode": "v2v",
-        "rev": "4ed01510b28fa104",
-        "fast": "7f80056235e69c89"
+        "id": "W04",
+        "title": "Dip a clear rod into oil",
+        "mode": "t2v",
+        "rev": "9b637c7c93914549",
+        "fast": "d272bb92d27eb3d2"
       },
       {
-        "id": "T05",
-        "title": "Put the hydrant on a city street",
+        "id": "W05",
+        "title": "Pass a laser beam just above a flame",
+        "mode": "t2v",
+        "rev": "80e501074f31eb1b",
+        "fast": "555a88ab396e7e70"
+      }
+    ]
+  },
+  {
+    "id": "M",
+    "title": "Molecules and reactions",
+    "clips": [
+      {
+        "id": "M02",
+        "title": "Join two carbon atoms in acetylene",
+        "mode": "i2v",
+        "rev": "3be97dbfc872c00e",
+        "fast": "d20d67fca631e5ac"
+      },
+      {
+        "id": "M01",
+        "title": "Build a methane molecule",
+        "mode": "i2v",
+        "rev": "d8d9931736a9e1d7",
+        "fast": "0e63abf518575bc7"
+      },
+      {
+        "id": "M03",
+        "title": "Shake a yellow indicator solution",
+        "mode": "t2v",
+        "rev": "e15b91f928665bd0",
+        "fast": "01cee42794266c05"
+      },
+      {
+        "id": "M04",
+        "title": "Keep the ink above the solvent",
+        "mode": "t2v",
+        "rev": "01d8fbadbb0b7b53",
+        "fast": "b68b2b33b747513e"
+      },
+      {
+        "id": "M05",
+        "title": "Stir vinegar into hot milk",
+        "mode": "t2v",
+        "rev": "279903a05150e44d",
+        "fast": "f28438587ec2b042"
+      }
+    ]
+  },
+  {
+    "id": "L",
+    "title": "Physical laws",
+    "clips": [
+      {
+        "id": "L03",
+        "title": "Release two balls at the same height",
+        "mode": "t2v",
+        "rev": "fb84e8c8343f2af8",
+        "fast": "ec1cfaa750dbd28d"
+      },
+      {
+        "id": "L05",
+        "title": "Connect two springs end to end",
+        "mode": "t2v",
+        "rev": "ce47b34194935cb1",
+        "fast": "5e6a7bef4fc9c2c2"
+      },
+      {
+        "id": "L04",
+        "title": "Follow sodium on water",
+        "mode": "t2v",
+        "rev": "d3e99b057c99bddf",
+        "fast": "69d901aa92bd6d56"
+      },
+      {
+        "id": "L01",
+        "title": "Stack red hot water above blue cold water",
+        "mode": "t2v",
+        "rev": "d624d005cef6f0e5",
+        "fast": "1670f9b20e15e6da"
+      },
+      {
+        "id": "L02",
+        "title": "Bring a charged comb near running water",
+        "mode": "t2v",
+        "rev": "7eb6fc882f2b64c9",
+        "fast": "bf7fb11e9acd8aaa"
+      }
+    ]
+  },
+  {
+    "id": "H",
+    "title": "Portrait editing",
+    "clips": [
+      {
+        "id": "H01",
+        "title": "Move the hiker to snowy mountains",
         "mode": "v2v",
-        "rev": "981217179efdcc35",
-        "fast": "c0be48b3ff1ded16"
+        "rev": "d028d429cda49899",
+        "fast": "d84fccb156425e40"
+      },
+      {
+        "id": "H02",
+        "title": "Change the yellow dress to navy",
+        "mode": "v2v",
+        "rev": "706d0dfb46022060",
+        "fast": "f7e28e2ca8706eca"
+      },
+      {
+        "id": "H03",
+        "title": "Remove one worker and blur the machinery",
+        "mode": "v2v",
+        "rev": "486b68356f1926f5",
+        "fast": "f680b2bacf6858fc"
+      },
+      {
+        "id": "H04",
+        "title": "Add a brown fedora",
+        "mode": "v2v",
+        "rev": "4ec2eb4dce4bf7ae",
+        "fast": "a15ebc249de6a65c"
+      },
+      {
+        "id": "H05",
+        "title": "Move the man to the right",
+        "mode": "v2v",
+        "rev": "0d46fe0aaf4a642c",
+        "fast": "4a07d7b2e4c4eb8d"
+      }
+    ]
+  },
+  {
+    "id": "C",
+    "title": "Causality",
+    "clips": [
+      {
+        "id": "C01",
+        "title": "Remove the rolling basketball",
+        "mode": "v2v",
+        "rev": "db0982cc3451cb97",
+        "fast": "6ac7ed0e646510a5"
+      },
+      {
+        "id": "C02",
+        "title": "Remove the falling red-capped bottle",
+        "mode": "v2v",
+        "rev": "8d72f6512915d36a",
+        "fast": "38442d130bcced03"
+      },
+      {
+        "id": "C03",
+        "title": "Remove the ball resting on the table",
+        "mode": "v2v",
+        "rev": "d5b83466f2f7a90f",
+        "fast": "a581460c31820fcf"
+      },
+      {
+        "id": "C04",
+        "title": "Clear the objects beside the door",
+        "mode": "v2v",
+        "rev": "de7ec91bfce5113e",
+        "fast": "4211092d2b7bc960"
+      },
+      {
+        "id": "C05",
+        "title": "Remove the bin under a basketball",
+        "mode": "v2v",
+        "rev": "fcd5b2ddba8d67e0",
+        "fast": "1c2667e2de4c8609"
       }
     ]
   },
   {
     "id": "V",
-    "title": "Editing style and appearance",
+    "title": "Visual reasoning",
     "clips": [
       {
-        "id": "T06",
-        "title": "Paint the scene in watercolor",
-        "mode": "v2v",
-        "rev": "3911c4b53d26d985",
-        "fast": "da8857acd9c0a8d1"
+        "id": "V01",
+        "title": "Color only the three-way overlap",
+        "mode": "i2v",
+        "rev": "b80ce0e3d03c7cc3",
+        "fast": "2d1f09711d856385"
       },
       {
-        "id": "T07",
-        "title": "Restyle the forest scene as anime",
-        "mode": "v2v",
-        "rev": "cd40f798d8662e28",
-        "fast": "e0212a51763509b6"
+        "id": "V02",
+        "title": "Trace one path through the maze",
+        "mode": "i2v",
+        "rev": "64b849859410e32e",
+        "fast": "a16b55e126b60780"
       },
       {
-        "id": "T08",
-        "title": "Change the dress from blue to red",
-        "mode": "v2v",
-        "rev": "d75f12201064cb99",
-        "fast": "a6fc3bb55e774457"
+        "id": "V03",
+        "title": "Erase all three squares",
+        "mode": "i2v",
+        "rev": "e1c6efe4728e3e74",
+        "fast": "f70adb778822645f"
       },
       {
-        "id": "T09",
-        "title": "Give the bowl a matte black finish",
-        "mode": "v2v",
-        "rev": "d8b25d68c84c0057",
-        "fast": "3c87c990fb17bd45"
+        "id": "V04",
+        "title": "Move each shape onto its outline",
+        "mode": "i2v",
+        "rev": "ef9805e2a248c88e",
+        "fast": "f4375abf8756b911"
+      },
+      {
+        "id": "V05",
+        "title": "Move every block two cells right",
+        "mode": "i2v",
+        "rev": "89c169cd2d55aa60",
+        "fast": "27493786213b0997"
       }
     ]
   },
   {
-    "id": "D",
-    "title": "Physics and chemistry",
+    "id": "E",
+    "title": "Embodied manipulation",
     "clips": [
       {
-        "id": "T10",
-        "title": "Increase friction on the blue mallet",
-        "mode": "v2v",
-        "rev": "d535bd066201879b",
-        "fast": "91306be2688181f8"
-      },
-      {
-        "id": "T11",
-        "title": "Remove the stationary ball",
-        "mode": "v2v",
-        "rev": "a1a981acccb5c19b",
-        "fast": "2d486f95f546c896"
-      },
-      {
-        "id": "T12",
-        "title": "Set the tennis ball on the table",
+        "id": "E01",
+        "title": "Open the top compartment",
         "mode": "i2v",
-        "rev": "2398895b929c6c8b",
-        "fast": "d8d08a49e9ae4ac5"
+        "rev": "ab21ea31fdfc9a4c",
+        "fast": "6feca4553728f062"
       },
       {
-        "id": "T13",
-        "title": "Red cabbage as a pH indicator",
-        "mode": "t2v",
-        "rev": "2073bb86831aab8e",
-        "fast": "a59dd09ff56c12b5"
+        "id": "E02",
+        "title": "Turn the chair 180 degrees",
+        "mode": "i2v",
+        "rev": "81d5fe2615283cd7",
+        "fast": "e55a97b74f5eff76"
       },
       {
-        "id": "T14",
-        "title": "Putting out candles with carbon dioxide",
+        "id": "E03",
+        "title": "Spin two cups with a ball in each",
         "mode": "t2v",
-        "rev": "97a174ce24831863",
-        "fast": "c25c4a7ba6639aed"
+        "rev": "e159b47e4173233a",
+        "fast": "cff36a3db750e813"
+      },
+      {
+        "id": "E04",
+        "title": "Pass a hand through solid glass",
+        "mode": "t2v",
+        "rev": "ed5550235c140098",
+        "fast": "ecdc9674c752bdf9"
+      },
+      {
+        "id": "E05",
+        "title": "Make a loaf regrow after each cut",
+        "mode": "t2v",
+        "rev": "067cfc22a2b24f79",
+        "fast": "cb2204f0548f96bf"
+      }
+    ]
+  },
+  {
+    "id": "N",
+    "title": "Motion simulation",
+    "clips": [
+      {
+        "id": "N01",
+        "title": "Make a bicycle pedal itself",
+        "mode": "t2v",
+        "rev": "81bed843f929d824",
+        "fast": "8fe85086e9cb4412"
+      },
+      {
+        "id": "N02",
+        "title": "Roll a ball through a locked door",
+        "mode": "t2v",
+        "rev": "20fc5e09c6f3176b",
+        "fast": "d47e47b7804eb382"
+      },
+      {
+        "id": "N03",
+        "title": "Fill the shelf with copies of one book",
+        "mode": "t2v",
+        "rev": "7964394586756fb5",
+        "fast": "15e76228f6a05a55"
+      },
+      {
+        "id": "N04",
+        "title": "Split one bird into a flock",
+        "mode": "t2v",
+        "rev": "2d650a4daac5f92e",
+        "fast": "3adbb7382b37ade5"
+      },
+      {
+        "id": "N05",
+        "title": "Break glass into floating bubbles",
+        "mode": "t2v",
+        "rev": "0ad7d4c0f020761b",
+        "fast": "19f4264920f7c867"
       }
     ]
   }
