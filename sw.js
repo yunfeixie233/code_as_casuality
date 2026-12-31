@@ -1,7 +1,7 @@
 // Scope every entry to this project, even on a shared github.io origin.
 const ROOT = new URL(self.registration.scope);
 const PREFIX = 'causality-' + ROOT.pathname;
-const SHELL = PREFIX + 'shell-23';
+const SHELL = PREFIX + 'shell-24';
 const MEDIA = PREFIX + 'media';
 const LIMIT = 384 * 1024 * 1024;
 const gameFiles = [
@@ -9,7 +9,7 @@ const gameFiles = [
   'vendor/planck.min.js', 'vendor/inter.woff2', 'scene/scene.json',
   'scene/plate.png', 'scene/left.png', 'scene/right.png', 'scene/block.png'
 ].map(file => 'pusht/' + file);
-const shellFiles = ['index.html', 'app.js?v=33', 'styles.css?v=33', 'data.js?v=33', 'cuts.json?v=33', 'outlines.json?v=33', 'inter.woff2'];
+const shellFiles = ['index.html', 'app.js?v=34', 'styles.css?v=34', 'data.js?v=34', 'cuts.json?v=34', 'outlines.json?v=34', 'inter.woff2'];
 const files = ['./', ...shellFiles, ...gameFiles];
 
 self.addEventListener('install', event => {
