@@ -821,6 +821,68 @@
     }));
   }
 
+  /* ---------- sidebar ---------- */
+  // A slim rail in the page margin that opens to the section names. Without a margin or a mouse it is a
+  // floating button that names the section in view and opens the same list.
+  function sidebar() {
+    const items = [["how", "Pipeline"], ["why", "Insight"], ["world", "World model"],
+      ...SITE.world.map(row => [`world-${row.id}`, row.title, true]), ["play", "Interactive demo"], ["examples", "Examples"]];
+    const links = items.map(([id, name, sub]) =>
+      el("a", { href: `#${id}`, class: sub ? "sub" : "" }, el("i", { "aria-hidden": "true" }), el("span", { text: name })));
+    const list = el("div", { class: "side-list", id: "sideList" }, ...links);
+    const name = el("span");
+    const button = el("button", { class: "side-now", type: "button", "aria-expanded": "false", "aria-controls": "sideList" });
+    button.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h8M2 12h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+    button.append(name);
+    const side = el("nav", { class: "side", "aria-label": "Sections" }, list, button);
+    $("main").before(side);
+
+    const targets = items.map(([id]) => document.getElementById(id));
+    let now = -1, asked = false;
+    function look() {
+      asked = false;
+      const line = Math.min(260, innerHeight * .35), end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      let next = 0;
+      targets.forEach((target, i) => {
+        links[i].hidden = !target.getClientRects().length;
+        if (!links[i].hidden && (end || target.getBoundingClientRect().top <= line)) next = i;
+      });
+      side.classList.toggle("start", scrollY < innerHeight * .6);
+      if (next === now) return;
+      now = next;
+      links.forEach((link, i) => {
+        i === now ? link.setAttribute("aria-current", "true") : link.removeAttribute("aria-current");
+        link.classList.toggle("within", items[i][0] === "world" && Boolean(items[now][2]));
+      });
+      name.textContent = items[now][1];
+    }
+    const ask = () => { if (!asked) { asked = true; requestAnimationFrame(look); } };
+    addEventListener("scroll", ask, { passive: true });
+    new ResizeObserver(ask).observe(document.body);
+
+    function open(on) {
+      side.classList.toggle("open", on);
+      button.setAttribute("aria-expanded", String(on));
+    }
+    button.addEventListener("click", () => open(!side.classList.contains("open")));
+    list.addEventListener("click", event => { if (event.target.closest("a")) open(false); });
+    document.addEventListener("pointerdown", event => { if (!side.contains(event.target)) open(false); });
+    side.addEventListener("keydown", event => {
+      if (event.key !== "Escape" || !side.classList.contains("open")) return;
+      open(false);
+      button.focus();
+    });
+    look();
+
+    // Open the rail once per visit, so it explains itself before it folds away.
+    try {
+      if (sessionStorage.getItem("side")) return;
+      sessionStorage.setItem("side", "1");
+    } catch (err) { return; }
+    side.classList.add("peek");
+    setTimeout(() => side.classList.remove("peek"), 2000);
+  }
+
   // The sections get their height after load. Earlier links to the game used #pusht.
   function follow() {
     const id = location.hash === "#pusht" ? "interactive-demo" : location.hash.slice(1);
@@ -829,13 +891,14 @@
   }
   addEventListener("hashchange", follow);
 
-  Promise.all([fetch("outlines.json?v=45").then(r => r.json()), fetch("cuts.json?v=45").then(r => r.json())])
+  Promise.all([fetch("outlines.json?v=46").then(r => r.json()), fetch("cuts.json?v=46").then(r => r.json())])
     .then(([outlines, cuts]) => {
       for (const [id, cut] of Object.entries(cuts)) if (cut.rev) revisions.set(id, cut.rev);
       hero(outlines, cuts);
       why(outlines, cuts);
       world(cuts);
       examples();
+      sidebar();
       follow();
     });
 })();
