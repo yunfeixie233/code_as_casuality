@@ -148,11 +148,11 @@
         "fast": "f8b4e6bc7245161d"
       },
       {
-        "id": "F03",
-        "title": "Clear a jet ski’s wake",
+        "id": "C08",
+        "title": "Make the toy duck heavier",
         "mode": "v2v",
-        "rev": "18f01585922cb8d5",
-        "fast": "ca3a5a788972f060"
+        "rev": "ed1e7f00e1c3a010",
+        "fast": "659acd12c65d89a5"
       },
       {
         "id": "F07",
@@ -208,27 +208,6 @@
     "id": "C",
     "title": "Causality",
     "clips": [
-      {
-        "id": "C06",
-        "title": "Make the falling curtain ten times stiffer",
-        "mode": "v2v",
-        "rev": "75164f23bb000cf8",
-        "fast": "22aa1545176b6449"
-      },
-      {
-        "id": "C09",
-        "title": "Stir detergent into turmeric water",
-        "mode": "t2v",
-        "rev": "f484c1c49bce56bd",
-        "fast": "33fff8f254f61070"
-      },
-      {
-        "id": "C08",
-        "title": "Make the toy duck heavier",
-        "mode": "v2v",
-        "rev": "ed1e7f00e1c3a010",
-        "fast": "659acd12c65d89a5"
-      },
       {
         "id": "C10",
         "title": "Snuff out the left candle",

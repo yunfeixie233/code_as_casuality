@@ -1634,46 +1634,106 @@
         }
       },
       {
-        "id": "F03",
-        "title": "Clear a jet ski’s wake",
+        "id": "C08",
+        "title": "Make the toy duck heavier",
         "mode": "v2v",
-        "rev": "18f01585922cb8d5",
-        "fast": "ca3a5a788972f060",
-        "case": "CoW-0091",
-        "benchmark": "cow_bench",
+        "rev": "ed1e7f00e1c3a010",
+        "fast": "659acd12c65d89a5",
+        "case": "sim__elastic_fluid_duck__edit_heavy_duck",
+        "benchmark": "phycove",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
           "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "cow_bench/minimax_h3_768p/CoW-0091.mp4",
-          "guided": "cow_bench/video_cap_v20_40a_r6_astra/CoW-0091.mp4",
-          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/cow_bench_trajectories.tar.gz",
-          "width": 832,
-          "height": 480,
-          "frames": 192,
+          "baseline": "phycove/minimax_h3_768p/sim__elastic_fluid_duck__edit_heavy_duck.mp4",
+          "guided": "phycove/video_cap_v20_48_astra/sim__elastic_fluid_duck__edit_heavy_duck.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 96,
           "fps": 24.0
         },
         "program": {
-          "path": "CoW-0091/edit_video.py",
+          "path": "sim__elastic_fluid_duck__edit_heavy_duck/edit_video.py",
           "lines": [
-            44,
-            73,
-            81
+            123,
+            141,
+            142
           ],
-          "highlight": 81
+          "highlight": 123
         },
         "comparison": {
-          "frame": 29,
+          "frame": 83,
           "baseline": {
-            "cx": 0.526,
-            "cy": 0.49,
-            "radius_norm": 0.225
+            "cx": 0.5,
+            "cy": 0.531,
+            "radius_norm": 0.102
           },
           "guided": {
-            "cx": 0.526,
-            "cy": 0.49,
-            "radius_norm": 0.225
+            "cx": 0.495,
+            "cy": 0.656,
+            "radius_norm": 0.095
           },
-          "inputFrame": 29
+          "inputFrame": 83,
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.493,
+                  0.44
+                ],
+                [
+                  14,
+                  0.505,
+                  0.481
+                ],
+                [
+                  33,
+                  0.496,
+                  0.511
+                ],
+                [
+                  65,
+                  0.502,
+                  0.531
+                ],
+                [
+                  95,
+                  0.501,
+                  0.534
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.491,
+                  0.155
+                ],
+                [
+                  6,
+                  0.495,
+                  0.263
+                ],
+                [
+                  11,
+                  0.494,
+                  0.492
+                ],
+                [
+                  17,
+                  0.495,
+                  0.666
+                ],
+                [
+                  95,
+                  0.495,
+                  0.656
+                ]
+              ]
+            ]
+          }
         }
       },
       {
@@ -2032,244 +2092,6 @@
     "id": "C",
     "title": "Causality",
     "clips": [
-      {
-        "id": "C06",
-        "title": "Make the falling curtain ten times stiffer",
-        "mode": "v2v",
-        "rev": "75164f23bb000cf8",
-        "fast": "22aa1545176b6449",
-        "case": "sim__curtain_doraemon_drape__edit_young_modulus_x10",
-        "benchmark": "phycove",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "phycove/minimax_h3_768p/sim__curtain_doraemon_drape__edit_young_modulus_x10.mp4",
-          "guided": "phycove/video_cap_v20_48_astra/sim__curtain_doraemon_drape__edit_young_modulus_x10.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 96,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "sim__curtain_doraemon_drape__edit_young_modulus_x10/edit_video.py",
-          "lines": [
-            160,
-            161,
-            186
-          ],
-          "highlight": 161
-        },
-        "comparison": {
-          "frame": 52,
-          "baseline": {
-            "cx": 0.492,
-            "cy": 0.712,
-            "radius_norm": 0.135
-          },
-          "guided": {
-            "cx": 0.503,
-            "cy": 0.705,
-            "radius_norm": 0.177
-          },
-          "inputFrame": 52,
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.48,
-                  0.244
-                ],
-                [
-                  10,
-                  0.48,
-                  0.53
-                ],
-                [
-                  15,
-                  0.49,
-                  0.7
-                ],
-                [
-                  27,
-                  0.49,
-                  0.705
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.48,
-                  0.244
-                ],
-                [
-                  10,
-                  0.48,
-                  0.53
-                ],
-                [
-                  15,
-                  0.49,
-                  0.661
-                ],
-                [
-                  27,
-                  0.49,
-                  0.7
-                ]
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "id": "C09",
-        "title": "Stir detergent into turmeric water",
-        "mode": "t2v",
-        "rev": "f484c1c49bce56bd",
-        "fast": "33fff8f254f61070",
-        "case": "vsb_chemistry_145",
-        "benchmark": "videoscience_bench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "videoscience_bench/minimax_h3_768p/vsb_chemistry_145.mp4",
-          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_chemistry_145.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 124,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "vsb_chemistry_145/edit_video.py",
-          "lines": [
-            169,
-            174,
-            212
-          ],
-          "highlight": 212
-        },
-        "comparison": {
-          "frame": 120,
-          "baseline": {
-            "cx": 0.503,
-            "cy": 0.62,
-            "radius_norm": 0.149
-          },
-          "guided": {
-            "cx": 0.503,
-            "cy": 0.62,
-            "radius_norm": 0.149
-          }
-        }
-      },
-      {
-        "id": "C08",
-        "title": "Make the toy duck heavier",
-        "mode": "v2v",
-        "rev": "ed1e7f00e1c3a010",
-        "fast": "659acd12c65d89a5",
-        "case": "sim__elastic_fluid_duck__edit_heavy_duck",
-        "benchmark": "phycove",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "phycove/minimax_h3_768p/sim__elastic_fluid_duck__edit_heavy_duck.mp4",
-          "guided": "phycove/video_cap_v20_48_astra/sim__elastic_fluid_duck__edit_heavy_duck.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 96,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "sim__elastic_fluid_duck__edit_heavy_duck/edit_video.py",
-          "lines": [
-            123,
-            141,
-            142
-          ],
-          "highlight": 123
-        },
-        "comparison": {
-          "frame": 83,
-          "baseline": {
-            "cx": 0.5,
-            "cy": 0.531,
-            "radius_norm": 0.102
-          },
-          "guided": {
-            "cx": 0.495,
-            "cy": 0.656,
-            "radius_norm": 0.095
-          },
-          "inputFrame": 83,
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.493,
-                  0.44
-                ],
-                [
-                  14,
-                  0.505,
-                  0.481
-                ],
-                [
-                  33,
-                  0.496,
-                  0.511
-                ],
-                [
-                  65,
-                  0.502,
-                  0.531
-                ],
-                [
-                  95,
-                  0.501,
-                  0.534
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.491,
-                  0.155
-                ],
-                [
-                  6,
-                  0.495,
-                  0.263
-                ],
-                [
-                  11,
-                  0.494,
-                  0.492
-                ],
-                [
-                  17,
-                  0.495,
-                  0.666
-                ],
-                [
-                  95,
-                  0.495,
-                  0.656
-                ]
-              ]
-            ]
-          }
-        }
-      },
       {
         "id": "C10",
         "title": "Snuff out the left candle",
