@@ -264,13 +264,6 @@
         "fast": "fa007afede87e012"
       },
       {
-        "id": "V03",
-        "title": "Erase all three squares",
-        "mode": "i2v",
-        "rev": "e1c6efe4728e3e74",
-        "fast": "f70adb778822645f"
-      },
-      {
         "id": "V04",
         "title": "Move each shape onto its outline",
         "mode": "i2v",
@@ -278,11 +271,18 @@
         "fast": "3e3dbd83000589c3"
       },
       {
-        "id": "V05",
-        "title": "Move every block two cells right",
+        "id": "V06",
+        "title": "Solve the quartic equation step by step",
         "mode": "i2v",
-        "rev": "37ed3df13754eeb3",
-        "fast": "46186317b17be0ab"
+        "rev": "92ea15760f9ff484",
+        "fast": "4a92afe1af3d76a8"
+      },
+      {
+        "id": "V07",
+        "title": "Find the radius of the inscribed circle",
+        "mode": "i2v",
+        "rev": "38fab9846979c125",
+        "fast": "747bdb1a1be19fcb"
       }
     ]
   },

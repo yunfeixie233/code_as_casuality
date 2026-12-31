@@ -4851,49 +4851,6 @@
         }
       },
       {
-        "id": "V03",
-        "title": "Erase all three squares",
-        "mode": "i2v",
-        "rev": "e1c6efe4728e3e74",
-        "fast": "f70adb778822645f",
-        "case": "vbvr_O-43_object_subtraction_00000",
-        "benchmark": "vbvr_pro",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "vbvr_pro/minimax_h3_768p/vbvr_O-43_object_subtraction_00000.mp4",
-          "guided": "vbvr_pro/video_cap_v20_48_astra/vbvr_O-43_object_subtraction_00000.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/vbvr_pro_trajectories.tar.gz",
-          "width": 1024,
-          "height": 1024,
-          "frames": 141,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "vbvr_O-43_object_subtraction_00000/edit_video.py",
-          "lines": [
-            21,
-            49,
-            55
-          ],
-          "highlight": 55
-        },
-        "comparison": {
-          "frame": 84,
-          "baseline": {
-            "cx": 0.711,
-            "cy": 0.809,
-            "radius_norm": 0.144
-          },
-          "guided": {
-            "cx": 0.711,
-            "cy": 0.809,
-            "radius_norm": 0.144
-          },
-          "circles": true
-        }
-      },
-      {
         "id": "V04",
         "title": "Move each shape onto its outline",
         "mode": "i2v",
@@ -4937,44 +4894,87 @@
         }
       },
       {
-        "id": "V05",
-        "title": "Move every block two cells right",
+        "id": "V06",
+        "title": "Solve the quartic equation step by step",
         "mode": "i2v",
-        "rev": "37ed3df13754eeb3",
-        "fast": "46186317b17be0ab",
-        "case": "vbvr_O-36_grid_shift_00000",
-        "benchmark": "vbvr_pro",
+        "rev": "92ea15760f9ff484",
+        "fast": "4a92afe1af3d76a8",
+        "case": "wrb_quantitative_math_3-a-01",
+        "benchmark": "worldreasonbench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "vbvr_pro/minimax_h3_768p/vbvr_O-36_grid_shift_00000.mp4",
-          "guided": "vbvr_pro/video_cap_v20_48_astra/vbvr_O-36_grid_shift_00000.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/vbvr_pro_trajectories.tar.gz",
-          "width": 1024,
-          "height": 1024,
-          "frames": 56,
+          "revision": "7f3e2248f2e1febbca5d5ccf029400fde0d26580",
+          "baseline": "worldreasonbench/minimax_h3_768p/wrb_quantitative_math_3-a-01.mp4",
+          "guided": "worldreasonbench/video_cap_v20_48_astra/wrb_quantitative_math_3-a-01.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/worldreasonbench_trajectories.tar.gz",
+          "width": 1344,
+          "height": 736,
+          "frames": 124,
           "fps": 24.0
         },
         "program": {
-          "path": "vbvr_O-36_grid_shift_00000/edit_video.py",
+          "path": "wrb_quantitative_math_3-a-01/edit_video.py",
           "lines": [
-            24,
-            94,
-            99
+            160,
+            220,
+            223
           ],
-          "highlight": 99
+          "highlight": 160
         },
         "comparison": {
-          "frame": 55,
+          "frame": 120,
           "baseline": {
-            "cx": 0.116,
-            "cy": 0.719,
-            "radius_norm": 0.106
+            "cx": 0.54,
+            "cy": 0.46,
+            "radius_norm": 0.14
           },
           "guided": {
-            "cx": 0.116,
-            "cy": 0.719,
-            "radius_norm": 0.106
+            "cx": 0.3,
+            "cy": 0.86,
+            "radius_norm": 0.16
+          },
+          "circles": false
+        }
+      },
+      {
+        "id": "V07",
+        "title": "Find the radius of the inscribed circle",
+        "mode": "i2v",
+        "rev": "38fab9846979c125",
+        "fast": "747bdb1a1be19fcb",
+        "case": "wrb_spatial_geometry_3-b-19",
+        "benchmark": "worldreasonbench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "7f3e2248f2e1febbca5d5ccf029400fde0d26580",
+          "baseline": "worldreasonbench/minimax_h3_768p/wrb_spatial_geometry_3-b-19.mp4",
+          "guided": "worldreasonbench/video_cap_v20_48_astra/wrb_spatial_geometry_3-b-19.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/worldreasonbench_trajectories.tar.gz",
+          "width": 1216,
+          "height": 544,
+          "frames": 124,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "wrb_spatial_geometry_3-b-19/edit_video.py",
+          "lines": [
+            132,
+            160,
+            170
+          ],
+          "highlight": 160
+        },
+        "comparison": {
+          "frame": 120,
+          "baseline": {
+            "cx": 0.56,
+            "cy": 0.53,
+            "radius_norm": 0.14
+          },
+          "guided": {
+            "cx": 0.56,
+            "cy": 0.9,
+            "radius_norm": 0.14
           },
           "circles": false
         }
