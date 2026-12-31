@@ -621,7 +621,7 @@
       const [source, base, ours] = [
         ["source", "Original video", "Input to both results"],
         ["base", "MiniMax-H3", "Prompt Enhancement", "by GPT-6.3 Astra"],
-        ["ours", "Code as Frames", "Program written", "by GPT-6.3 Astra"]
+        ["ours", "Code as Frames", "Pixel-editing program", "by GPT-6.3 Astra"]
       ].map(([side, name, text, author]) => {
         const video = el("video", { playsinline: "", preload: "none" });
         video.muted = true;

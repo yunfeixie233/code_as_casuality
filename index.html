@@ -73,7 +73,7 @@
           <li><b></b><code></code></li>
         </ol>
       </div>
-      <p class="tz-cap tz-ca"><b>Coding agent</b><span>writes Python</span></p>
+      <p class="tz-cap tz-ca"><b>Coding agent</b><span>edits pixels in Python</span></p>
 
       <div class="hz-model">
         <div class="hz-stage" id="hzStage">
@@ -94,7 +94,7 @@
 
       <div class="reel" id="hzReel" role="group" aria-label="The four teaser videos"></div>
 
-      <p class="fig-cap tz-desc">We start from the video model’s first attempt, or from a video you want to edit, and track the objects in it. The coding agent’s program changes them by the rules of the scene and draws a draft. The video model, with no retraining, then redraws only what the program changed.</p>
+      <p class="fig-cap tz-desc">We start from the video model’s first attempt, or from a video you want to edit, and track the objects in it. The coding agent’s program edits the pixels directly: it moves the objects by the rules of the scene and draws a draft video. The video model, with no retraining, then redraws only what the program changed.</p>
     </div>
   </section>
 
@@ -105,7 +105,7 @@
 
   <section class="world wrap" id="world">
     <h2 class="hl-head">A world model you can read</h2>
-    <p class="lede">The same video model, first with an enhanced prompt, then guided by a program that a coding agent wrote. Between the two is a key line from that program.</p>
+    <p class="lede">Same video model, same language model. On one side the language model rewrites the prompt. On the other it writes a program that edits the pixels directly.</p>
     <div id="worldRows"></div>
   </section>
 
@@ -136,6 +136,6 @@
 </dialog>
 
 <script src="data.js?v=48"></script>
-<script src="app.js?v=49" defer></script>
+<script src="app.js?v=50" defer></script>
 </body>
 </html>
