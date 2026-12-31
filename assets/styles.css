@@ -364,11 +364,11 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
   .case-list,.grouped .case-list{display:flex;gap:4px;align-items:flex-start}
   .case,.grouped .case{flex:none;width:156px;padding:8px 8px 11px;scroll-snap-align:start}
 }
-/* the row of worlds that take keys: two whole films side by side, and four cases */
+/* the row of worlds that take keys: two whole films side by side, and six cases */
 .duo.acts .duo-side video,.acts-cases .case-pic video{object-position:50% 50%}
 .duo-side.draft .duo-name b{color:inherit}
 a.btn{text-decoration:none}
-.acts-cases .case-list{grid-template-columns:repeat(4,minmax(0,232px))}
+.acts-cases .case-list{grid-template-columns:repeat(6,minmax(0,200px))}
 
 /* the four teaser videos: one selector for the teaser, where each task names its pair of videos */
 .reel{grid-area:reel;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;margin:6px 0 12px}

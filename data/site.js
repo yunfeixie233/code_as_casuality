@@ -288,7 +288,15 @@ window.SITE = {
       { id: "slice", style: "orchard", chip: "Slice", ask: "Swipe through each throw, let two fall whole",
         law: ["A fast stroke through a fruit parts it in two.", "act.down && was.down && len / DT >= BLADE.least"],
         draft: "The rules throw each fruit and part it under the stroke.",
-        ours: "The same fruit fall open at the same moment, in a real orchard." }
+        ours: "The same fruit fall open at the same moment, in a real orchard." },
+      { id: "ski", style: "alps", chip: "Ski", ask: "Tuck down the slope, carve round two gates, plough to a stop",
+        law: ["Skis on their edges carve a turn, tighter when slower.", "ski.h = clamp(ski.h + G * Math.tan(ski.edge) / Math.max(ski.v, SKI.least) * DT, -1.2, 1.2);"],
+        draft: "The rules hold the skis’ edges, the slope’s pull and the gates.",
+        ours: "The skier carves round the same gates on a real mountain." },
+      { id: "strike", style: "storm", chip: "Strike", ask: "Sidestep, strike twice, back away, walk up to the pit",
+        law: ["A blow that lands knocks the creature back, harder each time.", "foe.slide = FOE.knock + FOE.more * (foe.hits - 1);"],
+        draft: "The rules hold the blows, the fuse and the pit it leaves.",
+        ours: "The creature is knocked back twice, then bursts and leaves a crater." }
     ]
   },
 
