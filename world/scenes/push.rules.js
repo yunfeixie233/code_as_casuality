@@ -33,6 +33,11 @@ export const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 // Where the T should end up.
 export const TARGET = { x: 6.5, y: -6.5, a: -0.95 };
 
+// The camera stands still, high at the south end of the field, and looks north at a spot on the grass, so the
+// picture lies as the map does: east is right and north is away. What moves in the picture is what the code
+// moved, and ahead and aside mean the same for the whole play.
+export const VIEW = { yaw: Math.PI, back: 17.5, high: 7.5, at: [5, -2.5] };
+
 // Trees stand outside the meadow, each [x, y, size]. They are what tells a walk from a turn of the view.
 export const TREES = (() => {
   let seed = 11;
@@ -165,15 +170,44 @@ export const episode = async () => (await (await fetch(new URL("push.play.json",
 
 const reached = row => Math.hypot(row[5] - TARGET.x, row[6] - TARGET.y) < GOAL.near && Math.abs(wrap(row[7] - TARGET.a)) < GOAL.turn;
 
-// What happens between two frames of a play, in words, for the video model's prompt.
+// The view stands still, so left and right in the picture never change and the prompt can say them.
+const AHEAD = [Math.sin(VIEW.yaw), Math.cos(VIEW.yaw)];
+const across = (dx, dy) => dy * AHEAD[0] - dx * AHEAD[1], away = (dx, dy) => dx * AHEAD[0] + dy * AHEAD[1];
+const hand = (dx, dy) => across(dx, dy) > 0 ? "right" : "left";
+// Which part of the block a point beside it is at, as the picture shows it.
+const part = (dx, dy) => Math.abs(across(dx, dy)) > 0.6 * Math.abs(away(dx, dy)) ? `${hand(dx, dy)}-hand end of the block`
+  : away(dx, dy) < 0 ? "side of the block nearest the camera" : "far side of the block";
+
+// What happens between two frames of a play, in words, for the video model's prompt: what the pusher does, in
+// the order it is done and with the side of the picture it is done on, and what the block does under it.
 export function describe(rows, from, to) {
-  const part = rows.slice(from, to), gaits = part.map(row => row[4]), first = part[0], last = part[part.length - 1];
-  const slid = Math.hypot(last[5] - first[5], last[6] - first[6]) > 0.15, spun = Math.abs(wrap(last[7] - first[7])) > 0.05;
-  const walks = gaits.some(gait => gait === "walk" || gait === "run");
-  const block = slid && spun ? "The heavy block slides slowly across the grass and turns as it goes."
-    : slid ? "The heavy block slides slowly across the grass." : spun ? "The heavy block turns slowly on the grass." : "The block stays where it is.";
-  if (gaits.includes("push")) return `The {who} ${walks ? "walks round the block, " : ""}leans against it with both arms and pushes. ${block}`;
-  return walks ? `The {who} walks round the block. ${block}` : `The {who} stands still beside the block. ${block}`;
+  const rows_ = rows.slice(from, to), first = rows_[0], last = rows_[rows_.length - 1], runs = [];
+  rows_.forEach((row, i) => {
+    const does = row[4] === "run" ? "walk" : row[4], run = runs[runs.length - 1];
+    if (run && run.does === does) run.to = i;
+    else runs.push({ does, from: i, to: i });
+  });
+  // A third of a second or less is not worth a word, and neither is standing about before something happens.
+  const told = runs.filter(run => run.to - run.from >= 7).filter((run, i, all) => run.does !== "rest" || i === all.length - 1)
+    .filter((run, i, all) => !i || run.does !== all[i - 1].does);
+  const far = Math.hypot(first[1] - first[5], first[2] - first[6]) > T.reach + 1.5;
+  let stood = null;
+  const words = told.map((run, i) => {
+    const a = rows_[run.from], b = rows_[run.to];
+    if (run.does === "push") {
+      const at = part(a[1] - a[5], a[2] - a[6]), there = at === stood ? "it there" : `the ${at}`;
+      return `leans against ${there} with both arms and pushes the block to the ${hand(b[5] - a[5], b[6] - a[6])}`;
+    }
+    if (run.does === "rest") return "lets go and stands still beside the block";
+    if (i === 0 && far) return `walks up to the block from the ${hand(a[1] - a[5], a[2] - a[6])}`;
+    stood = part(b[1] - b[5], b[2] - b[6]);
+    return `walks round to the ${stood}`;
+  });
+  const dx = last[5] - first[5], dy = last[6] - first[6], slid = Math.hypot(dx, dy) > 0.15, spun = Math.abs(wrap(last[7] - first[7])) > 0.05;
+  const pushed = told.some(run => run.does === "push");
+  const block = slid && pushed ? `The heavy block slides slowly to the ${hand(dx, dy)} across the grass${spun ? " and turns as it goes" : ""}, always away from the person pushing it.`
+    : slid ? `The block slides a little further to the ${hand(dx, dy)} and comes to rest.` : spun ? "The heavy block turns slowly on the grass." : "The block stays where it is.";
+  return `The {who} ${words.join(", then ") || "stands still beside the block"}. ${block}`;
 }
 
 export const META = {

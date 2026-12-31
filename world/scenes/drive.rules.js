@@ -145,13 +145,15 @@ export function describe(rows, from, to) {
   const part = rows.slice(from, to), first = part[0], last = part[part.length - 1], turn = wrap(last[3] - first[3]);
   const still = part.filter(row => row[4] < 0.3).length / part.length, side = Math.abs(turn) > 0.6 ? turn > 0 ? "right" : "left" : "";
   if (still > 0.8) return "The car stands still before the crossing, engine idling.";
+  // The pace is told too: left to itself the video model drives as fast as it likes, and a new stretch at a new speed.
+  const top = Math.max(...part.map(row => row[4])), pace = top < 4 ? "at a crawl" : top < 11 ? "slowly, at an easy town speed" : "at a steady speed";
   // A turn is told with what the camera sees of it: at a high noise level the words carry it as much as the draft.
-  const round = side && `steers ${side} round the corner into the cross street, its side turned to the camera for a moment before the camera swings round behind it, and drives on down the new street`;
-  if (first[4] < 1.5 && last[4] > 2) return side ? `The car pulls away, ${round}.` : "The car pulls away and drives on.";
-  if (last[4] < 0.3) return "The car drives down the street, brakes smoothly and comes to a stop before the crossing.";
-  if (still > 0) return `The car drives down the street, brakes to a full stop before the crossing with its brake lights on, stands still for a moment and pulls away again${side ? `, then ${round}` : ""}.`;
-  if (side) return `The car slows down at a junction, ${round}.`;
-  return "The car drives straight down the street at a steady pace.";
+  const round = side && `steers ${side} round the corner into the cross street, its side turned to the camera for a moment before the camera swings round behind it, and rolls on down the new street ${pace}`;
+  if (first[4] < 1.5 && last[4] > 2) return side ? `The car pulls away gently from a standstill, ${round}.` : `The car pulls away gently from a standstill and gathers speed little by little, never fast.`;
+  if (last[4] < 0.3) return `The car drives down the street ${pace}, brakes smoothly and comes to a stop before the crossing.`;
+  if (still > 0) return `The car drives down the street ${pace}, brakes to a full stop before the crossing with its brake lights on, stands still for a moment and pulls away again gently${side ? `, then ${round}` : ""}.`;
+  if (side) return `The car slows to a crawl at a junction, ${round}.`;
+  return `The car drives straight down the street ${pace}.`;
 }
 
 export const META = {

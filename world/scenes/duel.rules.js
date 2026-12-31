@@ -158,7 +158,7 @@ export function player(s) {
       return { ...idle, hit: s.frozen > 0.45 && s.kept.length < 3 };
     }
     case "finish":
-      if (b.act === "down") next("over");
+      if (b.act === "down") { next("over"); return idle; }
       return close();
     default:
       // Stand a moment, then step back from the fallen rival.
@@ -194,7 +194,7 @@ export function describe(rows, from, to) {
   const red = first[11] - last[11], teal = first[5] - last[5];
   if (first[10] === "down" && !freed) return "The {b} lies knocked out on the stone. The {a} stands over the fallen rival, breathing hard, clothes moving in the wind.";
   if (still > 0.5) return "Time stands still. The {b} is frozen in the middle of a step like a statue, and nothing else in the world moves: the colours have drained to deep violet and grey, and dust hangs motionless in the air. Only the {a} moves, walking calmly round the frozen rival and driving heavy punches into the motionless body.";
-  if (freed && first[10] === "down") return "Time moves again and every blow lands at once: the {b} is hurled backwards through the air across the plaza, crashes onto the stone and lies still on the ground, knocked out, until the end. The {a} lowers both fists and stands watching, coat moving in the wind.";
+  if (freed && first[10] === "down") return "Time moves again and the warm colours return. The {b} is hurled backwards through the air across the plaza by the punches from before, crashes onto the stone and lies still on the ground, knocked out, until the end. The {a} stays in one place, lowers both fists and stands watching, coat moving in the wind.";
   if (freed) return `Time moves again and every blow lands at once: the {b} is hurled backwards across the plaza and staggers back up. ${last[10] === "down" ? "The {a} strides in and knocks the rival down with one last punch." : "The {a} strides after."}`;
   const end = last[10] === "down" ? " The {b} falls and stays down." : "";
   if (red && teal) return `The two fighters trade heavy punches at close range, and each staggers back from the other's blow.${end}`;

@@ -89,7 +89,11 @@ export function episode() {
 export function describe(rows, from, to) {
   const part = rows.slice(from, to), bank = part.reduce((sum, row) => sum + row[6], 0) / part.length, rise = part[part.length - 1][3] - part[0][3];
   const turn = Math.abs(bank) > 0.25 ? `banks steeply to the ${bank > 0 ? "right" : "left"}` : Math.abs(bank) > 0.08 ? `leans gently to the ${bank > 0 ? "right" : "left"}` : "flies straight and level";
-  return `The glider ${turn}${rise > 4 ? ", climbing on rising air" : rise < -4 ? ", trading height for speed" : ""}.`;
+  // The hoops are the code's, so the prompt counts them: what is not named here, the video model adds as it likes.
+  const done = part[part.length - 1][8] - part[0][8], left = RINGS.length - part[part.length - 1][8];
+  const through = done ? ` It flies straight through ${done > 1 ? `${["", "", "two", "three", "four"][done]} glowing orange hoops, one after the other` : "a glowing orange hoop"} hanging in the sky; ${done > 1 ? "each hoop" : "the hoop"} turns green as the glider passes through and is left behind.` : "";
+  const ahead = left ? ` ${done ? "The next" : "One"} glowing orange hoop hangs in the sky ahead${done ? "" : " and the glider steers towards it"}.` : "";
+  return `The glider ${turn}${rise > 4 ? ", climbing on rising air" : rise < -4 ? ", trading height for speed" : ""}.${through}${ahead} Nothing else is in the air: no other hoops, no other gliders.`;
 }
 
 export const META = {
