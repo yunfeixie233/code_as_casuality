@@ -940,7 +940,7 @@
     const lawTitle = el("b"), lawCode = el("code"), ask = el("p", { class: "ask-text" });
     const [draft, ours] = [
       ["base draft", "Program’s draft", "What the rules drew", "draft"],
-      ["ours", "Code as Frames", "MiniMax-H3 paints the same frames", "film"]
+      ["ours", "Code as Causality", "MiniMax-H3 paints the same frames", "film"]
     ].map(([side, name, text, leaf]) => {
       const video = el("video", { playsinline: "", preload: "none" });
       video.muted = true;
@@ -969,8 +969,27 @@
       if (draft.video.readyState) draft.video.currentTime = ours.video.currentTime;
     }, () => start(pair));
 
-    let current = null, writing = 0;
-    const pair = { videos, grip, seen: false, enter() { if (!still && !agent.dataset.wrote) write(); } };
+    let current = null, writing = 0, turn = 0, fixed = false;
+    // Like the rows above, this one plays its cases one after another: a film that has played through holds
+    // its last frame for END, fades for FADE, and the next world takes the stage.
+    const END = 1100, FADE = 360;
+    const after = () => row.clips[(row.clips.indexOf(current) + 1) % row.clips.length];
+    const pair = { videos, grip, seen: false, over: false,
+      enter() { if (!still && !agent.dataset.wrote) write(); },
+      next() {
+        clearTimeout(turn);
+        // On a narrow screen the next case can move what is below the stage. A reader already past it sees this one again.
+        if (!fixed && duo.getBoundingClientRect().bottom < innerHeight / 2) {
+          pair.over = false;
+          videos.forEach(v => { v.currentTime = 0; });
+          return start(pair);
+        }
+        duo.classList.add("turn");
+        turn = setTimeout(() => {
+          duo.classList.remove("turn");
+          if (pair.seen && !grip.paused && !dialog.open) show(after());
+        }, FADE);
+      } };
 
     function lay(clip) {
       ask.textContent = clip.ask;
@@ -984,7 +1003,8 @@
     // On wide screens the stage keeps the height of its tallest case, so changing case does not move the buttons.
     function reserve() {
       duo.style.removeProperty("--tall");
-      if (!matchMedia("(min-width:1000px)").matches) return;
+      fixed = matchMedia("(min-width:1000px)").matches;
+      if (!fixed) return;
       let tall = 0;
       for (const clip of row.clips) {
         lay(clip);
@@ -1016,14 +1036,17 @@
       })(0);
     }
 
-    const buttons = new Map();
+    const buttons = new Map(), rests = new Map();
     function show(clip) {
       current = clip;
+      clearTimeout(turn);
+      pair.over = false;
+      duo.classList.remove("turn");
       buttons.forEach((button, id) => {
         button.setAttribute("aria-pressed", String(id === clip.id));
-        button.classList.remove("next");
         button.style.removeProperty("--p");
       });
+      rests.get(clip.id)();
       lay(clip);
       point();
       grip.release();
@@ -1032,6 +1055,8 @@
         side.video.poster = file(clip, side === ours ? "poster.jpg" : "draft.jpg");
         side.video.src = file(clip, `${side.leaf}.mp4`);
       });
+      // The first frames of the world that follows are ready before its turn.
+      if (!still) ["poster.jpg", "draft.jpg"].forEach(leaf => { new Image().src = file(after(), leaf); });
       if (still || !pair.seen) {
         clearTimeout(writing);
         delete agent.dataset.wrote;
@@ -1059,16 +1084,18 @@
       if (!still) sync();
     });
     ours.video.addEventListener("ended", () => {
-      videos.forEach(v => { v.currentTime = 0; });
-      if (pair.seen) start(pair);
-      buttons.get(row.clips[(row.clips.indexOf(current) + 1) % row.clips.length].id).classList.add("next");
+      if (still) return videos.forEach(v => { v.currentTime = 0; });
+      pair.over = true;
+      clearTimeout(turn);
+      turn = setTimeout(() => { if (pair.seen) start(pair); }, END);
     });
 
     const cases = el("div", { class: "cases acts-cases", role: "group", "aria-label": `${row.title} examples` },
       el("div", { class: "case-list" }, ...row.clips.map(clip => {
-        const button = caseButton(clip, null, pick,
+        const [button, rest] = caseButton(clip, null, pick,
           { h: 584 * 768 / 1280, still: file(clip, "mini.jpg"), video: file(clip, "film.mp4"), label: `${clip.chip}. Scripted keys: ${clip.ask}` });
         buttons.set(clip.id, button);
+        rests.set(clip.id, rest);
         return button;
       })));
 
