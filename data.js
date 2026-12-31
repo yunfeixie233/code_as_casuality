@@ -35,7 +35,7 @@ window.SITE = {
     id: "E02",
     cards: [
       { view: "track", title: "Objects become variables", text: "SAM 3 traces the chair. The program can now set its angle in every frame." },
-      { view: "draft", title: "Laws become lines", text: "A half turn is π radians. This line finishes the turn that the video model stopped partway.", code: "final=render(math.pi)" },
+      { view: "draft", title: "Rules become lines of code", text: "A half turn is π radians. This line finishes the turn that the video model stopped partway.", code: "final=render(math.pi)" },
       { view: "noise", title: "Only the edit is redrawn", text: "The noise shows where the draft changed. The frozen model repaints the chair and the robot’s arm, and leaves the rest of the room alone." }
     ]
   },
