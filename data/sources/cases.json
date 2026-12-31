@@ -4002,6 +4002,348 @@
     ]
   },
   {
+    "id": "D",
+    "title": "Microfluidics and diffusion",
+    "clips": [
+      {
+        "id": "D01",
+        "title": "Compare capillary rise in water and oil",
+        "mode": "t2v",
+        "rev": "953498fb8a1f78d0",
+        "fast": "332153aa8f5b0964",
+        "case": "scivb_8fcf3b5a12e6b5a98f91264ddd30162197e1e7ce",
+        "benchmark": "sci_vbench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "a28f8c186dd0904c75f5f03c0ba2259436e81a9f",
+          "baseline": "sci_vbench/minimax_h3_768p/scivb_8fcf3b5a12e6b5a98f91264ddd30162197e1e7ce.mp4",
+          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_8fcf3b5a12e6b5a98f91264ddd30162197e1e7ce.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
+          "width": 1344,
+          "height": 768,
+          "frames": 362,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "scivb_8fcf3b5a12e6b5a98f91264ddd30162197e1e7ce/edit_video.py",
+          "lines": [
+            64,
+            157,
+            167
+          ],
+          "highlight": 64
+        },
+        "comparison": {
+          "frame": 300,
+          "circles": false
+        }
+      },
+      {
+        "id": "D02",
+        "title": "Drop water onto a 250 °C pan",
+        "mode": "t2v",
+        "rev": "870c65e46ded188d",
+        "fast": "2d90754dbda81ea2",
+        "case": "vsb_physics_91",
+        "benchmark": "videoscience_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "a28f8c186dd0904c75f5f03c0ba2259436e81a9f",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_91.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_91.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 124,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "vsb_physics_91/edit_video.py",
+          "lines": [
+            113,
+            120,
+            125
+          ],
+          "highlight": 113
+        },
+        "comparison": {
+          "frame": 101,
+          "circles": false
+        }
+      },
+      {
+        "id": "D03",
+        "title": "Pour oil and food coloring into water",
+        "mode": "t2v",
+        "rev": "375d1245f6a5459e",
+        "fast": "820dc43135c62fd8",
+        "case": "vsb_physics_18",
+        "benchmark": "videoscience_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "a28f8c186dd0904c75f5f03c0ba2259436e81a9f",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_18.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_18.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 124,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "vsb_physics_18/edit_video.py",
+          "lines": [
+            186,
+            216,
+            217
+          ],
+          "highlight": 217
+        },
+        "comparison": {
+          "frame": 108,
+          "circles": false
+        }
+      },
+      {
+        "id": "D04",
+        "title": "Add water to aluminum and iodine powder",
+        "mode": "t2v",
+        "rev": "9a81916b4a858fb7",
+        "fast": "559180c92395c5fe",
+        "case": "vsb_chemistry_113",
+        "benchmark": "videoscience_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "a28f8c186dd0904c75f5f03c0ba2259436e81a9f",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_chemistry_113.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_chemistry_113.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 124,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "vsb_chemistry_113/edit_video.py",
+          "lines": [
+            85,
+            87,
+            115
+          ],
+          "highlight": 115
+        },
+        "comparison": {
+          "frame": 110,
+          "circles": false
+        }
+      },
+      {
+        "id": "D05",
+        "title": "Pour carbon dioxide gas over lit candles",
+        "mode": "t2v",
+        "rev": "bd2bd7a96b0eccd5",
+        "fast": "dc2151bbf46c00d2",
+        "case": "vsb_chemistry_216",
+        "benchmark": "videoscience_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "a28f8c186dd0904c75f5f03c0ba2259436e81a9f",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_chemistry_216.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_chemistry_216.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 124,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "vsb_chemistry_216/edit_video.py",
+          "lines": [
+            179,
+            224,
+            241
+          ],
+          "highlight": 179
+        },
+        "comparison": {
+          "frame": 120,
+          "circles": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "B",
+    "title": "Fields and micro-optics",
+    "clips": [
+      {
+        "id": "B01",
+        "title": "Move a bar magnet through a copper coil",
+        "mode": "t2v",
+        "rev": "264516c8eb57552c",
+        "fast": "a1abbfa0acee5c74",
+        "case": "scivb_cf3f905ab0101ffe734ca4bb5e1d7d51b9a5fce5",
+        "benchmark": "sci_vbench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "a28f8c186dd0904c75f5f03c0ba2259436e81a9f",
+          "baseline": "sci_vbench/minimax_h3_768p/scivb_cf3f905ab0101ffe734ca4bb5e1d7d51b9a5fce5.mp4",
+          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_cf3f905ab0101ffe734ca4bb5e1d7d51b9a5fce5.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
+          "width": 1344,
+          "height": 768,
+          "frames": 362,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "scivb_cf3f905ab0101ffe734ca4bb5e1d7d51b9a5fce5/edit_video.py",
+          "lines": [
+            26,
+            36,
+            38
+          ],
+          "highlight": 26
+        },
+        "comparison": {
+          "frame": 252,
+          "circles": false
+        }
+      },
+      {
+        "id": "B02",
+        "title": "Flip a bar magnet near a magnetometer",
+        "mode": "t2v",
+        "rev": "d5dfbe7da4bdab6b",
+        "fast": "3f3549d5ad31dcf8",
+        "case": "scivb_d1881d015117efe5f6dac97ee336b76fd579d9cc",
+        "benchmark": "sci_vbench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "a28f8c186dd0904c75f5f03c0ba2259436e81a9f",
+          "baseline": "sci_vbench/minimax_h3_768p/scivb_d1881d015117efe5f6dac97ee336b76fd579d9cc.mp4",
+          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_d1881d015117efe5f6dac97ee336b76fd579d9cc.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
+          "width": 1344,
+          "height": 768,
+          "frames": 362,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "scivb_d1881d015117efe5f6dac97ee336b76fd579d9cc/edit_video.py",
+          "lines": [
+            115,
+            116,
+            118
+          ],
+          "highlight": 115
+        },
+        "comparison": {
+          "frame": 240,
+          "circles": false
+        }
+      },
+      {
+        "id": "B03",
+        "title": "Illuminate a draining soap film with white light",
+        "mode": "t2v",
+        "rev": "c2c10161bd61f806",
+        "fast": "1b231b2a3eaf6c02",
+        "case": "vsb_physics_179",
+        "benchmark": "videoscience_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "a28f8c186dd0904c75f5f03c0ba2259436e81a9f",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_179.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_179.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 124,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "vsb_physics_179/edit_video.py",
+          "lines": [
+            38,
+            39,
+            40
+          ],
+          "highlight": 38
+        },
+        "comparison": {
+          "frame": 84,
+          "circles": false
+        }
+      },
+      {
+        "id": "B04",
+        "title": "Shine a laser through milky water",
+        "mode": "t2v",
+        "rev": "e79e0dae5db5c246",
+        "fast": "26798d19f536831a",
+        "case": "vsb_physics_211",
+        "benchmark": "videoscience_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "a28f8c186dd0904c75f5f03c0ba2259436e81a9f",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_211.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_211.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 124,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "vsb_physics_211/edit_video.py",
+          "lines": [
+            131,
+            136,
+            147
+          ],
+          "highlight": 136
+        },
+        "comparison": {
+          "frame": 72,
+          "circles": false
+        }
+      },
+      {
+        "id": "B05",
+        "title": "Send a laser through layered sugar water",
+        "mode": "t2v",
+        "rev": "59842e9bcce8f326",
+        "fast": "9656e32e921626b1",
+        "case": "vsb_physics_175",
+        "benchmark": "videoscience_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "a28f8c186dd0904c75f5f03c0ba2259436e81a9f",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_175.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_175.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 124,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "vsb_physics_175/edit_video.py",
+          "lines": [
+            101,
+            116,
+            120
+          ],
+          "highlight": 116
+        },
+        "comparison": {
+          "frame": 84,
+          "circles": false
+        }
+      }
+    ]
+  },
+  {
     "id": "M",
     "title": "Molecules and reactions",
     "clips": [
@@ -5094,18 +5436,18 @@
         }
       },
       {
-        "id": "E10",
-        "title": "Place a bouquet in a vase and let go",
+        "id": "E13",
+        "title": "Fold the blue shorts in half",
         "mode": "i2v",
-        "rev": "948b154872988994",
-        "fast": "c83c165ec865bbb5",
-        "case": "rbench__common_manipulation_0016",
+        "rev": "7a17b9126270f1fb",
+        "fast": "cf9d2a03d7a0994f",
+        "case": "rbench__common_manipulation_0005",
         "benchmark": "rbench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "rbench/minimax_h3_768p/rbench__common_manipulation_0016.mp4",
-          "guided": "rbench/video_cap_v20_48_astra/rbench__common_manipulation_0016.mp4",
+          "revision": "7f3e2248f2e1febbca5d5ccf029400fde0d26580",
+          "baseline": "rbench/minimax_h3_768p/rbench__common_manipulation_0005.mp4",
+          "guided": "rbench/video_cap_v20_48_astra/rbench__common_manipulation_0005.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/rbench_trajectories.tar.gz",
           "width": 640,
           "height": 352,
@@ -5113,202 +5455,27 @@
           "fps": 24.0
         },
         "program": {
-          "path": "rbench__common_manipulation_0016/edit_video.py",
+          "path": "rbench__common_manipulation_0005/edit_video.py",
           "lines": [
-            83,
-            159,
-            162
+            82,
+            94,
+            201
           ],
-          "highlight": 159
+          "highlight": 82
         },
         "comparison": {
-          "frame": 116,
+          "frame": 76,
           "baseline": {
-            "cx": 0.523,
-            "cy": 0.551,
-            "radius_norm": 0.085
+            "cx": 0.54,
+            "cy": 0.62,
+            "radius_norm": 0.16
           },
           "guided": {
-            "cx": 0.585,
-            "cy": 0.493,
-            "radius_norm": 0.104
+            "cx": 0.54,
+            "cy": 0.65,
+            "radius_norm": 0.16
           },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.508,
-                  0.49
-                ],
-                [
-                  12,
-                  0.561,
-                  0.457
-                ],
-                [
-                  23,
-                  0.627,
-                  0.52
-                ],
-                [
-                  33,
-                  0.648,
-                  0.57
-                ],
-                [
-                  40,
-                  0.653,
-                  0.576
-                ],
-                [
-                  45,
-                  0.66,
-                  0.58
-                ],
-                [
-                  51,
-                  0.666,
-                  0.498
-                ],
-                [
-                  57,
-                  0.637,
-                  0.412
-                ],
-                [
-                  64,
-                  0.594,
-                  0.38
-                ],
-                [
-                  70,
-                  0.553,
-                  0.363
-                ],
-                [
-                  79,
-                  0.512,
-                  0.39
-                ],
-                [
-                  88,
-                  0.507,
-                  0.429
-                ],
-                [
-                  96,
-                  0.507,
-                  0.495
-                ],
-                [
-                  104,
-                  0.513,
-                  0.551
-                ],
-                [
-                  110,
-                  0.519,
-                  0.55
-                ],
-                [
-                  119,
-                  0.525,
-                  0.545
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.508,
-                  0.49
-                ],
-                [
-                  12,
-                  0.561,
-                  0.457
-                ],
-                [
-                  23,
-                  0.627,
-                  0.52
-                ],
-                [
-                  33,
-                  0.648,
-                  0.57
-                ],
-                [
-                  40,
-                  0.653,
-                  0.576
-                ],
-                [
-                  45,
-                  0.66,
-                  0.58
-                ],
-                [
-                  51,
-                  0.666,
-                  0.498
-                ],
-                [
-                  57,
-                  0.637,
-                  0.412
-                ],
-                [
-                  64,
-                  0.594,
-                  0.38
-                ],
-                [
-                  70,
-                  0.553,
-                  0.363
-                ],
-                [
-                  79,
-                  0.512,
-                  0.39
-                ],
-                [
-                  88,
-                  0.507,
-                  0.429
-                ],
-                [
-                  96,
-                  0.507,
-                  0.495
-                ],
-                [
-                  102,
-                  0.521,
-                  0.495
-                ],
-                [
-                  107,
-                  0.544,
-                  0.492
-                ],
-                [
-                  112,
-                  0.571,
-                  0.495
-                ],
-                [
-                  119,
-                  0.59,
-                  0.49
-                ]
-              ]
-            ]
-          },
-          "circles": true
+          "circles": false
         }
       },
       {

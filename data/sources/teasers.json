@@ -205,6 +205,88 @@
     ]
   },
   {
+    "id": "D",
+    "title": "Microfluidics and diffusion",
+    "clips": [
+      {
+        "id": "D01",
+        "title": "Compare capillary rise in water and oil",
+        "mode": "t2v",
+        "rev": "953498fb8a1f78d0",
+        "fast": "332153aa8f5b0964"
+      },
+      {
+        "id": "D02",
+        "title": "Drop water onto a 250 °C pan",
+        "mode": "t2v",
+        "rev": "870c65e46ded188d",
+        "fast": "2d90754dbda81ea2"
+      },
+      {
+        "id": "D03",
+        "title": "Pour oil and food coloring into water",
+        "mode": "t2v",
+        "rev": "375d1245f6a5459e",
+        "fast": "820dc43135c62fd8"
+      },
+      {
+        "id": "D04",
+        "title": "Add water to aluminum and iodine powder",
+        "mode": "t2v",
+        "rev": "9a81916b4a858fb7",
+        "fast": "559180c92395c5fe"
+      },
+      {
+        "id": "D05",
+        "title": "Pour carbon dioxide gas over lit candles",
+        "mode": "t2v",
+        "rev": "bd2bd7a96b0eccd5",
+        "fast": "dc2151bbf46c00d2"
+      }
+    ]
+  },
+  {
+    "id": "B",
+    "title": "Fields and micro-optics",
+    "clips": [
+      {
+        "id": "B01",
+        "title": "Move a bar magnet through a copper coil",
+        "mode": "t2v",
+        "rev": "264516c8eb57552c",
+        "fast": "a1abbfa0acee5c74"
+      },
+      {
+        "id": "B02",
+        "title": "Flip a bar magnet near a magnetometer",
+        "mode": "t2v",
+        "rev": "d5dfbe7da4bdab6b",
+        "fast": "3f3549d5ad31dcf8"
+      },
+      {
+        "id": "B03",
+        "title": "Illuminate a draining soap film with white light",
+        "mode": "t2v",
+        "rev": "c2c10161bd61f806",
+        "fast": "1b231b2a3eaf6c02"
+      },
+      {
+        "id": "B04",
+        "title": "Shine a laser through milky water",
+        "mode": "t2v",
+        "rev": "e79e0dae5db5c246",
+        "fast": "26798d19f536831a"
+      },
+      {
+        "id": "B05",
+        "title": "Send a laser through layered sugar water",
+        "mode": "t2v",
+        "rev": "59842e9bcce8f326",
+        "fast": "9656e32e921626b1"
+      }
+    ]
+  },
+  {
     "id": "M",
     "title": "Molecules and reactions",
     "clips": [
@@ -298,11 +380,11 @@
         "fast": "3df2f1e96f9af50f"
       },
       {
-        "id": "E10",
-        "title": "Place a bouquet in a vase and let go",
+        "id": "E13",
+        "title": "Fold the blue shorts in half",
         "mode": "i2v",
-        "rev": "948b154872988994",
-        "fast": "c83c165ec865bbb5"
+        "rev": "7a17b9126270f1fb",
+        "fast": "cf9d2a03d7a0994f"
       },
       {
         "id": "E02",
