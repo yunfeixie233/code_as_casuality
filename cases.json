@@ -2093,73 +2093,492 @@
     "title": "Causality",
     "clips": [
       {
-        "id": "C10",
-        "title": "Snuff out the left candle",
+        "id": "C03",
+        "title": "Remove the ball resting on the table",
         "mode": "v2v",
-        "rev": "f04f9b37121f2758",
-        "fast": "f4c5fb47a2991793",
-        "case": "CoW-0031",
-        "benchmark": "cow_bench",
+        "rev": "d5b83466f2f7a90f",
+        "fast": "a581460c31820fcf",
+        "case": "real__orange_ball_ramp_collision__edit_remove_stationary_ball",
+        "benchmark": "phycove_real",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
           "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "cow_bench/minimax_h3_768p/CoW-0031.mp4",
-          "guided": "cow_bench/video_cap_v20_40a_r6_astra/CoW-0031.mp4",
-          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/cow_bench_trajectories.tar.gz",
-          "width": 832,
-          "height": 480,
-          "frames": 192,
+          "baseline": "phycove_real/minimax_h3_768p/real__orange_ball_ramp_collision__edit_remove_stationary_ball.mp4",
+          "guided": "phycove_real/video_cap_v20_48_astra/real__orange_ball_ramp_collision__edit_remove_stationary_ball.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_real_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 96,
           "fps": 24.0
         },
         "program": {
-          "path": "CoW-0031/edit_video.py",
+          "path": "real__orange_ball_ramp_collision__edit_remove_stationary_ball/edit_video.py",
           "lines": [
-            33,
-            36,
-            180
+            31,
+            104,
+            123
           ],
-          "highlight": 36
+          "highlight": 104
         },
         "comparison": {
-          "frame": 109,
+          "frame": 40,
           "baseline": {
-            "cx": 0.459,
-            "cy": 0.429,
-            "radius_norm": 0.076
+            "cx": 0.771,
+            "cy": 0.752,
+            "radius_norm": 0.117
           },
           "guided": {
-            "cx": 0.518,
-            "cy": 0.518,
-            "radius_norm": 0.064
+            "cx": 0.82,
+            "cy": 0.874,
+            "radius_norm": 0.09
           },
-          "inputFrame": 109,
+          "inputFrame": 21,
           "tracks": {
             "baseline": [
               [
                 [
                   0,
-                  0.518,
-                  0.532
+                  0.62,
+                  0.763
                 ],
                 [
-                  106,
-                  0.518,
-                  0.532
+                  34,
+                  0.62,
+                  0.763
                 ],
                 [
-                  107,
-                  0.459,
-                  0.429
+                  36,
+                  0.636,
+                  0.712
                 ],
                 [
-                  191,
-                  0.459,
-                  0.429
+                  38,
+                  0.709,
+                  0.766
+                ],
+                [
+                  43,
+                  0.831,
+                  0.786
+                ],
+                [
+                  47,
+                  0.898,
+                  0.768
+                ],
+                [
+                  65,
+                  0.855,
+                  0.766
+                ],
+                [
+                  95,
+                  0.83,
+                  0.767
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.62,
+                  0.763
+                ],
+                [
+                  36,
+                  0.62,
+                  0.722
+                ],
+                [
+                  38,
+                  0.688,
+                  0.782
+                ],
+                [
+                  43,
+                  0.915,
+                  0.922
+                ],
+                [
+                  53,
+                  0.86,
+                  0.77
+                ],
+                [
+                  95,
+                  0.83,
+                  0.767
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "id": "C11",
+        "title": "Make the towel slip off the cabinet door",
+        "mode": "v2v",
+        "rev": "8da61275d449c992",
+        "fast": "8563b7d95ca99238",
+        "case": "sim__cabinet_towel_pinch__edit_friction_x0_01",
+        "benchmark": "phycove",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "phycove/minimax_h3_768p/sim__cabinet_towel_pinch__edit_friction_x0_01.mp4",
+          "guided": "phycove/video_cap_v20_48_astra/sim__cabinet_towel_pinch__edit_friction_x0_01.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 96,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "sim__cabinet_towel_pinch__edit_friction_x0_01/edit_video.py",
+          "lines": [
+            171,
+            185,
+            320
+          ],
+          "highlight": 171
+        },
+        "comparison": {
+          "frame": 57,
+          "baseline": {
+            "cx": 0.52,
+            "cy": 0.396,
+            "radius_norm": 0.116
+          },
+          "guided": {
+            "cx": 0.49,
+            "cy": 0.843,
+            "radius_norm": 0.073
+          },
+          "inputFrame": 57,
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.49,
+                  0.417
+                ],
+                [
+                  23,
+                  0.5,
+                  0.415
+                ],
+                [
+                  41,
+                  0.52,
+                  0.4
+                ],
+                [
+                  95,
+                  0.52,
+                  0.396
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.49,
+                  0.417
+                ],
+                [
+                  6,
+                  0.5,
+                  0.48
+                ],
+                [
+                  9,
+                  0.5,
+                  0.535
+                ],
+                [
+                  12,
+                  0.5,
+                  0.663
+                ],
+                [
+                  15,
+                  0.49,
+                  0.813
+                ],
+                [
+                  18,
+                  0.49,
+                  0.843
+                ],
+                [
+                  95,
+                  0.49,
+                  0.843
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "id": "C01",
+        "title": "Remove the rolling basketball",
+        "mode": "v2v",
+        "rev": "db0982cc3451cb97",
+        "fast": "6ac7ed0e646510a5",
+        "case": "real__basketball_fridge_door__edit_remove_basketball",
+        "benchmark": "phycove_real",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "phycove_real/minimax_h3_768p/real__basketball_fridge_door__edit_remove_basketball.mp4",
+          "guided": "phycove_real/video_cap_v20_48_astra/real__basketball_fridge_door__edit_remove_basketball.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_real_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 96,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "real__basketball_fridge_door__edit_remove_basketball/edit_video.py",
+          "lines": [
+            27,
+            40,
+            67
+          ],
+          "highlight": 67
+        },
+        "comparison": {
+          "frame": 71,
+          "baseline": {
+            "cx": 0.46,
+            "cy": 0.55,
+            "radius_norm": 0.111
+          },
+          "guided": {
+            "cx": 0.596,
+            "cy": 0.55,
+            "radius_norm": 0.111
+          },
+          "inputFrame": 68,
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.596,
+                  0.55
+                ],
+                [
+                  60,
+                  0.596,
+                  0.55
+                ],
+                [
+                  64,
+                  0.56,
+                  0.55
+                ],
+                [
+                  67,
+                  0.51,
+                  0.55
+                ],
+                [
+                  73,
+                  0.452,
+                  0.55
+                ],
+                [
+                  79,
+                  0.5,
+                  0.55
+                ],
+                [
+                  88,
+                  0.59,
+                  0.55
+                ],
+                [
+                  95,
+                  0.596,
+                  0.55
                 ]
               ]
             ],
             "final": [
               []
+            ]
+          }
+        }
+      },
+      {
+        "id": "C12",
+        "title": "Make the hanging keys five times heavier",
+        "mode": "v2v",
+        "rev": "d58e63f55bbdd102",
+        "fast": "9b22ae7b237ee7d1",
+        "case": "sim__elastic_key_strap__edit_keys_mass_5x_at_frame_24",
+        "benchmark": "phycove",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "phycove/minimax_h3_768p/sim__elastic_key_strap__edit_keys_mass_5x_at_frame_24.mp4",
+          "guided": "phycove/video_cap_v20_48_astra/sim__elastic_key_strap__edit_keys_mass_5x_at_frame_24.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 96,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "sim__elastic_key_strap__edit_keys_mass_5x_at_frame_24/edit_video.py",
+          "lines": [
+            91,
+            103,
+            125
+          ],
+          "highlight": 91
+        },
+        "comparison": {
+          "frame": 57,
+          "baseline": {
+            "cx": 0.496,
+            "cy": 0.665,
+            "radius_norm": 0.061
+          },
+          "guided": {
+            "cx": 0.519,
+            "cy": 0.807,
+            "radius_norm": 0.061
+          },
+          "inputFrame": 57,
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.515,
+                  0.565
+                ],
+                [
+                  5,
+                  0.511,
+                  0.707
+                ],
+                [
+                  11,
+                  0.495,
+                  0.665
+                ],
+                [
+                  17,
+                  0.502,
+                  0.668
+                ],
+                [
+                  23,
+                  0.51,
+                  0.67
+                ],
+                [
+                  39,
+                  0.498,
+                  0.67
+                ],
+                [
+                  78,
+                  0.5,
+                  0.67
+                ],
+                [
+                  95,
+                  0.503,
+                  0.671
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.515,
+                  0.565
+                ],
+                [
+                  5,
+                  0.509,
+                  0.707
+                ],
+                [
+                  11,
+                  0.495,
+                  0.665
+                ],
+                [
+                  17,
+                  0.502,
+                  0.668
+                ],
+                [
+                  23,
+                  0.51,
+                  0.67
+                ],
+                [
+                  25,
+                  0.515,
+                  0.726
+                ],
+                [
+                  27,
+                  0.516,
+                  0.807
+                ],
+                [
+                  30,
+                  0.523,
+                  0.762
+                ],
+                [
+                  33,
+                  0.524,
+                  0.785
+                ],
+                [
+                  39,
+                  0.503,
+                  0.815
+                ],
+                [
+                  47,
+                  0.49,
+                  0.79
+                ],
+                [
+                  68,
+                  0.495,
+                  0.807
+                ],
+                [
+                  78,
+                  0.502,
+                  0.799
+                ],
+                [
+                  86,
+                  0.517,
+                  0.796
+                ],
+                [
+                  95,
+                  0.495,
+                  0.8
+                ]
+              ]
             ]
           }
         }

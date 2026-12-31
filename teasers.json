@@ -209,11 +209,32 @@
     "title": "Causality",
     "clips": [
       {
-        "id": "C10",
-        "title": "Snuff out the left candle",
+        "id": "C03",
+        "title": "Remove the ball resting on the table",
         "mode": "v2v",
-        "rev": "f04f9b37121f2758",
-        "fast": "f4c5fb47a2991793"
+        "rev": "d5b83466f2f7a90f",
+        "fast": "a581460c31820fcf"
+      },
+      {
+        "id": "C11",
+        "title": "Make the towel slip off the cabinet door",
+        "mode": "v2v",
+        "rev": "8da61275d449c992",
+        "fast": "8563b7d95ca99238"
+      },
+      {
+        "id": "C01",
+        "title": "Remove the rolling basketball",
+        "mode": "v2v",
+        "rev": "db0982cc3451cb97",
+        "fast": "6ac7ed0e646510a5"
+      },
+      {
+        "id": "C12",
+        "title": "Make the hanging keys five times heavier",
+        "mode": "v2v",
+        "rev": "d58e63f55bbdd102",
+        "fast": "9b22ae7b237ee7d1"
       },
       {
         "id": "C02",
