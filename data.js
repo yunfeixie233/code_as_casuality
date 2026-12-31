@@ -2,28 +2,28 @@
 window.SITE = {
   hero: {
     "gen-object": {
-      id: "E02",
+      id: "E02", name: "Turn the chair 180 degrees",
       ask: "Turn the chair 180 degrees so it faces the robot.",
       stops: [["Generate", "frozen video model"], ["Track", "SAM 3"], ["Program", "coding agent"], ["Render", "frozen video model"]],
       tags: ["The chair stops halfway", "SAM 3 tracks the chair", "The program’s draft", "Rendered by the same model"],
       steps: [["Set the angle for this frame.", "a=angle(t)"], ["Move the grip with the chair.", "dest=contact(t)"], ["Finish the turn at 180 degrees.", "final=render(math.pi)"]]
     },
     "gen-character": {
-      id: "N07",
+      id: "N07", name: "Make wine flow back up",
       ask: "Make wine flow back up over the rim and leave the glass empty.",
       stops: [["Generate", "frozen video model"], ["Track", "SAM 3"], ["Program", "coding agent"], ["Render", "frozen video model"]],
       tags: ["The glass fills up", "SAM 3 tracks the glass", "The program’s draft", "Rendered by the same model"],
       steps: [["Clear the wine that pooled in the glass.", "draft[holes] = clean[holes]"], ["Curve the stream back toward the rim.", "yy = lip+dep*(2.*q-q*q)"], ["Accelerate loose droplets upward.", "dy = sy+svy*a-.5*grav*a*a"]]
     },
     "edit-object": {
-      id: "F11",
+      id: "F11", edit: true, name: "Make a bowling ball resurface in a pool",
       ask: "Make a bowling ball resurface in a pool by doubling the liquid density.",
       stops: [["Input", "your video"], ["Track", "SAM 3"], ["Program", "coding agent"], ["Render", "frozen video model"]],
       tags: ["Input video", "SAM 3 tracks the ball", "The program’s draft", "Rendered by the video model"],
       steps: [["Double the density of the pool liquid.", "rho=2.*1000."], ["Calculate the drag on the moving ball.", "drag=.5*rho*.48*area*wetted(z)*vel*abs(vel)"], ["Start a new ripple as the ball resurfaces.", "events.append((emerge-2,6.5,155.,25.))"]]
     },
     "edit-character": {
-      id: "H02",
+      id: "H02", edit: true, name: "Change the yellow dress to navy",
       ask: "Change the yellow dress to navy. Keep all three presenters in view.",
       stops: [["Input", "your video"], ["Track", "SAM 3"], ["Program", "coding agent"], ["Render", "frozen video model"]],
       tags: ["Input video", "SAM 3 tracks the dress", "The program’s draft", "Rendered by the video model"],
@@ -32,11 +32,11 @@ window.SITE = {
   },
 
   why: {
-    id: "W01",
+    id: "E02",
     cards: [
-      { view: "track", title: "Objects become variables", text: "SAM 3 traces each flame. The program can now change its height without moving the burner." },
-      { view: "draft", title: "Laws become lines", text: "The 400 Hz tone sets the wavelength. The program uses it to place two peaks along the tube.", code: "wavelength = 446.0/freq" },
-      { view: "noise", title: "Only the edit is redrawn", text: "The noise overlay shows where the draft changed. The frozen model adds detail to the flames and their reflections." }
+      { view: "track", title: "Objects become variables", text: "SAM 3 traces the chair. The program can now set its angle in every frame." },
+      { view: "draft", title: "Laws become lines", text: "A half turn is π radians. This line finishes the turn that the video model stopped partway.", code: "final=render(math.pi)" },
+      { view: "noise", title: "Only the edit is redrawn", text: "The noise shows where the draft changed. The frozen model repaints the chair and the robot’s arm, and leaves the rest of the room alone." }
     ]
   },
 

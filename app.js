@@ -36,7 +36,8 @@
   }
 
   // Use a side label when the space above an object contains a face or the stream of wine.
-  function labels(shapes) {
+  // `zoom` is how much the stage enlarges a frame that is taller than the stage.
+  function labels(shapes, zoom) {
     const groups = new Map();
     for (const shape of shapes) {
       const top = shape.points.reduce((a, b) => (b[1] < a[1] ? b : a));
@@ -49,67 +50,193 @@
       groups.set(shape.name, entry);
     }
     return [...groups].map(([name, g]) => {
+      const y = (.5 + (g.y - .5) * zoom) * 100;
       const tag = el("span", { text: g.n > 1 ? `${name} × ${g.n}` : name });
       if (g.side) {
         tag.className = "beside";
         tag.style.left = (g.x1 * 100).toFixed(2) + "%";
-        tag.style.top = Math.max(g.y * 100, 29).toFixed(2) + "%";
+        tag.style.top = Math.max(y, 29).toFixed(2) + "%";
       } else {
         tag.style.left = ((g.x0 + g.x1) / 2 * 100).toFixed(2) + "%";
-        tag.style.top = Math.max(g.y * 100, 13).toFixed(2) + "%";
+        tag.style.top = Math.max(y, 13).toFixed(2) + "%";
       }
       return tag;
     });
   }
 
+  /* ---------- press and hold ---------- */
+  // Press and hold a video to stop every video of its set. The next tap starts the whole set again.
+  // A quick tap on a playing video only shows how to do it, so a stray touch never stops anything.
+  const HOLD = 260;
+  let learned = false;
+  function holdable(tiles, stop, resume) {
+    if (still) return { held: false, release() {} };
+    const again = `${matchMedia("(hover:hover)").matches ? "Click" : "Tap"} to play`;
+    let held = false;
+
+    const pills = tiles.map((tile, i) => {
+      const words = el("span", { text: "Hold to pause" });
+      const pill = el("button", { class: "hold", type: "button", "aria-label": "Pause these videos" });
+      pill.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path class="bars" d="M3.9 2.2v7.6M8.1 2.2v7.6"/><path class="tri" d="M3.6 1.9v8.2L10.2 6z"/></svg>';
+      pill.append(words);
+      if (i) pill.tabIndex = -1;
+      let timer = 0, away = 0, press = null;
+
+      function hint() {
+        clearTimeout(timer);
+        pill.classList.add("hint");
+        timer = setTimeout(() => pill.classList.remove("hint"), 1800);
+      }
+      tile.addEventListener("pointerdown", event => {
+        if (!event.isPrimary || event.button || event.target.closest(".hold")) return;
+        press = { x: event.clientX, y: event.clientY, touch: event.pointerType !== "mouse", held, moved: false, at: 0 };
+        if (!held) away = setTimeout(() => { press.at = performance.now(); set(true); hint(); }, HOLD);
+      });
+      tile.addEventListener("pointermove", event => {
+        if (!press || Math.hypot(event.clientX - press.x, event.clientY - press.y) < 12) return;
+        press.moved = true;
+        clearTimeout(away);
+      });
+      tile.addEventListener("pointerup", () => {
+        clearTimeout(away);
+        if (press && !press.moved) {
+          if (press.held) set(false);
+          else if (!held) hint();
+        }
+        press = null;
+      });
+      tile.addEventListener("pointercancel", () => {
+        clearTimeout(away);
+        // The finger rested on the video for a moment and then scrolled the page. That is not a hold.
+        if (press?.at && performance.now() - press.at < 500) set(false);
+        press = null;
+      });
+      tile.addEventListener("pointerenter", event => { if (event.pointerType === "mouse" && (held || !learned)) hint(); });
+      tile.addEventListener("pointerleave", event => {
+        clearTimeout(away);
+        press = null;
+        if (event.pointerType === "mouse") pill.classList.remove("hint");
+      });
+      // A long touch would open the browser's own menu for the video.
+      tile.addEventListener("contextmenu", event => {
+        if (press?.touch) event.preventDefault();
+        else { clearTimeout(away); press = null; }
+      });
+      tile.addEventListener("dragstart", event => event.preventDefault());
+      pill.addEventListener("click", () => { set(!held); hint(); });
+      tile.classList.add("holdable");
+      tile.append(pill);
+      return { pill, words };
+    });
+
+    function set(on) {
+      if (on === held) return;
+      held = on;
+      if (on) learned = true;
+      on ? stop() : resume();
+      pills.forEach(({ pill, words }) => {
+        pill.classList.toggle("on", on);
+        if (!on) pill.classList.remove("hint");
+        pill.setAttribute("aria-label", on ? "Play these videos" : "Pause these videos");
+        words.textContent = on ? again : "Hold to pause";
+      });
+    }
+    return { get held() { return held; }, release() { set(false); } };
+  }
+
   /* ---------- teaser ---------- */
   function hero(outlines, cuts) {
-    const root = $("#how"), stage = $("#hzStage"), seg = $("#hzSeg");
+    const root = $("#how"), stage = $("#hzStage"), prompt = $("#hzAsk"), code = $(".hz-code", root);
     const first = $("#hzFirst"), render = $("#hzRender"), ours = $("#hzOurs");
     const steps = $$("#hzSteps li"), stops = $$("#hzRail li");
-    const choices = $$("button", seg);
-    let choice = choices[0], picked = false, visible = false, token = { live: false };
-    const current = () => SITE.hero[choice.dataset.mode];
+    const picks = $$("#hzSeg .pick"), numbers = $$("#hzSeg .pick-n");
+    const cases = Object.values(SITE.hero);
+    // Every visit opens on one of the four at random. The others follow in order.
+    let index = Math.floor(Math.random() * cases.length), visible = false, token = { live: false };
+    const current = () => cases[index];
 
-    const STOP = Symbol("stop");
-    const wait = (ms, tok) => new Promise((res, rej) => setTimeout(() => (tok.live ? res() : rej(STOP)), ms));
-    const guard = tok => { if (!tok.live) throw STOP; };
+    // One size for all four, so the page below stays put when the case changes.
+    const RATIO = 1280 / 704;
+    stage.style.setProperty("--ar", RATIO);
 
-    function playThrough(video, tok) {
-      return new Promise((res, rej) => {
-        // The new clip's metadata may still be loading when a button is pressed.
-        let limit = setTimeout(done, 15000);
-        function playing() {
-          clearTimeout(limit);
-          limit = setTimeout(done, ((video.duration || 6) + 1.5) * 1000);
-        }
-        function done() {
-          clearTimeout(limit);
-          video.removeEventListener("playing", playing);
-          video.removeEventListener("ended", done);
-          video.removeEventListener("error", done);
-          tok.live ? res() : rej(STOP);
-        }
-        video.addEventListener("playing", playing);
-        video.addEventListener("ended", done);
-        video.addEventListener("error", done);
-        try { video.currentTime = 0; } catch (err) { /* not seekable yet */ }
-        const started = video.play();
-        if (started) started.catch(done);
-      });
+    // Milliseconds for each part of a case, and seconds for the render clip.
+    const PACE = { hold: 700, track: 2600, key: 26, line: 320, wipe: 950, draft: 1300, end: 2600 }, RENDER = 3;
+    function plan({ id, steps }) {
+      const size = cuts[id].stage;
+      return [
+        size.first * 1000 + PACE.hold,
+        PACE.track,
+        steps.reduce((sum, [, line]) => sum + line.length * PACE.key + PACE.line, 0) + PACE.wipe + PACE.draft,
+        (RENDER + size.ours) * 1000 + PACE.end
+      ];
     }
+    let past = 0, total = 1;
+    const sum = list => list.reduce((a, b) => a + b, 0);
+    const paint = ms => cards[index].style.setProperty("--p", Math.min(1, (past + ms) / total).toFixed(4));
 
-    function tween(name, from, to, ms, tok) {
+    // Everything runs on one clock. Holding the teaser stops the clock, its videos and any motion under way.
+    const STOP = Symbol("stop");
+    let playing = null, moving = [];
+    const grip = holdable([stage], () => {
+      [first, render, ours, ...loops].forEach(v => v.pause());
+      moving = root.getAnimations({ subtree: true }).filter(a => a.playState === "running" && !a.effect.target.closest(".hold"));
+      moving.forEach(a => a.pause());
+    }, () => {
+      moving.forEach(a => { if (a.playState === "paused") a.play(); });
+      moving = [];
+      if (playing) playing();
+      roll();
+    });
+
+    function clock(tok, each) {
       return new Promise((res, rej) => {
-        const t0 = performance.now();
+        let spent = 0, last = performance.now();
         (function frame(now) {
           if (!tok.live) return rej(STOP);
-          const p = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - p, 3);
-          stage.style.setProperty(name, (from + (to - from) * e).toFixed(4));
-          p < 1 ? requestAnimationFrame(frame) : res();
-        })(t0);
+          if (!grip.held) spent += Math.min(100, Math.max(0, now - last));
+          last = now;
+          each(spent) ? res() : requestAnimationFrame(frame);
+        })(last);
       });
     }
+    async function spend(ms, tok, each) {
+      await clock(tok, t => {
+        const p = Math.min(1, t / ms);
+        if (each) each(p);
+        paint(p * ms);
+        return p === 1;
+      });
+      past += ms;
+    }
+
+    async function playThrough(video, seconds, tok) {
+      // The new clip may still be loading when a button is pressed.
+      let over = false, now = 0, limit = 15000;
+      const end = () => { over = true; };
+      const began = () => { limit = now + ((video.duration || 6) + 1.5) * 1000; };
+      const play = () => video.play().catch(err => { if (err.name !== "AbortError") end(); });
+      video.addEventListener("playing", began);
+      video.addEventListener("ended", end);
+      video.addEventListener("error", end);
+      try { video.currentTime = 0; } catch (err) { /* not seekable yet */ }
+      playing = play;
+      play();
+      try {
+        await clock(tok, t => {
+          now = t;
+          paint(video.currentTime * 1000);
+          return over || t > limit;
+        });
+        past += seconds * 1000;
+      } finally {
+        if (playing === play) playing = null;
+        video.removeEventListener("playing", began);
+        video.removeEventListener("ended", end);
+        video.removeEventListener("error", end);
+      }
+    }
+
+    const ease = p => 1 - Math.pow(1 - p, 3);
 
     function mark(step) {
       root.dataset.step = step;
@@ -138,7 +265,7 @@
     function settle(step, shown = true) {
       [first, render, ours].forEach(v => v.pause());
       stage.style.setProperty("--stage", shown ? 1 : 0);
-      stage.className = "hz-stage";
+      ["held", "tracked", "rendering", "replay", "final", "done"].forEach(name => stage.classList.remove(name));
       stage.classList.toggle("held", step >= 0);
       stage.classList.toggle("tracked", step === 1);
       stage.classList.toggle("final", step >= 3);
@@ -151,7 +278,6 @@
 
     function load() {
       const cfg = current(), id = cfg.id, size = cuts[id].stage;
-      stage.style.setProperty("--ar", `${size.w}/${size.h}`);
       first.poster = cut(id, "first.jpg");
       render.poster = cut(id, "draft.jpg");
       ours.poster = cut(id, "final.jpg");
@@ -159,49 +285,55 @@
         first.src = cut(id, "first.mp4");
         render.src = cut(id, "render.mp4");
         ours.src = cut(id, "ours.mp4");
+        new Image().src = cut(cases[(index + 1) % cases.length].id, "first.jpg");
       }
       $("#hzHold").src = cut(id, "first.jpg");
       $("#hzDraft").src = cut(id, "draft.jpg");
       $("#hzFinal").src = cut(id, "final.jpg");
       outline($("#hzSvg"), outlines[id], size);
-      $("#hzLabs").replaceChildren(...labels(outlines[id]));
-      $("#hzAsk").textContent = cfg.ask;
+      $("#hzLabs").replaceChildren(...labels(outlines[id], RATIO * size.h / size.w));
+      prompt.textContent = cfg.ask;
       stops.forEach((li, i) => {
         $("b", li).textContent = cfg.stops[i][0];
         $("span", li).textContent = cfg.stops[i][1];
       });
       steps.forEach((li, i) => { $("b", li).textContent = cfg.steps[i][0]; });
-      choices.forEach(b => b.setAttribute("aria-pressed", String(b === choice)));
+      total = sum(plan(cfg));
+      picks.forEach((pick, i) => {
+        const on = Boolean(i) === Boolean(cfg.edit);
+        pick.classList.toggle("on", on);
+        $(".pick-kind", pick).setAttribute("aria-pressed", String(on));
+      });
+      [numbers, cards].forEach(list => list.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index))));
+      cards.forEach(card => card.style.removeProperty("--p"));
     }
 
     async function type(li, text, tok) {
-      const code = $("code", li);
+      const line = $("code", li);
       li.classList.add("on", "typing");
-      for (let n = 0; n <= text.length; n++) {
-        code.textContent = text.slice(0, n);
-        await wait(26, tok);
-      }
+      await spend(text.length * PACE.key, tok, p => { line.textContent = text.slice(0, Math.round(p * text.length)); });
       li.classList.remove("typing");
     }
 
     async function run(from) {
       token.live = false;
       const tok = token = { live: true };
-      const cfg = current();
+      const cfg = current(), size = cuts[cfg.id].stage;
+      past = sum(plan(cfg).slice(0, from));
       try {
         settle(from - 1);
         if (from <= 0) {
           stage.classList.remove("held");
           write(0);
           mark(0);
-          await playThrough(first, tok);
+          await playThrough(first, size.first, tok);
           stage.classList.add("held");
-          await wait(700, tok);
+          await spend(PACE.hold, tok);
         }
         if (from <= 1) {
           mark(1);
           stage.classList.add("held", "tracked");
-          await wait(2600, tok);
+          await spend(PACE.track, tok);
         }
         if (from <= 2) {
           mark(2);
@@ -210,33 +342,30 @@
           write(0);
           for (let i = 0; i < steps.length; i++) {
             await type(steps[i], cfg.steps[i][1], tok);
-            await wait(320, tok);
+            await spend(PACE.line, tok);
           }
           label(2);
           stage.classList.remove("tracked");
           stage.style.setProperty("--wiping", 1);
-          await tween("--wipe", 0, 1, 950, tok);
+          await spend(PACE.wipe, tok, p => stage.style.setProperty("--wipe", ease(p).toFixed(4)));
           stage.style.setProperty("--wiping", 0);
-          await wait(1300, tok);
+          await spend(PACE.draft, tok);
         }
         mark(3);
         write(3);
         stage.style.setProperty("--wipe", 1);
         stage.classList.add("rendering");
-        await playThrough(render, tok);
+        await playThrough(render, RENDER, tok);
         stage.classList.add("replay");
-        await playThrough(ours, tok);
+        await playThrough(ours, size.ours, tok);
         stage.classList.add("done");
-        await wait(2600, tok);
-        if (!picked) {
-          stage.style.setProperty("--stage", 0);
-          await wait(360, tok);
-          choice = choices[(choices.indexOf(choice) + 1) % choices.length];
-          load();
-          settle(-1, false);
-          await wait(120, tok);
-        }
-        guard(tok);
+        await spend(PACE.end, tok);
+        stage.style.setProperty("--stage", 0);
+        await clock(tok, t => t > 360);
+        index = (index + 1) % cases.length;
+        load();
+        settle(-1, false);
+        await clock(tok, t => t > 120);
         run(0);
       } catch (err) {
         if (err !== STOP) throw err;
@@ -244,29 +373,93 @@
     }
 
     function go(step) {
+      grip.release();
       if (still || !visible) { token.live = false; settle(step); return; }
       run(step);
     }
-
-    choices.forEach(button => button.addEventListener("click", () => {
-      picked = true;
-      if (choice !== button) {
-        choice = button;
+    function choose(i) {
+      if (i !== index) {
+        index = i;
         load();
       }
       go(still ? 3 : 0);
+      // The small videos sit below the stage. Bring the stage back into view.
+      if (stage.getBoundingClientRect().top < 64) root.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+    }
+
+    const loops = [];
+    const cards = cases.map((cfg, i) => {
+      const loop = el("video", { playsinline: "", loop: "", preload: "none", poster: cut(cfg.id, "loop.jpg"), "aria-hidden": "true", tabindex: "-1" });
+      loop.muted = true;
+      loops.push(loop);
+      const kind = cfg.edit ? "Video editing" : "Video generation";
+      const card = el("button", { class: "case shot", type: "button", title: cfg.name, "aria-label": `${i + 1}. ${kind}: ${cfg.name}` },
+        el("span", { class: "case-pic" }, loop, el("i", { class: "case-n", text: i + 1 }), el("i", { class: "case-bar" })),
+        el("span", { class: "case-text" }, el("b", { text: cfg.name }), el("small", { text: kind })));
+      card.addEventListener("click", () => choose(i));
+      numbers[i].title = cfg.name;
+      numbers[i].setAttribute("aria-label", `${i + 1}. ${cfg.name}`);
+      numbers[i].addEventListener("click", () => choose(i));
+      return card;
+    });
+    const reel = $("#hzReel");
+    reel.append(...cards);
+    picks.forEach((pick, side) => $(".pick-kind", pick).addEventListener("click", () => {
+      // A task opens on its first video. Pressing it again moves to its other one.
+      const mine = cases.flatMap((cfg, i) => (Boolean(cfg.edit) === Boolean(side) ? [i] : []));
+      choose(mine[(mine.indexOf(index) + 1) % mine.length]);
     }));
-    stops.forEach((li, i) => $("button", li).addEventListener("click", () => { picked = true; go(i); }));
+    stops.forEach((li, i) => $("button", li).addEventListener("click", () => go(i)));
+
+    // The four small videos play while they are on screen.
+    let near = false;
+    function roll() {
+      loops.forEach((loop, i) => {
+        if (!near || grip.held) return loop.pause();
+        if (!loop.src) loop.src = cut(cases[i].id, "loop.mp4");
+        loop.play().catch(() => {});
+      });
+    }
+
+    // Keep room for the longest prompt and program, so a new case never moves the page.
+    function reserve() {
+      const fill = [
+        ["--ask", prompt, (box, cfg) => { box.textContent = cfg.ask; }],
+        ["--code", code, (box, cfg) => $$("li", box).forEach((li, i) => {
+          li.className = "on";
+          $("b", li).textContent = cfg.steps[i][0];
+          $("code", li).textContent = cfg.steps[i][1];
+        })]
+      ];
+      for (const [name, box, put] of fill) {
+        const twin = box.cloneNode(true);
+        [twin, ...$$("[id]", twin)].forEach(node => node.removeAttribute("id"));
+        twin.style.cssText = `position:absolute;visibility:hidden;min-height:0;align-self:start;width:${box.offsetWidth}px`;
+        root.append(twin);
+        const tall = cases.map(cfg => { put(twin, cfg); return twin.offsetHeight; });
+        twin.remove();
+        root.style.setProperty(name, `${Math.max(...tall)}px`);
+      }
+    }
 
     load();
     settle(still ? 3 : -1);
+    let width = 0;
+    new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width === width) return;
+      width = entry.contentRect.width;
+      reserve();
+    }).observe(root);
+    document.fonts?.ready.then(reserve);
     if (still) return;
     new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting === visible) return;
       visible = entry.isIntersecting;
-      if (visible) run(0);
-      else { token.live = false; [first, render, ours].forEach(v => v.pause()); }
+      if (grip.held) return;
+      if (!visible) { token.live = false; [first, render, ours].forEach(v => v.pause()); }
+      else if (!token.live) run(0);
     }, { threshold: 0.35 }).observe(stage);
+    new IntersectionObserver(([entry]) => { near = entry.isIntersecting; roll(); }).observe(reel);
   }
 
   /* ---------- insight ---------- */
@@ -290,7 +483,7 @@
 
   /* ---------- world model ---------- */
   const pairs = new Map();
-  const start = pair => { if (!still) pair.videos.forEach(v => v.play().catch(() => {})); };
+  const start = pair => { if (!still && !pair.grip.held) pair.videos.forEach(v => v.play().catch(() => {})); };
   const watcher = new IntersectionObserver(entries => {
     for (const entry of entries) {
       const pair = pairs.get(entry.target);
@@ -450,8 +643,15 @@
       const tile = $(".tile", ours.node), rival = $(".tile", base.node);
       const point = () => aim(pointer, flow, law, tile, rival, base.note);
 
+      // Holding one video stops every video of this comparison, all on the same frame.
+      const grip = holdable([source, base, ours].map(side => $(".tile", side.node)), () => {
+        pair.videos.forEach(video => video.pause());
+        const { currentTime } = base.video;
+        pair.videos.forEach(video => { if (video.readyState && video.currentTime !== currentTime) video.currentTime = currentTime; });
+      }, () => start(pair));
+
       let current = null, writing = 0;
-      const pair = { videos: [base.video, ours.video], seen: false, enter() { if (!still && !agent.dataset.wrote) write(); } };
+      const pair = { videos: [base.video, ours.video], grip, seen: false, enter() { if (!still && !agent.dataset.wrote) write(); } };
 
       // Everything about a case except its videos and the typing.
       const LIMIT = 350;
@@ -516,6 +716,7 @@
         });
         lay(clip);
         point();
+        grip.release();
         pair.videos.forEach(video => video.pause());
         pair.videos = clip.edit ? [base.video, ours.video, source.video] : [base.video, ours.video];
         pair.videos.forEach(video => {
@@ -625,7 +826,7 @@
   }
   addEventListener("hashchange", follow);
 
-  Promise.all([fetch("outlines.json?v=39").then(r => r.json()), fetch("cuts.json?v=39").then(r => r.json())])
+  Promise.all([fetch("outlines.json?v=40").then(r => r.json()), fetch("cuts.json?v=40").then(r => r.json())])
     .then(([outlines, cuts]) => {
       hero(outlines, cuts);
       why(outlines, cuts);
