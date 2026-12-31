@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Push the T · Code as Frames</title>
+<meta name="description" content="The classic T-pushing task played from behind the pusher. Rules written once as code keep the state.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../styles.css?v=22">
+<link rel="stylesheet" href="world.css?v=4">
+<script type="module" src="main.js?v=6"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-title" href="../">Code as Frames</a>
+  <a class="pill" href="../">Project page</a>
+</nav>
+
+<main class="wd wrap">
+  <h1 class="hl-head">Push the T</h1>
+  <p class="lede">The classic task, played from behind the pusher. The code holds the rules and draws them bare; a video model paints the world.</p>
+  <nav class="wd-worlds" aria-label="Worlds">
+    <a class="pill" href="./" aria-current="page">Push</a>
+    <a class="pill" href="scenes/?scene=drive">Drive</a>
+    <a class="pill" href="scenes/?scene=glide">Glide</a>
+    <a class="pill" href="scenes/?scene=slice">Slice</a>
+  </nav>
+
+  <div class="wd-play">
+    <div class="wd-view tile">
+      <canvas id="view" tabindex="0" aria-label="A blue pusher and a large grey T on a plain ground"></canvas>
+      <video id="film" muted playsinline loop preload="none" hidden aria-label="The same play, painted by the video model"></video>
+      <div class="fseg sm wd-src" role="group" aria-label="Picture">
+        <button type="button" aria-pressed="true">Code draft</button>
+      </div>
+      <p class="wd-done" id="done" role="status" hidden>On target</p>
+      <p class="wd-note" id="note" hidden>A recorded play. Move to take over.</p>
+      <div class="wd-stick" id="stick" hidden><i></i></div>
+    </div>
+
+    <aside class="wd-state" aria-label="State">
+      <canvas id="map" aria-label="Top-down board: the T, the pusher and the target"></canvas>
+      <dl>
+        <div><dt>Pusher</dt><dd id="outHero"></dd></div>
+        <div><dt>T</dt><dd id="outT"></dd></div>
+        <div><dt>To target</dt><dd id="outGoal"></dd></div>
+        <div id="match" title="SAM 3 finds each object in the painted video. This is its mean overlap with the masks the code drew." hidden><dt>Overlap with code</dt><dd id="outMatch"></dd></div>
+      </dl>
+      <div class="wd-acts">
+        <button class="pill" id="restart" type="button">Restart</button>
+        <button class="pill" id="save" type="button">Save clip</button>
+      </div>
+    </aside>
+  </div>
+
+  <p class="wd-keys"><span><kbd>W</kbd><kbd>S</kbd> walk</span><span><kbd>A</kbd><kbd>D</kbd> steer</span><span><kbd>Shift</kbd> run</span><span><kbd>Q</kbd><kbd>E</kbd> or drag to look</span><span><kbd>R</kbd> restart</span></p>
+</main>
+
+</body>
+</html>

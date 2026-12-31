@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Worlds · Code as Frames</title>
+<meta name="description" content="Small worlds whose rules are a few lines of code. The code keeps the state, and a video model paints the picture.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../styles.css?v=22">
+<link rel="stylesheet" href="../world.css?v=4">
+<script type="module" src="play.js?v=1"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-title" href="../../">Code as Frames</a>
+  <a class="pill" href="../../">Project page</a>
+</nav>
+
+<main class="wd wrap">
+  <h1 class="hl-head" id="title">Worlds</h1>
+  <p class="lede" id="lede"></p>
+  <nav class="wd-worlds" aria-label="Worlds">
+    <a class="pill" href="../">Push</a>
+    <a class="pill" href="?scene=drive" data-scene="drive">Drive</a>
+    <a class="pill" href="?scene=glide" data-scene="glide">Glide</a>
+    <a class="pill" href="?scene=slice" data-scene="slice">Slice</a>
+  </nav>
+
+  <div class="wd-play">
+    <div class="wd-view tile">
+      <canvas id="view" tabindex="0" aria-label="The world as its rules hold it"></canvas>
+      <video id="film" muted playsinline loop preload="none" hidden aria-label="The same play, painted by the video model"></video>
+      <div class="fseg sm wd-src" role="group" aria-label="Picture" id="src">
+        <button type="button" aria-pressed="true">Code draft</button>
+      </div>
+      <p class="wd-note" id="note" hidden></p>
+      <div class="wd-stick" id="stick" hidden><i></i></div>
+      <i class="wd-touch" id="touch" hidden></i>
+    </div>
+
+    <aside class="wd-state" aria-label="State">
+      <canvas id="map" aria-label="The state from above"></canvas>
+      <dl id="out"><div id="match" title="SAM 3 finds each object in the painted video. This is its mean overlap with the masks the code drew." hidden><dt>Overlap with code</dt><dd></dd></div></dl>
+      <div class="wd-acts">
+        <button class="pill" id="restart" type="button">Restart</button>
+      </div>
+    </aside>
+  </div>
+
+  <p class="wd-keys" id="keys"></p>
+</main>
+
+</body>
+</html>
