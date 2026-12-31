@@ -1,0 +1,77 @@
+{
+  "push": {
+    "meadow": {
+      "who": "character",
+      "caption": "integrated_multimodal_description: [Shot 1] 3D CG, cel-shaded anime adventure game, a third-person shot from behind and slightly above a small rounded character dressed in a single bright blue, on a wide sunny meadow of short green grass with small wild flowers under a blue sky with white clouds, round trees and soft hills far away. Ahead of the character lies a huge smooth grey stone block shaped like the letter T, taller than the character, with a soft shadow on the grass. A pale T-shaped mark on the grass shows where the block should go. {act} The camera follows behind the character.\n\noverall_soundscape: A light breeze over the grass, soft footsteps and the low scrape of stone on turf.\n\nnon_diegetic_music: N/A",
+      "concepts": {
+        "pusher": {
+          "prompt": "blue character"
+        },
+        "t": {
+          "prompt": "grey T-shaped block"
+        }
+      }
+    },
+    "field": {
+      "who": "person",
+      "caption": "integrated_multimodal_description: [Shot 1] Live-action footage, photorealistic, natural daylight, a third-person shot from behind and slightly above a person in a bright blue hooded tracksuit on a wide mown grass field, a line of trees and low hills on the horizon, blue sky with a few clouds. Ahead of the person lies a huge grey concrete block shaped like the letter T, taller than the person, with a sharp shadow on the grass. A pale T-shaped mark painted on the grass shows where the block should go. {act} The camera follows behind the person.\n\noverall_soundscape: Wind over an open field, footsteps on grass and the heavy scrape of concrete on turf.\n\nnon_diegetic_music: N/A",
+      "concepts": {
+        "pusher": {
+          "prompt": "person in blue"
+        },
+        "t": {
+          "prompt": "grey T-shaped block"
+        }
+      }
+    }
+  },
+  "drive": {
+    "town": {
+      "caption": "integrated_multimodal_description: [Shot 1] 3D CG, stylised animated film, a chase camera follows close behind a small bright red hatchback car driving through a tidy toy-like town on a sunny day: smooth grey asphalt streets with white lane lines, pale pavements, simple pastel houses with flat roofs and rows of windows on both sides, round green trees and lawns, blue sky with white clouds. The streets are empty of other traffic. {act} The camera stays behind the car the whole time.\n\noverall_soundscape: A small engine humming, tyres on asphalt, a short squeak of brakes, light town ambience.\n\nnon_diegetic_music: N/A",
+      "concepts": {
+        "car": {
+          "prompt": "red car"
+        },
+        "light": {
+          "prompt": "traffic light"
+        }
+      }
+    },
+    "coast": {
+      "caption": "integrated_multimodal_description: [Shot 1] Open-world driving video game footage, realistic graphics, warm afternoon light, a chase camera follows close behind a glossy red sports coupe driving through a sunny coastal city: wide asphalt streets with painted lane lines, palm trees along the pavements, pastel low-rise apartment buildings and shops with awnings on both sides, green lawns, a clear blue sky. The streets are empty of other traffic. {act} The camera stays behind the car the whole time.\n\noverall_soundscape: A sporty engine note rising and falling, tyres on warm asphalt, a light sea breeze.\n\nnon_diegetic_music: N/A",
+      "concepts": {
+        "car": {
+          "prompt": "red car"
+        },
+        "light": {
+          "prompt": "traffic light"
+        }
+      }
+    }
+  },
+  "glide": {
+    "hills": {
+      "caption": "integrated_multimodal_description: [Shot 1] 3D CG, stylised animated film, a chase camera flies close behind a small pilot dressed in blue hanging under a white hang glider, high above wide rolling green hills dotted with round trees, fields and small lakes on a sunny day, blue sky with big white clouds. {act} The camera stays behind the glider and leans with it in the turns.\n\noverall_soundscape: Steady rushing wind and fluttering fabric.\n\nnon_diegetic_music: N/A",
+      "concepts": {
+        "wing": {
+          "prompt": "hang glider"
+        },
+        "rings": {
+          "prompt": "ring",
+          "many": true
+        }
+      }
+    }
+  },
+  "slice": {
+    "orchard": {
+      "caption": "integrated_multimodal_description: [Shot 1] Live-action slow-motion food commercial, photorealistic, bright daylight, a fixed camera looks across an empty, freshly mown lawn with a row of leafy trees far behind under a clear blue sky. A few whole fresh fruits at a time, oranges, purple plums, green limes, yellow lemons and pink dragon fruits, are tossed up from below and fly in high arcs. A steel blade flashes across the picture as a thin bright streak and slices fruits cleanly in half. The halves show pale juicy flesh, spin apart and fall. {act} The camera does not move.\n\noverall_soundscape: A light breeze, quick whooshes of a blade and wet, clean slicing sounds.\n\nnon_diegetic_music: N/A",
+      "concepts": {
+        "balls": {
+          "prompt": "fruit",
+          "many": true
+        }
+      }
+    }
+  }
+}

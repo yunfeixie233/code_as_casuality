@@ -283,7 +283,7 @@
       const lawTitle = el("b"), lawCode = el("code");
       const ask = el("p", { class: "duo-ask" });
       // Both panels read the same file: one shows its left half, the other its right half.
-      const sides = [["base", "MiniMax-H3"], ["ours", "Code as Causality"]].map(([side, name]) => {
+      const sides = [["base", "MiniMax-H3"], ["ours", "Code as Frames"]].map(([side, name]) => {
         const video = el("video", { playsinline: "", preload: "none" });
         video.muted = true;
         video.controls = still;

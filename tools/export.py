@@ -161,7 +161,7 @@ def publish(key):
     for leaf,suffix in [('teaser.mp4','.mp4'),('poster.jpg','.jpg'),('thumb.jpg','-thumb.jpg')]:
         link(base/leaf,SITE/'media'/(key+suffix))
     n=len(list((RUN/'results').glob('*/video_cap_final.mp4')))
-    registry.register_run(run_dir=RUN,version_id='causality-teasers',title=f'Code as Causality ({n}/25)',
+    registry.register_run(run_dir=RUN,version_id='causality-teasers',title=f'Code as Frames ({n}/25)',
         description='MiniMax-H3 and Video CaP v20.48',tags=['teaser','v20.48'],overwrite=True,async_media=True)
     print('Published',key,n,flush=True)
 

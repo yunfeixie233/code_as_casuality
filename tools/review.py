@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / '.build' / 'review'
-TITLE = 'Code as Causality: Language Model Programs for Video World Modeling'
+TITLE = 'Code as Frames: Language Model Programs for Better Video Diffusion and World Modeling'
 URL = 'http://127.0.0.1:3000/static/causality/index.html'
 
 def playing(page, key):
