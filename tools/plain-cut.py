@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cuts a case's comparison clip with no circles drawn on it.
 
-The clip is the two raw results side by side with a gap between them: baseline | gap | Code as Frames.
+The clip is the two raw results side by side with a gap between them: baseline | gap | Code as Causality.
 The page shows the left half of the file in one panel and the right half in the other.
 
 Run:   python3 tools/plain-cut.py RAW_ROOT ID [ID ...]

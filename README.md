@@ -1,4 +1,4 @@
-# Code as Frames: project page
+# Code as Causality: project page
 
 The `gh-pages` branch is the site at https://yunfeixie233.github.io/code_as_casuality/. There is no build
 step: what is in this folder is what is served.
