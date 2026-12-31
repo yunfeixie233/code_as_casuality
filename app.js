@@ -287,7 +287,7 @@
       <path class="arrow-shaft" mask="url(#${id}m)" fill="url(#${id}g)"/><path class="arrow-head"/>`;
     return svg;
   }
-  function bend(svg, a, b, c, d) {
+  function bend(svg, a, b, c, d, k = 1) {
     const at = t => {
       const u = 1 - t, k = [0, 1].map(i => u * u * u * a[i] + 3 * u * u * t * b[i] + 3 * u * t * t * c[i] + t * t * t * d[i]);
       const v = [0, 1].map(i => u * u * (b[i] - a[i]) + 2 * u * t * (c[i] - b[i]) + t * t * (d[i] - c[i])), n = Math.hypot(...v);
@@ -296,23 +296,36 @@
     const put = pts => "M" + pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L") + "Z";
     const left = [], right = [];
     for (let i = 0; i <= 28; i++) {
-      const t = i / 28, [x, y, dx, dy] = at(t), w = .8 + 1.9 * t;
+      const t = i / 28, [x, y, dx, dy] = at(t), w = (.8 + 1.9 * t) * k;
       left.push([x - dy * w, y + dx * w]);
       right.unshift([x + dy * w, y - dx * w]);
     }
-    const [x, y, dx, dy] = at(1), wing = side => [x - dx * 6.5 - dy * side, y - dy * 6.5 + dx * side];
+    const [x, y, dx, dy] = at(1), wing = side => [x - (dx * 6.5 + dy * side) * k, y - (dy * 6.5 - dx * side) * k];
     $(".arrow-shaft", svg).setAttribute("d", put([...left, ...right]));
-    $(".arrow-head", svg).setAttribute("d", put([[x + dx * 19, y + dy * 19], wing(11.5), [x - dx, y - dy], wing(-11.5)]));
+    $(".arrow-head", svg).setAttribute("d", put([[x + dx * 19 * k, y + dy * 19 * k], wing(11.5), [x - dx, y - dy], wing(-11.5)]));
     $(".arrow-line", svg).setAttribute("d", `M${a}C${b} ${c} ${d}`);
     const fade = $("linearGradient", svg);
     [["x1", a[0]], ["y1", a[1]], ["x2", d[0]], ["y2", d[1]]].forEach(([k, v]) => fade.setAttribute(k, v));
   }
-  // Beside the code it sweeps right and lands on the result's edge. In one column it leads down to it.
-  function aim(svg, flow, law, tile) {
+  // Beside the code it sweeps right and lands on the result's edge. From above, it drops between
+  // the two results and hooks into the right one. In one column it leads down to it.
+  function aim(svg, flow, law, tile, rival, label) {
     const box = flow.getBoundingClientRect(), card = law.getBoundingClientRect(), goal = tile.getBoundingClientRect();
     if (!box.width || !goal.width) return;
-    const top = card.bottom - box.top + 9;
-    if (goal.left > card.right) {
+    const top = card.bottom - box.top + 9, left = rival.getBoundingClientRect().right;
+    if (left < goal.left && goal.top > card.bottom) {
+      const gap = goal.left - left, x = left - box.left, y = goal.top - box.top;
+      if (gap > 60) {
+        const from = x + gap / 2 - 9, end = x + gap - 23, low = y + 44;
+        bend(svg, [from, top], [from, top + (low - top) * .62], [from + (end - from) * .12, low - 6], [end, low]);
+      } else {
+        // Start as far left as the label leaves room, then round the corner of the left video.
+        const text = document.createRange();
+        text.selectNodeContents(label);
+        const from = x - Math.max(0, Math.min(30, left - text.getBoundingClientRect().right - 10)), low = y + 18;
+        bend(svg, [from, top], [from, top + (low - top) * .4], [x - 4 + Math.max(0, from - x + 11) * .35, low - 11], [x + gap - 14, low], .8);
+      }
+    } else if (goal.left > card.right) {
       const from = card.width * .4, reach = goal.left - box.left - 25 - from;
       const drop = Math.min(goal.height - 26, Math.max(goal.height * .76, top + 58)) - top;
       bend(svg, [from, top], [from - 2, top + drop * .85], [from + reach * .34, top + drop * 1.22], [from + reach, top + drop + 2]);
@@ -334,6 +347,8 @@
     return out;
   }
 
+  const task = clip => clip.edit ? "Editing" : "Generation";
+
   // A picture on every case button. Pointing at it (or focusing it) enlarges it and plays the result.
   function caseButton(clip, cuts, pick) {
     const { h } = cuts[clip.id].cmp;
@@ -344,7 +359,7 @@
     glyph.innerHTML = '<svg viewBox="0 0 12 12"><path d="M3.4 1.9v8.2L10 6z" fill="currentColor"/></svg>';
     pic.append(glyph, el("i", { class: "case-bar" }));
     const button = el("button", { class: "case", type: "button", "data-id": clip.id }, pic,
-      el("span", { class: "case-text" }, el("b", { text: clip.chip }), el("span", { text: clip.ask })));
+      el("span", { class: "case-text" }, el("b", { text: clip.chip }), el("small", { text: `${task(clip)} prompt` }), el("span", { text: clip.ask })));
     let timer = 0, video = null;
 
     function preview() {
@@ -382,17 +397,22 @@
       const groups = row.groups || [{ name: "", clips: row.clips }];
       const clips = groups.flatMap(group => group.clips);
       const lawTitle = el("b"), lawCode = el("code");
-      const ask = el("p", { class: "duo-ask" });
-      // Both panels read the same file: one shows its left half, the other its right half.
-      const sides = [["base", "MiniMax-H3", "video model on its own"], ["ours", "Code as Causality", "same model, guided by the program"]].map(([side, name, note]) => {
+      const kind = el("span", { class: "duo-task" }), ask = el("p", { class: "duo-ask" });
+      // The two results read the same file: one shows its left half, the other its right half.
+      // An editing case also shows the video it starts from.
+      const [source, base, ours] = [
+        ["source", "Original video", "Input to both results"],
+        ["base", "MiniMax-H3", "Prompt Enhancement", "by GPT-6.3 Astra"],
+        ["ours", "Code as Causality", "Code a Program Guidance", "by GPT-6.3 Astra"]
+      ].map(([side, name, text, author]) => {
         const video = el("video", { playsinline: "", preload: "none" });
         video.muted = true;
         video.controls = still;
         const cap = el("p");
-        return { video, cap, node: el("figure", { class: `duo-side ${side}` },
-          el("div", { class: "duo-name" }, el("b", { text: name }), el("span", { text: note })), el("div", { class: "tile" }, video), cap) };
+        const note = el("span", {}, text, ...(author ? [" ", el("i", { text: author })] : []));
+        return { video, cap, note, node: el("figure", { class: `duo-side ${side}` },
+          el("div", { class: "duo-name" }, el("b", { text: name }), note), el("div", { class: "tile" }, video), cap) };
       });
-      const videos = sides.map(side => side.video);
       const law = el("div", { class: "law" }, lawTitle, lawCode), pointer = arrow();
       const flow = el("div", { class: "agent-flow" }, law, pointer);
       const agent = el("div", { class: "agent" },
@@ -400,22 +420,52 @@
         flow);
       const full = el("button", { class: "btn", type: "button" });
       full.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8L10.4 6z" fill="currentColor"/></svg>Watch the walkthrough';
-      const duo = el("div", { class: "duo" }, el("div", { class: "duo-top" }, ask, full),
-        el("div", { class: "duo-trio" }, sides[0].node, agent, sides[1].node));
-
-      // The stage is as tall as its regular clips, so changing case never moves the buttons.
-      const LIMIT = 350, tallest = Math.min(LIMIT, Math.max(...clips.map(clip => cuts[clip.id].cmp.h)));
-      duo.style.setProperty("--tallest", tallest);
+      const duo = el("div", { class: "duo" }, el("div", { class: "duo-trio" },
+        el("div", { class: "duo-top" }, el("div", { class: "duo-prompt" }, kind, ask), full),
+        source.node, base.node, agent, ours.node));
+      const tile = $(".tile", ours.node), rival = $(".tile", base.node);
+      const point = () => aim(pointer, flow, law, tile, rival, base.note);
 
       let current = null, writing = 0;
-      const pair = { videos, seen: false, enter() { if (!still && !agent.dataset.wrote) write(); } };
+      const pair = { videos: [base.video, ours.video], seen: false, enter() { if (!still && !agent.dataset.wrote) write(); } };
+
+      // Everything about a case except its videos and the typing.
+      const LIMIT = 350;
+      function lay(clip) {
+        const { h } = cuts[clip.id].cmp;
+        duo.classList.toggle("edit", Boolean(clip.edit));
+        duo.style.setProperty("--ar", `584/${h}`);
+        duo.style.setProperty("--fit", Math.min(1, LIMIT / h).toFixed(4));
+        kind.textContent = `Video ${task(clip).toLowerCase()} prompt`;
+        ask.textContent = clip.ask;
+        lawTitle.textContent = clip.law[0];
+        lawCode.replaceChildren(codeText(clip.law[1], 0, clip.law[1].length));
+        base.cap.textContent = clip.base;
+        ours.cap.textContent = clip.ours;
+      }
+
+      // On wide screens the stage keeps the height of the tallest case of its kind, so changing case does not
+      // move the buttons. Only a switch between a generation and an editing case does.
+      function reserve() {
+        ["--tall", "--tall-edit"].forEach(name => duo.style.removeProperty(name));
+        if (!matchMedia("(min-width:1000px)").matches) return;
+        const tall = { "--tall": 0, "--tall-edit": 0 };
+        for (const clip of clips) {
+          lay(clip);
+          const name = clip.edit ? "--tall-edit" : "--tall";
+          tall[name] = Math.max(tall[name], duo.offsetHeight);
+        }
+        for (const [name, px] of Object.entries(tall)) duo.style.setProperty(name, `${px}px`);
+        lay(current);
+        point();
+      }
 
       function write() {
         const text = current.law[1];
         clearTimeout(writing);
         agent.dataset.wrote = "1";
         agent.classList.remove("sent");
-        sides[1].node.classList.remove("lit");
+        ours.node.classList.remove("lit");
         lawCode.classList.add("typing");
         const step = Math.max(16, Math.min(34, 1100 / text.length));
         (function next(n) {
@@ -427,7 +477,7 @@
           writing = setTimeout(() => {
             lawCode.classList.remove("typing");
             agent.classList.add("sent");
-            sides[1].node.classList.add("lit");
+            ours.node.classList.add("lit");
           }, 180);
         })(0);
       }
@@ -440,24 +490,21 @@
           button.classList.remove("next");
           button.style.removeProperty("--p");
         });
-        ask.textContent = clip.ask;
-        lawTitle.textContent = clip.law[0];
-        sides[0].cap.textContent = clip.base;
-        sides[1].cap.textContent = clip.ours;
-        const { h } = cuts[clip.id].cmp;
-        duo.style.setProperty("--ar", `584/${h}`);
-        duo.style.setProperty("--fit", Math.min(1, LIMIT / h).toFixed(4));
-        videos.forEach(video => {
-          video.poster = cut(clip.id, "cmp.jpg");
-          video.src = cut(clip.id, "cmp.mp4");
+        lay(clip);
+        point();
+        pair.videos.forEach(video => video.pause());
+        pair.videos = clip.edit ? [base.video, ours.video, source.video] : [base.video, ours.video];
+        pair.videos.forEach(video => {
+          const leaf = video === source.video ? "src" : "cmp";
+          video.poster = cut(clip.id, `${leaf}.jpg`);
+          video.src = cut(clip.id, `${leaf}.mp4`);
         });
         if (still || !pair.seen) {
           // A phone can scroll the stage offscreen while the previous line is still typing.
           clearTimeout(writing);
           delete agent.dataset.wrote;
           lawCode.classList.remove("typing");
-          sides[1].node.classList.remove("lit");
-          lawCode.replaceChildren(codeText(clip.law[1], 0, clip.law[1].length));
+          ours.node.classList.remove("lit");
           agent.classList.toggle("sent", still);
         } else write();
         if (pair.seen) start(pair);
@@ -469,12 +516,19 @@
         if (duo.getBoundingClientRect().top < 60) duo.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
       }
 
-      videos[0].addEventListener("timeupdate", () => {
-        const { currentTime, duration } = videos[0];
+      // The original is a file of its own. Keep it on the same frame as the results.
+      const sync = () => {
+        const { video } = source, lead = base.video;
+        if (current.edit && !lead.paused && !video.seeking && Math.abs(video.currentTime - lead.currentTime) > .08) video.currentTime = lead.currentTime;
+      };
+      source.video.addEventListener("playing", sync);
+      base.video.addEventListener("timeupdate", () => {
+        const { currentTime, duration } = base.video;
         if (duration) buttons.get(current.id).style.setProperty("--p", (currentTime / duration).toFixed(3));
+        if (!still) sync();
       });
-      videos[0].addEventListener("ended", () => {
-        videos.forEach(v => { v.currentTime = 0; });
+      base.video.addEventListener("ended", () => {
+        pair.videos.forEach(v => { v.currentTime = 0; });
         if (pair.seen) start(pair);
         // Only after the main comparison has played through does the row point to another case.
         buttons.get(clips[(clips.indexOf(current) + 1) % clips.length].id).classList.add("next");
@@ -495,8 +549,15 @@
       show(clips[0]);
       pairs.set(duo, pair);
       watcher.observe(duo);
-      const tile = $(".tile", sides[1].node), sized = new ResizeObserver(() => aim(pointer, flow, law, tile));
+      const sized = new ResizeObserver(point);
       [flow, law, tile].forEach(node => sized.observe(node));
+      let width = 0;
+      new ResizeObserver(([entry]) => {
+        if (entry.contentRect.width === width) return;
+        width = entry.contentRect.width;
+        reserve();
+      }).observe(duo);
+      document.fonts?.ready.then(reserve);
       return el("article", { class: "wm", id: `world-${row.id}` },
         el("div", { class: "wm-head" }, el("h3", { text: row.title }), el("p", { text: row.text })), duo, cases);
     }));
@@ -540,7 +601,7 @@
   }
   addEventListener("hashchange", follow);
 
-  Promise.all([fetch("outlines.json?v=26").then(r => r.json()), fetch("cuts.json?v=26").then(r => r.json())])
+  Promise.all([fetch("outlines.json?v=27").then(r => r.json()), fetch("cuts.json?v=27").then(r => r.json())])
     .then(([outlines, cuts]) => {
       hero(outlines, cuts);
       why(outlines, cuts);
