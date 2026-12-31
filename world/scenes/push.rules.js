@@ -1,6 +1,6 @@
-// The rules of the meadow, written once. State in, state out: no rendering and no model call.
+// Pushing the T across a meadow. The rules, written once. State in, state out: no rendering and no model call.
 // Lengths are metres, angles radians, x east and y south, as on the map.
-export const HZ = 60;
+export const HZ = 60, FPS = 24, FRAMES = 362;
 const DT = 1 / HZ;
 
 export const FIELD = 20;
@@ -30,12 +30,30 @@ export const GOAL = { near: 0.6, turn: 0.16 };
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(v, hi));
 export const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 
+// Where the T should end up.
+export const TARGET = { x: 6.5, y: -6.5, a: -0.95 };
+
+// Trees stand outside the meadow, each [x, y, size]. They are what tells a walk from a turn of the view.
+export const TREES = (() => {
+  let seed = 11;
+  const rnd = () => {
+    seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+  return Array.from({ length: 30 }, (_, i) => {
+    const a = (i + 0.2 + 0.6 * rnd()) * 2 * Math.PI / 30, far = 34 + 30 * rnd() * rnd();
+    return [Math.cos(a) * far, Math.sin(a) * far, 0.8 + 0.5 * rnd()];
+  });
+})();
+
 export function start() {
   return {
     tick: 0,
-    hero: { x: -7.5, y: 9.5, vx: 0, vy: 0, face: -0.9, gait: "rest" },
-    block: { x: -2, y: 2.5, a: 0.42, vx: 0, vy: 0, w: 0 },
-    goal: { x: 6.5, y: -6.5, a: -0.95 },
+    hero: { x: -2, y: 4, vx: 0, vy: 0, face: -0.9, gait: "rest" },
+    block: { x: 3.5, y: -2.5, a: -0.45, vx: 0, vy: 0, w: 0 },
+    goal: { ...TARGET },
     contact: null, off: 0, skew: 0, reached: false,
   };
 }
@@ -138,4 +156,78 @@ export function step(s, cmd) {
   hero.gait = leaning ? "push" : pace > HERO.walk + 0.4 ? "run" : pace > 0.2 ? "walk" : "rest";
   s.tick++;
   return s;
+}
+
+export const COLUMNS = ["tick", "pusher_x", "pusher_y", "pusher_face", "gait", "t_x", "t_y", "t_angle", "camera_yaw", "ahead", "side", "run"];
+
+// The scripted play is planned ahead by tools/world_push_plan.mjs, which tries every push in these rules first.
+export const episode = async () => (await (await fetch(new URL("push.play.json", import.meta.url))).json()).rows.slice(0, FRAMES);
+
+const reached = row => Math.hypot(row[5] - TARGET.x, row[6] - TARGET.y) < GOAL.near && Math.abs(wrap(row[7] - TARGET.a)) < GOAL.turn;
+
+// What happens between two frames of a play, in words, for the video model's prompt.
+export function describe(rows, from, to) {
+  const part = rows.slice(from, to), gaits = part.map(row => row[4]), first = part[0], last = part[part.length - 1];
+  const slid = Math.hypot(last[5] - first[5], last[6] - first[6]) > 0.15, spun = Math.abs(wrap(last[7] - first[7])) > 0.05;
+  const walks = gaits.some(gait => gait === "walk" || gait === "run");
+  const block = slid && spun ? "The heavy block slides slowly across the grass and turns as it goes."
+    : slid ? "The heavy block slides slowly across the grass." : spun ? "The heavy block turns slowly on the grass." : "The block stays where it is.";
+  if (gaits.includes("push")) return `The {who} ${walks ? "walks round the block, " : ""}leans against it with both arms and pushes. ${block}`;
+  return walks ? `The {who} walks round the block. ${block}` : `The {who} stands still beside the block. ${block}`;
+}
+
+export const META = {
+  key: "push",
+  title: "Push the T",
+  lede: "Walk and lean. Code slides and turns the T under the pusher's weight; a video model paints the field.",
+  ids: { pusher: "red", t: "green", goal: "blue" },
+  // The keys a player would hold: walk ahead or back, step aside, run.
+  keys: row => ({ W: row[9], S: -row[9], A: -row[10], D: row[10], more: [["Run", row[11]]] }),
+  readout: row => {
+    const f = v => (Math.abs(v) < 0.05 ? 0 : v).toFixed(1), deg = a => Math.round(a * 180 / Math.PI);
+    return [["Pusher", row[4]], ["T", `${f(row[5])}, ${f(row[6])}, ${deg(row[7])}°`],
+      ["To target", reached(row) ? "on target" : `${f(Math.hypot(row[5] - TARGET.x, row[6] - TARGET.y))} m, ${deg(Math.abs(wrap(row[7] - TARGET.a)))}°`]];
+  },
+};
+
+function trace(g, x, y, a, k) {
+  g.save();
+  g.translate(x * k, y * k);
+  g.rotate(a);
+  g.beginPath();
+  for (const [px, py] of T.outline) g.lineTo(px * k, py * k);
+  g.closePath();
+  g.restore();
+}
+
+// The global state as the classic board: grey T, blue pusher, green target, and where the view looks.
+export function board(g, size, row) {
+  const k = size / (2 * FIELD + 2);
+  g.fillStyle = "#fff";
+  g.fillRect(0, 0, size, size);
+  g.save();
+  g.translate(size / 2, size / 2);
+  g.beginPath();
+  g.arc(0, 0, FIELD * k, 0, 2 * Math.PI);
+  g.strokeStyle = "#d2d2d7";
+  g.lineWidth = 1;
+  g.stroke();
+  trace(g, TARGET.x, TARGET.y, TARGET.a, k);
+  g.fillStyle = reached(row) ? "#4cd27a" : "#90ee90";
+  g.fill();
+  trace(g, row[5], row[6], row[7], k);
+  g.fillStyle = "#778899";
+  g.fill();
+  const hx = row[1] * k, hy = row[2] * k, aim = Math.atan2(Math.cos(row[8]), Math.sin(row[8]));
+  g.beginPath();
+  g.moveTo(hx, hy);
+  g.arc(hx, hy, 7 * k, aim - 0.42, aim + 0.42);
+  g.closePath();
+  g.fillStyle = "rgba(65,105,225,.13)";
+  g.fill();
+  g.beginPath();
+  g.arc(hx, hy, Math.max(HERO.r * k, 3.5), 0, 2 * Math.PI);
+  g.fillStyle = "#4169e1";
+  g.fill();
+  g.restore();
 }

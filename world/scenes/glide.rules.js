@@ -1,7 +1,7 @@
 // Gliding over the hills through a line of rings. The rules of the wing and of the rising air, and the scripted
-// pilot that flies until someone takes the bar. State in, state out: no rendering and no model call.
+// pilot. State in, state out: no rendering and no model call.
 // Lengths are metres, x east, y south and z up, heading 0 east and growing clockwise.
-export const HZ = 60, FPS = 24, FRAMES = 481;
+export const HZ = 60, FPS = 24, FRAMES = 362;
 const DT = 1 / HZ, G = 9.81;
 
 export const WING = { bank: 0.95, roll: 1.9, pitch: 0.5, nose: 0.9, drag: 0.0011, stall: 9, span: 7.2 };
@@ -73,12 +73,6 @@ const r = v => Math.round(v * 1000) / 1000;
 export const policy = pilot;
 export const row = (s, act) => [s.tick, r(s.wing.x), r(s.wing.y), r(s.wing.z), r(s.wing.h), r(s.wing.climb), r(s.wing.bank), r(s.wing.v), s.passed, r(act.pitch), r(act.bank)];
 
-// What a player asks for: keys, or a thumb on the pad. Up climbs.
-export function input(io) {
-  if (io.stick) return { bank: io.stick.x, pitch: -io.stick.y };
-  return { bank: (io.keys.has("KeyD") || io.keys.has("ArrowRight")) - (io.keys.has("KeyA") || io.keys.has("ArrowLeft")), pitch: (io.keys.has("KeyW") || io.keys.has("ArrowUp")) - (io.keys.has("KeyS") || io.keys.has("ArrowDown")) };
-}
-
 // The whole scripted flight, logged at the video frame rate.
 export function episode() {
   const s = start(), rows = [];
@@ -90,17 +84,22 @@ export function episode() {
   return rows;
 }
 
+// What happens between two frames of a flight, in words, for the video model's prompt. The rings are left out:
+// the code draws them, and a prompt that names one gets more of them painted.
+export function describe(rows, from, to) {
+  const part = rows.slice(from, to), bank = part.reduce((sum, row) => sum + row[6], 0) / part.length, rise = part[part.length - 1][3] - part[0][3];
+  const turn = Math.abs(bank) > 0.25 ? `banks steeply to the ${bank > 0 ? "right" : "left"}` : Math.abs(bank) > 0.08 ? `leans gently to the ${bank > 0 ? "right" : "left"}` : "flies straight and level";
+  return `The glider ${turn}${rise > 4 ? ", climbing on rising air" : rise < -4 ? ", trading height for speed" : ""}.`;
+}
+
 export const META = {
   key: "glide",
   title: "Glide through the rings",
-  lede: "Pitch and roll. The code trades height for speed and turns a banked wing; a video model paints the hills.",
+  lede: "Pitch and roll. Code trades height for speed and turns a banked wing; a video model paints the hills.",
   ids: { wing: "red", rings: "green" },
-  keys: [["W", "S", "climb and dive"], ["A", "D", "roll"]],
-  takeover: "A scripted flight. Steer to take the bar.",
-  // What the stick shows: across is roll, up is nose up.
-  stick: row => [row[10], -row[9]],
-  readout: row => [["Height", `${row[3].toFixed(0)} m`], ["Speed", `${(row[7] * 3.6).toFixed(0)} km/h`], ["Rings", `${row[8]} of ${RINGS.length}`],
-    ["Action", `pitch ${Math.round(row[9] * 100)}%, roll ${Math.round(row[10] * 100)}%`]],
+  // The keys a player would hold: nose up or down, roll to either side.
+  keys: row => ({ W: row[9], S: -row[9], A: -row[10], D: row[10] }),
+  readout: row => [["Height", `${row[3].toFixed(0)} m`], ["Speed", `${(row[7] * 3.6).toFixed(0)} km/h`], ["Rings", `${row[8]} of ${RINGS.length}`]],
 };
 
 // The course from above: rings, the rising air, the track flown so far and the wing.

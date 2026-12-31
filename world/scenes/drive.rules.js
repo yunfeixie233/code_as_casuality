@@ -1,13 +1,13 @@
-// Driving through a small town. The rules of the car and of the traffic light, and the scripted driver that
-// plays until someone takes the wheel. State in, state out: no rendering and no model call.
+// Driving through a small town. The rules of the car and of the traffic light, and the scripted driver.
+// State in, state out: no rendering and no model call.
 // Lengths are metres, x east and y south as on the map, heading 0 east and growing clockwise.
-export const HZ = 60, FPS = 24, FRAMES = 481;
+export const HZ = 60, FPS = 24, FRAMES = 362;
 const DT = 1 / HZ;
 
 export const CAR = { base: 2.6, long: 4.2, wide: 1.8, steer: 0.55, turn: 2.4, gas: 4.4, brake: 8.5, drag: 0.035, top: 13.5, grip: 6.5 };
 export const TOWN = { pitch: 50, half: 5, walk: 3, lane: 1.9, cols: [-1, 0, 1, 2, 3], rows: [-1, 0, 1, 2] };
 // The light stands at the second crossing and faces the car as it comes down from the north.
-export const LIGHT = { x: 50 - TOWN.half - 2.2, y: 43.6, stop: 42.6, green: 16.2 };
+export const LIGHT = { x: 50 - TOWN.half - 2.2, y: 43.6, stop: 42.6, green: 11.4 };
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(v, hi));
 const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
@@ -23,7 +23,7 @@ function seeded(seed) {
 
 // The way through town: east, right at the first crossing, down to the light, left there and on.
 function route() {
-  const stops = [[-22, TOWN.lane], [50 - TOWN.lane, TOWN.lane, 6.5], [50 - TOWN.lane, 50 + TOWN.lane, 9], [146, 50 + TOWN.lane]];
+  const stops = [[14, TOWN.lane], [50 - TOWN.lane, TOWN.lane, 6.5], [50 - TOWN.lane, 50 + TOWN.lane, 9], [146, 50 + TOWN.lane]];
   const line = [];
   const walk = (from, to) => {
     const len = Math.hypot(to[0] - from[0], to[1] - from[1]), n = Math.max(1, Math.round(len / 0.5));
@@ -64,6 +64,16 @@ export const HOUSES = (() => {
       const w = room / 2 - 2 - rnd() * 3, d = room / 2 - 2 - rnd() * 3;
       out.push([x0 + u * room / 2 + (room / 2 - w) / 2, y0 + v * room / 2 + (room / 2 - d) / 2, w, d, 7 + Math.floor(rnd() * 4) * 3.5, Math.floor(rnd() * 5)]);
     }
+  }
+  return out;
+})();
+
+// A tree stands at every corner of every block, each [x, y, size].
+export const TREES = (() => {
+  const rnd = seeded(3), out = [];
+  for (const i of TOWN.cols.slice(0, -1)) for (const j of TOWN.rows.slice(0, -1)) for (const [u, v] of [[0, 0], [1, 0], [0, 1], [1, 1], [0.5, 0], [0.5, 1], [0, 0.5], [1, 0.5]]) {
+    const inset = TOWN.half + 1.5, room = TOWN.pitch - 2 * inset;
+    out.push([i * TOWN.pitch + inset + u * room, j * TOWN.pitch + inset + v * room, 0.8 + 0.4 * rnd()]);
   }
   return out;
 })();
@@ -118,12 +128,6 @@ const r = v => Math.round(v * 1000) / 1000;
 export const policy = driver;
 export const row = (s, act) => [s.tick, r(s.car.x), r(s.car.y), r(s.car.h), r(s.car.v), r(s.car.steer), s.light, r(act.gas), r(act.brake), r(act.steer)];
 
-// What a player asks for: keys, or a thumb on the pad.
-export function input(io) {
-  if (io.stick) return { steer: io.stick.x, gas: Math.max(0, -io.stick.y), brake: Math.max(0, io.stick.y) };
-  return { steer: (io.keys.has("KeyD") || io.keys.has("ArrowRight")) - (io.keys.has("KeyA") || io.keys.has("ArrowLeft")), gas: +(io.keys.has("KeyW") || io.keys.has("ArrowUp")), brake: +(io.keys.has("KeyS") || io.keys.has("ArrowDown")) };
-}
-
 // The whole scripted play, logged at the video frame rate.
 export function episode() {
   const s = start(), rows = [];
@@ -135,17 +139,29 @@ export function episode() {
   return rows;
 }
 
+// What happens between two frames of a play, in words, for the video model's prompt. The light is left out:
+// the code draws it, and a prompt that names one gets more of them painted.
+export function describe(rows, from, to) {
+  const part = rows.slice(from, to), first = part[0], last = part[part.length - 1], turn = wrap(last[3] - first[3]);
+  const still = part.filter(row => row[4] < 0.3).length / part.length, side = Math.abs(turn) > 0.6 ? turn > 0 ? "right" : "left" : "";
+  if (still > 0.8) return "The car stands still before the crossing, engine idling.";
+  // A turn is told with what the camera sees of it: at a high noise level the words carry it as much as the draft.
+  const round = side && `steers ${side} round the corner into the cross street, its side turned to the camera for a moment before the camera swings round behind it, and drives on down the new street`;
+  if (first[4] < 1.5 && last[4] > 2) return side ? `The car pulls away, ${round}.` : "The car pulls away and drives on.";
+  if (last[4] < 0.3) return "The car drives down the street, brakes smoothly and comes to a stop before the crossing.";
+  if (still > 0) return `The car drives down the street, brakes to a full stop before the crossing with its brake lights on, stands still for a moment and pulls away again${side ? `, then ${round}` : ""}.`;
+  if (side) return `The car slows down at a junction, ${round}.`;
+  return "The car drives straight down the street at a steady pace.";
+}
+
 export const META = {
   key: "drive",
   title: "Drive through town",
-  lede: "Gas, brake and wheel. The code holds the rules of the car and of the light; a video model paints the town.",
+  lede: "Gas, brake and wheel. Code holds the car and the traffic light; a video model paints the town.",
   ids: { car: "red", light: "green" },
-  keys: [["W", "S", "gas and brake"], ["A", "D", "steer"]],
-  takeover: "A scripted drive. Steer to take the wheel.",
-  // What the stick shows: across is the wheel, up is gas, down is brake.
-  stick: row => [row[9], row[8] > 0.02 ? row[8] : -row[7]],
-  readout: row => [["Speed", `${(row[4] * 3.6).toFixed(0)} km/h`], ["Wheel", `${Math.round(row[5] * 57.3) || 0}°`], ["Light", row[6]],
-    ["Action", row[8] > 0.02 ? `brake ${Math.round(row[8] * 100)}%` : `gas ${Math.round(row[7] * 100)}%`]],
+  // The keys a player would hold: gas, brake, and the wheel to either side.
+  keys: row => ({ W: row[7], S: row[8], A: -row[9], D: row[9] }),
+  readout: row => [["Speed", `${(row[4] * 3.6).toFixed(0)} km/h`], ["Wheel", `${Math.round(row[5] * 57.3) || 0}°`], ["Light", row[6]]],
 };
 
 // The town from above, with the way, the light and the car.
