@@ -37,6 +37,8 @@ preview picture) are public. Keep them where they are.
   A new number makes browsers and the service worker fetch the new files.
 - `assets/app.js` builds every media address in one place (`MEDIA`, `cut()`, `filmFile()` at the top).
   Moving a folder, or serving films from another host, is a change there and in `sw.js`.
+- A row of comparisons plays its cases one after another, like the teaser. How long a finished case holds
+  its last frame and fades is `END` and `FADE` in `world()` in `assets/app.js`.
 - Teaser speed is the `PACE` table in `assets/app.js`. To try another pace without editing, open the page
   with `?pace=1.5` (slower) or `?pace=0.8` (faster).
 

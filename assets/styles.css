@@ -255,7 +255,6 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 @media (min-width:1000px){.wm-head{display:flex;align-items:baseline;gap:24px}.wm h3{white-space:nowrap}}
 
 .duo{--gap:28px;margin-top:26px;min-width:0;min-height:var(--tall,0)}
-.duo.edit{min-height:var(--tall-edit,0)}
 .duo-top{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;width:100%;min-width:0;margin-bottom:18px}
 .duo-trio{display:grid;gap:0 var(--gap);grid-template-columns:minmax(0,1fr);justify-items:center}
 .duo-side,.agent{min-width:0;margin:0;width:100%;text-align:center}
@@ -269,6 +268,9 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .duo-side .tile::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);pointer-events:none}
 .duo-side video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 50%}
 .duo-side.ours video{object-position:100% 50%}
+/* a case that has played through fades out, and the next one of its row fades in */
+.duo-side video{transition:opacity .35s var(--ease)}
+.duo.turn .duo-side video{opacity:0}
 .duo-side p{margin:10px 0 0;padding:0 6px;font:400 var(--fs-2)/1.4 var(--text);text-wrap:balance}
 /* the result answers when the arrow reaches it */
 .duo-side.lit .tile{animation:lit 1.5s .55s var(--ease)}
@@ -340,8 +342,6 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .case[aria-pressed=true] .case-bar{opacity:1}
 .case-text{min-width:0}
 .case-text b{display:block;font:600 var(--fs-3)/1.25 var(--display);letter-spacing:-.01em;text-wrap:balance}
-.case.next .case-pic::before{content:"Up next";position:absolute;z-index:2;right:7px;top:7px;padding:4px 8px;border-radius:var(--r-s);background:var(--blue);color:#fff;font:600 var(--fs-1)/1.1 var(--text);letter-spacing:0;animation:next .5s var(--ease)}
-@keyframes next{from{opacity:0;transform:translateY(5px)}}
 
 /* a row of cases can come in named groups */
 .cases.grouped{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px}

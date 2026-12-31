@@ -591,7 +591,12 @@
 
   /* ---------- world model ---------- */
   const pairs = new Map();
-  const start = pair => { if (!still && !pair.grip.paused) pair.videos.forEach(v => v.play().catch(() => {})); };
+  // A comparison that has played through is not simply played again: its row decides what comes next.
+  const start = pair => {
+    if (still || pair.grip.paused || dialog.open) return;
+    if (pair.over) pair.next();
+    else pair.videos.forEach(v => v.play().catch(() => {}));
+  };
   const watcher = new IntersectionObserver(entries => {
     for (const entry of entries) {
       const pair = pairs.get(entry.target);
@@ -712,8 +717,9 @@
     button.addEventListener("pointerleave", rest);
     button.addEventListener("focus", () => { if (button.matches(":focus-visible")) preview(); });
     button.addEventListener("blur", rest);
-    button.addEventListener("click", () => { rest(); pick(clip); });
-    return button;
+    button.addEventListener("click", () => pick(clip));
+    // `rest` ends the preview. The row calls it when this case goes on the stage, by a click or in its turn.
+    return [button, rest];
   }
 
   function world(cuts) {
@@ -758,8 +764,29 @@
         pair.videos.forEach(video => { if (video.readyState && video.currentTime !== currentTime) video.currentTime = currentTime; });
       }, () => start(pair));
 
-      let current = null, writing = 0;
-      const pair = { videos: [base.video, ours.video], grip, seen: false, enter() { if (!still && !agent.dataset.wrote) write(); } };
+      let current = null, writing = 0, turn = 0, fixed = false;
+      // A row plays its cases one after another, as the teaser does. A case that has played through holds its
+      // last frame for END, fades for FADE, and the next case takes the stage. After the last comes the first.
+      const END = 1100, FADE = 360;
+      const after = () => clips[(clips.indexOf(current) + 1) % clips.length];
+      const pair = { videos: [base.video, ours.video], grip, seen: false, over: false,
+        enter() { if (!still && !agent.dataset.wrote) write(); },
+        next() {
+          clearTimeout(turn);
+          // Where cases differ in height, the next one moves everything below the stage. A reader who is already
+          // past the stage, with only its end left in the upper half of the window, sees this case again instead.
+          if (!fixed && duo.getBoundingClientRect().bottom < innerHeight / 2) {
+            pair.over = false;
+            pair.videos.forEach(v => { v.currentTime = 0; });
+            return start(pair);
+          }
+          duo.classList.add("turn");
+          turn = setTimeout(() => {
+            duo.classList.remove("turn");
+            // Paused or scrolled away during the fade: the case stays, and goes on when it plays again.
+            if (pair.seen && !grip.paused && !dialog.open) show(after());
+          }, FADE);
+        } };
 
       // Everything about a case except its videos and the typing.
       const LIMIT = 350;
@@ -777,18 +804,18 @@
         ours.cap.replaceChildren(units(clip.ours));
       }
 
-      // On wide screens the stage keeps the height of the tallest case of its kind, so changing case does not
-      // move the buttons. Only a switch between a generation and an editing case does.
+      // On wide screens the stage keeps the height of its tallest case, so the page below stays put when the
+      // row goes on to the next case. On narrow ones each case has its own height: see next().
       function reserve() {
-        ["--tall", "--tall-edit"].forEach(name => duo.style.removeProperty(name));
-        if (!matchMedia("(min-width:1000px)").matches) return;
-        const tall = { "--tall": 0, "--tall-edit": 0 };
+        duo.style.removeProperty("--tall");
+        fixed = matchMedia("(min-width:1000px)").matches;
+        if (!fixed) return;
+        let tall = 0;
         for (const clip of clips) {
           lay(clip);
-          const name = clip.edit ? "--tall-edit" : "--tall";
-          tall[name] = Math.max(tall[name], duo.offsetHeight);
+          tall = Math.max(tall, duo.offsetHeight);
         }
-        for (const [name, px] of Object.entries(tall)) duo.style.setProperty(name, `${px}px`);
+        duo.style.setProperty("--tall", `${tall}px`);
         lay(current);
         point();
       }
@@ -815,14 +842,17 @@
         })(0);
       }
 
-      const buttons = new Map();
+      const buttons = new Map(), rests = new Map();
       function show(clip) {
         current = clip;
+        clearTimeout(turn);
+        pair.over = false;
+        duo.classList.remove("turn");
         buttons.forEach((button, id) => {
           button.setAttribute("aria-pressed", String(id === clip.id));
-          button.classList.remove("next");
           button.style.removeProperty("--p");
         });
+        rests.get(clip.id)();
         lay(clip);
         point();
         grip.release();
@@ -833,6 +863,8 @@
           video.poster = cut(clip.id, `${leaf}.jpg`);
           video.src = cut(clip.id, `${leaf}.mp4`);
         });
+        // The first frame of the case that follows is ready before its turn.
+        if (!still) new Image().src = cut(after().id, "cmp.jpg");
         if (still || !pair.seen) {
           // A phone can scroll the stage offscreen while the previous line is still typing.
           clearTimeout(writing);
@@ -862,17 +894,19 @@
         if (!still) sync();
       });
       base.video.addEventListener("ended", () => {
-        pair.videos.forEach(v => { v.currentTime = 0; });
-        if (pair.seen) start(pair);
-        // Only after the main comparison has played through does the row point to another case.
-        buttons.get(clips[(clips.indexOf(current) + 1) % clips.length].id).classList.add("next");
+        // Without motion the reader plays each case by hand, so it goes back to its start.
+        if (still) return pair.videos.forEach(v => { v.currentTime = 0; });
+        pair.over = true;
+        clearTimeout(turn);
+        turn = setTimeout(() => { if (pair.seen) start(pair); }, END);
       });
 
       const cases = el("div", { class: groups.length > 1 ? "cases grouped" : "cases", role: "group", "aria-label": `${row.title} examples` },
         ...groups.map(group => {
           const list = el("div", { class: "case-list" }, ...group.clips.map(clip => {
-            const button = caseButton(clip, cuts, pick);
+            const [button, rest] = caseButton(clip, cuts, pick);
             buttons.set(clip.id, button);
+            rests.set(clip.id, rest);
             return button;
           }));
           if (!group.name) return list;
