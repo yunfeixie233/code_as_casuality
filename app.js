@@ -408,7 +408,7 @@
       duo.style.setProperty("--tallest", tallest);
 
       let current = null, writing = 0;
-      const pair = { videos, seen: false, enter() { if (!agent.dataset.wrote) write(); } };
+      const pair = { videos, seen: false, enter() { if (!still && !agent.dataset.wrote) write(); } };
 
       function write() {
         const text = current.law[1];
@@ -452,6 +452,11 @@
           video.src = cut(clip.id, "cmp.mp4");
         });
         if (still || !pair.seen) {
+          // A phone can scroll the stage offscreen while the previous line is still typing.
+          clearTimeout(writing);
+          delete agent.dataset.wrote;
+          lawCode.classList.remove("typing");
+          sides[1].node.classList.remove("lit");
           lawCode.replaceChildren(codeText(clip.law[1], 0, clip.law[1].length));
           agent.classList.toggle("sent", still);
         } else write();
@@ -535,7 +540,7 @@
   }
   addEventListener("hashchange", follow);
 
-  Promise.all([fetch("outlines.json?v=25").then(r => r.json()), fetch("cuts.json?v=25").then(r => r.json())])
+  Promise.all([fetch("outlines.json?v=26").then(r => r.json()), fetch("cuts.json?v=26").then(r => r.json())])
     .then(([outlines, cuts]) => {
       hero(outlines, cuts);
       why(outlines, cuts);

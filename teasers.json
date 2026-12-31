@@ -66,11 +66,11 @@
         "fast": "01cee42794266c05"
       },
       {
-        "id": "M04",
-        "title": "Keep the ink above the solvent",
+        "id": "L04",
+        "title": "Follow sodium on water",
         "mode": "t2v",
-        "rev": "01d8fbadbb0b7b53",
-        "fast": "b68b2b33b747513e"
+        "rev": "d3e99b057c99bddf",
+        "fast": "69d901aa92bd6d56"
       },
       {
         "id": "M06",
@@ -86,6 +86,13 @@
     "title": "Physical laws",
     "clips": [
       {
+        "id": "S03",
+        "title": "Lift a warm hand from the desk",
+        "mode": "t2v",
+        "rev": "c3a334b89476d51a",
+        "fast": "8692ea93d5727038"
+      },
+      {
         "id": "L03",
         "title": "Release two balls at the same height",
         "mode": "t2v",
@@ -100,13 +107,6 @@
         "fast": "5e6a7bef4fc9c2c2"
       },
       {
-        "id": "L04",
-        "title": "Follow sodium on water",
-        "mode": "t2v",
-        "rev": "d3e99b057c99bddf",
-        "fast": "69d901aa92bd6d56"
-      },
-      {
         "id": "L06",
         "title": "Compare pure water and salt water",
         "mode": "t2v",
@@ -119,6 +119,47 @@
         "mode": "t2v",
         "rev": "7eb6fc882f2b64c9",
         "fast": "bf7fb11e9acd8aaa"
+      }
+    ]
+  },
+  {
+    "id": "F",
+    "title": "Fluid Mechanics",
+    "clips": [
+      {
+        "id": "F01",
+        "title": "Slow a toy boat in thicker water",
+        "mode": "v2v",
+        "rev": "9d1d90a02acad059",
+        "fast": "096586ad95a0648f"
+      },
+      {
+        "id": "F02",
+        "title": "Send steam left across the harbor",
+        "mode": "v2v",
+        "rev": "f341c77c9d82a07b",
+        "fast": "8e5eed43e56cc6f2"
+      },
+      {
+        "id": "F03",
+        "title": "Clear a jet ski’s wake",
+        "mode": "v2v",
+        "rev": "18f01585922cb8d5",
+        "fast": "ca3a5a788972f060"
+      },
+      {
+        "id": "F04",
+        "title": "Drop the wind speed on a rooftop",
+        "mode": "v2v",
+        "rev": "01d0b22c72609b4d",
+        "fast": "9d081f6441cfa094"
+      },
+      {
+        "id": "F05",
+        "title": "Stop pouring after two seconds",
+        "mode": "v2v",
+        "rev": "c6eda65459f2ba05",
+        "fast": "878139588fdfea87"
       }
     ]
   },
@@ -257,6 +298,13 @@
         "fast": "6feca4553728f062"
       },
       {
+        "id": "E06",
+        "title": "Paint with a robotic arm",
+        "mode": "v2v",
+        "rev": "43ed439b93a1adb9",
+        "fast": "de7b007fbdf72155"
+      },
+      {
         "id": "E02",
         "title": "Turn the chair 180 degrees",
         "mode": "i2v",
@@ -264,31 +312,24 @@
         "fast": "e55a97b74f5eff76"
       },
       {
-        "id": "E03",
-        "title": "Spin two cups with a ball in each",
-        "mode": "t2v",
-        "rev": "e159b47e4173233a",
-        "fast": "cff36a3db750e813"
+        "id": "E07",
+        "title": "Roll dough with two grippers",
+        "mode": "i2v",
+        "rev": "fd1d1e3bd2b908e6",
+        "fast": "20e35790db59cde4"
       },
       {
-        "id": "E04",
-        "title": "Pass a hand through solid glass",
-        "mode": "t2v",
-        "rev": "ed5550235c140098",
-        "fast": "ecdc9674c752bdf9"
-      },
-      {
-        "id": "E05",
-        "title": "Make a loaf regrow after each cut",
-        "mode": "t2v",
-        "rev": "067cfc22a2b24f79",
-        "fast": "cb2204f0548f96bf"
+        "id": "E08",
+        "title": "Wipe a whiteboard",
+        "mode": "i2v",
+        "rev": "b8282741e749630c",
+        "fast": "2a127353f0eec772"
       }
     ]
   },
   {
     "id": "N",
-    "title": "Motion simulation",
+    "title": "Anti-physics",
     "clips": [
       {
         "id": "N01",
@@ -298,13 +339,6 @@
         "fast": "8fe85086e9cb4412"
       },
       {
-        "id": "N02",
-        "title": "Roll a ball through a locked door",
-        "mode": "t2v",
-        "rev": "20fc5e09c6f3176b",
-        "fast": "d47e47b7804eb382"
-      },
-      {
         "id": "N03",
         "title": "Fill the shelf with copies of one book",
         "mode": "t2v",
@@ -312,18 +346,25 @@
         "fast": "15e76228f6a05a55"
       },
       {
-        "id": "N04",
-        "title": "Split one bird into a flock",
+        "id": "N06",
+        "title": "Make a split apple whole again",
         "mode": "t2v",
-        "rev": "2d650a4daac5f92e",
-        "fast": "3adbb7382b37ade5"
+        "rev": "2ea17ff871478b5d",
+        "fast": "37913f7b3ce68174"
       },
       {
-        "id": "N05",
-        "title": "Break glass into floating bubbles",
+        "id": "N07",
+        "title": "Make wine flow back up",
         "mode": "t2v",
-        "rev": "0ad7d4c0f020761b",
-        "fast": "19f4264920f7c867"
+        "rev": "0be2217ac2d650eb",
+        "fast": "5b508a5f20e72846"
+      },
+      {
+        "id": "N08",
+        "title": "Drop a glass through a solid table",
+        "mode": "t2v",
+        "rev": "3ff06370f88e4aa0",
+        "fast": "840c1a0c097236df"
       }
     ]
   }
