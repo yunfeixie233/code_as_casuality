@@ -30,7 +30,18 @@ img,video{display:block;max-width:100%}
 .pill.ink{background:var(--ink);border-color:var(--ink);color:#fff}
 .pill.ink:hover{background:#333336}
 .pill .short{display:none}
-@media (max-width:640px){.pill .full{display:none}.pill .short{display:inline}}
+.pill.soon{border-style:dashed;border-color:var(--hair);color:var(--ink2)}
+.pill small{font-size:11px;color:var(--grey)}
+@media (max-width:640px){
+  .pill .full{display:none}
+  .pill .short{display:inline}
+  .pill.mini{width:32px;height:32px;padding:0}
+  .pill.mini svg{width:15px;height:15px}
+  .pill.soon{padding:0 10px}
+  .pill.soon small{display:none}
+}
+/* the section button at the bottom of a phone leads to the demo as well */
+@media (max-width:430px){.nav{gap:6px;padding:0 10px 0 16px}.nav-title{font-size:17px}.pill.demo{display:none}}
 
 /* ---------- sidebar ---------- */
 .side{position:fixed;z-index:40}
