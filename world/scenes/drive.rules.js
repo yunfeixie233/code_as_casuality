@@ -151,7 +151,7 @@ export function describe(rows, from, to) {
   const round = side && `steers ${side} round the corner into the cross street, its side turned to the camera for a moment before the camera swings round behind it, and rolls on down the new street ${pace}`;
   if (first[4] < 1.5 && last[4] > 2) return side ? `The car pulls away gently from a standstill, ${round}.` : `The car pulls away gently from a standstill and gathers speed little by little, never fast.`;
   if (last[4] < 0.3) return `The car drives down the street ${pace}, brakes smoothly and comes to a stop before the crossing.`;
-  if (still > 0) return `The car drives down the street ${pace}, brakes to a full stop before the crossing with its brake lights on, stands still for a moment and pulls away again gently${side ? `, then ${round}` : ""}.`;
+  if (still > 0) return `The car drives down the street ${pace}, and brakes with its brake lights on until it stands completely still in front of the crossing: for two full seconds nothing in the picture moves, the car, the road and the houses all stay exactly where they are. Then it pulls away again gently${side ? `, then ${round}` : ""}.`;
   if (side) return `The car slows to a crawl at a junction, ${round}.`;
   return `The car drives straight down the street ${pace}.`;
 }
