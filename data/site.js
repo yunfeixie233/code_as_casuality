@@ -288,7 +288,7 @@ window.SITE = {
       { id: "slice", style: "orchard", chip: "Slice", ask: "Swipe through each throw, let two fall whole",
         law: ["A fast stroke through a fruit parts it in two.", "act.down && was.down && len / DT >= BLADE.least"],
         draft: "The rules throw each fruit and part it under the stroke.",
-        ours: "The same fruit on the same arcs, in a sunlit orchard." }
+        ours: "The same fruit fall open at the same moment, in a real orchard." }
     ]
   },
 

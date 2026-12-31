@@ -6,7 +6,7 @@ const DT = 1 / HZ, G = 9.81;
 
 // What the fixed camera sees of that plane: its centre and its size.
 export const VIEW = { x: 0, y: 4.2, wide: 19.2, high: 11.52, back: 15, fov: 42 };
-export const BLADE = { speed: 24, least: 6, reach: 0.85, part: 1.9, carry: 1.3 };
+export const BLADE = { speed: 24, least: 6, reach: 0.85, part: 2.6, carry: 1.3 };
 // The throws come round again after this many seconds.
 export const LAP = 15;
 // What can be thrown. The code picks one for every throw and gives the draft its skin, flesh and size;
@@ -197,7 +197,7 @@ export const META = {
   key: "slice",
   title: "Slice what is thrown",
   lede: "A swipe, not a direction. Code throws every fruit on an arc and parts it under a fast stroke; a video model paints the rest.",
-  ids: { balls: "red" },
+  ids: { balls: "red", halves: "green" },
   // Where the blade is on the picture, from 0 to 1 across and down.
   pointer: row => row[3] ? [0.5 + (row[1] - VIEW.x) / VIEW.wide, 0.5 - (row[2] - VIEW.y) / VIEW.high] : null,
   readout: row => [["In the air", `${row[5].filter(b => !b[1]).length} whole, ${row[5].filter(b => b[1]).length} halves`], ["Cut", `${row[4]}`], ["Blade", row[3] ? "down" : "up"]],
