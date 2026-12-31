@@ -47,8 +47,7 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
   .pill.soon{padding:0 10px}
   .pill.soon small{display:none}
 }
-/* the section button at the bottom of a phone leads to the demo as well */
-@media (max-width:430px){.nav{gap:6px;padding:0 10px 0 16px}.nav-title{font-size:var(--fs-3)}.pill.demo{display:none}}
+@media (max-width:430px){.nav{gap:6px;padding:0 10px 0 16px}.nav-title{font-size:var(--fs-3)}}
 
 /* ---------- sidebar ---------- */
 .side{position:fixed;z-index:40}
@@ -365,6 +364,11 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
   .case-list,.grouped .case-list{display:flex;gap:4px;align-items:flex-start}
   .case,.grouped .case{flex:none;width:156px;padding:8px 8px 11px;scroll-snap-align:start}
 }
+/* the row of worlds that take keys: two whole films side by side, and four cases */
+.duo.acts .duo-side video,.acts-cases .case-pic video{object-position:50% 50%}
+.duo-side.draft .duo-name b{color:inherit}
+a.btn{text-decoration:none}
+.acts-cases .case-list{grid-template-columns:repeat(4,minmax(0,232px))}
 
 /* the four teaser videos: one selector for the teaser, where each task names its pair of videos */
 .reel{grid-area:reel;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;margin:6px 0 12px}
@@ -402,13 +406,6 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
   .reel-row{gap:8px}
 }
 
-/* ---------- playable scene ---------- */
-.play{padding-top:var(--sec);text-align:center}
-.play:has([data-pusht][hidden]){display:none}
-.play [data-pusht]{margin-top:48px}
-.play-src{margin:14px 0 0;font:400 var(--fs-2)/1.4 var(--text);color:var(--ink2)}
-.play-src a{color:inherit;text-underline-offset:3px}
-.play-src a:hover{color:var(--ink)}
 
 /* ---------- every walkthrough ---------- */
 .ex{padding-top:var(--sec);text-align:center}

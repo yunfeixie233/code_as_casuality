@@ -20,13 +20,13 @@ data/             what the page shows
 media/            the heavy part (about 570 MB)
   films/            one walkthrough per case: <ID>.mp4, <ID>-fast.mp4, <ID>.jpg, <ID>-thumb.jpg
   cut/              short clips and stills cut for a case: <ID>-cmp.mp4, <ID>-first.mp4, ...
-  world/            films for the world/ page, one folder per world
-pusht/  pusht2/   the playable demos. Each is a page of its own and keeps its own copies of what it needs.
-world/            the "Worlds that follow code" page
+  world/            films of the worlds that take keys, one folder per world: film.mp4, draft.mp4 and a still of each
+pusht2/           a playable demo. It is a page of its own and keeps its own copies of what it needs.
+world/            the worlds that take keys: their rules (scenes/<id>.rules.js) and a page with every rule
 tools/            helpers that are run by hand (below)
 ```
 
-The addresses `index.html`, `sw.js`, `pusht/`, `pusht2/`, `world/` and `media/cut/E02-final.jpg` (the link
+The addresses `index.html`, `sw.js`, `pusht2/`, `world/` and `media/cut/E02-final.jpg` (the link
 preview picture) are public. Keep them where they are.
 
 ## Changing the page
@@ -47,6 +47,8 @@ preview picture) are public. Keep them where they are.
 1. Put its walkthrough in `media/films/` and its cuts in `media/cut/`, named by the case ID.
 2. Add its sizes to `data/cuts.json` and its text to `data/site.js` (`world`, `films`, and `hero` if it is
    one of the four teaser videos, which also needs an entry in `data/outlines.json`).
+   The last row of the world model, "Action control", is `acts` in `data/site.js`: each case names a world
+   in `world/replays.json`, and its `law` is a line copied from that world's rules file.
 3. Run `node tools/audit.mjs`. It fails if the page asks for a file that is not there.
 4. Run `node tools/bump.mjs`.
 

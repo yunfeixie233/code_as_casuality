@@ -15,7 +15,7 @@ if (!found) throw new Error("sw.js has no VERSION line");
 const next = Number(found[1]) + 1;
 write("sw.js", worker.replace(found[0], `const VERSION = ${next};`));
 
-// Only the files that belong to the main page. The games under pusht/ keep their own numbers.
+// Only the files that belong to the main page.
 const own = /((?:assets\/(?:app\.js|styles\.css)|data\/site\.js)\?v=)\d+/g;
 for (const page of ["index.html", "world/index.html"]) {
   const html = read(page), hits = html.match(own);

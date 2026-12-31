@@ -7,14 +7,9 @@ const VERSION = 64;
 const SHELL = PREFIX + 'shell-' + VERSION;
 const MEDIA = PREFIX + 'media';
 const LIMIT = 384 * 1024 * 1024;
-const gameFiles = [
-  'index.html', 'play.js?v=1', 'play.css?v=2', 'goal.js', 'world.js', 'scene.js',
-  'vendor/planck.min.js', 'vendor/inter.woff2', 'scene/scene.json',
-  'scene/plate.png', 'scene/left.png', 'scene/right.png', 'scene/block.png'
-].map(file => 'pusht/' + file);
 const shellFiles = ['index.html', 'assets/inter.woff2', 'assets/inter-italic.woff2',
   ...['assets/app.js', 'assets/styles.css', 'data/site.js', 'data/cuts.json', 'data/outlines.json'].map(file => file + '?v=' + VERSION)];
-const files = ['./', ...shellFiles, ...gameFiles];
+const files = ['./', ...shellFiles];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -110,10 +105,7 @@ async function video(request, event) {
 async function asset(request, path, event) {
   const cache = await caches.open(SHELL);
   const navigation = request.mode === 'navigate';
-  // An offline game navigation must never overwrite the gallery document.
-  const gameDocument = path === 'pusht/' || path === 'pusht/index.html';
-  const key = gameDocument ? new URL('pusht/index.html', ROOT).href :
-    navigation ? ROOT.href : request.url;
+  const key = navigation ? ROOT.href : request.url;
   const hit = await cache.match(key);
   if (hit && !navigation) return hit;
   try {
@@ -132,8 +124,7 @@ self.addEventListener('fetch', event => {
   const path = new URL(req.url).pathname.slice(ROOT.pathname.length);
   if (/^media\/films\/[A-Z]\d+(-fast)?\.mp4$/.test(path)) {
     event.respondWith(video(req,event).catch(() => fetch(req)));
-  } else if (path === 'pusht/' || gameFiles.some(file => file.split('?')[0] === path) ||
-             path === '' || shellFiles.some(file => file.split('?')[0] === path) ||
+  } else if (path === '' || shellFiles.some(file => file.split('?')[0] === path) ||
              /^media\/films\/[A-Z]\d+(-thumb)?\.jpg$/.test(path)) {
     event.respondWith(asset(req, path, event).catch(() => fetch(req)));
   }

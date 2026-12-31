@@ -37,7 +37,7 @@ const card = /property="og:image" content="[^"]*?\/(media\/[^"]+)"/.exec(fs.read
 if (card) want(card[1], "link preview");
 // world/ plays one folder per world: media/world/<key>-<style>/.
 for (const [key, style] of Object.entries(JSON.parse(fs.readFileSync(at("world/replays.json"), "utf8")))) {
-  for (const leaf of ["poster.jpg", "film.mp4", "draft.mp4"]) want(`media/world/${key}-${style}/${leaf}`, "world page");
+  for (const leaf of ["poster.jpg", "film.mp4", "draft.mp4", "draft.jpg", "mini.jpg"]) want(`media/world/${key}-${style}/${leaf}`, "world page");
 }
 
 function walk(dir) {
@@ -59,6 +59,12 @@ for (const clip of clips) if (!cuts[clip.id]?.cmp) gaps.push(`data/cuts.json has
 for (const cfg of Object.values(SITE.hero)) {
   if (!cuts[cfg.id]?.stage?.first) gaps.push(`data/cuts.json has no stage timing for ${cfg.id}`);
   if (!outlines[cfg.id]) gaps.push(`data/outlines.json has no outline for ${cfg.id}`);
+}
+// A world that takes keys is shown in the style world/ plays, and its rule is a line of its rules file.
+const replays = JSON.parse(fs.readFileSync(at("world/replays.json"), "utf8"));
+for (const clip of SITE.acts.clips) {
+  if (replays[clip.id] !== clip.style) gaps.push(`data/site.js shows ${clip.id}-${clip.style}, world/replays.json plays ${clip.id}-${replays[clip.id]}`);
+  if (!fs.readFileSync(at(`world/scenes/${clip.id}.rules.js`), "utf8").includes(clip.law[1])) gaps.push(`world/scenes/${clip.id}.rules.js has no line: ${clip.law[1]}`);
 }
 
 console.log("Weight by folder");

@@ -268,6 +268,30 @@ window.SITE = {
     }
   ],
 
+  // Worlds that take keys. A few rules keep the state (world/scenes/<id>.rules.js, where each `law` line is
+  // copied from) and the video model paints the frames they drew: media/world/<id>-<style>/.
+  acts: {
+    id: "actions", title: "Action control",
+    clips: [
+      { id: "drive", style: "town", chip: "Drive", ask: "Gas, right turn, brake for the red light, left turn",
+        law: ["Gas pushes the car. The brake and the air hold it back.", "car.v = Math.max(0, car.v + pull * DT);"],
+        draft: "The rules hold the car’s speed, its heading and the light.",
+        ours: "The car takes both corners and waits at the red light." },
+      { id: "glide", style: "hills", chip: "Glide", ask: "Roll right through the rings, then level out",
+        law: ["A banked wing turns, faster when it flies slower.", "wing.h = wrap(wing.h + G * Math.tan(wing.bank) / wing.v * DT);"],
+        draft: "The rules trade height for speed and turn the banked wing.",
+        ours: "The glider banks through the same rings over sunlit hills." },
+      { id: "push", style: "field", chip: "Push", ask: "Walk up, push the block right, walk round, push it back",
+        law: ["Leaning on the block slows the pusher down.", "const top = leaning ? HERO.push : cmd.run ? HERO.run : HERO.walk;"],
+        draft: "The rules slide and turn the block under each push.",
+        ours: "A person leans on a concrete block and it moves the same way." },
+      { id: "slice", style: "orchard", chip: "Slice", ask: "Swipe through each throw, let two fall whole",
+        law: ["A fast stroke through a fruit parts it in two.", "act.down && was.down && len / DT >= BLADE.least"],
+        draft: "The rules throw each fruit and part it under the stroke.",
+        ours: "The same fruit on the same arcs, in a sunlit orchard." }
+    ]
+  },
+
   films: [
     ["F09", "Keep pouring into a full glass"],
     ["F06", "Drop one boulder beside a waterfall"],
