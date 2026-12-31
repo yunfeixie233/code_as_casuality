@@ -126,22 +126,6 @@ img,video{display:block;max-width:100%}
 .tz{padding-top:112px;text-align:center}
 .tz-by{margin:20px auto 0;max-width:33em;font:400 19px/1.5 var(--text);text-wrap:balance}
 @media (min-width:735px){.tz-by{font-size:21px}}
-.hz-pick{margin-top:36px}
-/* two tasks, each with the numbers of its two videos */
-.pick{display:flex;align-items:center;padding-right:8px;border-radius:999px;transition:background-color .25s var(--ease),box-shadow .25s var(--ease)}
-.pick.on{background:var(--page);box-shadow:0 1px 4px rgba(0,0,0,.12)}
-.pick .pick-kind[aria-pressed]{padding:0 10px 0 18px;background:none;box-shadow:none}
-.pick .pick-n{min-height:0;width:26px;height:26px;padding:0;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink2);transition:background-color .25s var(--ease),color .25s var(--ease)}
-.pick .pick-n+.pick-n{margin-left:2px}
-.pick .pick-n[aria-pressed=true]{background:var(--ink);box-shadow:none;color:#fff}
-@media (hover:hover){.pick .pick-n:not([aria-pressed=true]):hover{background:rgba(0,0,0,.08);color:var(--ink)}}
-@media (max-width:480px){
-  /* the numbered videos sit right under the stage on a phone */
-  .hz-pick .fseg{display:grid;grid-template-columns:1fr 1fr}
-  .pick{padding:0}
-  .pick .pick-kind[aria-pressed]{flex:1;padding:0 6px}
-  .pick-n{display:none}
-}
 .hz{position:relative;display:grid;gap:14px 40px;grid-template-columns:minmax(0,1fr);grid-template-areas:"rail" "ask" "m" "reel" "cm" "code" "ca" "desc";max-width:760px;margin:30px auto 0;text-align:left;--s:0}
 .hz-rail{grid-area:rail}
 .tz-prompt{grid-area:ask;text-wrap:balance}
@@ -374,7 +358,10 @@ img,video{display:block;max-width:100%}
 }
 
 /* the four teaser videos */
-.reel{grid-area:reel;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+/* one selector for the teaser: each task names its pair of videos */
+.reel{grid-area:reel;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;margin:6px 0 12px}
+.reel-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.reel .case-kind{margin:0 0 10px}
 .reel .case{flex-direction:column;align-items:stretch;gap:8px;width:auto;padding:0;border-radius:12px;background:none}
 .reel .case-pic{width:100%;aspect-ratio:1280/704}
 .reel .case-pic video{object-position:50% 50%;opacity:1}
@@ -383,9 +370,11 @@ img,video{display:block;max-width:100%}
 .reel .case-bar::before{transition:none}
 .case-n{position:absolute;z-index:1;left:7px;top:7px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);font:600 12px/1 var(--text);font-variant-numeric:tabular-nums;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:background-color .25s var(--ease),color .25s var(--ease)}
 .case[aria-pressed=true] .case-n{background:var(--ink);color:#fff}
-@media (max-width:560px){.reel .case-pic{border-radius:9px}.reel .case-n{left:4px;top:4px;width:18px;height:18px;font-size:11px}.reel .case-bar{height:3px}}
+@media (max-width:560px){.reel{column-gap:14px}.reel .case-kind{gap:8px;font-size:13px}.reel .case-pic{border-radius:9px}.reel .case-n{left:4px;top:4px;width:18px;height:18px;font-size:11px}.reel .case-bar{height:3px}}
 @media (min-width:1200px){
   .reel{gap:12px;margin:14px 0 0}
+  .reel-row{gap:12px}
+  .reel .case-kind{margin:0 10px 2px}
   .reel .case{flex-direction:row;align-items:center;gap:14px;padding:10px;border-radius:18px}
   .reel .case[aria-pressed=true]{background:var(--band)}
   .reel .case-pic{width:46%}

@@ -150,7 +150,6 @@
     const root = $("#how"), stage = $("#hzStage"), prompt = $("#hzAsk"), code = $(".hz-code", root);
     const first = $("#hzFirst"), render = $("#hzRender"), ours = $("#hzOurs");
     const steps = $$("#hzSteps li"), stops = $$("#hzRail li");
-    const picks = $$("#hzSeg .pick"), numbers = $$("#hzSeg .pick-n");
     const cases = Object.values(SITE.hero);
     // Every visit opens on one of the four at random. The others follow in order.
     let index = Math.floor(Math.random() * cases.length), visible = false, token = { live: false };
@@ -300,12 +299,7 @@
       });
       steps.forEach((li, i) => { $("b", li).textContent = cfg.steps[i][0]; });
       total = sum(plan(cfg));
-      picks.forEach((pick, i) => {
-        const on = Boolean(i) === Boolean(cfg.edit);
-        pick.classList.toggle("on", on);
-        $(".pick-kind", pick).setAttribute("aria-pressed", String(on));
-      });
-      [numbers, cards].forEach(list => list.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index))));
+      cards.forEach((card, i) => card.setAttribute("aria-pressed", String(i === index)));
       cards.forEach(card => card.style.removeProperty("--p"));
     }
 
@@ -393,23 +387,18 @@
       const loop = el("video", { playsinline: "", loop: "", preload: "none", poster: cut(cfg.id, "loop.jpg"), "aria-hidden": "true", tabindex: "-1" });
       loop.muted = true;
       loops.push(loop);
-      const kind = cfg.edit ? "Video editing" : "Video generation";
-      const card = el("button", { class: "case shot", type: "button", title: cfg.name, "aria-label": `${i + 1}. ${kind}: ${cfg.name}` },
+      const card = el("button", { class: "case shot", type: "button", title: cfg.name, "aria-label": `${i + 1}. ${cfg.name}` },
         el("span", { class: "case-pic" }, loop, el("i", { class: "case-n", text: i + 1 }), el("i", { class: "case-bar" })),
-        el("span", { class: "case-text" }, el("b", { text: cfg.name }), el("small", { text: kind })));
+        el("span", { class: "case-text" }, el("b", { text: cfg.name })));
       card.addEventListener("click", () => choose(i));
-      numbers[i].title = cfg.name;
-      numbers[i].setAttribute("aria-label", `${i + 1}. ${cfg.name}`);
-      numbers[i].addEventListener("click", () => choose(i));
       return card;
     });
+    // The small videos are the only way to pick one. Each task heads its own pair.
     const reel = $("#hzReel");
-    reel.append(...cards);
-    picks.forEach((pick, side) => $(".pick-kind", pick).addEventListener("click", () => {
-      // A task opens on its first video. Pressing it again moves to its other one.
-      const mine = cases.flatMap((cfg, i) => (Boolean(cfg.edit) === Boolean(side) ? [i] : []));
-      choose(mine[(mine.indexOf(index) + 1) % mine.length]);
-    }));
+    reel.append(...["Video generation", "Video editing"].map((kind, side) =>
+      el("div", { class: "reel-set", role: "group", "aria-label": kind },
+        el("p", { class: "case-kind", text: kind }),
+        el("div", { class: "reel-row" }, ...cards.filter((card, i) => Boolean(cases[i].edit) === Boolean(side))))));
     stops.forEach((li, i) => $("button", li).addEventListener("click", () => go(i)));
 
     // The four small videos play while they are on screen.
