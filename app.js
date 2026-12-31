@@ -782,7 +782,7 @@
       }).observe(duo);
       document.fonts?.ready.then(reserve);
       return el("article", { class: "wm", id: `world-${row.id}` },
-        el("div", { class: "wm-head" }, el("h3", { text: row.title }), el("p", { text: row.text })), duo, cases);
+        el("div", { class: "wm-head" }, el("h3", { text: row.title })), duo, cases);
     }));
   }
 

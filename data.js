@@ -43,7 +43,6 @@ window.SITE = {
   world: [
     {
       id: "fluids", title: "Fluid Mechanics",
-      text: "Make a toy duck heavier and it sinks. Make the pool water denser and a bowling ball bobs back to the surface.",
       clips: [
         { id: "F09", chip: "Overflow", ask: "Keep pouring into a full glass",
           law: ["Grow the puddle as more liquid spills.", "target_area = total/8.5"],
@@ -69,7 +68,6 @@ window.SITE = {
     },
     {
       id: "portrait", title: "Portrait editing",
-      text: "Watch the presenter gesture as the studio changes behind her. Then see how the sunglasses follow a turn of the head.",
       clips: [
         { id: "H08", edit: true, chip: "Background swap", ask: "Put the presenter in a digital command center",
           law: ["Keep the presenter’s motion in every frame.", "draft[t][keep]=frames[t][keep]"],
@@ -95,7 +93,6 @@ window.SITE = {
     },
     {
       id: "laws", title: "Physical laws",
-      text: "Look for a warm handprint after the hand lifts. Then check when the balls land and which bulb lights up.",
       clips: [
         { id: "S03", chip: "Heat conduction", ask: "Lift a warm hand from the desk",
           law: ["Let heat spread into the tabletop.", "exchange = 0.32*(surface-subsurface)"],
@@ -121,7 +118,6 @@ window.SITE = {
     },
     {
       id: "cause", title: "Causality",
-      text: "When you change one object, what else in the scene should change? Watch where the ball rolls, whether the door moves and how far the strap stretches.",
       clips: [
         { id: "C03", edit: true, chip: "Extra ball", ask: "Remove the ball resting on the table",
           law: ["Move the remaining ball along the table.", "x+=vx*h"],
@@ -147,7 +143,6 @@ window.SITE = {
     },
     {
       id: "waves", title: "Waves and light",
-      text: "Watch the flame peaks hold still, a laser bend upward and sound waves draw closer together.",
       clips: [
         { id: "W01", chip: "Flame peaks", ask: "Hold two flame peaks in place",
           law: ["Set the wave at each gas jet.", "mode = np.sin(2*np.pi*coord/wavelength)"],
@@ -173,7 +168,6 @@ window.SITE = {
     },
     {
       id: "micro", title: "Molecules and reactions",
-      text: "Watch atoms bond, sodium react at the water’s surface and a yellow sample turn deep blue.",
       clips: [
         { id: "M02", chip: "Acetylene", ask: "Join two carbon atoms in acetylene",
           law: ["Bring the carbon atoms together.", "separation=mix(420.,260.,approach)"],
@@ -199,7 +193,6 @@ window.SITE = {
     },
     {
       id: "reasoning", title: "Visual reasoning",
-      text: "Keep a path inside a maze, fill only the shared region of three circles and move every block by the same amount.",
       clips: [
         { id: "V01", chip: "Three circles", ask: "Color only the three-way overlap",
           law: ["Find points inside all three circles.", "triple_distance = np.minimum(np.minimum(da, db), dc)"],
@@ -225,7 +218,6 @@ window.SITE = {
     },
     {
       id: "manipulation", title: "Embodied manipulation",
-      text: "Watch what happens when the gripper opens. The block tower tips over, but the flowers stay in the vase.",
       clips: [
         { id: "E12", chip: "Unstable tower", ask: "Release the blue block on the overhang",
           law: ["Apply gravity to the blocks.", "space.gravity=(0.,-24800.)"],
@@ -251,7 +243,6 @@ window.SITE = {
     },
     {
       id: "sim", title: "Anti-physics",
-      text: "A bicycle pedals itself, a book fills a shelf with copies and a split apple seals itself. Watch wine flow upward and a glass fall through a table.",
       clips: [
         { id: "N01", chip: "Bicycle", ask: "Make a bicycle pedal itself",
           law: ["Keep the two pedals half a turn apart.", "near,far=O+vec,O-vec"],
