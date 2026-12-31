@@ -1,5 +1,6 @@
 /* Adapted from the Code as Pixels gh-pages template. See LICENSE-Code-as-Pixels. */
-@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:Inter;src:url(inter-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
 :root{
   --page:#ffffff; --band:#f5f5f7; --fill:#e8e8ed; --hair:#d2d2d7;
   --ink:#1d1d1f; --ink2:#6e6e73; --blue:#1d5fd6; --red:#b4182d;
