@@ -209,11 +209,32 @@
     "title": "Causality",
     "clips": [
       {
-        "id": "C01",
-        "title": "Remove the rolling basketball",
+        "id": "C06",
+        "title": "Make the falling curtain ten times stiffer",
         "mode": "v2v",
-        "rev": "db0982cc3451cb97",
-        "fast": "6ac7ed0e646510a5"
+        "rev": "75164f23bb000cf8",
+        "fast": "22aa1545176b6449"
+      },
+      {
+        "id": "C09",
+        "title": "Stir detergent into turmeric water",
+        "mode": "t2v",
+        "rev": "f484c1c49bce56bd",
+        "fast": "33fff8f254f61070"
+      },
+      {
+        "id": "C08",
+        "title": "Make the toy duck heavier",
+        "mode": "v2v",
+        "rev": "ed1e7f00e1c3a010",
+        "fast": "659acd12c65d89a5"
+      },
+      {
+        "id": "C07",
+        "title": "Wipe a strip through the foam",
+        "mode": "v2v",
+        "rev": "5c89d092ab728005",
+        "fast": "b727bcb8b8ef1baf"
       },
       {
         "id": "C02",
@@ -221,27 +242,6 @@
         "mode": "v2v",
         "rev": "8d72f6512915d36a",
         "fast": "38442d130bcced03"
-      },
-      {
-        "id": "C03",
-        "title": "Remove the ball resting on the table",
-        "mode": "v2v",
-        "rev": "d5b83466f2f7a90f",
-        "fast": "a581460c31820fcf"
-      },
-      {
-        "id": "C04",
-        "title": "Clear the objects beside the door",
-        "mode": "v2v",
-        "rev": "de7ec91bfce5113e",
-        "fast": "4211092d2b7bc960"
-      },
-      {
-        "id": "C05",
-        "title": "Remove the bin under a basketball",
-        "mode": "v2v",
-        "rev": "fcd5b2ddba8d67e0",
-        "fast": "1c2667e2de4c8609"
       }
     ]
   },

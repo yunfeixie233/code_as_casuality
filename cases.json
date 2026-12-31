@@ -1982,93 +1982,352 @@
     "title": "Causality",
     "clips": [
       {
-        "id": "C01",
-        "title": "Remove the rolling basketball",
+        "id": "C06",
+        "title": "Make the falling curtain ten times stiffer",
         "mode": "v2v",
-        "rev": "db0982cc3451cb97",
-        "fast": "6ac7ed0e646510a5",
-        "case": "real__basketball_fridge_door__edit_remove_basketball",
-        "benchmark": "phycove_real",
+        "rev": "75164f23bb000cf8",
+        "fast": "22aa1545176b6449",
+        "case": "sim__curtain_doraemon_drape__edit_young_modulus_x10",
+        "benchmark": "phycove",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
           "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "phycove_real/minimax_h3_768p/real__basketball_fridge_door__edit_remove_basketball.mp4",
-          "guided": "phycove_real/video_cap_v20_48_astra/real__basketball_fridge_door__edit_remove_basketball.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_real_trajectories.tar.gz",
+          "baseline": "phycove/minimax_h3_768p/sim__curtain_doraemon_drape__edit_young_modulus_x10.mp4",
+          "guided": "phycove/video_cap_v20_48_astra/sim__curtain_doraemon_drape__edit_young_modulus_x10.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_trajectories.tar.gz",
           "width": 1280,
           "height": 704,
           "frames": 96,
           "fps": 24.0
         },
         "program": {
-          "path": "real__basketball_fridge_door__edit_remove_basketball/edit_video.py",
+          "path": "sim__curtain_doraemon_drape__edit_young_modulus_x10/edit_video.py",
           "lines": [
-            27,
-            40,
-            67
+            160,
+            161,
+            186
           ],
-          "highlight": 67
+          "highlight": 161
         },
         "comparison": {
-          "frame": 71,
+          "frame": 52,
           "baseline": {
-            "cx": 0.46,
-            "cy": 0.55,
-            "radius_norm": 0.111
+            "cx": 0.492,
+            "cy": 0.712,
+            "radius_norm": 0.135
           },
           "guided": {
-            "cx": 0.596,
-            "cy": 0.55,
-            "radius_norm": 0.111
+            "cx": 0.503,
+            "cy": 0.705,
+            "radius_norm": 0.177
           },
-          "inputFrame": 68,
+          "inputFrame": 52,
           "tracks": {
             "baseline": [
               [
                 [
                   0,
-                  0.596,
-                  0.55
+                  0.48,
+                  0.244
                 ],
                 [
-                  60,
-                  0.596,
-                  0.55
+                  10,
+                  0.48,
+                  0.53
                 ],
                 [
-                  64,
-                  0.56,
-                  0.55
+                  15,
+                  0.49,
+                  0.7
                 ],
                 [
-                  67,
-                  0.51,
-                  0.55
-                ],
-                [
-                  73,
-                  0.452,
-                  0.55
-                ],
-                [
-                  79,
-                  0.5,
-                  0.55
-                ],
-                [
-                  88,
-                  0.59,
-                  0.55
-                ],
-                [
-                  95,
-                  0.596,
-                  0.55
+                  27,
+                  0.49,
+                  0.705
                 ]
               ]
             ],
             "final": [
-              []
+              [
+                [
+                  0,
+                  0.48,
+                  0.244
+                ],
+                [
+                  10,
+                  0.48,
+                  0.53
+                ],
+                [
+                  15,
+                  0.49,
+                  0.661
+                ],
+                [
+                  27,
+                  0.49,
+                  0.7
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "id": "C09",
+        "title": "Stir detergent into turmeric water",
+        "mode": "t2v",
+        "rev": "f484c1c49bce56bd",
+        "fast": "33fff8f254f61070",
+        "case": "vsb_chemistry_145",
+        "benchmark": "videoscience_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_chemistry_145.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_chemistry_145.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 124,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "vsb_chemistry_145/edit_video.py",
+          "lines": [
+            169,
+            174,
+            212
+          ],
+          "highlight": 212
+        },
+        "comparison": {
+          "frame": 120,
+          "baseline": {
+            "cx": 0.503,
+            "cy": 0.62,
+            "radius_norm": 0.149
+          },
+          "guided": {
+            "cx": 0.503,
+            "cy": 0.62,
+            "radius_norm": 0.149
+          }
+        }
+      },
+      {
+        "id": "C08",
+        "title": "Make the toy duck heavier",
+        "mode": "v2v",
+        "rev": "ed1e7f00e1c3a010",
+        "fast": "659acd12c65d89a5",
+        "case": "sim__elastic_fluid_duck__edit_heavy_duck",
+        "benchmark": "phycove",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "phycove/minimax_h3_768p/sim__elastic_fluid_duck__edit_heavy_duck.mp4",
+          "guided": "phycove/video_cap_v20_48_astra/sim__elastic_fluid_duck__edit_heavy_duck.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 96,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "sim__elastic_fluid_duck__edit_heavy_duck/edit_video.py",
+          "lines": [
+            123,
+            141,
+            142
+          ],
+          "highlight": 123
+        },
+        "comparison": {
+          "frame": 83,
+          "baseline": {
+            "cx": 0.5,
+            "cy": 0.531,
+            "radius_norm": 0.102
+          },
+          "guided": {
+            "cx": 0.495,
+            "cy": 0.656,
+            "radius_norm": 0.095
+          },
+          "inputFrame": 83,
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.493,
+                  0.44
+                ],
+                [
+                  14,
+                  0.505,
+                  0.481
+                ],
+                [
+                  33,
+                  0.496,
+                  0.511
+                ],
+                [
+                  65,
+                  0.502,
+                  0.531
+                ],
+                [
+                  95,
+                  0.501,
+                  0.534
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.491,
+                  0.155
+                ],
+                [
+                  6,
+                  0.495,
+                  0.263
+                ],
+                [
+                  11,
+                  0.494,
+                  0.492
+                ],
+                [
+                  17,
+                  0.495,
+                  0.666
+                ],
+                [
+                  95,
+                  0.495,
+                  0.656
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "id": "C07",
+        "title": "Wipe a strip through the foam",
+        "mode": "v2v",
+        "rev": "5c89d092ab728005",
+        "fast": "b727bcb8b8ef1baf",
+        "case": "CoW-0080",
+        "benchmark": "cow_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "cow_bench/minimax_h3_768p/CoW-0080.mp4",
+          "guided": "cow_bench/video_cap_v20_40a_r6_astra/CoW-0080.mp4",
+          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/cow_bench_trajectories.tar.gz",
+          "width": 832,
+          "height": 480,
+          "frames": 141,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "CoW-0080/edit_video.py",
+          "lines": [
+            43,
+            105,
+            106
+          ],
+          "highlight": 105
+        },
+        "comparison": {
+          "frame": 122,
+          "baseline": {
+            "cx": 0.527,
+            "cy": 0.278,
+            "radius_norm": 0.125
+          },
+          "guided": {
+            "cx": 0.529,
+            "cy": 0.275,
+            "radius_norm": 0.125
+          },
+          "inputFrame": 122,
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.589,
+                  0.247
+                ],
+                [
+                  42,
+                  0.591,
+                  0.276
+                ],
+                [
+                  68,
+                  0.492,
+                  0.451
+                ],
+                [
+                  96,
+                  0.484,
+                  0.469
+                ],
+                [
+                  107,
+                  0.486,
+                  0.481
+                ],
+                [
+                  110,
+                  0.545,
+                  0.269
+                ],
+                [
+                  140,
+                  0.508,
+                  0.218
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.593,
+                  0.234
+                ],
+                [
+                  26,
+                  0.591,
+                  0.266
+                ],
+                [
+                  59,
+                  0.556,
+                  0.299
+                ],
+                [
+                  90,
+                  0.541,
+                  0.288
+                ],
+                [
+                  140,
+                  0.51,
+                  0.214
+                ]
+              ]
             ]
           }
         }
@@ -2151,329 +2410,6 @@
             ],
             "final": [
               []
-            ]
-          }
-        }
-      },
-      {
-        "id": "C03",
-        "title": "Remove the ball resting on the table",
-        "mode": "v2v",
-        "rev": "d5b83466f2f7a90f",
-        "fast": "a581460c31820fcf",
-        "case": "real__orange_ball_ramp_collision__edit_remove_stationary_ball",
-        "benchmark": "phycove_real",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "phycove_real/minimax_h3_768p/real__orange_ball_ramp_collision__edit_remove_stationary_ball.mp4",
-          "guided": "phycove_real/video_cap_v20_48_astra/real__orange_ball_ramp_collision__edit_remove_stationary_ball.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_real_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 96,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "real__orange_ball_ramp_collision__edit_remove_stationary_ball/edit_video.py",
-          "lines": [
-            31,
-            104,
-            123
-          ],
-          "highlight": 104
-        },
-        "comparison": {
-          "frame": 40,
-          "baseline": {
-            "cx": 0.771,
-            "cy": 0.752,
-            "radius_norm": 0.117
-          },
-          "guided": {
-            "cx": 0.82,
-            "cy": 0.874,
-            "radius_norm": 0.09
-          },
-          "inputFrame": 21,
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.62,
-                  0.763
-                ],
-                [
-                  34,
-                  0.62,
-                  0.763
-                ],
-                [
-                  36,
-                  0.636,
-                  0.712
-                ],
-                [
-                  38,
-                  0.709,
-                  0.766
-                ],
-                [
-                  43,
-                  0.831,
-                  0.786
-                ],
-                [
-                  47,
-                  0.898,
-                  0.768
-                ],
-                [
-                  65,
-                  0.855,
-                  0.766
-                ],
-                [
-                  95,
-                  0.83,
-                  0.767
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.62,
-                  0.763
-                ],
-                [
-                  36,
-                  0.62,
-                  0.722
-                ],
-                [
-                  38,
-                  0.688,
-                  0.782
-                ],
-                [
-                  43,
-                  0.915,
-                  0.922
-                ],
-                [
-                  53,
-                  0.86,
-                  0.77
-                ],
-                [
-                  95,
-                  0.83,
-                  0.767
-                ]
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "id": "C04",
-        "title": "Clear the objects beside the door",
-        "mode": "v2v",
-        "rev": "de7ec91bfce5113e",
-        "fast": "4211092d2b7bc960",
-        "case": "real__bottle_target_collision__edit_remove_bottle_and_toy",
-        "benchmark": "phycove_real",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "phycove_real/minimax_h3_768p/real__bottle_target_collision__edit_remove_bottle_and_toy.mp4",
-          "guided": "phycove_real/video_cap_v20_48_astra/real__bottle_target_collision__edit_remove_bottle_and_toy.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_real_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 96,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "real__bottle_target_collision__edit_remove_bottle_and_toy/edit_video.py",
-          "lines": [
-            48,
-            62,
-            68
-          ],
-          "highlight": 62
-        },
-        "comparison": {
-          "frame": 57,
-          "baseline": {
-            "cx": 0.406,
-            "cy": 0.516,
-            "radius_norm": 0.108
-          },
-          "guided": {
-            "cx": 0.406,
-            "cy": 0.516,
-            "radius_norm": 0.108
-          },
-          "inputFrame": 40,
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.434,
-                  0.48
-                ],
-                [
-                  53,
-                  0.434,
-                  0.48
-                ],
-                [
-                  64,
-                  0.36,
-                  0.566
-                ],
-                [
-                  80,
-                  0.286,
-                  0.656
-                ],
-                [
-                  95,
-                  0.233,
-                  0.73
-                ]
-              ]
-            ],
-            "final": [
-              []
-            ]
-          }
-        }
-      },
-      {
-        "id": "C05",
-        "title": "Remove the bin under a basketball",
-        "mode": "v2v",
-        "rev": "fcd5b2ddba8d67e0",
-        "fast": "1c2667e2de4c8609",
-        "case": "real__basketball_trash_bin_drop__edit_remove_trash_bin",
-        "benchmark": "phycove_real",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "phycove_real/minimax_h3_768p/real__basketball_trash_bin_drop__edit_remove_trash_bin.mp4",
-          "guided": "phycove_real/video_cap_v20_48_astra/real__basketball_trash_bin_drop__edit_remove_trash_bin.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_real_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 96,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "real__basketball_trash_bin_drop__edit_remove_trash_bin/edit_video.py",
-          "lines": [
-            181,
-            188,
-            201
-          ],
-          "highlight": 201
-        },
-        "comparison": {
-          "frame": 95,
-          "baseline": {
-            "cx": 0.757,
-            "cy": 0.613,
-            "radius_norm": 0.135
-          },
-          "guided": {
-            "cx": 0.623,
-            "cy": 0.674,
-            "radius_norm": 0.13
-          },
-          "inputFrame": 43,
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.757,
-                  0.561
-                ],
-                [
-                  47,
-                  0.757,
-                  0.561
-                ],
-                [
-                  51,
-                  0.776,
-                  0.294
-                ],
-                [
-                  54,
-                  0.758,
-                  0.518
-                ],
-                [
-                  61,
-                  0.757,
-                  0.61
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.757,
-                  0.561
-                ],
-                [
-                  50,
-                  0.757,
-                  0.561
-                ],
-                [
-                  52,
-                  0.78,
-                  0.138
-                ],
-                [
-                  56,
-                  0.75,
-                  0.604
-                ],
-                [
-                  61,
-                  0.719,
-                  0.355
-                ],
-                [
-                  69,
-                  0.707,
-                  0.633
-                ],
-                [
-                  75,
-                  0.68,
-                  0.454
-                ],
-                [
-                  81,
-                  0.661,
-                  0.625
-                ],
-                [
-                  86,
-                  0.644,
-                  0.52
-                ]
-              ]
             ]
           }
         }
