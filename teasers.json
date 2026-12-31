@@ -291,11 +291,11 @@
     "title": "Embodied manipulation",
     "clips": [
       {
-        "id": "E09",
-        "title": "Spin a wooden bowl 180° and catch it",
+        "id": "E11",
+        "title": "Peel a cucumber with two grippers",
         "mode": "i2v",
-        "rev": "9065088b837880a6",
-        "fast": "aca862e753c390e8"
+        "rev": "29874de0292ad154",
+        "fast": "f89d61e5d3edafc5"
       },
       {
         "id": "E10",
