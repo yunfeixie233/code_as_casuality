@@ -67,45 +67,43 @@
     });
   }
 
-  /* ---------- press and hold ---------- */
-  // Press and hold a video to stop every video of its set. The next tap starts the whole set again.
-  // A quick tap on a playing video only shows how to do it, so a stray touch never stops anything.
+  /* ---------- pause and play ---------- */
+  // A click or tap anywhere on a video pauses or plays every video of its set. Pressing and holding pauses too.
+  // The button in the middle shows which of the two comes next. It also takes the keyboard.
   const HOLD = 260;
-  let learned = false;
-  function holdable(tiles, stop, resume) {
-    if (still) return { held: false, release() {} };
-    const again = `${matchMedia("(hover:hover)").matches ? "Click" : "Tap"} to play`;
-    let held = false;
+  function pausable(tiles, stop, resume) {
+    if (still) return { paused: false, release() {} };
+    let paused = false;
 
-    const pills = tiles.map((tile, i) => {
-      const words = el("span", { text: "Hold to pause" });
-      const pill = el("button", { class: "hold", type: "button", "aria-label": "Pause these videos" });
-      pill.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path class="bars" d="M3.9 2.2v7.6M8.1 2.2v7.6"/><path class="tri" d="M3.6 1.9v8.2L10.2 6z"/></svg>';
-      pill.append(words);
-      if (i) pill.tabIndex = -1;
+    const buttons = tiles.map((tile, i) => {
+      const button = el("button", { class: "pause", type: "button", "aria-label": "Pause these videos" });
+      button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M8.6 5.5v13M15.4 5.5v13"/><path class="tri" d="M8 4.9c0-.8.9-1.3 1.6-.9l10.6 7.1c.6.4.6 1.4 0 1.8L9.6 20c-.7.4-1.6-.1-1.6-.9z"/></svg>';
+      if (i) button.tabIndex = -1;
       let timer = 0, away = 0, press = null;
 
-      function hint() {
+      function show(ms) {
         clearTimeout(timer);
-        pill.classList.add("hint");
-        timer = setTimeout(() => pill.classList.remove("hint"), 1800);
+        button.classList.add("show");
+        timer = setTimeout(() => button.classList.remove("show"), ms);
+      }
+      function flip() {
+        set(!paused);
+        if (!paused) show(650);
       }
       tile.addEventListener("pointerdown", event => {
-        if (!event.isPrimary || event.button || event.target.closest(".hold")) return;
-        press = { x: event.clientX, y: event.clientY, touch: event.pointerType !== "mouse", held, moved: false, at: 0 };
-        if (!held) away = setTimeout(() => { press.at = performance.now(); set(true); hint(); }, HOLD);
+        if (!event.isPrimary || event.button) return;
+        press = { x: event.clientX, y: event.clientY, touch: event.pointerType !== "mouse", moved: false, at: 0 };
+        if (!paused) away = setTimeout(() => { press.at = performance.now(); flip(); }, HOLD);
       });
       tile.addEventListener("pointermove", event => {
+        if (event.pointerType === "mouse" && !press) show(1600);
         if (!press || Math.hypot(event.clientX - press.x, event.clientY - press.y) < 12) return;
         press.moved = true;
         clearTimeout(away);
       });
       tile.addEventListener("pointerup", () => {
         clearTimeout(away);
-        if (press && !press.moved) {
-          if (press.held) set(false);
-          else if (!held) hint();
-        }
+        if (press && !press.moved && !press.at) flip();
         press = null;
       });
       tile.addEventListener("pointercancel", () => {
@@ -114,11 +112,10 @@
         if (press?.at && performance.now() - press.at < 500) set(false);
         press = null;
       });
-      tile.addEventListener("pointerenter", event => { if (event.pointerType === "mouse" && (held || !learned)) hint(); });
       tile.addEventListener("pointerleave", event => {
         clearTimeout(away);
         press = null;
-        if (event.pointerType === "mouse") pill.classList.remove("hint");
+        if (event.pointerType === "mouse") button.classList.remove("show");
       });
       // A long touch would open the browser's own menu for the video.
       tile.addEventListener("contextmenu", event => {
@@ -126,25 +123,26 @@
         else { clearTimeout(away); press = null; }
       });
       tile.addEventListener("dragstart", event => event.preventDefault());
-      pill.addEventListener("click", () => { set(!held); hint(); });
-      tile.classList.add("holdable");
-      tile.append(pill);
-      return { pill, words };
+      // The pointer goes through the button to the video, so only the keyboard and screen readers click it.
+      button.addEventListener("click", flip);
+      tile.classList.add("pausable");
+      tile.append(button);
+      return { button, show };
     });
 
     function set(on) {
-      if (on === held) return;
-      held = on;
-      if (on) learned = true;
+      if (on === paused) return;
+      paused = on;
       on ? stop() : resume();
-      pills.forEach(({ pill, words }) => {
-        pill.classList.toggle("on", on);
-        if (!on) pill.classList.remove("hint");
-        pill.setAttribute("aria-label", on ? "Play these videos" : "Pause these videos");
-        words.textContent = on ? again : "Hold to pause";
+      buttons.forEach(({ button, show }) => {
+        button.classList.toggle("on", on);
+        // Paused, it soon fades to a trace, so it does not cover the frame the reader stopped to look at.
+        if (on) show(1600);
+        else button.classList.remove("show");
+        button.setAttribute("aria-label", on ? "Play these videos" : "Pause these videos");
       });
     }
-    return { get held() { return held; }, release() { set(false); } };
+    return { get paused() { return paused; }, release() { set(false); } };
   }
 
   /* ---------- teaser ---------- */
@@ -177,12 +175,12 @@
     const sum = list => list.reduce((a, b) => a + b, 0);
     const paint = ms => cards[index].style.setProperty("--p", Math.min(1, (past + ms) / total).toFixed(4));
 
-    // Everything runs on one clock. Holding the teaser stops the clock, its videos and any motion under way.
+    // Everything runs on one clock. Pausing the teaser stops the clock, its videos and any motion under way.
     const STOP = Symbol("stop");
     let playing = null, moving = [];
-    const grip = holdable([stage], () => {
+    const grip = pausable([stage], () => {
       [first, render, ours, ...loops].forEach(v => v.pause());
-      moving = root.getAnimations({ subtree: true }).filter(a => a.playState === "running" && !a.effect.target.closest(".hold"));
+      moving = root.getAnimations({ subtree: true }).filter(a => a.playState === "running" && !a.effect.target.closest(".pause"));
       moving.forEach(a => a.pause());
     }, () => {
       moving.forEach(a => { if (a.playState === "paused") a.play(); });
@@ -196,7 +194,7 @@
         let spent = 0, last = performance.now();
         (function frame(now) {
           if (!tok.live) return rej(STOP);
-          if (!grip.held) spent += Math.min(100, Math.max(0, now - last));
+          if (!grip.paused) spent += Math.min(100, Math.max(0, now - last));
           last = now;
           each(spent) ? res() : requestAnimationFrame(frame);
         })(last);
@@ -418,7 +416,7 @@
     let near = false;
     function roll() {
       loops.forEach((loop, i) => {
-        if (!near || grip.held) return loop.pause();
+        if (!near || grip.paused) return loop.pause();
         if (!loop.src) loop.src = cut(cases[i].id, "loop.mp4");
         loop.play().catch(() => {});
       });
@@ -458,7 +456,7 @@
     new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting === visible) return;
       visible = entry.isIntersecting;
-      if (grip.held) return;
+      if (grip.paused) return;
       if (!visible) { token.live = false; [first, render, ours].forEach(v => v.pause()); }
       else if (!token.live) run(0);
     }, { threshold: 0.35 }).observe(stage);
@@ -486,7 +484,7 @@
 
   /* ---------- world model ---------- */
   const pairs = new Map();
-  const start = pair => { if (!still && !pair.grip.held) pair.videos.forEach(v => v.play().catch(() => {})); };
+  const start = pair => { if (!still && !pair.grip.paused) pair.videos.forEach(v => v.play().catch(() => {})); };
   const watcher = new IntersectionObserver(entries => {
     for (const entry of entries) {
       const pair = pairs.get(entry.target);
@@ -647,8 +645,8 @@
       const tile = $(".tile", ours.node), rival = $(".tile", base.node);
       const point = () => aim(pointer, flow, law, tile, rival, base.note);
 
-      // Holding one video stops every video of this comparison, all on the same frame.
-      const grip = holdable([source, base, ours].map(side => $(".tile", side.node)), () => {
+      // Pausing one video stops every video of this comparison, all on the same frame.
+      const grip = pausable([source, base, ours].map(side => $(".tile", side.node)), () => {
         pair.videos.forEach(video => video.pause());
         const { currentTime } = base.video;
         pair.videos.forEach(video => { if (video.readyState && video.currentTime !== currentTime) video.currentTime = currentTime; });
@@ -831,7 +829,7 @@
   }
   addEventListener("hashchange", follow);
 
-  Promise.all([fetch("outlines.json?v=43-rings").then(r => r.json()), fetch("cuts.json?v=43-rings").then(r => r.json())])
+  Promise.all([fetch("outlines.json?v=44").then(r => r.json()), fetch("cuts.json?v=44").then(r => r.json())])
     .then(([outlines, cuts]) => {
       for (const [id, cut] of Object.entries(cuts)) if (cut.rev) revisions.set(id, cut.rev);
       hero(outlines, cuts);

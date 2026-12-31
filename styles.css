@@ -47,22 +47,21 @@ img,video{display:block;max-width:100%}
 .fseg button[aria-pressed=true]{background:var(--page);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .tile{position:relative;border-radius:22px;overflow:hidden;background:var(--band)}
 
-/* press and hold: a small sign in the corner, away from the middle of the frame */
-.holdable{cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.hold{position:absolute;z-index:3;left:10px;bottom:10px;display:inline-flex;align-items:center;height:28px;padding:0 8px;border:0;border-radius:999px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 1px 4px rgba(0,0,0,.18);color:var(--ink);opacity:0;pointer-events:none;transition:opacity .2s var(--ease)}
-.hold:is(.on,.hint,:focus-visible){opacity:1;pointer-events:auto}
-.hold svg{flex:none;width:12px;height:12px}
-.hold .bars{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-.hold .tri{fill:currentColor}
-.hold:not(.on) .tri,.hold.on .bars{display:none}
-.hold span{max-width:0;overflow:hidden;font:600 12px/28px var(--text);letter-spacing:-.003em;white-space:nowrap;transition:max-width .3s var(--ease),margin .3s var(--ease)}
-.hold:is(.hint,:focus-visible) span{max-width:9em;margin:0 4px 0 6px}
-/* a very narrow portrait video has room for the icon only */
+/* click a video to pause or play its set: one button in the middle of the frame */
+.pausable{cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.pause{position:absolute;z-index:3;inset:0;margin:auto;display:grid;place-items:center;width:56px;height:56px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 1px 3px rgba(0,0,0,.16),0 6px 18px rgba(0,0,0,.18);color:var(--ink);opacity:0;transform:scale(.86);pointer-events:none;transition:opacity .22s var(--ease),transform .22s var(--ease)}
+.pause.on{opacity:.4;transform:none}
+.pause:is(.show,:focus-visible){opacity:1;transform:none}
+.pause svg{width:24px;height:24px}
+.pause .bars{fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round}
+.pause .tri{fill:currentColor}
+.pause:not(.on) .tri,.pause.on .bars{display:none}
+.hz-stage .pause{width:68px;height:68px}
+.hz-stage .pause svg{width:29px;height:29px}
+@media (max-width:560px){.hz-stage .pause{width:56px;height:56px}.hz-stage .pause svg{width:24px;height:24px}}
+/* a very narrow portrait video gets a smaller one */
 .duo-side .tile{container-type:inline-size}
-@container (max-width:140px){.hold span{display:none}}
-.hz-stage .hold{left:14px;bottom:14px;height:32px;padding:0 10px}
-.hz-stage .hold span{font-size:13px;line-height:32px}
-@media (max-width:560px){.hz-stage .hold{left:10px;bottom:10px}}
+@container (max-width:140px){.pause{width:38px;height:38px}.pause svg{width:17px;height:17px}}
 .knob{position:absolute;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#fff;border:.5px solid rgba(0,0,0,.04);box-shadow:var(--lift);pointer-events:none}
 .bd{position:absolute;display:grid;place-items:center;width:var(--bd,24px);height:var(--bd,24px);border-radius:50%;background:var(--c);color:#fff}
 .bd svg{width:58%;height:58%}
@@ -335,6 +334,8 @@ img,video{display:block;max-width:100%}
 .reel .case-pic{width:100%;aspect-ratio:1280/704}
 .reel .case-pic video{object-position:50% 50%;opacity:1}
 .reel .case-text{display:none}
+/* this bar is drawn on every frame, so it needs no glide and stops with the videos */
+.reel .case-bar::before{transition:none}
 .case-n{position:absolute;z-index:1;left:7px;top:7px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);font:600 12px/1 var(--text);font-variant-numeric:tabular-nums;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:background-color .25s var(--ease),color .25s var(--ease)}
 .case[aria-pressed=true] .case-n{background:var(--ink);color:#fff}
 @media (max-width:560px){.reel .case-pic{border-radius:9px}.reel .case-n{left:4px;top:4px;width:18px;height:18px;font-size:11px}.reel .case-bar{height:3px}}
