@@ -1,7 +1,10 @@
 // Scope every entry to this project, even on a shared github.io origin.
 const ROOT = new URL(self.registration.scope);
 const PREFIX = 'causality-' + ROOT.pathname;
-const SHELL = PREFIX + 'shell-46';
+// One number for the whole page. index.html asks for its files with ?v=VERSION, and a new number replaces
+// the cached page. tools/bump.mjs raises it here and in the pages together.
+const VERSION = 61;
+const SHELL = PREFIX + 'shell-' + VERSION;
 const MEDIA = PREFIX + 'media';
 const LIMIT = 384 * 1024 * 1024;
 const gameFiles = [
@@ -9,7 +12,8 @@ const gameFiles = [
   'vendor/planck.min.js', 'vendor/inter.woff2', 'scene/scene.json',
   'scene/plate.png', 'scene/left.png', 'scene/right.png', 'scene/block.png'
 ].map(file => 'pusht/' + file);
-const shellFiles = ['index.html', 'app.js?v=53', 'styles.css?v=52', 'data.js?v=49', 'cuts.json?v=47', 'outlines.json?v=47', 'inter.woff2', 'inter-italic.woff2'];
+const shellFiles = ['index.html', 'assets/inter.woff2', 'assets/inter-italic.woff2',
+  ...['assets/app.js', 'assets/styles.css', 'data/site.js', 'data/cuts.json', 'data/outlines.json'].map(file => file + '?v=' + VERSION)];
 const files = ['./', ...shellFiles, ...gameFiles];
 
 self.addEventListener('install', event => {
@@ -23,6 +27,11 @@ self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     for (const key of await caches.keys()) {
       if (key.startsWith(PREFIX + 'shell-') && key !== SHELL) await caches.delete(key);
+    }
+    // The walkthroughs moved into media/films/. Copies kept under their old addresses are never asked for again.
+    const media = await caches.open(MEDIA);
+    for (const key of await media.keys()) {
+      if (!new URL(key.url).pathname.includes('/media/films/')) await media.delete(key);
     }
     await self.clients.claim();
   })());
@@ -121,11 +130,11 @@ self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET' || !req.url.startsWith(ROOT.href)) return;
   const path = new URL(req.url).pathname.slice(ROOT.pathname.length);
-  if (/^media\/[A-Z]\d+(-fast)?\.mp4$/.test(path)) {
+  if (/^media\/films\/[A-Z]\d+(-fast)?\.mp4$/.test(path)) {
     event.respondWith(video(req,event).catch(() => fetch(req)));
   } else if (path === 'pusht/' || gameFiles.some(file => file.split('?')[0] === path) ||
              path === '' || shellFiles.some(file => file.split('?')[0] === path) ||
-             /^media\/[A-Z]\d+(-thumb)?\.jpg$/.test(path)) {
+             /^media\/films\/[A-Z]\d+(-thumb)?\.jpg$/.test(path)) {
     event.respondWith(asset(req, path, event).catch(() => fetch(req)));
   }
 });

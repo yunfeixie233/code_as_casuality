@@ -1,4 +1,4 @@
-/* Paired Hugging Face outputs plus the original thermal handprint from 3c24295. See cases.json for sources and program lines. */
+/* Paired Hugging Face outputs plus the original thermal handprint from 3c24295. See data/sources/cases.json for sources and program lines. */
 window.SITE = {
   hero: {
     "gen-object": {
@@ -42,7 +42,7 @@ window.SITE = {
 
   world: [
     {
-      id: "fluids", title: "Fluid Mechanics",
+      id: "fluids", title: "Fluid mechanics",
       clips: [
         { id: "F09", chip: "Overflow", ask: "Keep pouring into a full glass",
           law: ["Grow the puddle as more liquid spills.", "target_area = total/8.5"],

@@ -1,4 +1,4 @@
-/* The worlds. Tokens and the nav come from ../styles.css. */
+/* The worlds. Tokens and the nav come from ../assets/styles.css. */
 a.nav-title{color:var(--ink);text-decoration:none}
 .wd{padding-top:112px;padding-bottom:88px;text-align:center}
 .wd-worlds{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px}

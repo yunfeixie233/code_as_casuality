@@ -4,10 +4,18 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // The page's one version number, as index.html wrote it on this script's address.
+  const BUILD = new URL(document.currentScript.src).search;
+  // Every media address is built here, so the folders can move, or go to another host, in one place.
+  // (The service worker only keeps copies of films that stay on this site.)
+  const MEDIA = "media/";
   const revisions = new Map();
   const version = id => revisions.has(id) ? `?v=${revisions.get(id)}` : "";
-  const cut = (id, leaf) => `media/cut/${id}-${leaf}` +
+  // A cut is one of the short clips and stills made for a case: media/cut/E02-first.mp4.
+  const cut = (id, leaf) => `${MEDIA}cut/${id}-${leaf}` +
     (/^(cmp|src)\./.test(leaf) ? version(id) : "");
+  // A film is a whole walkthrough, with a smaller copy, a poster and a thumbnail: media/films/E02-fast.mp4.
+  const filmFile = (id, leaf) => `${MEDIA}films/${id}${leaf}`;
   const NS = "http://www.w3.org/2000/svg";
   // Every prompt on the page is the same two lines: which kind it is, then the prompt.
   const kindOf = clip => clip.edit ? "Editing prompt" : "Generation prompt";
@@ -21,6 +29,16 @@
     }
     node.append(...kids);
     return node;
+  }
+
+  // Text breaks between sentences before it breaks inside one. Each sentence becomes one unit (.ln in the
+  // styles) that moves to the next line whole, and breaks inside only when it is wider than the line.
+  function units(text) {
+    const out = document.createDocumentFragment(), stop = /[.?!]\s+(?=[A-Z])/g;
+    let from = 0;
+    for (let hit; (hit = stop.exec(text)); from = stop.lastIndex) out.append(el("span", { class: "ln", text: text.slice(from, hit.index + 1) }), " ");
+    out.append(el("span", { class: "ln", text: text.slice(from) }));
+    return out;
   }
 
   if ("serviceWorker" in navigator && window.caches) {
@@ -72,14 +90,17 @@
   /* ---------- pause and play ---------- */
   // A click or tap anywhere on a video pauses or plays every video of its set. Pressing and holding pauses too.
   // The button in the middle shows which of the two comes next. It also takes the keyboard.
+  // A set can also be held without a click, for as long as something else asks: see hold().
   const HOLD = 260;
+  const GLYPH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M8.6 5.5v13M15.4 5.5v13"/><path class="tri" d="M8 4.9c0-.8.9-1.3 1.6-.9l10.6 7.1c.6.4.6 1.4 0 1.8L9.6 20c-.7.4-1.6-.1-1.6-.9z"/></svg>';
   function pausable(tiles, stop, resume) {
-    if (still) return { paused: false, release() {} };
-    let paused = false;
+    if (still) return { paused: false, release() {}, toggle() {}, hold() {}, watch() {} };
+    // `user` is a pause the reader asked for. `soft` is a hold that ends by itself.
+    let user = false, soft = false, paused = false, heard = () => {};
 
     const buttons = tiles.map((tile, i) => {
       const button = el("button", { class: "pause", type: "button", "aria-label": "Pause these videos" });
-      button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M8.6 5.5v13M15.4 5.5v13"/><path class="tri" d="M8 4.9c0-.8.9-1.3 1.6-.9l10.6 7.1c.6.4.6 1.4 0 1.8L9.6 20c-.7.4-1.6-.1-1.6-.9z"/></svg>';
+      button.innerHTML = GLYPH;
       if (i) button.tabIndex = -1;
       let timer = 0, away = 0, press = null;
 
@@ -89,11 +110,12 @@
         timer = setTimeout(() => button.classList.remove("show"), ms);
       }
       function flip() {
-        set(!paused);
+        toggle();
         if (!paused) show(650);
       }
       tile.addEventListener("pointerdown", event => {
-        if (!event.isPrimary || event.button) return;
+        // A button of its own inside the video takes its own clicks.
+        if (!event.isPrimary || event.button || event.target.closest("button")) return;
         press = { x: event.clientX, y: event.clientY, touch: event.pointerType !== "mouse", moved: false, at: 0 };
         if (!paused) away = setTimeout(() => { press.at = performance.now(); flip(); }, HOLD);
       });
@@ -111,7 +133,7 @@
       tile.addEventListener("pointercancel", () => {
         clearTimeout(away);
         // The finger rested on the video for a moment and then scrolled the page. That is not a hold.
-        if (press?.at && performance.now() - press.at < 500) set(false);
+        if (press?.at && performance.now() - press.at < 500) set(false, soft);
         press = null;
       });
       tile.addEventListener("pointerleave", event => {
@@ -132,19 +154,32 @@
       return { button, show };
     });
 
-    function set(on) {
-      if (on === paused) return;
-      paused = on;
-      on ? stop() : resume();
-      buttons.forEach(({ button, show }) => {
-        button.classList.toggle("on", on);
+    function set(byUser, bySoft) {
+      const was = paused, asked = user;
+      user = byUser;
+      soft = bySoft;
+      paused = user || soft;
+      if (paused !== was) paused ? stop() : resume();
+      // The button in the middle answers a click. A hold leaves the frame clear.
+      if (user !== asked) buttons.forEach(({ button, show }) => {
+        button.classList.toggle("on", user);
         // Paused, it soon fades to a trace, so it does not cover the frame the reader stopped to look at.
-        if (on) show(1600);
+        if (user) show(1600);
         else button.classList.remove("show");
-        button.setAttribute("aria-label", on ? "Play these videos" : "Pause these videos");
+        button.setAttribute("aria-label", user ? "Play these videos" : "Pause these videos");
       });
+      if (paused !== was || user !== asked) heard(paused, soft && !user);
     }
-    return { get paused() { return paused; }, release() { set(false); } };
+    // Playing again also ends a hold, even if what asked for it is still there.
+    const toggle = () => set(!paused, false);
+    return {
+      get paused() { return paused; },
+      release() { set(false, false); },
+      toggle,
+      hold(on) { set(user, on); },
+      // fn(paused, held) runs on every change. `held` means nobody clicked: the set waits and will go on by itself.
+      watch(fn) { heard = fn; }
+    };
   }
 
   /* ---------- teaser ---------- */
@@ -165,15 +200,28 @@
     const RATIO = 1280 / 704;
     stage.style.setProperty("--ar", RATIO);
 
-    // Milliseconds for each part of a case, and seconds for the render clip.
-    const PACE = { hold: 700, track: 2600, key: 26, line: 320, wipe: 950, draft: 1300, end: 2600 }, RENDER = 3;
+    // One case takes 11 to 14 seconds, so a first look sees it through to the result. It took 20 to 24.
+    // Times are milliseconds. A clip has `fit`, the seconds it may take, and `max`, the fastest it may play.
+    // The first attempt and the render clip play faster than they were made, and the stage says how fast.
+    // The result plays at its real speed. RENDER is the length of the render clip in seconds.
+    const PACE = {
+      first: { fit: 2, max: 2.5 }, hold: 250,
+      track: 1200,
+      key: 10, line: [260, 480], gap: 140, wipe: 600, draft: 500,
+      render: { fit: 1.5, max: 2 }, ours: { fit: 6, max: 1 }, end: 1100
+    }, RENDER = 3;
+    // To try another pace, add ?pace=1.5 to the address: every part then takes 1.5 times as long.
+    const tempo = Math.min(3, Math.max(.4, Number(new URLSearchParams(location.search).get("pace")) || 1));
+    const ms = time => time * tempo;
+    const rate = (seconds, { fit, max }) => Math.min(max, Math.max(1, seconds / fit)) / tempo;
+    const typing = text => ms(Math.min(PACE.line[1], Math.max(PACE.line[0], text.length * PACE.key)));
     function plan({ id, steps }) {
-      const size = cuts[id].stage;
+      const size = cuts[id].stage, clip = (seconds, how) => seconds * 1000 / rate(seconds, how);
       return [
-        size.first * 1000 + PACE.hold,
-        PACE.track,
-        steps.reduce((sum, [, line]) => sum + line.length * PACE.key + PACE.line, 0) + PACE.wipe + PACE.draft,
-        (RENDER + size.ours) * 1000 + PACE.end
+        clip(size.first, PACE.first) + ms(PACE.hold),
+        ms(PACE.track),
+        steps.reduce((sum, [, line]) => sum + typing(line) + ms(PACE.gap), 0) + ms(PACE.wipe + PACE.draft),
+        clip(RENDER, PACE.render) + clip(size.ours, PACE.ours) + ms(PACE.end)
       ];
     }
     let past = 0, total = 1;
@@ -185,12 +233,14 @@
     let playing = null, moving = [];
     const grip = pausable([stage], () => {
       [first, render, ours, ...loops].forEach(v => v.pause());
-      moving = root.getAnimations({ subtree: true }).filter(a => a.playState === "running" && !a.effect.target.closest(".pause"));
+      moving = root.getAnimations({ subtree: true }).filter(a => a.playState === "running" && !a.effect.target.closest(".pause, .hz-ctl, .hz-held"));
       moving.forEach(a => a.pause());
     }, () => {
       moving.forEach(a => { if (a.playState === "paused") a.play(); });
       moving = [];
-      if (playing) playing();
+      // A hold can end after the stage has left the screen. It starts again when it comes back.
+      if (!visible) token.live = false;
+      else if (playing) playing();
       roll();
     });
 
@@ -215,12 +265,14 @@
       past += ms;
     }
 
-    async function playThrough(video, seconds, tok) {
+    async function playThrough(video, seconds, speed, tok) {
       // The new clip may still be loading when a button is pressed.
       let over = false, now = 0, limit = 15000;
       const end = () => { over = true; };
-      const began = () => { limit = now + ((video.duration || 6) + 1.5) * 1000; };
-      const play = () => video.play().catch(err => { if (err.name !== "AbortError") end(); });
+      // A clip that loads again starts at its default speed, so set both.
+      const pace = () => { video.defaultPlaybackRate = video.playbackRate = speed; };
+      const began = () => { pace(); limit = now + ((video.duration || 6) / speed + 1.5) * 1000; };
+      const play = () => { pace(); return video.play().catch(err => { if (err.name !== "AbortError") end(); }); };
       video.addEventListener("playing", began);
       video.addEventListener("ended", end);
       video.addEventListener("error", end);
@@ -230,10 +282,10 @@
       try {
         await clock(tok, t => {
           now = t;
-          paint(video.currentTime * 1000);
+          paint(video.currentTime * 1000 / speed);
           return over || t > limit;
         });
-        past += seconds * 1000;
+        past += seconds * 1000 / speed;
       } finally {
         if (playing === play) playing = null;
         video.removeEventListener("playing", began);
@@ -254,8 +306,19 @@
       label(step);
     }
 
-    function label(i) {
-      $("#hzTag").textContent = current().tags[i] || "";
+    // A clip that plays faster than it was made says so next to its label.
+    function label(i, speed = 1) {
+      const tag = $("#hzTag");
+      tag.textContent = current().tags[i] || "";
+      if (speed > 1.05 && tag.textContent) tag.append(el("i", { text: `${+speed.toFixed(1)}×` }));
+    }
+
+    // A line of code is laid out whole from the start, so it wraps once and at an operator; typing only reveals it.
+    function setCode(line, text, written = text.length) {
+      const done = el("span", { class: "w" }), rest = el("span", { class: "g" });
+      done.append(codeText(text, 0, written));
+      rest.append(codeText(text, written, text.length));
+      line.replaceChildren(done, rest);
     }
 
     function write(count) {
@@ -263,7 +326,7 @@
       steps.forEach((li, i) => {
         li.classList.toggle("on", i < count);
         li.classList.remove("typing");
-        $("code", li).textContent = cfg.steps[i][1];
+        setCode($("code", li), cfg.steps[i][1]);
       });
     }
 
@@ -311,8 +374,9 @@
 
     async function type(li, text, tok) {
       const line = $("code", li);
+      setCode(line, text, 0);
       li.classList.add("on", "typing");
-      await spend(text.length * PACE.key, tok, p => { line.textContent = text.slice(0, Math.round(p * text.length)); });
+      await spend(typing(text), tok, p => setCode(line, text, Math.round(p * text.length)));
       li.classList.remove("typing");
     }
 
@@ -327,14 +391,17 @@
           stage.classList.remove("held");
           write(0);
           mark(0);
-          await playThrough(first, size.first, tok);
+          const speed = rate(size.first, PACE.first);
+          label(0, speed);
+          await playThrough(first, size.first, speed, tok);
+          label(0);
           stage.classList.add("held");
-          await spend(PACE.hold, tok);
+          await spend(ms(PACE.hold), tok);
         }
         if (from <= 1) {
           mark(1);
           stage.classList.add("held", "tracked");
-          await spend(PACE.track, tok);
+          await spend(ms(PACE.track), tok);
         }
         if (from <= 2) {
           mark(2);
@@ -343,24 +410,27 @@
           write(0);
           for (let i = 0; i < steps.length; i++) {
             await type(steps[i], cfg.steps[i][1], tok);
-            await spend(PACE.line, tok);
+            await spend(ms(PACE.gap), tok);
           }
           label(2);
           stage.classList.remove("tracked");
           stage.style.setProperty("--wiping", 1);
-          await spend(PACE.wipe, tok, p => stage.style.setProperty("--wipe", ease(p).toFixed(4)));
+          await spend(ms(PACE.wipe), tok, p => stage.style.setProperty("--wipe", ease(p).toFixed(4)));
           stage.style.setProperty("--wiping", 0);
-          await spend(PACE.draft, tok);
+          await spend(ms(PACE.draft), tok);
         }
         mark(3);
         write(3);
         stage.style.setProperty("--wipe", 1);
         stage.classList.add("rendering");
-        await playThrough(render, RENDER, tok);
+        const quick = rate(RENDER, PACE.render);
+        label(3, quick);
+        await playThrough(render, RENDER, quick, tok);
+        label(3);
         stage.classList.add("replay");
-        await playThrough(ours, size.ours, tok);
+        await playThrough(ours, size.ours, rate(size.ours, PACE.ours), tok);
         stage.classList.add("done");
-        await spend(PACE.end, tok);
+        await spend(ms(PACE.end), tok);
         stage.style.setProperty("--stage", 0);
         await clock(tok, t => t > 360);
         index = (index + 1) % cases.length;
@@ -388,6 +458,8 @@
       if (stage.getBoundingClientRect().top < 64) root.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
     }
 
+    // A teaser video carries the same short title as its case in the comparisons below.
+    const chips = new Map(SITE.world.flatMap(row => (row.groups ? row.groups.flatMap(group => group.clips) : row.clips).map(clip => [clip.id, clip.chip])));
     const loops = [];
     const cards = cases.map((cfg, i) => {
       const loop = el("video", { playsinline: "", loop: "", preload: "none", poster: cut(cfg.id, "loop.jpg"), "aria-hidden": "true", tabindex: "-1" });
@@ -395,7 +467,7 @@
       loops.push(loop);
       const card = el("button", { class: "case shot", type: "button", title: cfg.name, "aria-label": `${i + 1}. ${cfg.name}` },
         el("span", { class: "case-pic" }, loop, el("i", { class: "case-n", text: i + 1 }), el("i", { class: "case-bar" })),
-        el("span", { class: "case-text" }, el("b", { text: cfg.name })));
+        el("span", { class: "case-text" }, el("b", { text: chips.get(cfg.id) || cfg.name })));
       card.addEventListener("click", () => choose(i));
       return card;
     });
@@ -424,7 +496,7 @@
         ["--code", code, (box, cfg) => $$("li", box).forEach((li, i) => {
           li.className = "on";
           $("b", li).textContent = cfg.steps[i][0];
-          $("code", li).textContent = cfg.steps[i][1];
+          setCode($("code", li), cfg.steps[i][1]);
         })]
       ];
       for (const [name, box, put] of fill) {
@@ -438,6 +510,45 @@
       }
     }
 
+    // The stage always shows a pause button of its own, so the walk-through reads as something that can stop.
+    // It also waits while the pointer rests on the prompt or the program, and says so there.
+    function controls() {
+      const control = el("button", { class: "hz-ctl", type: "button" });
+      control.innerHTML = GLYPH + "<span>Paused</span>";
+      control.addEventListener("click", () => grip.toggle());
+      // The stage has one button for the keyboard: this one.
+      const middle = $(".pause", stage);
+      middle.tabIndex = -1;
+      middle.setAttribute("aria-hidden", "true");
+      stage.append(control);
+      code.append(el("span", { class: "hz-held", "aria-hidden": "true", text: "Paused while you read" }));
+      const say = (paused, held) => {
+        control.classList.toggle("on", paused);
+        control.title = paused ? "Play" : "Pause";
+        control.setAttribute("aria-label", paused ? "Play the walk-through" : "Pause the walk-through");
+        root.classList.toggle("reading", held);
+      };
+      grip.watch(say);
+      say(false, false);
+
+      // The pointer has to settle for a moment, so crossing the panel does not make the video stutter.
+      let over = 0, timer = 0;
+      for (const node of [prompt, code, $(".tz-ca", root)]) {
+        node.addEventListener("pointerenter", event => {
+          if (event.pointerType !== "mouse") return;
+          over += 1;
+          clearTimeout(timer);
+          timer = setTimeout(() => grip.hold(true), 120);
+        });
+        node.addEventListener("pointerleave", event => {
+          if (event.pointerType !== "mouse") return;
+          over = Math.max(0, over - 1);
+          clearTimeout(timer);
+          timer = setTimeout(() => { if (!over) grip.hold(false); }, 160);
+        });
+      }
+    }
+
     load();
     settle(still ? 3 : -1);
     let width = 0;
@@ -448,6 +559,7 @@
     }).observe(root);
     document.fonts?.ready.then(reserve);
     if (still) return;
+    controls();
     new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting === visible) return;
       visible = entry.isIntersecting;
@@ -473,7 +585,7 @@
         tile.append(svg);
       }
       if (card.code) tile.append(el("code", { text: card.code }));
-      return el("article", { class: "why-card" }, tile, el("b", { text: card.title }), el("p", { text: card.text }));
+      return el("article", { class: "why-card" }, tile, el("b", { text: card.title }), el("p", {}, units(card.text)));
     }));
   }
 
@@ -560,9 +672,8 @@
     return out;
   }
 
-  const task = clip => clip.edit ? "Editing" : "Generation";
-
-  // A picture on every case button. Pointing at it (or focusing it) enlarges it and plays the result.
+  // A case button is a picture with one title under it. Pointing at it (or focusing it) enlarges the picture
+  // and plays the result. The prompt is on the stage once the case is chosen, and in the button's label.
   function caseButton(clip, cuts, pick) {
     const { h } = cuts[clip.id].cmp;
     const pic = el("span", { class: h > 420 ? "case-pic tall" : "case-pic" },
@@ -571,8 +682,8 @@
     const glyph = el("i", { class: "case-play" });
     glyph.innerHTML = '<svg viewBox="0 0 12 12"><path d="M3.4 1.9v8.2L10 6z" fill="currentColor"/></svg>';
     pic.append(glyph, el("i", { class: "case-bar" }));
-    const button = el("button", { class: "case", type: "button", "data-id": clip.id }, pic,
-      el("span", { class: "case-text" }, el("b", { text: clip.chip }), el("small", { text: `${task(clip)} prompt` }), el("span", { text: clip.ask })));
+    const button = el("button", { class: "case", type: "button", "data-id": clip.id, "aria-label": `${clip.chip}. ${kindOf(clip)}: ${clip.ask}` }, pic,
+      el("span", { class: "case-text" }, el("b", { text: clip.chip })));
     let timer = 0, video = null;
 
     function preview() {
@@ -662,8 +773,8 @@
         lawTitle.textContent = clip.law[0];
         lawCode.replaceChildren(codeText(clip.law[1], 0, clip.law[1].length));
         base.note.replaceChildren(...(clip.baselineNote ? [clip.baselineNote] : defaultBaselineNote));
-        base.cap.textContent = clip.base;
-        ours.cap.textContent = clip.ours;
+        base.cap.replaceChildren(units(clip.base));
+        ours.cap.replaceChildren(units(clip.ours));
       }
 
       // On wide screens the stage keeps the height of the tallest case of its kind, so changing case does not
@@ -791,8 +902,8 @@
   const dialog = $("#film"), filmVideo = $("#filmVideo");
 
   function film(id) {
-    filmVideo.poster = `media/${id}.jpg`;
-    filmVideo.src = `media/${id}${navigator.connection?.saveData ? "-fast" : ""}.mp4${version(id)}`;
+    filmVideo.poster = filmFile(id, ".jpg");
+    filmVideo.src = filmFile(id, `${navigator.connection?.saveData ? "-fast" : ""}.mp4`) + version(id);
     dialog.setAttribute("aria-label", titles.get(id) || "Walkthrough");
     pairs.forEach(pair => pair.videos.forEach(v => v.pause()));
     dialog.showModal();
@@ -810,7 +921,7 @@
   function examples() {
     $("#exGrid").append(...SITE.films.map(([id, title]) => {
       const item = el("button", { class: "ex-item", type: "button", "aria-label": `Play: ${title}`, title },
-        el("img", { src: `media/${id}-thumb.jpg`, alt: "", loading: "lazy" }));
+        el("img", { src: filmFile(id, "-thumb.jpg"), alt: "", loading: "lazy" }));
       item.addEventListener("click", () => film(id));
       return item;
     }));
@@ -886,7 +997,7 @@
   }
   addEventListener("hashchange", follow);
 
-  Promise.all([fetch("outlines.json?v=47").then(r => r.json()), fetch("cuts.json?v=47").then(r => r.json())])
+  Promise.all([fetch(`data/outlines.json${BUILD}`).then(r => r.json()), fetch(`data/cuts.json${BUILD}`).then(r => r.json())])
     .then(([outlines, cuts]) => {
       for (const [id, cut] of Object.entries(cuts)) if (cut.rev) revisions.set(id, cut.rev);
       hero(outlines, cuts);
