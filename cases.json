@@ -1216,6 +1216,48 @@
     "title": "Fluid Mechanics",
     "clips": [
       {
+        "id": "F09",
+        "title": "Keep pouring into a full glass",
+        "mode": "i2v",
+        "rev": "df8b0ceff8af2575",
+        "fast": "c376c9eefabfb2b7",
+        "case": "piq_0089_perspective-center_take-1_trimmed-liquid-overfill",
+        "benchmark": "physics_iq",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "physics_iq/minimax_h3_768p/piq_0089_perspective-center_take-1_trimmed-liquid-overfill.mp4",
+          "guided": "physics_iq/video_cap_v20_48_astra/piq_0089_perspective-center_take-1_trimmed-liquid-overfill.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/physics_iq_trajectories.tar.gz",
+          "width": 1344,
+          "height": 768,
+          "frames": 120,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "piq_0089_perspective-center_take-1_trimmed-liquid-overfill/edit_video.py",
+          "lines": [
+            61,
+            72,
+            158
+          ],
+          "highlight": 158
+        },
+        "comparison": {
+          "frame": 113,
+          "baseline": {
+            "cx": 0.595,
+            "cy": 0.695,
+            "radius_norm": 0.154
+          },
+          "guided": {
+            "cx": 0.595,
+            "cy": 0.695,
+            "radius_norm": 0.154
+          }
+        }
+      },
+      {
         "id": "F06",
         "title": "Drop one boulder beside a waterfall",
         "mode": "v2v",
@@ -1399,99 +1441,138 @@
         }
       },
       {
-        "id": "F01",
-        "title": "Slow a toy boat in thicker water",
+        "id": "F08",
+        "title": "Break a stream of oil into drops",
         "mode": "v2v",
-        "rev": "9d1d90a02acad059",
-        "fast": "096586ad95a0648f",
-        "case": "sim__toy_boat_pool_glide__edit_viscous_water",
-        "benchmark": "phycove",
+        "rev": "643c5a3a93d032d4",
+        "fast": "a2bb3dba55ef0ebe",
+        "case": "CoW-0099",
+        "benchmark": "cow_bench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
           "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "phycove/minimax_h3_768p/sim__toy_boat_pool_glide__edit_viscous_water.mp4",
-          "guided": "phycove/video_cap_v20_48_astra/sim__toy_boat_pool_glide__edit_viscous_water.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 96,
+          "baseline": "cow_bench/minimax_h3_768p/CoW-0099.mp4",
+          "guided": "cow_bench/video_cap_v20_40a_r6_astra/CoW-0099.mp4",
+          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/cow_bench_trajectories.tar.gz",
+          "width": 832,
+          "height": 480,
+          "frames": 192,
           "fps": 24.0
         },
         "program": {
-          "path": "sim__toy_boat_pool_glide__edit_viscous_water/edit_video.py",
+          "path": "CoW-0099/edit_video.py",
           "lines": [
-            123,
-            124,
-            126
+            16,
+            168,
+            183
           ],
-          "highlight": 124
+          "highlight": 183
         },
         "comparison": {
-          "frame": 95,
+          "frame": 56,
           "baseline": {
-            "cx": 0.65,
-            "cy": 0.467,
-            "radius_norm": 0.08
+            "cx": 0.272,
+            "cy": 0.735,
+            "radius_norm": 0.113
           },
           "guided": {
-            "cx": 0.365,
-            "cy": 0.475,
-            "radius_norm": 0.08
+            "cx": 0.216,
+            "cy": 0.806,
+            "radius_norm": 0.101
           },
-          "inputFrame": 95,
+          "inputFrame": 56,
           "tracks": {
             "baseline": [
               [
                 [
                   0,
-                  0.329,
-                  0.478
+                  0.212,
+                  0.747
                 ],
                 [
-                  10,
-                  0.427,
-                  0.478
+                  25,
+                  0.217,
+                  0.743
                 ],
                 [
-                  21,
-                  0.503,
-                  0.478
+                  36,
+                  0.157,
+                  0.746
                 ],
                 [
-                  35,
-                  0.566,
-                  0.478
+                  42,
+                  0.102,
+                  0.77
                 ],
                 [
-                  53,
-                  0.611,
+                  49,
+                  0.16,
+                  0.75
+                ],
+                [
+                  61,
+                  0.372,
+                  0.742
+                ],
+                [
+                  66,
+                  0.492,
+                  0.751
+                ],
+                [
+                  78,
+                  0.56,
+                  0.757
+                ],
+                [
+                  94,
+                  0.51,
+                  0.715
+                ],
+                [
+                  107,
+                  0.507,
+                  0.71
+                ],
+                [
+                  114,
+                  0.37,
+                  0.727
+                ],
+                [
+                  124,
+                  0.193,
+                  0.754
+                ],
+                [
+                  131,
+                  0.343,
+                  0.74
+                ],
+                [
+                  145,
+                  0.504,
+                  0.736
+                ],
+                [
+                  156,
+                  0.552,
+                  0.747
+                ],
+                [
+                  172,
+                  0.57,
+                  0.58
+                ],
+                [
+                  191,
+                  0.535,
                   0.467
-                ],
-                [
-                  70,
-                  0.635,
-                  0.466
                 ]
               ]
             ],
             "final": [
-              [
-                [
-                  0,
-                  0.329,
-                  0.478
-                ],
-                [
-                  5,
-                  0.36,
-                  0.478
-                ],
-                [
-                  12,
-                  0.365,
-                  0.475
-                ]
-              ]
+              []
             ]
           }
         }
@@ -1580,49 +1661,6 @@
             "radius_norm": 0.12
           },
           "inputFrame": 57
-        }
-      },
-      {
-        "id": "F05",
-        "title": "Stop pouring after two seconds",
-        "mode": "v2v",
-        "rev": "c6eda65459f2ba05",
-        "fast": "878139588fdfea87",
-        "case": "sim__milk_pitcher_glass__edit_stop_after_2s",
-        "benchmark": "phycove",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "phycove/minimax_h3_768p/sim__milk_pitcher_glass__edit_stop_after_2s.mp4",
-          "guided": "phycove/video_cap_v20_48_astra/sim__milk_pitcher_glass__edit_stop_after_2s.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 96,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "sim__milk_pitcher_glass__edit_stop_after_2s/edit_video.py",
-          "lines": [
-            74,
-            154,
-            161
-          ],
-          "highlight": 154
-        },
-        "comparison": {
-          "frame": 86,
-          "baseline": {
-            "cx": 0.495,
-            "cy": 0.423,
-            "radius_norm": 0.136
-          },
-          "guided": {
-            "cx": 0.495,
-            "cy": 0.423,
-            "radius_norm": 0.136
-          },
-          "inputFrame": 86
         }
       }
     ]

@@ -127,6 +127,13 @@
     "title": "Fluid Mechanics",
     "clips": [
       {
+        "id": "F09",
+        "title": "Keep pouring into a full glass",
+        "mode": "i2v",
+        "rev": "df8b0ceff8af2575",
+        "fast": "c376c9eefabfb2b7"
+      },
+      {
         "id": "F06",
         "title": "Drop one boulder beside a waterfall",
         "mode": "v2v",
@@ -134,11 +141,11 @@
         "fast": "d6c4f54730c0bae6"
       },
       {
-        "id": "F01",
-        "title": "Slow a toy boat in thicker water",
+        "id": "F08",
+        "title": "Break a stream of oil into drops",
         "mode": "v2v",
-        "rev": "9d1d90a02acad059",
-        "fast": "096586ad95a0648f"
+        "rev": "643c5a3a93d032d4",
+        "fast": "a2bb3dba55ef0ebe"
       },
       {
         "id": "F03",
@@ -153,13 +160,6 @@
         "mode": "v2v",
         "rev": "4d04c138abe87454",
         "fast": "7c1f43d6e49e360d"
-      },
-      {
-        "id": "F05",
-        "title": "Stop pouring after two seconds",
-        "mode": "v2v",
-        "rev": "c6eda65459f2ba05",
-        "fast": "878139588fdfea87"
       }
     ]
   },
