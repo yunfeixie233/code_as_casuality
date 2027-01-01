@@ -31,13 +31,17 @@
     return node;
   }
 
+  // A word joined by a hyphen ("close-up", "cat-eye") stays on one line (.nb in the styles).
+  const joined = text => text.split(/(\S*[a-z]-[a-z]\S*)/i).map((word, i) => i % 2 ? el("span", { class: "nb", text: word }) : word);
+
   // Text breaks between sentences before it breaks inside one. Each sentence becomes one unit (.ln in the
   // styles) that moves to the next line whole, and breaks inside only when it is wider than the line.
   function units(text) {
     const out = document.createDocumentFragment(), stop = /[.?!]\s+(?=[A-Z])/g;
+    const unit = part => el("span", { class: "ln" }, ...joined(part));
     let from = 0;
-    for (let hit; (hit = stop.exec(text)); from = stop.lastIndex) out.append(el("span", { class: "ln", text: text.slice(from, hit.index + 1) }), " ");
-    out.append(el("span", { class: "ln", text: text.slice(from) }));
+    for (let hit; (hit = stop.exec(text)); from = stop.lastIndex) out.append(unit(text.slice(from, hit.index + 1)), " ");
+    out.append(unit(text.slice(from)));
     return out;
   }
 
@@ -196,7 +200,7 @@
     const current = () => cases[index];
     const fillAsk = (box, cfg) => {
       $(".ask-kind", box).textContent = kindOf(cfg);
-      $(".ask-text", box).textContent = cfg.ask;
+      $(".ask-text", box).replaceChildren(...joined(cfg.ask));
     };
     // The program's first line: Python for an edit, the rules' step function for a world. Its middle part
     // is what SAM 3 hands to the program, and lights up once the objects are tracked.
@@ -825,7 +829,7 @@
       duo.style.setProperty("--ar", `584/${h}`);
       duo.style.setProperty("--fit", Math.min(1, LIMIT / h).toFixed(4));
       kind.textContent = kindOf(clip);
-      ask.textContent = clip.ask;
+      ask.replaceChildren(...joined(clip.ask));
       lawTitle.textContent = clip.law[0];
       lawCode.replaceChildren(codeText(clip.law[1], 0, clip.law[1].length));
       base.note.replaceChildren(...(clip.baselineNote ? [clip.baselineNote] : defaultBaselineNote));
@@ -1021,7 +1025,7 @@
       } };
 
     function lay(clip) {
-      ask.textContent = clip.ask;
+      ask.replaceChildren(...joined(clip.ask));
       size.textContent = `${(clip.bytes / 1000).toFixed(1)} kB of code`;
       lawTitle.textContent = clip.law[0];
       lawCode.replaceChildren(codeText(clip.law[1], 0, clip.law[1].length));

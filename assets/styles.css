@@ -121,6 +121,7 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 /* Lines break where the sentence does. A .ln is one sentence or phrase: it moves to the next line whole,
    and breaks inside only when it is wider than the line. Sizes follow the width, so the units keep fitting. */
 .ln{display:inline-block;max-width:100%;vertical-align:top}
+.nb{white-space:nowrap}
 .hx{font:600 var(--fs-6)/1.1 var(--display);letter-spacing:-.012em;margin:0 auto;max-width:1050px;text-wrap:balance}
 .hx[data-len=l]{font-size:clamp(var(--fs-5),4.55vw,var(--fs-7))}
 .hl-head{font:600 clamp(var(--fs-5),4.2vw,var(--fs-6))/1.1 var(--display);letter-spacing:-.012em;margin:0 auto;text-wrap:balance}
@@ -294,12 +295,15 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 @media (max-width:999px){
   .duo-trio{max-width:600px;margin-inline:auto}
   .duo-side.source,.duo-side.base{margin-bottom:28px}
+  /* one under the other, a portrait clip stays within the window: it is narrower than the column and centred */
+  .duo-side .tile{max-width:calc(var(--ar,584/320) * 70vh);max-width:calc(var(--ar,584/320) * 70svh);margin-inline:auto}
 }
 @media (max-width:640px){.duo-top{flex-direction:column;align-items:flex-start}}
 @media (min-width:760px){
   .duo{container-type:inline-size}
-  /* editing: the original and both results side by side, the agent above the gap its arrow drops into */
-  .edit .duo-trio{--third:calc((100cqw - 2 * var(--gap)) / 3);--col:min(var(--third), max(240px, var(--fit,1) * var(--third)));
+  /* editing: the original and both results side by side, the agent above the gap its arrow drops into.
+     Every case has the same three columns. A portrait clip is narrower than its column and sits in the middle of it. */
+  .edit .duo-trio{--third:calc((100cqw - 2 * var(--gap)) / 3);--col:var(--third);
     max-width:none;grid-template-columns:repeat(3,var(--col));grid-template-rows:auto auto auto 1fr;justify-content:center}
   .edit .duo-top{grid-column:1;grid-row:1;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px;
     width:calc(50cqw - var(--col) / 2 - var(--gap));margin:0 0 24px calc(var(--col) * 1.5 + var(--gap) - 50cqw)}
