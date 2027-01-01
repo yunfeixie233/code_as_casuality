@@ -29,66 +29,133 @@ by their layout. White-canvas clips need a rectangle in `MANUAL`. The outlines i
 `gallery/outlines.json` are traced from colour on the teaser frames. They stand in
 for the recorded SAM 3 masks, which stay on the controller.
 
-## Playable worlds
+## Worlds
 
-`gallery/world/` holds four small worlds. In each, a few rules written as code keep the
-state, the page draws that state bare (flat boxes on a plain ground), and a video model
-paints the world from the bare draft.
+`gallery/world/` holds six small worlds (drive, glide, push, slice, ski, strike). In each, a few rules written as code take the keys
+and keep the state, a scripted player holds the keys for fifteen seconds, and a video model
+paints the play from a bare draft of it. On the site they are the last row of the world
+model, "Action control", read left to right: one of the rules with the size of its rules
+file (`bytes`, which `tools/audit.mjs` checks against the file), the draft those rules drew,
+and the painted film, both with the held keys drawn in (`acts` in the site's `data/site.js`, built by
+`acts()` in `assets/app.js`; both live on the `gh-pages` branch). `world/` is the page with
+every rule beside its film.
 
-| World | Rules | Action |
+| World | Rules | Keys |
 | --- | --- | --- |
-| `world/` push | `rules.js`: contact, friction, the T's slide and spin | walk, steer |
-| `world/scenes/?scene=drive` | `drive.rules.js`: bicycle model, grip, a traffic light | gas, brake, wheel |
-| `world/scenes/?scene=glide` | `glide.rules.js`: height for speed, banked turns, rising air | pitch, roll |
-| `world/scenes/?scene=slice` | `slice.rules.js`: ballistic throws, a stroke parts a ball | a swipe |
+| push | `push.rules.js`: contact, friction, the T's slide and spin | walk, steer, run |
+| drive | `drive.rules.js`: bicycle model, grip, a traffic light | gas, brake, wheel |
+| glide | `glide.rules.js`: height for speed, banked turns, rising air | pitch, roll |
+| slice | `slice.rules.js`: which fruit is thrown, ballistic flight, a stroke parts it | a swipe |
+| ski | `ski.rules.js`: the slope's pull, turns on the skis' edges, a plough, two gates | tuck, edge, plough |
+| strike | `strike.rules.js`: blows that knock the creature back, a fuse, a burst that leaves a pit | walk, sidestep, strike |
 
-No language model and no video model runs while a visitor plays. A scripted player holds
-the controls until the visitor takes them, and its actions show on the pad. Each world
-adds `<name>.rules.js` (rules, scripted player, input, board) and `<name>.js` (the bare
-drawing) under `world/scenes/`; `kit.js` is what the drawings share.
+Nothing is computed while a visitor watches. Each world is `<name>.rules.js` (rules, scripted
+player, what happens in words, which keys are held) and `<name>.js` (the bare drawing, lit
+by one sun so that the model has shadows to keep) under `world/scenes/`; `kit.js` is what the
+drawings share.
 
-A scripted play is saved as a clip (draft frames, the same frames as object ids, the
-logged state) and painted by the video model in `video-cap-v1`. A style is a prompt and
-the names SAM 3 should look for, kept in `tools/world_styles.json`:
+A play is saved as a clip (draft frames, the same frames as object ids, the logged state,
+one sentence per stretch the model paints) and painted by `experiments/world/replay.py` in
+`video-cap-v1`, which also keeps a copy of these worlds and tools. A style is a prompt and
+the names SAM 3 should look for, kept in `tools/world_styles.json`. A run names the noise,
+the steps and what each object keeps, such as
+`{"scale": 2, "sigmas": ["0.98"], "steps": 4, "whole": true, "objects": 0.9, "share": {"light": 0.3}, "grow": {"light": 16}}`;
+the runs behind the site's films are in `experiments/world/plans/site_films.json` there.
 
 ```sh
-# world/scenes/export.html?scene=drive&save downloads drive.tar; Save clip on world/ does the same for your own play
-python3 tools/world_clip.py drive.tar --style town coast \
-  --act "The car turns right at the crossing and stops at a red traffic light."
-cd ../video-cap-v1
-python scripts/sagemaker/submit_world.py ../code_as_casuality/drive-town.npz --queue vla-ondemand --parallel \
-  --runs '[{"scale": 2, "sigmas": ["0.98"], "steps": 4, "tag": "pin", "share": {"light": 0.3, "car": 0.9}, "grow": 16}]'
-cd ../code_as_casuality
+# world/scenes/export.html?scene=drive&save downloads drive.tar
+python3 tools/world_clip.py drive.tar --style town
+# paint drive-town.npz in video-cap-v1, then:
 python3 tools/world_light.py drive-town.npz <run>/drive-town-x2
-python3 tools/world_replay.py <run>/drive-town-x2/sigma0.98-steps4-turbo4-pin --scene drive --style town \
-  --match car --fact "Light as coded=95%"
+python3 tools/world_replay.py <run>/drive-town-x2/sigma0.98-steps4-turbo4-w --scene drive --style town
 ```
 
-Three settings decide who draws the picture.
+`world_replay.py` draws the held keys into the film and into the draft, saves a first frame
+of each (`poster.jpg`, `draft.jpg`) and a small still for the row's button (`mini.jpg`,
+`--mini-at FRAME`), and lists the world in `gallery/world/replays.json`. `tools/world_push_plan.mjs` plans the push play.
 
-Sigma is how much of the draft is replaced by noise before the model paints. Up to 0.88 the
-bare draft comes back almost as it went in, at 0.94 the model paints surfaces and some scenery
-and everything stays where the code put it, at 0.98 it paints a whole world and starts to
-move and invent things.
+Four things decide who draws the picture.
+
+The draft's look. The model keeps the coarse look of what it is given, so a draft of balls on
+sticks, bare boxes and flat bright colours comes back as a cartoon, at any setting that still
+follows it. A draft that a camera could have seen comes back as footage: uneven dark tree
+crowns, walls with rows of windows, muted ground that drifts in tone, a low sun with long
+shadows, and a camera where a film crew would put one (low behind the car, on a mast over
+the field). `kit.js` holds these shapes. The draft also has to show how fast things go by: a
+plain road or one even green looks the same at any speed, and the model then picks a pace of
+its own in every stretch. Dashes on the road and woods and fields under the glider tie the
+film's speed to the code's.
+
+Sigma is how much of the draft is replaced by noise before the model paints. At 0.98 the
+model paints a whole world and the code's objects stay where they are. At 0.99 the film looks
+real even from a plain draft, but the car stops turning and the T becomes another block. At 1
+the draft is gone: the film is stable and real for fifteen seconds and does nothing the code
+said. At 0.97 a natural-looking draft still comes back as footage and the film keeps the
+code's speed and small things better: the drive's lamp shows the logged colour on every frame
+at 0.97 and on three in four at 0.98. The 4-step model paints more freely than the full model at the same sigma, which stays
+closer to the draft's flat surfaces.
 
 A share holds one object tighter than the scene, and it has to be far below 1 to count: in a
 scene at 0.98 a traffic light at 0.92 is repainted with a colour of the model's own, at 0.3
 it keeps its place and its state. `grow` widens a held object by one 16-pixel token and by
-three frames to each side. Without it the model's tokens average a small or moving object
-away and hand it back to the scene: the light was right on 28% of its frames at share 0.5
-and on 95% at share 0.3 with `grow`.
+three frames to each side, or the model's tokens average a small or moving object away.
 
-The prompt paints what it names. Naming the rings or the fruit makes the model add its own,
-so a caption describes the scenery and the motion, and leaves what carries state to the draft.
+The prompt. Each stretch of about four seconds gets its own sentence from the rules'
+`describe`, and it says what the camera sees: which fruit fly and which is spared, that the
+car steers round a corner. One stretch holds one event: a rule that runs across two
+stretches is painted twice or not at all. Every prompt ends with "in one continuous, unbroken take with no
+cuts", or the model opens a new shot behind the frames it was given to continue. What the
+prompt leaves open the model fills in, so the sentence also gives the pace ("slowly, at an
+easy town speed"; a "car commercial" drives fast), the side of the picture when the camera
+stands still ("walks round to the right-hand end of the block and pushes it to the left"),
+and the number of things in view ("one glowing orange hoop ahead, nothing else in the air").
 
-The run finds every object in the painted video with SAM 3 and reports its overlap with the
-masks the code drew, and `world_light.py` reads the painted lamp's colour against the logged
-state: that is how far the picture obeys the code. The last command encodes one render for
-the web into `gallery/media/world/` and lists it in `gallery/world/replays.json`; the page
-then offers the style next to Code draft, shows the numbers, and the board and the action
-pad follow the film. `--match` names the objects whose overlap is shown: leave out one whose
-prompt covers another region than its mask, like a traffic light without its pole or a hang
-glider with its pilot, which SAM 3 does not match in the draft either.
+The length of what is painted at once. The model is trained on clips of 124 to 362 frames, so
+a 15-second clip fits in one piece: `"whole": true` in a run paints all 362 frames together,
+from the clip's prompt for the whole film (`world_clip.py --whole`, by default the stretches'
+sentences in order). Nothing is handed from stretch to stretch, so the film has no seams and
+one look from the first frame to the last, and it takes no longer (about 11 minutes on one
+H100 at 1280x768). Painted a stretch of 124 frames at a time, each stretch is shown the last
+17 frames of the one before with 22% noise on them and is free after that: the look drifts
+from stretch to stretch and the picture jumps where one takes over. `"fade": true` turns the
+jump into a dissolve, which still shows as a drift; `carry` only moves it 17 frames on. Keep
+the stretches for clips longer than 362 frames.
+
+A whole film follows the draft more closely than stretches do at the same noise, so it needs
+more of it to look like a photograph. Measured at 1280x768: the drive at 0.99 (the lamp as
+coded on 98% of frames; 0.985 still looks rendered, 0.995 loses the route), the glide at
+0.985 (0.995 moves the camera under the wing), the push at 0.98 (0.985 adds a second person).
+At 0.99 the car rolled through its stop until the prompt said that nothing in the picture
+moves while it stands: a state with no motion in it has to be told, the draft alone does not
+hold it at that noise.
+
+A fixed camera can keep its background exactly. `world_plate.py clip.npz render.mp4` takes
+the background a first film painted, as what each pixel shows while no object is near it,
+and writes a clip at the film's size with that background as the draft and the code's
+objects on top. A whole run of that clip with `"scale": 1, "scene": 0`, the objects at 1.0
+and `"grow": 32` repaints only the objects: the background cannot change, and the model has
+nowhere to add objects of its own. The slice film is made this way, at 0.92. Install it with
+`world_replay.py <arm> --draft <the code's draft>.mp4` so the page still shows the code's draft.
+
+The model paints what the draft shows of an object, so a state the film must show has to be
+visible in the draft. The slice draft turns each half's cut face to the camera and gives it
+that fruit's flesh, and the halves have a mask of their own (`halves`): with the faces
+edge-on, an orange or a tomato was painted whole after its cut. Above 0.95 the model starts
+to swap fruit, so the halves stay at 0.92 to 0.95.
+
+The two first-person worlds were painted in one piece at 2x. The ski run (`ski`, style
+`alps`) is at 0.985 with the gates at 0.3 and the skis at 0.6, both grown by 16: both gates
+come up on the draft's frames and side. The storm fight (`strike`, style `storm`) is at 0.99
+with the creature at 0.6, the pit at 0.5 and the sword hand at 0.75, grown by 16. Its first
+draft had ball-crowned trees and cone tufts and came back as a game render at every noise
+level; without them, with smoother rock and a prompt that names a live-action film, the same
+rules came back as footage. The creature's flashing, the blast and the pit sit on the
+draft's frames; lightning does not, the model places its own. The strike film on the site
+has since been replaced by another render.
+
+`world_light.py` reads the painted lamp's colour against the logged state, and the run finds
+every object in the painted video with SAM 3 and reports its overlap with the masks the code
+drew: that is how far the picture obeys the code.
 
 ## Build on the controller
 

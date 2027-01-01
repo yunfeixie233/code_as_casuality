@@ -1,15 +1,24 @@
-// Slicing balls that are tossed into the air. The rules of the throw and of the cut, and the scripted swipes
-// that play until someone swipes. State in, state out: no rendering and no model call.
+// Slicing balls that are tossed into the air. The rules of the throw and of the cut, and the scripted swipes.
+// State in, state out: no rendering and no model call.
 // Lengths are metres in the plane the balls fly in: x to the right, y up from the grass.
 export const HZ = 60, FPS = 24, FRAMES = 362;
 const DT = 1 / HZ, G = 9.81;
 
 // What the fixed camera sees of that plane: its centre and its size.
 export const VIEW = { x: 0, y: 4.2, wide: 19.2, high: 11.52, back: 15, fov: 42 };
-export const BLADE = { speed: 24, least: 6, reach: 0.85, part: 1.9, carry: 1.3 };
+export const BLADE = { speed: 24, least: 6, reach: 0.85, part: 2.6, carry: 1.3 };
 // The throws come round again after this many seconds.
 export const LAP = 15;
-export const COLOURS = ["#f2603c", "#8a5cf0", "#12a594", "#f2b01e", "#e5489b"];
+// What can be thrown. The code picks one for every throw and gives the draft its skin, flesh and size;
+// the prompt names it, and the video model paints it.
+export const KINDS = [
+  { name: "watermelon", many: "watermelons", skin: "#2f5f2c", flesh: "#d8414a", r: 1.3 },
+  { name: "orange", many: "oranges", skin: "#e8891f", flesh: "#f4b24c", r: 0.85 },
+  { name: "tomato", many: "tomatoes", skin: "#c5281f", flesh: "#dc5a44", r: 0.8 },
+  { name: "red cabbage", many: "red cabbages", skin: "#66306a", flesh: "#cdb0d3", r: 1.1 },
+  { name: "lemon", many: "lemons", skin: "#e5c530", flesh: "#f2e6a0", r: 0.72 },
+];
+export const COLOURS = KINDS.map(kind => kind.skin);
 
 function seeded(seed) {
   return () => {
@@ -28,7 +37,7 @@ export const THROWS = (() => {
     const mid = (rnd() - 0.5) * 7;
     for (let k = 0; k < count; k++) {
       const x = mid + (k - (count - 1) / 2) * 3.4 + (rnd() - 0.5), up = 11.6 + rnd() * 1.7;
-      out.push({ t: t + k * 0.16, x, y: -0.4, vx: -x * 0.16 + (rnd() - 0.5) * 1.6, vy: up, r: 0.56 + rnd() * 0.14, colour: out.length % COLOURS.length, spin: (rnd() - 0.5) * 5, cut: true });
+      out.push({ t: t + k * 0.16, x, y: -0.4, vx: -x * 0.16 + (rnd() - 0.5) * 1.6, vy: up, r: KINDS[out.length % KINDS.length].r * (0.95 + rnd() * 0.1), colour: out.length % KINDS.length, spin: (rnd() - 0.5) * 5, cut: true });
     }
   }
   // Two are left alone: what is not cut comes down whole.
@@ -135,12 +144,6 @@ export const policy = hand;
 export const row = s => [s.tick, r(s.blade.x), r(s.blade.y), +s.blade.down, s.cuts,
   s.balls.map(b => [b.id, b.half, r(b.x), r(b.y), r(b.a), b.r, b.colour, r(b.vx), r(b.vy)]), s.trail.map(([x, y]) => [r(x), r(y)])];
 
-// What a player asks for: the pointer on the picture, from 0 to 1 across and down, and whether it is pressed.
-export function input(io, s) {
-  if (!io.pointer) return { x: s.blade.x, y: s.blade.y, down: false };
-  return { x: VIEW.x + (io.pointer.u - 0.5) * VIEW.wide, y: VIEW.y + (0.5 - io.pointer.v) * VIEW.high, down: io.pointer.down };
-}
-
 // The whole scripted play, logged at the video frame rate.
 export function episode() {
   const s = start(), rows = [];
@@ -151,13 +154,50 @@ export function episode() {
   return rows;
 }
 
+// "a watermelon, two oranges and a lemon", in the order they come.
+const NUMBER = ["no", "one", "two", "three", "four", "five", "six"];
+function listed(ids, one) {
+  const tally = new Map();
+  for (const id of ids) tally.set(THROWS[id].colour, (tally.get(THROWS[id].colour) || 0) + 1);
+  const parts = [...tally].map(([kind, n]) => n > 1 ? `${NUMBER[n] || n} ${KINDS[kind].many}` : `${one || (/^[aeiou]/.test(KINDS[kind].name) ? "an" : "a")} ${KINDS[kind].name}`);
+  return parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : parts[0];
+}
+
+// What happens between two frames of a play, in words, for the video model's prompt: which fruit and vegetables
+// fly, wave by wave as they are thrown, and which of them the blade leaves alone.
+export function describe(rows, from, to) {
+  const seen = [], cut = new Set(), parted = new Set();
+  rows.forEach((row, at) => {
+    for (const [id, half] of row[5]) {
+      if (half) cut.add(id);
+      if (at < from || at >= to) continue;
+      if (!seen.includes(id)) seen.push(id);
+      if (half) parted.add(id);
+    }
+  });
+  if (!seen.length) return "Nothing is in the air yet.";
+  const waves = [];
+  for (const id of seen) {
+    const last = waves[waves.length - 1];
+    if (last && THROWS[id].t - THROWS[last[last.length - 1]].t < 0.5) last.push(id);
+    else waves.push([id]);
+  }
+  // Told all at once, the model throws them all at once.
+  const order = waves.map((wave, i) => `${i ? "then" : waves.length > 1 ? "first" : "only"} ${listed(wave)}${wave.length > 1 ? " together" : ""}`).join(", ");
+  const fly = `Only a few are in the air at any moment: ${order}. Nothing else flies.`, spared = seen.filter(id => !cut.has(id));
+  if (!parted.size) return `${fly} They rise and fall untouched.`;
+  // No knife and no hand are named: the model would paint them.
+  const stroke = "cut cleanly in two in mid-air by a stroke too fast to see";
+  const after = "The halves show their fresh wet insides, spin apart and fall.";
+  if (!spared.length) return `${fly} Each is ${stroke}. ${after}`;
+  return `${fly} Each is ${stroke}, except ${listed(spared, "one")}, which ${spared.length > 1 ? "fall" : "falls"} back whole. ${after}`;
+}
+
 export const META = {
   key: "slice",
   title: "Slice what is thrown",
-  lede: "A swipe, not a direction. The code throws every ball on the same arc and parts it under a fast stroke; a video model paints the fruit.",
-  ids: { balls: "red" },
-  keys: [],
-  takeover: "Scripted swipes. Swipe across the picture to take over.",
+  lede: "A swipe, not a direction. Code throws every fruit on an arc and parts it under a fast stroke; a video model paints the rest.",
+  ids: { balls: "red", halves: "green" },
   // Where the blade is on the picture, from 0 to 1 across and down.
   pointer: row => row[3] ? [0.5 + (row[1] - VIEW.x) / VIEW.wide, 0.5 - (row[2] - VIEW.y) / VIEW.high] : null,
   readout: row => [["In the air", `${row[5].filter(b => !b[1]).length} whole, ${row[5].filter(b => b[1]).length} halves`], ["Cut", `${row[4]}`], ["Blade", row[3] ? "down" : "up"]],

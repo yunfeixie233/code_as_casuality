@@ -8,7 +8,9 @@ const rules = await import(`./${key}.rules.js`), look = await import(`./${key}.j
 const view = document.getElementById("view"), say = document.getElementById("say");
 const studio = new Studio(view, look.SETUP);
 studio.size(...SIZE);
-const rows = rules.episode(), stage = look.build(studio), dt = 1 / rules.FPS;
+const rows = await rules.episode(), stage = look.build(studio), dt = 1 / rules.FPS;
+// The video model paints 124 frames at a time and starts a new stretch every 90.
+const WINDOW = 124, EVERY = 90, LOCKED = 17;
 const from = +params.get("from") || 0, count = +params.get("count") || rows.length - from, name = params.get("name") || key;
 let at = -1;
 
@@ -50,7 +52,20 @@ async function clip(onStep = () => {}) {
     files.push([`ids/${String(i).padStart(4, "0")}.png`, await grab("image/png")]);
     onStep(i + 1);
   }
-  const note = { scene: key, title: rules.META.title, fps: rules.FPS, size: SIZE, frames: count, ids: rules.META.ids, columns: rules.COLUMNS, rows: rows.slice(from, from + count) };
+  const part = rows.slice(from, from + count);
+  const note = { scene: key, title: rules.META.title, fps: rules.FPS, size: SIZE, frames: count, ids: rules.META.ids, columns: rules.COLUMNS, rows: part };
+  // What happens in every stretch the model paints, in words, and the keys held at every frame, for the picture.
+  if (rules.describe) {
+    note.acts = [];
+    // A stretch keeps its frames from behind the locked ones up to where the next stretch takes over.
+    for (let start = 0; ; start += EVERY) {
+      const last = start + WINDOW >= count;
+      note.acts.push(rules.describe(part, start ? start + LOCKED : 0, last ? count : start + EVERY + LOCKED));
+      if (last) break;
+    }
+  }
+  if (rules.META.keys) note.keys = part.map(row => rules.META.keys(row));
+  if (rules.META.pointer) note.pointer = part.map(row => rules.META.pointer(row));
   files.push(["clip.json", new TextEncoder().encode(JSON.stringify(note))]);
   return tar(files);
 }
