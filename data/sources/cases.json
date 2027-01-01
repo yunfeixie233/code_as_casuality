@@ -4060,11 +4060,11 @@
         "program": {
           "path": "vsb_physics_91/edit_video.py",
           "lines": [
-            113,
-            120,
-            125
+            114,
+            121,
+            126
           ],
-          "highlight": 113
+          "highlight": 114
         },
         "comparison": {
           "frame": 101,
@@ -4159,11 +4159,11 @@
         "program": {
           "path": "vsb_chemistry_216/edit_video.py",
           "lines": [
-            179,
+            178,
             224,
             241
           ],
-          "highlight": 179
+          "highlight": 178
         },
         "comparison": {
           "frame": 120,

@@ -174,7 +174,7 @@ window.SITE = {
           base: "Both paper strips barely wick, then turn dry white again.",
           ours: "Blue water climbs near the top while viscous oil rises more slowly." },
         { id: "D02", chip: "Leidenfrost", ask: "Drop water onto a 250 °C pan",
-          law: ["Drive the bead smoothly across the vapor film.", "s = age-1./fps+(j+1)*dt"],
+          law: ["Drive the bead smoothly across the vapor film.", "ax = 42.-.55*(x-620.)-.24*vx+24.*math.sin(3.7*s+.3)"],
           base: "The drop flattens into a wetting puddle stuck at the center.",
           ours: "The drop beads into a glossy sphere and glides across the pan." },
         { id: "D03", chip: "Dye diffusion", ask: "Pour oil and food coloring into water",
@@ -186,7 +186,7 @@ window.SITE = {
           base: "The wetted powder stays inert with no reaction or vapor.",
           ours: "A violet iodine gas plume rises and diffuses upward from the dish." },
         { id: "D05", chip: "Dense CO₂", ask: "Pour carbon dioxide gas over lit candles",
-          law: ["Shrink each flame to zero as dense CO₂ arrives.", "dark = 1-size"],
+          law: ["Shrink each flame to zero as dense CO₂ arrives.", "size = (.72,.36,.105,0.)[min(age,3)]"],
           base: "All three candle flames stay bright beneath the tilted jar.",
           ours: "Invisible carbon dioxide pours down and snuffs out all three flames." }
       ]
