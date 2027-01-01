@@ -10,7 +10,7 @@ index.html        the page
 sw.js             service worker: keeps the page and watched walkthroughs for the next visit
 assets/           what the page is made of
   app.js            all behaviour of index.html
-  styles.css        all styles, also used by world/
+  styles.css        all styles
   inter.woff2       the page's font (inter-italic.woff2 is its italic, used for prompts)
 data/             what the page shows
   site.js           the section order, cases and short titles (window.SITE)
@@ -24,11 +24,10 @@ media/            videos and images (run node tools/audit.mjs for current sizes)
   simulation/       four synchronized videos, an initial frame and a thumbnail per case
   world/            films of the worlds that take keys, one folder per world: film.mp4, draft.mp4 and a still of each
 pusht2/           a playable demo. It is a page of its own and keeps its own copies of what it needs.
-world/            the worlds that take keys: their rules (scenes/<id>.rules.js) and a page with every rule
 tools/            helpers that are run by hand (below)
 ```
 
-The addresses `index.html`, `sw.js`, `pusht2/`, `world/` and `media/cut/E02-final.jpg` (the link
+The addresses `index.html`, `sw.js`, `pusht2/` and `media/cut/E02-final.jpg` (the link
 preview picture) are public. Keep them where they are.
 
 ## Changing the page
@@ -39,7 +38,7 @@ preview picture) are public. Keep them where they are.
   height of the window, and the benchmark card) is centred in it. The sidebar stays open only where the
   margin beside the column has room for it; that breakpoint follows from `--wide`.
 - After any change under `assets/` or `data/`, run `node tools/bump.mjs`. The page has one version number.
-  It is `VERSION` in `sw.js` and the `?v=` on the page's files in `index.html` and `world/index.html`.
+  It is `VERSION` in `sw.js` and the `?v=` on the page's files in `index.html`.
   A new number makes browsers and the service worker fetch the new files.
 - `assets/app.js` builds every media address in one place (`MEDIA`, `cut()`, `filmFile()` at the top).
   Moving a folder, or serving films from another host, is a change there and in `sw.js`.
@@ -50,14 +49,26 @@ preview picture) are public. Keep them where they are.
 
 ## Page sections
 
-The page covers video generation and editing, world modeling, heuristic world models and
-simulation. The Simulation section compares numerical references with model outputs.
+The page runs in this order: the teaser, the method figure, the same figure for a heuristic world model,
+the benchmarks, and then the downstream applications with an overview above their examples.
 
 - `hero.groups` in `data/site.js` is the teaser: three tasks with two cases each. All six go through the
   same four steps (`hero.stops`): input, track, program, render. A case says what its first step takes in
   (`input`), and a world that takes keys names its film (`film`) and shows lines of its rules file.
-- `parts` in `data/site.js` is the page: each part lists its rows by `id`, in the order they are shown.
-  Moving a row to another part, or changing the order, is an edit of those lists. The sidebar follows them.
+- `method` and `rules` in `data/site.js` are the two pipeline figures. Both are drawn by `pipeline()` in
+  `assets/app.js`, so they look alike: a prompt, then five numbered steps on a rail, each with a picture of
+  one case. A step names its `view`. The views `shot` and `keys` take their pictures from the step's `shots`
+  (a second picture fades in over the first) and show the step's `chip` in the corner.
+- `bench` in `data/site.js` is the benchmark section: a title and one row per benchmark, drawn as a radar by
+  `bench()`. Adding or removing a row changes the number of axes. Change the count in the title with it.
+- `apps` in `data/site.js` is everything under "Downstream applications". It has groups, a group has parts,
+  and a part lists its rows by `id`, in the order they are shown. Moving a row to another part, or changing
+  the order, is an edit of those lists. The overview at the top and the sidebar follow them.
+- A part shows one row at a time. Its rows are the tabs under its title, so a part is about one screen tall
+  however many rows it has. A row plays its cases one after another, then hands over to the next tab. A link to
+  a row or to a case (`#world-optics`, `#case-W08`) opens its tab.
+- The overview (`apps()` in `assets/app.js`) draws one tile per row. One tile at a time plays the result of one
+  of its cases, and the tile under the pointer keeps playing. `STAY` is how long a tile keeps the light.
 - The band of drifting pictures at the end (`wall()` in `assets/app.js`) includes cases from
   `films`, `acts` and `simulations`. Hovering over a tile previews the result. Clicking opens its
   walkthrough or the full simulation comparison. `STEP` controls speed and `SIZES` controls tile sizes.
@@ -72,9 +83,16 @@ Direct links such as `#case-sim-T01` keep the spoon experiment separate from the
 
 Run `python3 tools/import-simulations.py /path/to/video-cap-v1/work` with FFmpeg available to
 refresh the selected cases. The importer checks the shared inputs, the MiniMax-H3 prompt modes
-and the source video used by Code as Causality before copying any media. The four columns show
-the solver, MiniMax-H3 with prompt enhancement, Code as Causality and MiniMax-H3 with the original
-prompt. Use `node tools/audit.mjs` to check the files and `node tools/bump.mjs` before publishing.
+and the source video used by Code as Causality before copying any media. The three columns show
+the solver, MiniMax-H3 with prompt enhancement and Code as Causality. The importer still copies the
+MiniMax-H3 run with the original prompt (`original.mp4`), which the page does not show.
+Use `node tools/audit.mjs` to check the files and `node tools/bump.mjs` before publishing.
+
+The credit under MiniMax-H3 and Code as Causality is written once, as `AUTHOR` and `NOTES` at the top of
+`assets/app.js`, so the Simulation columns and every other comparison name the same model in the same words.
+
+The Simulation part has a third tab, Molecules and heat flow (M01 methane, T15 heat flow). These two are
+drawn animations without a solver reference, so they use the ordinary two-column comparison.
 
 ## Classifying comparisons
 
@@ -85,9 +103,9 @@ For example, classify a draining soap film by its interference colors under opti
 vibrating plate by its nodal lines under mechanical waves. The input format is a separate field.
 
 Keep the three Robotics examples in order (E13 flowers, E02 chair, E07 dough).
-Keep the Scientific illustrations examples together (S03 handprint, M01 methane, T15 heat flow).
-This row still uses the original `#world-simulation` link.
-Use the same number of examples in each other comparison row. Choose four or five
+Keep M01 methane and T15 heat flow together in Molecules and heat flow.
+This row still uses the original `#world-simulation` link. The S03 handprint is in Thermal physics.
+Give each other comparison row four to six
 distinct cases whose differences are easy to see at playback speed. Check both results against the prompt,
 the original input for an edit, and the benchmark reference or scores when available.
 The playable worlds in `acts` have their own controls and are counted separately.
@@ -100,9 +118,9 @@ When renaming a row, preserve its former anchor in `oldRows` in `assets/app.js`.
 
 1. Put its walkthrough in `media/films/` and its cuts in `media/cut/`, named by the case ID.
 2. Add its sizes to `data/cuts.json` and its text to `data/site.js` (`world`, `films`, and `hero` if it is
-   one of the six teaser videos). A new row also needs a place in `parts`.
-   The row "Action control" is `acts` in `data/site.js`: each case names a world in `world/replays.json`,
-   and its `law` is a line copied from that world's rules file.
+   one of the six teaser videos). A new row also needs a place in a part of `apps`.
+   The row "Action control" is `acts` in `data/site.js`: each case names a world by `id` and `style` (its
+   films are in `media/world/<id>-<style>/`), and its `law` is a line copied from that world's rules.
    If only SAM 3 point prompts are available, use `kind: "prompts"` with the normalized positive
    points from that frame, as in T17. Label these as prompt points in the teaser.
    A teaser case needs, in `media/cut/`: `<ID>-first.mp4` (what the first step plays) and `-first.jpg` (its

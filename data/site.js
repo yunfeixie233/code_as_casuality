@@ -1,8 +1,9 @@
 /* Paired Hugging Face outputs plus the original thermal handprint from 3c24295. See data/sources/cases.json for sources and program lines. */
 window.SITE = {
-  // The benchmarks the method figure ends in. A row is a benchmark (with core causal/physics/completion metric),
+  // The benchmarks, drawn as one radar. A row is a benchmark (with core causal/physics/completion metric),
   // the frozen model's score, the score with the method, the top of the scale, and an optional unit suffix.
   bench: {
+    title: "Consistent gains across eight benchmarks",
     keys: ["MiniMax-H3", "with Code as Causality"],
     rows: [
       ["World Models’ Last Exam", 58.37, 70.54, 100],
@@ -13,7 +14,6 @@ window.SITE = {
       ["Sci-VBench (SCC)", 2.702, 3.156, 5],
       ["RBench (Task Comp.)", 41.5, 51.5, 100],
       ["CoW-Bench", 81.43, 87.14, 100],
-      ["VideoScience (Phenom.)", 2.475, 2.644, 4],
     ],
   },
   // The teaser: three tasks, two cases each, and the same four steps for all six. A case names what its
@@ -68,17 +68,27 @@ window.SITE = {
     ]
   },
 
-  // Each part names its rows in reading order. Simulation adds the numerical
-  // references to the three kinds of video task introduced in the teaser.
-  parts: [
-    { id: "video", title: ["Video generation", "and editing"], rows: ["editing", "sim", "reasoning"] },
-    { id: "world", title: ["World", "modeling"], rows: ["dynamics", "solids", "fluids", "thermal", "waves", "optics", "fields", "chemistry", "simulation"] },
-    { id: "action", title: ["Heuristic", "world model"], rows: ["actions", "manipulation"] },
-    { id: "simulation", title: ["Simulation"], rows: ["water-air", "particles-mechanics-heat"],
-      lede: "Both MiniMax-H3 runs start from the simulation’s first frame. Code as Causality edits the video generated with the enhanced prompt." }
-  ],
+  // What the method is used for, in two groups. A group has one or more parts, and a part names its rows in
+  // reading order. A part shows one row at a time: its rows are the tabs under its title, so a part stays about
+  // one screen tall however many rows it has. The overview above the groups is drawn from this list, one tile a row.
+  // `short` is a group's name where there is little room: in the overview and in the sidebar.
+  apps: {
+    title: "Downstream applications",
+    lede: "One workflow, {tasks} kinds of task and {cases} examples. Pick a task to see its examples.",
+    groups: [
+      { id: "video", title: ["Character and scene video", "generation and editing"], short: "Video generation and editing", parts: [
+        { id: "video-rows", rows: ["editing", "sim"] }
+      ] },
+      { id: "world", title: ["World", "modeling"], parts: [
+        { id: "simulation", title: "Simulation", rows: ["water-air", "particles-mechanics-heat", "simulation"],
+          lede: "Where a numerical solver can compute what should happen, its result comes first and MiniMax-H3 starts from its first frame. Code as Causality edits the video MiniMax-H3 generates." },
+        { id: "phenomena", title: "Physical phenomena", rows: ["dynamics", "solids", "fluids", "thermal", "waves", "optics", "fields", "chemistry", "reasoning"] },
+        { id: "action", title: "Heuristic world model", rows: ["actions", "manipulation"] }
+      ] }
+    ]
+  },
 
-  // These two rows use the original prompts and paired films in data/simulation.json.
+  // These two rows use the prompts and paired films in data/simulation.json.
   // The first two values describe the two views within each video, in panel order.
   simulations: [
     { id: "water-air", title: "Water and air", clips: [
@@ -138,9 +148,29 @@ window.SITE = {
     ],
     triplet: ["original", "draft", "final"],
     verdicts: ["Accept", "One more round"],
-    loop: "Optional second round", back: ", starting again at Write code",
-    gains: "Consistent gains across nine benchmarks",
-    scale: "Each bar runs from zero to the top of its benchmark’s scale (40 dB for PSNR), with a tick at zero when a score is negative."
+    loop: "Optional second round", back: ", starting again at Write code"
+  },
+
+  // The same figure for a world that takes keys. The program is the world's rules, written once; the keys go to
+  // the rules, the rules draw a draft, and the video model paints it under a prompt. `shots` are the pictures of
+  // a step, the second fading in over the first: a cut of the case (media/cut/<id>-...), or a file under media/.
+  rules: {
+    id: "drive", kind: "Scripted keys", ask: "Gas, right turn, brake for the red light, left turn",
+    title: ["Rules keep the world consistent.", "The video model makes it look real."],
+    lede: "How the same workflow becomes a heuristic world model you steer with keys.",
+    sig: "function step(s, act) {", code: "car.v = Math.max(0, car.v + pull * DT);",
+    steps: [
+      { view: "draft", name: "Write the rules", by: "coding agent", shots: ["draft.jpg"],
+        text: "A coding agent writes the world once, as a few kilobytes of code: what the gas does to the car, when the light turns red." },
+      { view: "keys", name: "Press a key", by: "you", shots: ["draft.jpg"], chip: "W: gas",
+        text: "Each key goes straight to the rules, and the code answers right away. No language model runs while you play, so there is nothing to wait for." },
+      { view: "shot", name: "Draw the draft", by: "rules", shots: ["draft.jpg"],
+        text: "The rules keep the car’s speed, its heading and the light, and draw every frame as a plain draft." },
+      { view: "shot", name: "Paint", by: "video model", shots: ["draft.jpg", "final.jpg"], chip: "Prompt: a quiet town in late sun",
+        text: "The video model paints over the draft. The car takes the same corners, now in a street that looks real." },
+      { view: "shot", name: "Change the prompt", by: "video model", shots: ["final.jpg", "world/drive-town/swept.jpg"], chip: "New prompt: a neon boulevard at midnight",
+        text: "Change the prompt and the same play happens in another place, light or weather. The rules and the keys stay as they are." }
+    ]
   },
 
   // Each comparison belongs to one row, chosen by the main task or phenomenon.
@@ -319,7 +349,11 @@ window.SITE = {
         { id: "T16", chip: "Solar heating", ask: "Show sunlit pavement and grass through a thermal camera",
           law: ["Compute the sunlight each surface absorbs.", "absorbed = sun*exposure*(1.-albedo)"],
           base: "The pavement brightens to yellow and the grass retains its natural green.",
-          ours: "On the thermal map, the pavement warms from blue to orange while the grass stays blue." }
+          ours: "On the thermal map, the pavement warms from blue to orange while the grass stays blue." },
+        { id: "S03", chip: "Heat conduction", ask: "Lift a warm hand from the desk",
+          law: ["Let heat spread into the tabletop.", "exchange = 0.32*(surface-subsurface)"],
+          base: "The hand leaves no heat trace.",
+          ours: "A warm handprint remains on the desk." }
       ]
     },
     {
@@ -424,12 +458,8 @@ window.SITE = {
       ]
     },
     {
-      id: "simulation", title: "Scientific illustrations",
+      id: "simulation", title: "Molecules and heat flow",
       clips: [
-        { id: "S03", chip: "Heat conduction", ask: "Lift a warm hand from the desk",
-          law: ["Let heat spread into the tabletop.", "exchange = 0.32*(surface-subsurface)"],
-          base: "The hand leaves no heat trace.",
-          ours: "A warm handprint remains on the desk." },
         { id: "M01", chip: "Methane", ask: "Build a methane molecule",
           law: ["Fold the flat bonds into a tetrahedron.", "dirs = planar*(1.0-fold)+tetra*fold"],
           base: "The outer atoms turn into nitrogen, labeled N, and acquire extra bonds.",
@@ -463,12 +493,6 @@ window.SITE = {
   // copied from) and the video model paints the frames they drew: media/world/<id>-<style>/.
   acts: {
     id: "actions", title: "Action control",
-    lede: "Steering a world with words alone is shaky, and asking a language model at every step is slow. So a few simple rules in code do the steering, and the video model makes it look real.",
-    points: [
-      ["The rules are written once", "A coding agent writes a few kilobytes of code for each world: what the gas does to the car, when a fruit splits in two."],
-      ["Keys go straight to the rules", "Press a key and the code answers right away. No language model runs while you play, so there is nothing to wait for."],
-      ["A prompt picks the look", "The video model paints over what the rules drew. Change the prompt and the same play happens in another place, light or weather."]
-    ],
     clips: [
       { id: "drive", style: "town", bytes: 11122, chip: "Drive", ask: "Gas, right turn, brake for the red light, left turn",
         law: ["Gas pushes the car. The brake and the air hold it back.", "car.v = Math.max(0, car.v + pull * DT);"],
@@ -533,6 +557,7 @@ window.SITE = {
     ["T17", "Pour warm and chilled honey side by side"],
     ["D02", "Drop water onto a 250 °C pan"],
     ["T16", "Show sunlit pavement and grass through a thermal camera"],
+    ["S03", "Lift a warm hand from the desk"],
     ["W09", "Play a low tone through a speaker with a water tube attached"],
     ["W07", "Increase the vibration frequency of a plate covered in salt"],
     ["W11", "Replace the splashing waves beside the boat with calm water"],
@@ -553,7 +578,6 @@ window.SITE = {
     ["M08", "Stir vinegar into warm milk"],
     ["D04", "Add water to aluminum and iodine powder"],
     ["M03", "Shake a yellow indicator solution"],
-    ["S03", "Lift a warm hand from the desk"],
     ["M01", "Build a methane molecule"],
     ["T15", "Compare heat flow through rock wool, steel and wood"],
     ["E13", "Put the pink flowers in the vase"],

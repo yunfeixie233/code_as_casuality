@@ -20,6 +20,10 @@
   const NS = "http://www.w3.org/2000/svg";
   // Every prompt on the page is the same two lines: which kind it is, then the prompt.
   const kindOf = clip => clip.keys ? "Scripted keys" : clip.edit ? "Editing prompt" : "Generation prompt";
+  // The language model that rewrites the prompt for MiniMax-H3 and writes the editing program. It is named
+  // here once, so every column of the page credits it in the same words.
+  const AUTHOR = "by GPT-6.3 Astra";
+  const NOTES = { base: "Prompt Enhancement", ours: "Pixel-editing program" };
 
   function el(tag, props = {}, ...kids) {
     const node = document.createElement(tag);
@@ -614,19 +618,21 @@
     new IntersectionObserver(([entry]) => { near = entry.isIntersecting; roll(); }).observe(reel);
   }
 
-  /* ---------- method ---------- */
-  // The method as one figure. A round runs left to right along a rail: the first pass, SAM 3's tracks, the program
-  // and its draft, the repaint, and the agent's check, which may ask for one more round and no more. When the round
-  // has played, the figure ends in what it buys: each benchmark's score before and after, on that benchmark's own
-  // scale, from zero to its top.
-  function method(outlines, cuts) {
-    const M = SITE.method, size = cuts[M.id].stage, fig = $("#method");
-    const shot = (leaf, cls) => el("img", { class: cls || "", src: cut(M.id, leaf), alt: "", loading: "lazy", width: size.w, height: size.h });
+  /* ---------- the two pipelines ---------- */
+  // A pipeline as one figure: a round runs left to right along a rail, one step after another, each with a
+  // picture of the same case. The method's round is the first pass, SAM 3's tracks, the program and its draft,
+  // the repaint, and the agent's check, which may ask for one more round and no more. A world that takes keys
+  // uses the same figure: its program is the world's rules, and its last steps are the painting and a new prompt.
+  function pipeline(fig, M, outlines, cuts) {
+    const size = cuts[M.id].stage;
+    // A picture is a cut of the case, or a file of its own under media/.
+    const shot = (leaf, cls) => el("img", { class: cls || "", src: leaf.includes("/") ? MEDIA + leaf : cut(M.id, leaf), alt: "", loading: "lazy", width: size.w, height: size.h });
     const line = (text, cls) => {
       const row = el("span", { class: `mf-ln ${cls}`, text });
       row.style.setProperty("--n", text.length);
       return row;
     };
+    const said = step => step.chip ? [el("i", { class: "mf-chip say", text: step.chip })] : [];
     const views = {
       first: () => [shot("first.jpg")],
       track() {
@@ -637,57 +643,47 @@
         return [shot("first.jpg"), svg, ...outlines[M.id].slice(0, 1).map(shape => el("i", { class: "mf-chip", text: shape.name }))];
       },
       // The program's signature, then the line of it that carries the rule.
-      draft: () => [shot("draft.jpg"), el("code", { class: "mf-code" }, line(SITE.hero.sig.join(""), "sig"), line(`  ${M.code}`, "rule"))],
+      draft: () => [shot("draft.jpg"), el("code", { class: "mf-code" }, line(M.sig || SITE.hero.sig.join(""), "sig"), line(`  ${M.code}`, "rule"))],
       noise: () => [shot("noise.jpg"), shot("final.jpg", "mf-after"), shot("noise.jpg", "mf-inset")],
       check: () => [el("div", { class: "mf-trio", "aria-hidden": "true" },
         ...["first.jpg", "draft.jpg", "final.jpg"].map((leaf, i) => el("span", {}, shot(leaf), M.triplet[i]))),
-        el("div", { class: "mf-verdict", "aria-hidden": "true" }, ...M.verdicts.map((text, i) => el("i", { class: i ? "more" : "ok", text })))]
+        el("div", { class: "mf-verdict", "aria-hidden": "true" }, ...M.verdicts.map((text, i) => el("i", { class: i ? "more" : "ok", text })))],
+      // One picture, or two with the second fading in over the first, and what was asked for in its corner.
+      shot: step => [shot(step.shots[0]), ...step.shots.slice(1).map(leaf => shot(leaf, "mf-after")), ...said(step)],
+      // The same picture, moving in on the keys drawn into its corner.
+      keys: step => [shot(step.shots[0], "mf-zoom"), ...said(step)]
     };
-    const steps = M.steps.map((step, i) => el("li", { class: `mf-step ${step.view}` },
+    const steps = M.steps.map((step, i) => el("li", { class: `mf-step ${step.view}${i === M.steps.length - 1 ? " end" : ""}` },
       el("i", { class: "mf-node", "aria-hidden": "true", text: String(i + 1) }),
       el("div", { class: "mf-name" }, el("b", { text: step.name })),
-      el("div", { class: "tile" }, ...views[step.view]()),
+      el("div", { class: "tile" }, ...views[step.view](step)),
       el("p", {}, units(step.text))));
-    const ask = el("p", { class: "mf-ask ask bubble" }, el("span", { class: "ask-kind", text: "Prompt" }), el("span", { class: "ask-text", text: M.ask }));
-    const loop = el("li", { class: "mf-loop", "aria-hidden": "true" }, el("span", { text: M.loop }), el("small", { text: M.back }));
-    const flow = el("ol", { class: "mf-flow" }, ...steps, loop);
-
-    // The benchmarks: a row each, the frozen model's score and the method's on one track.
-    const { keys, rows } = SITE.bench;
-    const show = (v, top, unit) => (unit ? `${v.toFixed(1)}${unit}` : top === 100 ? `${v.toFixed(1)}%` : v.toFixed(2)).replace("-", "−");
-    const list = el("ol", { class: "mf-rows", "aria-label": `${keys[0]}, then ${keys[1]}` }, ...rows.map(([name, base, ours, top, unit], i) => {
-      const low = Math.min(0, base, ours), at = v => `${((v - low) / (top - low) * 100).toFixed(2)}%`;
-      const track = el("span", { class: "mf-track", "aria-hidden": "true" },
-        ...(low < 0 ? [el("i", { class: "zero" })] : []), el("i", { class: "bar" }), el("i", { class: "base" }), el("i", { class: "ours" }));
-      const row = el("li", { class: "mf-row" }, el("span", { class: "mf-rn", text: name }), track,
-        el("span", { class: "mf-rv" }, show(base, top, unit), el("span", { class: "to" }, " → ", el("b", { text: show(ours, top, unit) }),
-          unit || top === 100 ? "" : el("small", { text: ` of ${top}` }))));
-      [["--a", at(base)], ["--b", at(ours)], ["--z", at(0)], ["--i", i]].forEach(([name, value]) => row.style.setProperty(name, value));
-      return row;
-    }));
-    const key = el("p", { class: "mf-key" }, ...keys.map((name, k) => el("span", { class: k ? "ours" : "base" }, el("i", { "aria-hidden": "true" }), name)));
-    const gain = el("div", { class: "mf-gain", id: "benchmarks" },
-      el("div", { class: "mf-gain-head" }, el("h3", { text: M.gains }), key), list, el("p", { class: "mf-note", text: M.scale }));
+    const ask = el("p", { class: "mf-ask ask bubble" }, el("span", { class: "ask-kind", text: M.kind || "Prompt" }), el("span", { class: "ask-text", text: M.ask }));
+    const loop = M.loop ? [el("li", { class: "mf-loop", "aria-hidden": "true" }, el("span", { text: M.loop }), el("small", { text: M.back }))] : [];
+    // The step with the code has the widest column: the third of the method, the first of the rules.
+    const flow = el("ol", { class: M.steps[0].view === "draft" ? "mf-flow lead" : "mf-flow" }, ...steps, ...loop);
     const again = el("button", { class: "btn mf-again", type: "button", text: "Play again", hidden: "" });
-    fig.append(el("p", { class: "mf-lede", text: M.lede }), el("div", { class: "mf-top" }, ask, again), flow, gain);
+    fig.style.setProperty("--ar", `${size.w}/${size.h}`);
+    fig.append(el("p", { class: "mf-lede", text: M.lede }), el("div", { class: "mf-top" }, ask, again), flow);
 
-    // One step at a time, each when the one before it has had its say, and the gains last.
+    // One step at a time, each when the one before it has had its say.
     const WAIT = [900, 1500, 1900, 2200, 1900];
     let timers = [];
-    const all = () => { [...steps, loop, gain].forEach(node => node.classList.add("on")); steps.forEach(node => node.classList.add("past")); };
+    const parts = [...steps, ...loop];
+    const all = () => { parts.forEach(node => node.classList.add("on")); steps.forEach(node => node.classList.add("past")); };
     function play() {
       timers.forEach(clearTimeout);
       timers = [];
-      [...steps, loop, gain].forEach(node => node.classList.remove("on", "past"));
+      parts.forEach(node => node.classList.remove("on", "past"));
       again.hidden = true;
       void fig.offsetWidth;
       let t = 120;
       steps.forEach((node, i) => {
         timers.push(setTimeout(() => { node.classList.add("on"); if (i) steps[i - 1].classList.add("past"); }, t));
-        t += WAIT[i];
+        t += WAIT[i % WAIT.length];
       });
-      timers.push(setTimeout(() => loop.classList.add("on"), t - 700));
-      timers.push(setTimeout(() => { steps[steps.length - 1].classList.add("past"); gain.classList.add("on"); }, t + 500));
+      loop.forEach(node => timers.push(setTimeout(() => node.classList.add("on"), t - 700)));
+      timers.push(setTimeout(() => { steps.at(-1).classList.add("past"); }, t + 500));
       timers.push(setTimeout(() => { again.hidden = false; }, t + 2600));
     }
     again.addEventListener("click", play);
@@ -698,16 +694,79 @@
       play();
     }, { rootMargin: "-30% 0px -30% 0px" });
     seen.observe(flow);
-    // A reader who reaches the benchmarks once the steps have begun to leave the window gets the figure whole,
-    // and does not wait for a round they are no longer watching.
-    new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting) || gain.classList.contains("on") || flow.getBoundingClientRect().top > 54) return;
+  }
+
+  /* ---------- benchmarks ---------- */
+  // Pairs of scores on a radar, one axis a benchmark. An axis runs from zero to the better of its two scores, so a shape
+  // shows a share of the best.
+  function bench() {
+    const { title, keys, rows } = SITE.bench, box = $("#benchPair");
+    $("#benchTitle").textContent = title;
+    const show = (v, top, unit) => (unit ? `${v.toFixed(1)}${unit}` : top === 100 ? `${v.toFixed(1)}%` : v.toFixed(2)).replace("-", "−");
+    const said = rows.map(([name, base, ours, top, unit]) => `${name}: ${show(base, top, unit)} to ${show(ours, top, unit)}`).join(", ");
+    const key = el("p", { class: "bn-key" },
+      ...keys.map((name, k) => el("span", { class: k ? "ours" : "base" }, el("i", { "aria-hidden": "true" }), name)));
+
+    // Where the names do not fit around the radar, its axes are numbered and this list names them.
+    const list = el("ol", { class: "bn-list" }, ...rows.map(([name, base, ours, top, unit], i) =>
+      el("li", {}, el("span", { class: "bn-n", text: String(i + 1) }), el("span", { text: name }),
+        el("span", { class: "bn-val" }, `${show(base, top, unit)} → `, el("b", { text: show(ours, top, unit) })))));
+    const plot = el("div", { class: "bn-plot" }), card = el("div", { class: "bn-card" }, plot, key, list);
+    box.append(card);
+
+    const pen = document.createElement("canvas").getContext("2d");
+    const family = getComputedStyle(plot).fontFamily;
+    const wide = (text, weight, size) => { pen.font = `${weight} ${size}px ${family}`; return pen.measureText(text).width; };
+    const n = rows.length, angle = i => -Math.PI / 2 + i * 2 * Math.PI / n;
+    let drawn = 0;
+    function draw() {
+      const W = Math.floor(plot.clientWidth);
+      if (!W || W === drawn) return;
+      drawn = W;
+      const tight = W < 600, size = 13, lh = size * 1.35, gap = 12;
+      card.classList.toggle("tight", tight);
+      const pairs = rows.map(([, base, ours, top, unit]) => [show(base, top, unit), show(ours, top, unit)]);
+      // The radius is what the labels beside the chart leave of the width.
+      let R = tight ? Math.min(140, W / 2 - 30) : 150;
+      if (!tight) rows.forEach(([name], i) => {
+        const c = Math.abs(Math.cos(angle(i)));
+        const w = Math.max(wide(name, 600, size), wide(`${pairs[i][0]} → `, 400, size) + wide(pairs[i][1], 600, size));
+        if (c > .25) R = Math.min(R, (W / 2 - w - 2) / c - gap);
+      });
+      R = Math.max(48, Math.floor(R));
+      const pad = tight ? gap + size + 6 : gap + 2 * lh + 2, H = Math.ceil(2 * (R + pad)), cx = W / 2, cy = pad + R;
+      const at = (i, f) => [cx + R * f * Math.cos(angle(i)), cy + R * f * Math.sin(angle(i))].map(v => v.toFixed(1));
+      const share = (row, k) => Math.max(0.05, row[1 + k] / Math.max(row[1], row[2]));
+      const rings = [1, 2, 3, 4].map(k => `<circle class="bn-ring${k === 4 ? " out" : ""}" cx="${cx}" cy="${cy}" r="${(R * k / 4).toFixed(1)}"/>`).join("");
+      const spokes = rows.map((_, i) => `<path class="bn-spoke" d="M${cx} ${cy}L${at(i, 1).join(" ")}"/>`).join("");
+      const shapes = [0, 1].map(k => {
+        const points = rows.map((row, i) => at(i, share(row, k)));
+        return `<g style="--c:var(--${k ? "ours" : "base"})"><path class="bn-s${k ? " ours" : ""}" d="M${points.map(p => p.join(" ")).join("L")}Z"/>` +
+          points.map(([x, y]) => `<circle class="bn-dot" cx="${x}" cy="${y}" r="${k ? 4 : 3.5}"/>`).join("") + "</g>";
+      }).join("");
+      const labels = rows.map(([name], i) => {
+        const c = Math.cos(angle(i)), s = Math.sin(angle(i));
+        if (tight) return `<text class="bn-lab bn-n" text-anchor="middle" font-size="${size}" x="${(cx + (R + gap + 4) * c).toFixed(1)}" y="${(cy + (R + gap + 4) * s + size * .35).toFixed(1)}">${i + 1}</text>`;
+        const x = (cx + (R + gap) * c).toFixed(1), y = cy + (R + gap) * s;
+        const anchor = Math.abs(c) < .3 ? "middle" : c > 0 ? "start" : "end";
+        const y0 = s > .3 ? y + size * .8 : s < -.3 ? y - 3 - lh : y + size * .35 - lh / 2;
+        return `<text class="bn-lab" text-anchor="${anchor}" font-size="${size}" x="${x}" y="${y0.toFixed(1)}">${name.replace(/&/g, "&amp;").replace(/</g, "&lt;")}` +
+          `<tspan class="bn-v" x="${x}" dy="${lh.toFixed(1)}">${pairs[i][0]} → <tspan class="bn-o">${pairs[i][1]}</tspan></tspan></text>`;
+      }).join("");
+      plot.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${keys[0]}, then ${keys[1]}. ${said}">` +
+        `${rings}${spokes}<g class="bn-shapes" style="transform-origin:${cx}px ${cy}px">${shapes}</g>${labels}</svg>`;
+    }
+    new ResizeObserver(draw).observe(plot);
+    draw();
+
+    // The shapes grow when the chart comes into view.
+    if (still) return box.classList.add("on");
+    const seen = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      box.classList.add("on");
       seen.disconnect();
-      timers.forEach(clearTimeout);
-      timers = [];
-      all();
-      again.hidden = false;
-    }, { threshold: .4 }).observe(gain);
+    }, { threshold: .25 });
+    seen.observe(box);
   }
 
   /* ---------- world model ---------- */
@@ -853,7 +912,7 @@
     link.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
     return link;
   }
-  function comparison(cuts, row) {
+  function comparison(cuts, row, onward) {
     const groups = row.groups || [{ name: "", clips: row.clips }];
     const clips = groups.flatMap(group => group.clips);
     const lawTitle = el("b"), lawCode = el("code");
@@ -862,8 +921,8 @@
     // An editing case also shows the video it starts from.
     const [source, base, ours] = [
       ["source", "Original video", "Input to both results"],
-      ["base", "MiniMax-H3", "Prompt Enhancement", "by GPT-6.3 Astra"],
-      ["ours", "Code as Causality", "Pixel-editing program", "by GPT-6.3 Astra"]
+      ["base", "MiniMax-H3", NOTES.base, AUTHOR],
+      ["ours", "Code as Causality", NOTES.ours, AUTHOR]
     ].map(([side, name, text, author]) => {
       const video = el("video", { playsinline: "", preload: "none" });
       video.muted = true;
@@ -884,7 +943,7 @@
     const full = el("button", { class: "btn", type: "button" });
     full.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8L10.4 6z" fill="currentColor"/></svg>Watch the walkthrough';
     const duo = el("div", { class: "duo" }, el("div", { class: "duo-trio" },
-      el("div", { class: "duo-top" }, el("div", { class: "duo-prompt ask bubble" }, kind, ask), full),
+      el("div", { class: "duo-top" }, el("div", { class: "duo-prompt ask bubble" }, kind, ask), el("div", { class: "duo-tools" }, full, link)),
       source.node, base.node, agent, ours.node));
     const tile = $(".tile", ours.node), rival = $(".tile", base.node);
     const point = () => aim(pointer, flow, law, tile, rival, base.note);
@@ -918,7 +977,10 @@
         turn = setTimeout(() => {
           duo.classList.remove("turn");
           // Paused or scrolled away during the fade: the case stays, and goes on when it plays again.
-          if (pair.seen && !grip.paused && !dialog.open) show(after());
+          if (!pair.seen || grip.paused || dialog.open) return;
+          // After its last case the row hands over to the next row of its part, and waits there at its first case.
+          if (current === clips.at(-1) && onward(duo)) { pair.seen = false; show(clips[0]); }
+          else show(after());
         }, FADE);
       } };
 
@@ -1083,17 +1145,15 @@
       reserve();
     }).observe(duo);
     document.fonts?.ready.then(reserve);
-    return el("article", { class: "wm", id: `world-${row.id}` },
-      el("div", { class: "wm-head" }, el("h3", { text: row.title }), link), duo, cases);
+    return el("article", { class: "wm", id: `world-${row.id}` }, duo, cases);
   }
 
   /* ---------- simulation ---------- */
-  // Each film contains both physical setups. The four films are the reference
-  // and the three generations, all sampled at the same 124 instants.
+  // Each film contains both physical setups. The three films are the reference
+  // and the two generations, all sampled at the same 124 instants.
   function simulation(row, records) {
     const article = el("article", { class: "wm sim", id: `world-${row.id}` });
     const link = caseLink();
-    article.append(el("div", { class: "wm-head" }, el("h3", { text: row.title }), link));
     if (!records) {
       article.append(el("p", { text: "The simulation data could not load. Reload the page to try again." }));
       return article;
@@ -1116,20 +1176,20 @@
       if (event.key === "Escape" && !details.hidden) { expand(false); toggle.focus(); }
     });
     article.append(el("div", { class: "sim-task ask bubble" },
-      el("div", { class: "sim-heading" }, el("div", {}, kind, task), toggle), params, details));
+      el("div", { class: "sim-heading" }, el("div", {}, kind, task), el("div", { class: "sim-tools" }, toggle, link)), params, details));
 
+    // The reference, then the two results under the names they have in every other row.
     const arms = [
       ["simulation", "Simulation", ""],
-      ["enhanced", "MiniMax-H3", "base", "Enhanced prompt"],
-      ["ours", "Code as Causality", "ours", "Code and diffusion"],
-      ["original", "MiniMax-H3", "base", "Original prompt"]
+      ["enhanced", "MiniMax-H3", "base"],
+      ["ours", "Code as Causality", "ours"]
     ];
     const grid = el("div", { class: "sim-grid" });
     const method = el("span");
-    const videos = arms.map(([file, name, side, note]) => {
+    const videos = arms.map(([file, name, side]) => {
       const id = `${row.id}-${file}`;
       const caption = el("figcaption", { id, class: "duo-name" },
-        el("b", { text: name }), note ? el("span", { text: note }) : method);
+        el("b", { text: name }), side ? el("span", {}, NOTES[side], " ", el("i", { text: AUTHOR })) : method);
       const video = el("video", { playsinline: "", preload: "none", "aria-labelledby": id });
       video.muted = true;
       grid.append(el("figure", { class: `duo-side ${side}` }, caption, el("div", { class: "tile" }, video)));
@@ -1172,7 +1232,7 @@
       clearTimeout(replay);
       if (!error.hidden) { show(current); return; }
       if (frame === record.frames - 1) { display(0); videos.forEach(seek); }
-      // Load only visible sets. A fast connection to one of the four files
+      // Load only visible sets. A fast connection to one of the three files
       // must not let that player run ahead while the others decode frame one.
       if (waiting.size) {
         for (const video of waiting) video.preload = "auto";
@@ -1219,7 +1279,7 @@
       if (frame !== index) {
         display(index);
         // Correct clock drift gradually. Repeated hard seeks make the slower
-        // decoders fall further behind, especially when all four start at once.
+        // decoders fall further behind, especially when all three start at once.
         for (const video of followers) {
           if (video.paused || video.seeking) continue;
           const drift = lead.currentTime - video.currentTime;
@@ -1307,7 +1367,7 @@
   // The row of worlds that take keys. On the left, a few rules take the keys and keep the state (with the size of
   // the file they are in), over the frames those rules drew. On the right, and larger, the video model's painting
   // of those frames. The two films are the same play, with the held keys drawn into both.
-  function acts(row) {
+  function acts(row, onward) {
     const file = (clip, leaf) => `${MEDIA}world/${clip.id}-${clip.style}/${leaf}`;
     const lawTitle = el("b"), lawCode = el("code"), ask = el("p", { class: "ask-text" }), size = el("span");
     const [draft, ours] = [
@@ -1357,7 +1417,9 @@
         duo.classList.add("turn");
         turn = setTimeout(() => {
           duo.classList.remove("turn");
-          if (pair.seen && !grip.paused && !dialog.open) show(after());
+          if (!pair.seen || grip.paused || dialog.open) return;
+          if (current === row.clips.at(-1) && onward(duo)) { pair.seen = false; show(row.clips[0]); }
+          else show(after());
         }, FADE);
       } };
 
@@ -1484,27 +1546,171 @@
       reserve();
     }).observe(duo);
     document.fonts?.ready.then(reserve);
-    // What the row shows, said first: where the control comes from, then the three things that follow from it.
-    const why = el("div", { class: "acts-why" }, el("p", { class: "acts-lede" }, units(row.lede)),
-      el("ul", { class: "acts-points" }, ...row.points.map(([title, text]) => el("li", {}, el("b", { text: title }), el("p", {}, units(text))))));
-    return el("article", { class: "wm", id: `world-${row.id}` },
-      el("div", { class: "wm-head" }, el("h3", { text: row.title })), why, duo, cases);
+    return el("article", { class: "wm", id: `world-${row.id}` }, duo, cases);
   }
 
   /* ---------- sections below the method ---------- */
   const clipsOf = row => row.groups ? row.groups.flatMap(group => group.clips) : row.clips;
   const rowOf = new Map([...SITE.world, ...SITE.simulations, SITE.acts].map(row => [row.id, row]));
-  function parts(cuts, records) {
-    function build(row) {
-      if (row === SITE.acts) return acts(row);
+  // The applications come in groups, and a group has one or more parts. A part shows one of its rows at a
+  // time, and the tabs under its title name them all. So a part is about one screen tall, however many rows it
+  // has. A row that has played its last case hands over to the next row.
+  // `reveals` brings a row into view for a link to it, and gives what to scroll to.
+  const reveals = new WeakMap();
+  const groupName = group => group.short || group.title.join(" ");
+  function apps(cuts, records) {
+    const A = SITE.apps;
+    function build(row, onward) {
+      if (row === SITE.acts) return acts(row, onward);
       if (SITE.simulations.includes(row)) return simulation(row, records);
-      return comparison(cuts, row);
+      return comparison(cuts, row, onward);
     }
-    $("#parts").append(...SITE.parts.map(part =>
-      el("section", { class: "world wrap", id: part.id },
-        el("h2", { class: "hl-head" }, ...part.title.flatMap((line, i) => [...(i ? [" "] : []), el("span", { class: "ln", text: line })])),
-        ...(part.lede ? [el("p", { class: "lede", text: part.lede })] : []),
-        el("div", {}, ...part.rows.map(id => build(rowOf.get(id)))))));
+    function part({ id, title, lede, rows }, name) {
+      const many = rows.length > 1;
+      const strip = el("div", { class: "tabs", role: "tablist", "aria-label": name });
+      const tabs = [], panels = [];
+      function select(i) {
+        tabs.forEach((tab, j) => {
+          tab.setAttribute("aria-selected", String(j === i));
+          tab.tabIndex = j === i ? 0 : -1;
+        });
+        panels.forEach((panel, j) => { panel.hidden = j !== i; });
+        // On a phone the tabs are one line that scrolls sideways. Keep the chosen one in sight.
+        const tab = tabs[i];
+        if (strip.scrollWidth > strip.clientWidth)
+          strip.scrollTo({ left: tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2, behavior: still ? "auto" : "smooth" });
+      }
+      // A row goes on to the next one only under a reader who is still looking at it: the rows differ in
+      // height, and a reader further down the page would see it move.
+      const onward = i => stage => {
+        if (stage.getBoundingClientRect().bottom < innerHeight / 2) return false;
+        select((i + 1) % rows.length);
+        return true;
+      };
+      rows.forEach((rowId, i) => {
+        const row = rowOf.get(rowId), panel = build(row, many ? onward(i) : () => false);
+        panels.push(panel);
+        if (!many) return panel.setAttribute("aria-label", name);
+        const tab = el("button", { class: "tab", type: "button", role: "tab", id: `tab-${row.id}`, "aria-controls": panel.id, text: row.title });
+        tab.addEventListener("click", () => select(i));
+        tabs.push(tab);
+        panel.setAttribute("role", "tabpanel");
+        panel.setAttribute("aria-labelledby", tab.id);
+        reveals.set(panel, () => { select(i); return strip; });
+      });
+      strip.append(...tabs);
+      strip.addEventListener("keydown", event => {
+        const at = tabs.indexOf(document.activeElement);
+        const to = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: tabs.length - 1 }[event.key];
+        if (at < 0 || to === undefined || event.altKey || event.ctrlKey || event.metaKey) return;
+        event.preventDefault();
+        const next = (to + tabs.length) % tabs.length;
+        select(next);
+        tabs[next].focus();
+      });
+      if (many) select(0);
+      return el("div", { class: "part", id },
+        ...(title ? [el("h3", { class: "part-head", text: title })] : []),
+        ...(lede ? [el("p", { class: "lede", text: lede })] : []),
+        ...(many ? [strip] : []),
+        el("div", { class: "rows" }, ...panels));
+    }
+    const sections = A.groups.map(group => el("section", { class: "world wrap", id: group.id },
+      el("h2", { class: "group-head" }, ...group.title.flatMap((line, i) => [...(i ? [" "] : []), el("span", { class: "ln", text: line })])),
+      ...group.parts.map(item => part(item, item.title || groupName(group)))));
+
+    // The overview: every row as a tile under its part and its group, so the whole range is in sight before
+    // the examples begin. A tile goes through the cases of its row, and leads to the row.
+    const still1 = (row, clip) => row === SITE.acts ? `${MEDIA}world/${clip.id}-${clip.style}/mini.jpg`
+      : SITE.simulations.includes(row) ? simulationFile(clip.id, records[clip.id], "mini.jpg") : cut(clip.id, "mini.jpg");
+    const clip1 = (row, clip) => row === SITE.acts ? { src: `${MEDIA}world/${clip.id}-${clip.style}/film.mp4` }
+      : SITE.simulations.includes(row) ? { src: simulationFile(clip.id, records[clip.id], "ours.mp4") }
+        : { src: cut(clip.id, "cmp.mp4"), panel: 584 / cuts[clip.id].cmp.h };
+    const tiles = [];
+    const lanes = group => group.parts.map(item => {
+      const shown = item.rows.map(id => rowOf.get(id)).filter(row => records || !SITE.simulations.includes(row));
+      const lane = el("div", { class: "map-lane" },
+        // A lane without a name keeps the line a name would take, so the tiles of every lane start level.
+        item.title ? el("a", { class: "map-part", href: `#${item.id}`, text: item.title }) : el("span", { class: "map-part", "aria-hidden": "true" }),
+        el("div", { class: "map-tiles" }, ...shown.map(row => {
+          const clips = clipsOf(row), pic = el("span", { class: "map-pic" },
+            el("img", { src: still1(row, clips[0]), alt: "", loading: "lazy", width: 480, height: 263 }));
+          const tile = el("a", { class: "map-tile", href: `#world-${row.id}` }, pic, el("b", { text: row.title }));
+          tiles.push({ tile, pic, row, clips, at: 0 });
+          return tile;
+        })));
+      // Two rows make two large tiles, three a column, more of them three columns.
+      const n = shown.length, cols = n > 3 ? 3 : 1, wide = n > 3 ? 3 : n < 3 ? 2 : 1;
+      if (n < 3) lane.classList.add("big");
+      lane.style.setProperty("--cols", cols);
+      lane.style.setProperty("--w", wide);
+      lane.dataset.w = wide;
+      return lane;
+    });
+    const count = tiles => tiles.reduce((sum, entry) => sum + entry.clips.length, 0);
+    const map = el("div", { class: "map" }, ...A.groups.map(group => {
+      const box = el("div", { class: "map-group" }, el("a", { class: "map-head", href: `#${group.id}`, text: groupName(group) }),
+        el("div", { class: "map-lanes" }, ...lanes(group)));
+      box.style.setProperty("--w", $$(".map-lane", box).reduce((sum, lane) => sum + +lane.dataset.w, 0));
+      return box;
+    }));
+    const lede = A.lede.replace("{tasks}", tiles.length).replace("{cases}", count(tiles));
+    $("#parts").append(el("section", { class: "apps wrap", id: "apps" },
+      el("h2", { class: "hl-head", text: A.title }), el("p", { class: "lede", text: lede }), map), ...sections);
+
+    // One tile at a time plays the result of its case, and the light moves on to another tile. The tile under
+    // the pointer keeps it. Where motion is not wanted, the tiles stay as they are.
+    let live = null, timer = 0, seen = false, held = null, turn = 0;
+    function rest() {
+      if (!live) return;
+      const { entry, video } = live;
+      live = null;
+      entry.tile.classList.remove("live");
+      setTimeout(() => { video.pause(); video.removeAttribute("src"); video.load(); video.remove(); }, 400);
+    }
+    function light(entry) {
+      if (live?.entry === entry) return;
+      rest();
+      const clip = entry.clips[entry.at], { src, panel } = clip1(entry.row, clip);
+      $("img", entry.pic).src = still1(entry.row, clip);
+      const video = el("video", { playsinline: "", loop: "", "aria-hidden": "true", tabindex: "-1" });
+      video.muted = true;
+      if (panel) {
+        // A comparison is two panels in one file. Show the right one, as large as it takes to cover the tile.
+        const box = entry.pic.getBoundingClientRect(), k = Math.max(1, box.width / box.height / panel);
+        video.className = "half";
+        video.style.width = `${(k * 1204 / 584 * 100).toFixed(2)}%`;
+        video.style.right = `${(-(k - 1) / 2 * 100).toFixed(2)}%`;
+      }
+      video.src = src;
+      const mine = live = { entry, video };
+      video.addEventListener("playing", () => { if (live === mine) entry.tile.classList.add("live"); });
+      entry.pic.append(video);
+      video.play().catch(() => {});
+      entry.at = (entry.at + 1) % entry.clips.length;
+    }
+    const STAY = 3200;
+    function step() {
+      clearTimeout(timer);
+      if (!seen || document.hidden || dialog.open) return rest();
+      if (!held) {
+        // Neighbours on the map are far apart in time.
+        turn = (turn + 7) % tiles.length;
+        light(tiles[turn]);
+      }
+      timer = setTimeout(step, STAY);
+    }
+    if (still) return;
+    new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; step(); }, { threshold: .2 }).observe(map);
+    document.addEventListener("visibilitychange", step);
+    for (const entry of tiles) {
+      entry.tile.addEventListener("pointerenter", event => {
+        if (event.pointerType !== "mouse") return;
+        held = entry;
+        light(entry);
+      });
+      entry.tile.addEventListener("pointerleave", () => { if (held === entry) held = null; });
+    }
   }
 
   /* ---------- walkthroughs ---------- */
@@ -1775,12 +1981,16 @@
   // floating button that names the section in view and opens the same list.
   function sidebar() {
     // A part of the page, then its rows. A row's third entry names the part it belongs to.
-    const items = [["how", "Pipeline"], ["why", "Method"], ["benchmarks", "Benchmarks", "why"],
-      ...SITE.parts.flatMap(part => [[part.id, part.title.join(" ")], ...part.rows.map(id => [`world-${id}`, rowOf.get(id).title, part.id])]),
+    const items = [["how", "Pipeline"], ["why", "Method"], ["rules", "Heuristic pipeline"], ["benchmarks", "Benchmarks"], ["apps", "Applications"],
+      ...SITE.apps.groups.flatMap(group => [[group.id, groupName(group)], ...group.parts.flatMap(part => [
+        ...(part.title ? [[part.id, part.title]] : []),
+        ...part.rows.map(id => [`world-${id}`, rowOf.get(id).title, part.title ? part.id : group.id])])]),
       ["examples", "Examples"]];
     const links = items.map(([id, name, sub]) =>
       el("a", { href: `#${id}`, class: sub ? "sub" : "" }, el("i", { "aria-hidden": "true" }), el("span", { text: name })));
     const list = el("div", { class: "side-list", id: "sideList" }, ...links);
+    // The rail shows every link as a dash, so its links share the height of the window.
+    list.style.setProperty("--n", links.length);
     const name = el("span");
     const button = el("button", { class: "side-now", type: "button", "aria-expanded": "false", "aria-controls": "sideList" });
     button.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h8M2 12h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
@@ -1795,8 +2005,10 @@
       const line = Math.min(260, innerHeight * .35), end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
       let next = 0;
       targets.forEach((target, i) => {
-        links[i].hidden = !target.getClientRects().length;
-        if (!links[i].hidden && (end || target.getBoundingClientRect().top <= line)) next = i;
+        // A row behind a tab keeps its link, which opens it. It is the place in view only while it is shown.
+        const shown = target.getClientRects().length > 0;
+        links[i].hidden = !shown && !reveals.has(target);
+        if (shown && (end || target.getBoundingClientRect().top <= line)) next = i;
       });
       side.classList.toggle("start", scrollY < innerHeight * .6);
       if (next === now) return;
@@ -1816,7 +2028,13 @@
       button.setAttribute("aria-expanded", String(on));
     }
     button.addEventListener("click", () => open(!side.classList.contains("open")));
-    list.addEventListener("click", event => { if (event.target.closest("a")) open(false); });
+    list.addEventListener("click", event => {
+      const link = event.target.closest("a");
+      if (!link) return;
+      open(false);
+      // The address does not change when the same link is used again, so nothing else would answer.
+      if (link.hash === location.hash) follow();
+    });
     document.addEventListener("pointerdown", event => { if (!side.contains(event.target)) open(false); });
     side.addEventListener("keydown", event => {
       if (event.key !== "Escape" || !side.classList.contains("open")) return;
@@ -1876,9 +2094,12 @@
     ["case-E14", "world-manipulation"], ["case-E15", "world-manipulation"]
   ]);
   function follow() {
-    const id = location.hash.slice(1);
-    const target = caseLinks.get(id)?.() || document.getElementById(oldRows.get(id) || id);
-    if (target) target.scrollIntoView();
+    const id = location.hash.slice(1), key = oldRows.get(id) || id;
+    const target = caseLinks.get(key)?.() || document.getElementById(key);
+    if (!target) return;
+    // A row may be behind a tab. Open it, and show its tabs with it.
+    const tabs = reveals.get(target.closest(".wm"))?.();
+    (tabs || target).scrollIntoView();
   }
   addEventListener("hashchange", follow);
 
@@ -1887,8 +2108,11 @@
     .then(([outlines, cuts, records]) => {
       for (const [id, cut] of Object.entries(cuts)) if (cut.rev) revisions.set(id, cut.rev);
       hero(outlines, cuts);
-      method(outlines, cuts);
-      parts(cuts, records);
+      pipeline($("#method"), SITE.method, outlines, cuts);
+      pipeline($("#rulesFig"), SITE.rules, outlines, cuts);
+      $("#rulesTitle").replaceChildren(...SITE.rules.title.flatMap((line, i) => [...(i ? [" "] : []), el("span", { class: "ln", text: line })]));
+      bench();
+      apps(cuts, records);
       wall(cuts, records);
       sidebar();
       follow();

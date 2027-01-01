@@ -3294,6 +3294,52 @@
           "frame": 311,
           "circles": false
         }
+      },
+      {
+        "id": "S03",
+        "title": "Lift a warm hand from the desk",
+        "case": "scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800",
+        "mode": "t2v",
+        "rev": "53faf09d92b61fcf",
+        "fast": "38689fff2d26ccac",
+        "benchmark": "sci_vbench",
+        "source": {
+          "repository": "yunfeixie233/code_as_casuality",
+          "revision": "3c24295a8c05f425803d798d1cc3b47efaff4094",
+          "comparison": "media/cut/S03-cmp.mp4",
+          "walkthrough": "media/S03.mp4",
+          "width": 640,
+          "height": 352,
+          "frames": 362,
+          "fps": 24.0,
+          "comparison_raw": {
+            "baseline": "video-cap-v1 work/runs/s80_640p_minimax_h3/results/scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800/minimax_h3_final.mp4",
+            "guided": "video-cap-v1 work/runs/s80_640p_vcap_v2048/results/scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800/video_cap_final.mp4"
+          }
+        },
+        "program": {
+          "path": "scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800/edit_video.py",
+          "lines": [
+            133,
+            134,
+            179
+          ],
+          "highlight": 134
+        },
+        "comparison": {
+          "frame": 346,
+          "baseline": {
+            "cx": 0.605,
+            "cy": 0.55,
+            "radius_norm": 0.177
+          },
+          "guided": {
+            "cx": 0.59,
+            "cy": 0.56,
+            "radius_norm": 0.181
+          },
+          "circles": false
+        }
       }
     ]
   },
@@ -4660,54 +4706,8 @@
   },
   {
     "id": "S",
-    "title": "Scientific illustrations",
+    "title": "Molecules and heat flow",
     "clips": [
-      {
-        "id": "S03",
-        "title": "Lift a warm hand from the desk",
-        "case": "scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800",
-        "mode": "t2v",
-        "rev": "53faf09d92b61fcf",
-        "fast": "38689fff2d26ccac",
-        "benchmark": "sci_vbench",
-        "source": {
-          "repository": "yunfeixie233/code_as_casuality",
-          "revision": "3c24295a8c05f425803d798d1cc3b47efaff4094",
-          "comparison": "media/cut/S03-cmp.mp4",
-          "walkthrough": "media/S03.mp4",
-          "width": 640,
-          "height": 352,
-          "frames": 362,
-          "fps": 24.0,
-          "comparison_raw": {
-            "baseline": "video-cap-v1 work/runs/s80_640p_minimax_h3/results/scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800/minimax_h3_final.mp4",
-            "guided": "video-cap-v1 work/runs/s80_640p_vcap_v2048/results/scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800/video_cap_final.mp4"
-          }
-        },
-        "program": {
-          "path": "scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800/edit_video.py",
-          "lines": [
-            133,
-            134,
-            179
-          ],
-          "highlight": 134
-        },
-        "comparison": {
-          "frame": 346,
-          "baseline": {
-            "cx": 0.605,
-            "cy": 0.55,
-            "radius_norm": 0.177
-          },
-          "guided": {
-            "cx": 0.59,
-            "cy": 0.56,
-            "radius_norm": 0.181
-          },
-          "circles": false
-        }
-      },
       {
         "id": "M01",
         "title": "Build a methane molecule",

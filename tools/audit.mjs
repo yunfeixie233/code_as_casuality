@@ -36,8 +36,10 @@ for (const cfg of heroes) {
 for (const leaf of ["first.jpg", "draft.jpg", "noise.jpg", "final.jpg"]) cut(SITE.method.id, leaf, "method");
 const clips = SITE.world.flatMap(row => row.groups ? row.groups.flatMap(group => group.clips) : row.clips);
 const tasks = SITE.simulations.flatMap(row => row.clips);
+// The page shows the reference, the run with the enhanced prompt and the method. The importer also keeps the run
+// with the original prompt (original.mp4): its hash is checked below, and it is listed as unused.
 const simFiles = ["simulation.mp4", "enhanced.mp4", "ours.mp4", "original.mp4", "initial.png", "mini.jpg"];
-for (const { id } of tasks) for (const file of simFiles) want(`media/simulation/${id}/${file}`, "simulation");
+for (const { id } of tasks) for (const file of simFiles) if (file !== "original.mp4") want(`media/simulation/${id}/${file}`, "simulation");
 for (const clip of clips) {
   for (const leaf of ["cmp.mp4", "cmp.jpg", "mini.jpg"]) cut(clip.id, leaf, "comparison");
   if (clip.edit) for (const leaf of ["src.mp4", "src.jpg"]) cut(clip.id, leaf, "comparison input");
@@ -92,15 +94,15 @@ for (const cfg of heroes) {
 // against the public rows so moves and replacements cannot leave an old catalog behind.
 // The keyboard demos live in SITE.acts and do not count as model comparisons.
 const simulation = SITE.world.find(row => row.id === "simulation");
-if (simulation?.clips?.map(clip => clip.id).join(",") !== "S03,M01,T15")
-  gaps.push("data/site.js: keep the handprint, methane and heat flow comparisons together in Scientific illustrations");
+if (simulation?.clips?.map(clip => clip.id).join(",") !== "M01,T15")
+  gaps.push("data/site.js: keep the methane and heat flow comparisons together in Molecules and heat flow");
 const sizes = SITE.world.filter(row => row.id !== "manipulation" && row.id !== "simulation")
   .map(row => row.groups ? row.groups.flatMap(group => group.clips).length : row.clips.length);
 const robotics = SITE.world.find(row => row.id === "manipulation");
 if (robotics?.clips?.map(clip => clip.id).join(",") !== "E13,E02,E07")
   gaps.push("data/site.js: keep the Robotics comparisons in order (E13, E02, E07)");
-if (new Set(sizes).size !== 1 || ![4, 5].includes(sizes[0]))
-  gaps.push(`data/site.js: give each row except Scientific illustrations and Robotics the same number of comparisons, four or five (found ${sizes.join(", ")})`);
+if (sizes.some(size => size < 4 || size > 6))
+  gaps.push(`data/site.js: give each row except Molecules and heat flow and Robotics four to six comparisons (found ${sizes.join(", ")})`);
 const byId = new Map(clips.map(clip => [clip.id, clip]));
 if (byId.size !== clips.length) gaps.push("data/site.js: a case ID occurs in multiple comparisons");
 const films = new Map(SITE.films);
@@ -125,11 +127,15 @@ for (const name of ["cases", "teasers"]) {
     }
   }
 }
-// The page shows a row only if a part names it, and each part of the teaser leads to a part of the page.
-const rowIds = new Set([...SITE.world, ...SITE.simulations, SITE.acts].map(row => row.id)), placed = SITE.parts.flatMap(part => part.rows);
+// The page shows a row only if a part names it, and each task of the teaser leads to a group or a part of the page.
+const pageParts = SITE.apps.groups.flatMap(group => group.parts), anchors = [...SITE.apps.groups, ...pageParts].map(item => item.id);
+const rowIds = new Set([...SITE.world, ...SITE.simulations, SITE.acts].map(row => row.id)), placed = pageParts.flatMap(part => part.rows);
 for (const id of placed) if (!rowIds.has(id)) gaps.push(`data/site.js: a part names the row "${id}", which does not exist`);
 for (const id of rowIds) if (placed.filter(row => row === id).length !== 1) gaps.push(`data/site.js: the row "${id}" is in ${placed.filter(row => row === id).length} parts, not one`);
-for (const group of SITE.hero.groups) if (!SITE.parts.some(part => part.id === group.id)) gaps.push(`data/site.js: the teaser task "${group.id}" has no part of the page`);
+if (new Set(anchors).size !== anchors.length) gaps.push("data/site.js: a group and a part share an id");
+for (const group of SITE.hero.groups) if (!anchors.includes(group.id)) gaps.push(`data/site.js: the teaser task "${group.id}" has no part of the page`);
+// The pictures of the rules figure.
+for (const leaf of SITE.rules.steps.flatMap(step => step.shots)) leaf.includes("/") ? want(`media/${leaf}`, "rules figure") : cut(SITE.rules.id, leaf, "rules figure");
 console.log("Weight by folder");
 const folders = new Map();
 for (const file of have) {

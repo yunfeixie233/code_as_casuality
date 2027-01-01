@@ -283,6 +283,13 @@
         "mode": "t2v",
         "rev": "d83d338cc6fc6a3e",
         "fast": "304b0418491813da"
+      },
+      {
+        "id": "S03",
+        "title": "Lift a warm hand from the desk",
+        "mode": "t2v",
+        "rev": "53faf09d92b61fcf",
+        "fast": "38689fff2d26ccac"
       }
     ]
   },
@@ -452,15 +459,8 @@
   },
   {
     "id": "S",
-    "title": "Scientific illustrations",
+    "title": "Molecules and heat flow",
     "clips": [
-      {
-        "id": "S03",
-        "title": "Lift a warm hand from the desk",
-        "mode": "t2v",
-        "rev": "53faf09d92b61fcf",
-        "fast": "38689fff2d26ccac"
-      },
       {
         "id": "M01",
         "title": "Build a methane molecule",
