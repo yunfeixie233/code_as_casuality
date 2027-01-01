@@ -452,7 +452,7 @@
   },
   {
     "id": "S",
-    "title": "Molecules and heat flow",
+    "title": "Scientific animations",
     "clips": [
       {
         "id": "M01",
@@ -462,11 +462,32 @@
         "fast": "ce15aa86c3b08c74"
       },
       {
+        "id": "S04",
+        "title": "Make the second domino ten times as heavy",
+        "mode": "v2v",
+        "rev": "614410139a0ccc60",
+        "fast": "0aff2551b5d2e44f"
+      },
+      {
         "id": "T15",
         "title": "Compare heat flow through rock wool, steel and wood",
         "mode": "t2v",
         "rev": "39079f876d6c2ec3",
         "fast": "172e9c8705058e98"
+      },
+      {
+        "id": "S05",
+        "title": "Show how a carbon\u2013carbon triple bond forms in acetylene",
+        "mode": "i2v",
+        "rev": "a4917d777aba43de",
+        "fast": "f2c337759a63b1d0"
+      },
+      {
+        "id": "S06",
+        "title": "Drop a ball that keeps 70% of its impact speed after each bounce",
+        "mode": "i2v",
+        "rev": "d8ccdef4a853b6c6",
+        "fast": "b505feb8402fcaff"
       }
     ]
   },

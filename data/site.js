@@ -101,7 +101,7 @@ window.SITE = {
       ] },
       { id: "world", title: ["World", "modeling"], parts: [
         { id: "simulation", title: "Simulation", rows: ["water-air", "particles-mechanics-heat", "simulation"],
-          lede: "Where a numerical solver can compute what should happen, its result comes first and MiniMax-H3 starts from its first frame. Code as Causality edits the video MiniMax-H3 generates." },
+          lede: "In the first two rows, MiniMax-H3 starts from the first frame of a numerical simulation. Code as Causality edits the generated video. The last row compares scientific animations, with reference replays in the domino and ball walkthroughs." },
         { id: "phenomena", title: "Physical phenomena", rows: ["dynamics", "solids", "fluids", "thermal", "waves", "optics", "fields", "chemistry", "reasoning", "manipulation"] }
       ] },
       // An interactive world model with action control: the worlds that take keys.
@@ -486,16 +486,31 @@ window.SITE = {
       ]
     },
     {
-      id: "simulation", title: "Molecules and heat flow",
+      id: "simulation", title: "Scientific animations",
       clips: [
         { id: "M01", chip: "Methane", ask: "Build a methane molecule",
+          baselineNote: "Original image-to-video prompt",
           law: ["Fold the flat bonds into a tetrahedron.", "dirs = planar*(1.0-fold)+tetra*fold"],
           base: "The outer atoms turn into nitrogen, labeled N, and acquire extra bonds.",
           ours: "Four hydrogens, labeled H, each bond to the same carbon." },
+        { id: "S04", edit: true, chip: "Heavy domino", ask: "Make the second domino ten times as heavy",
+          baselineNote: "Original editing prompt",
+          law: ["Give the second domino ten times the mass.", "mass=np.array([1.,10.])"],
+          base: "Only three dominoes appear, and all three topple.",
+          ours: "The first domino leans against the second. The last three stay upright." },
         { id: "T15", chip: "Heat flow", ask: "Compare heat flow through rock wool, steel and wood",
           law: ["Advance each column at its own speed.", "origin = first_tip - speeds[p]*t"],
           base: "All three sets of arrows rise at nearly the same speed.",
-          ours: "The arrows rise fastest over steel, slower over wood and slowest over rock wool." }
+          ours: "The arrows rise fastest over steel, slower over wood and slowest over rock wool." },
+        { id: "S05", chip: "Acetylene", ask: "Show how a carbon–carbon triple bond forms in acetylene",
+          baselineNote: "Original image-to-video prompt",
+          law: ["Form the second π bond between the carbons.", "pi2=ease(t,91,108)"],
+          base: "The orbitals rotate, but the two carbons never join.",
+          ours: "Two carbons join in a straight line with a hydrogen at each end." },
+        { id: "S06", chip: "Ball rebounds", ask: "Drop a ball that keeps 70% of its impact speed after each bounce",
+          law: ["Keep 70% of the impact speed at each bounce.", "launch *= e"],
+          base: "The first bounce sends the ball above its starting height.",
+          ours: "The ball rebounds to about half its starting height, then bounces lower each time." }
       ]
     },
     {
@@ -610,7 +625,10 @@ window.SITE = {
     ["D04", "Add water to aluminum and iodine powder"],
     ["M03", "Shake a yellow indicator solution"],
     ["M01", "Build a methane molecule"],
+    ["S04", "Make the second domino ten times as heavy"],
     ["T15", "Compare heat flow through rock wool, steel and wood"],
+    ["S05", "Show how a carbon–carbon triple bond forms in acetylene"],
+    ["S06", "Drop a ball that keeps 70% of its impact speed after each bounce"],
     ["E15", "Toss a bowl, turn it 180\u00b0, catch it and set it down"],
     ["E14", "Open the upper door of the storage box"],
     ["E07", "Roll dough with two grippers"],

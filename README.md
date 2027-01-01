@@ -121,8 +121,15 @@ The two names and the credit under them are written once, as `NAMES`, `NOTES` an
 `assets/app.js`, so the Simulation columns, every other comparison and the key of the benchmark radar name the
 same two results in the same words.
 
-The Simulation part has a third row, Molecules and heat flow (M01 methane, T15 heat flow). These two are
-drawn animations without a solver reference, so they use the ordinary two-column comparison.
+The third row, Scientific animations, uses the paired outputs in `data/sources/cases.json`.
+M01 methane, S05 acetylene and S06 ball rebounds start from an image. T15 heat flow starts from text.
+S04 heavy domino is an edit, so it also shows the original video. The S04 and S06 walkthroughs replay
+the benchmark reference alongside both outputs at matching times.
+
+The domino source and reference come from [PCVE-RigidBench](https://huggingface.co/datasets/ccmoony/PCVE-RigidBench).
+The ball diagram and reference excerpt come from [VBVR-Pro-Bench](https://huggingface.co/datasets/Video-Reason/VBVR-Pro-Bench),
+© 2026 Hippocampal, Inc., [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+The walkthrough resizes the diagram and samples the first three seconds of the reference at 24 fps.
 
 ## Classifying comparisons
 
@@ -133,7 +140,7 @@ For example, classify a draining soap film by its interference colors under opti
 vibrating plate by its nodal lines under mechanical waves. The input format is a separate field.
 
 Keep the three Robotics examples in order (E13 flowers, E02 chair, E07 dough).
-Keep M01 methane and T15 heat flow together in Molecules and heat flow.
+Keep five examples in Scientific animations and separate the two molecule diagrams with other topics.
 This row still uses the original `#world-simulation` link. The S03 handprint is in Thermal physics.
 Give each other comparison row four to six
 distinct cases whose differences are easy to see at playback speed. Check both results against the prompt,
