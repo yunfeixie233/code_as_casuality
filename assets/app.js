@@ -716,6 +716,14 @@
         fade(S("circle", { cx: x1, cy: y, r: 5, class: `pf-node ${role}` }), delay + .75),
         cross(x1, y + 5, to.y, role, delay + .8), word(x1, way, say.decode, role, delay + .95)];
     };
+    // The prompt a denoising runs under goes into that run: a plate on the run's own side of the latent line,
+    // and a short arrow from it into the line, ahead of the first step. `up` is the side: over the line or under it.
+    const prompted = (x, y, up, [kind, words], delay = 0) => {
+      const h = 38, top = up ? y - 30 - h : y + 30, stem = x + 22;
+      return [fade(plate(x, top, h, 10, "pf-said", [[kind, 15, "kind"], [words, 30, "said"]]), delay),
+        draw(line(`M${stem} ${up ? top + h : top}V${up ? y - 11 : y + 11}`, "keep"), delay + .2, .25),
+        fade(head(stem, up ? y - 3 : y + 3, up ? "down" : "up", "keep"), delay + .4)];
+    };
     const steps = M.steps.map(() => S("g", { class: "pf-s" }));
     const put = (i, ...marks) => steps[i].append(...marks.flat(Infinity).filter(Boolean));
     let H, way;
@@ -796,19 +804,22 @@
         along(code.x + code.w, draft.x, pix, "code", .5),
         fade(tile(draft, [[last(2)]], "code"), .7), fade(name(draft.x, under, 2), .8));
       // 4. Latent: the draft is encoded, noise is added all over it, and the frozen model denoises it under a prompt.
+      // The prompt is where it acts: it goes into the denoising, and the picture that comes out carries no label.
       put(3, cross(cx(draft), draft.y, noised.y + noised.h, "code"), word(cx(draft), way, say.encode, "code", .3),
         fade(tile(noised, [[last(2)], ["cut/noise.png", .8]]), .5),
         say.noise.map((words, i) => fade(text(noised.x - 12, lat - 4 + i * 17, words, "pf-role code halo", "end"), .7)),
-        paint(from, one, "flow", .9, apart), fade(text(W, lat - apart - 14, say.again, "pf-role flow", "end"), 1.2),
-        fade(tile(one, [[last(3)]], "flow"), 1.9), fade(chip(one, M.steps[3].say[1], "said"), 2), fade(name(one.x, under, 3), 1.9));
+        prompted(from + 6, lat + apart, false, M.steps[3].say, .8),
+        paint(from, one, "flow", 1.1, apart), fade(text(W, lat - apart - 14, say.again, "pf-role flow", "end"), 1.4),
+        fade(tile(one, [[last(3)]], "flow"), 2.1), fade(name(one.x, under, 3), 2.1));
       // 5. Pixel: SAM 3's track of the object in the painting, which is held against the rules' state. Its name
       // goes to the right end of the picture it is drawn on, beside the name of the painting.
       const tracked = fade(S("g", { transform: `translate(${one.x + 92} 0)` }, name(0, under, 4, M.steps[4].by)), .2);
       fits.push(() => tracked.setAttribute("transform", `translate(${Math.round(one.x + one.w - tracked.getBBox().width)} 0)`));
       put(4, draw(S("path", { d: trace(one), class: "pf-seen", pathLength: 1 }), .1, .9), tracked);
-      // 6. Another prompt: the same noised draft is denoised again, a run of its own, and decoded again.
-      put(5, paint(from, two, "flow", 0, -apart), fade(tile(two, [[last(5)]], "flow"), 1.1),
-        fade(chip(two, M.steps[5].say[1], "said"), 1.1), fade(name(two.x, under, 5), 1));
+      // 6. Another prompt: the same noised draft is denoised again, a run of its own, and decoded again. The new
+      // prompt goes into that run from the other side of the line.
+      put(5, prompted(from + 6, lat - apart, true, M.steps[5].say), paint(from, two, "flow", .3, -apart),
+        fade(tile(two, [[last(5)]], "flow"), 1.4), fade(name(two.x, under, 5), 1.3));
     }
     const svg = S("svg", { class: "pf", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": M.lede },
       S("path", { d: `M52 ${lat}H${W}M52 ${pix}H${W}`, class: "pf-guide" }),

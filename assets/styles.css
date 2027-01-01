@@ -372,9 +372,11 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .pf-ask rect{fill:var(--fill)}
 .pf-ask .kind{font-weight:600}
 .pf-ask .ask{font:italic 600 var(--fs-3) var(--display);letter-spacing:-.012em}
+.pf-said rect{fill:var(--fill)}
+.pf .pf-said .kind{font:600 var(--fs-1) var(--text);fill:var(--ink2)}
+.pf .pf-said .said{font:italic 600 var(--fs-2) var(--text);letter-spacing:-.01em}
 .pf-chip rect{fill:rgba(255,255,255,.94)}
 .pf-chip .mono{font:500 var(--fs-1) var(--mono)}
-.pf-chip .said{font:italic 600 var(--fs-1) var(--text);letter-spacing:-.01em}
 .pf-card>rect{fill:var(--band);stroke:#e2e2e7}
 .pf-card text{font:500 var(--fs-code) var(--mono)}
 .pf-card .sig{fill:var(--ink2)}

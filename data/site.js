@@ -182,9 +182,11 @@ window.SITE = {
   // The same figure for a world that takes keys. The program is the world's rules, written once; the keys go to
   // the rules, the rules draw a draft, and the video model paints it under a prompt. `shots` are the pictures of
   // a step, the second fading in over the first: a cut of the case (media/cut/<id>-...), or a file under media/.
-  // `chip` is a key in the corner of a picture, and `say` a prompt there: its kind, then the prompt. `note` and
-  // `marks` are for the diagram, as in the method: `axis` names its two lanes, `encode` and `decode` the
-  // arrows that go from one lane to the other, and `denoise` what the frozen model does along the latent lane.
+  // `chip` is a key in the corner of a picture, and `say` a prompt there: its kind, then the prompt. In the
+  // diagram a step's `say` is not on the picture: it is a plate beside the latent line, with an arrow into the
+  // denoising that runs under it. `marks` are for the diagram, as in the method: `axis` names its two lanes,
+  // `encode` and `decode` the arrows that go from one lane to the other, and `denoise` what the frozen model
+  // does along the latent lane.
   rules: {
     id: "drive", kind: "Scripted keys", ask: "Gas, right turn, brake for the red light, left turn",
     sig: "function step(s, act) {", code: "car.v = Math.max(0, car.v + pull * DT);",
