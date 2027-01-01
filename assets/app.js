@@ -1207,7 +1207,7 @@
   // floating button that names the section in view and opens the same list.
   function sidebar() {
     // A part of the page, then its rows. A row's third entry names the part it belongs to.
-    const items = [["how", "Pipeline"], ["why", "Insight"],
+    const items = [["how", "Pipeline"], ["benchmarks", "Benchmarks"], ["why", "Insight"],
       ...SITE.parts.flatMap(part => [[part.id, part.title.join(" ")], ...part.rows.map(id => [`world-${id}`, rowOf.get(id).title, part.id])]),
       ["examples", "Examples"]];
     const links = items.map(([id, name, sub]) =>
