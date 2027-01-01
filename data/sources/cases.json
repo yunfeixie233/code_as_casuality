@@ -4169,36 +4169,41 @@
         }
       },
       {
-        "id": "B08",
-        "title": "Enter, pause and leave a room with a motion-activated lamp",
+        "id": "B10",
+        "title": "Bring two magnets near iron filings suspended in water",
         "mode": "t2v",
-        "rev": "1c0dcf16b47e9282",
-        "fast": "ccbba452c34b00b8",
-        "case": "scivb_f14a91e160f11811cb436f813ff35dd3e6ebe924",
-        "benchmark": "sci_vbench",
+        "rev": "972ed12c5c9ede6b",
+        "fast": "16ef553ec28e125a",
+        "case": "cat2_em_vsb_228",
+        "benchmark": "videoscience_bench",
         "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
-          "baseline": "sci_vbench/minimax_h3_768p/scivb_f14a91e160f11811cb436f813ff35dd3e6ebe924.mp4",
-          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_f14a91e160f11811cb436f813ff35dd3e6ebe924.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
-          "width": 1344,
-          "height": 768,
-          "frames": 362,
+          "collection": "Video CaP Studio",
+          "revision": "showcase640-v1",
+          "baseline": "showcase640_v1_minimax_h3/results/cat2_em_vsb_228/video_cap_final.mp4",
+          "guided": "showcase640_v1_vcap/results/cat2_em_vsb_228/video_cap_final.mp4",
+          "baseline_sha256": "96c64db3538a153105534ede2ccfdcc8796da6882269ed134fe5787df5809f28",
+          "guided_sha256": "394ed89c5c10e00d3c41a019cb51eb3499e2dc91e451aff77103297ef52a1b7f",
+          "draft": "showcase640_v1_vcap/results/cat2_em_vsb_228/draft.mp4",
+          "draft_sha256": "24e8acf1a42088d5dc258b52798d5f5c8db2c6428f132f511d0d92541cc93695",
+          "seed": 7591,
+          "stage1_prompt_sha256": "4183b7223874555f553c338c8cd6f91f5e29fbee9bfbd5ca8d28295f2aa29e52",
+          "width": 640,
+          "height": 352,
+          "frames": 124,
           "fps": 24.0
         },
         "program": {
-          "path": "scivb_f14a91e160f11811cb436f813ff35dd3e6ebe924/edit_video.py",
-          "sha256": "91618318e28a7e46a618f9b64dd1085a2131b088f6bf3e713374b6bb9718c5d4",
+          "path": "showcase640_v1_vcap/results/cat2_em_vsb_228/edit_video.py",
+          "sha256": "08ea0d6ae98d36125af5c2e2f4090ff83526d99ad2826fd3f6600857dc95acad",
           "lines": [
-            24,
-            31,
-            41
+            183,
+            187,
+            208
           ],
-          "highlight": 31
+          "highlight": 187
         },
         "comparison": {
-          "frame": 204,
+          "frame": 110,
           "circles": false
         }
       },

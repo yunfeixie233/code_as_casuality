@@ -1630,6 +1630,7 @@
     ["world-laws", "world-thermal"], ["world-microfluidics", "world-fluids"],
     ["world-micro", "world-chemistry"],
     ["case-W10", "world-waves"],
+    ["case-B08", "world-fields"],
     ["case-V07", "world-reasoning"], ["case-M02", "world-chemistry"],
     ["case-E14", "world-manipulation"], ["case-E15", "world-manipulation"]
   ]);
