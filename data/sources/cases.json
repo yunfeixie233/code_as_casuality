@@ -328,298 +328,37 @@
         }
       },
       {
-        "id": "F11",
-        "title": "Make a bowling ball resurface in a pool",
-        "mode": "v2v",
-        "rev": "ee071c7fe6970ebb",
-        "fast": "bc8452af3b50217d",
-        "case": "sim__bowling_ball_pool_drop__edit_high_density_liquid",
-        "benchmark": "phycove",
+        "id": "F12",
+        "title": "Open the water and sand funnels together",
+        "mode": "i2v",
+        "rev": "79558396c5968133",
+        "fast": "0d5a5137ce644a45",
+        "case": "ple_P36_seed42",
+        "benchmark": "phys_last_exam",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "phycove/minimax_h3_768p/sim__bowling_ball_pool_drop__edit_high_density_liquid.mp4",
-          "guided": "phycove/video_cap_v20_48_astra/sim__bowling_ball_pool_drop__edit_high_density_liquid.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/phycove_trajectories.tar.gz",
-          "width": 1280,
-          "height": 704,
-          "frames": 96,
+          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+          "baseline": "phys_last_exam/minimax_h3_768p/ple_P36_seed42.mp4",
+          "guided": "phys_last_exam/video_cap_v20_49_astra/ple_P36_seed42/video_cap_final.mp4",
+          "summary": "phys_last_exam/video_cap_v20_49_astra/ple_P36_seed42/summary.json",
+          "width": 1344,
+          "height": 768,
+          "frames": 124,
           "fps": 24.0
         },
         "program": {
-          "path": "sim__bowling_ball_pool_drop__edit_high_density_liquid/edit_video.py",
+          "path": "phys_last_exam/video_cap_v20_49_astra/ple_P36_seed42/summary.json#/post_render_critic/decision/code",
+          "sha256": "ba30bb95b550ee62b11230e7bf69c7998481f9f287431ec36248c58e780f9482",
           "lines": [
-            42,
-            65,
-            181
+            141,
+            225,
+            240
           ],
-          "highlight": 42
+          "highlight": 141
         },
         "comparison": {
-          "frame": 95,
-          "baseline": {
-            "cx": 0.56,
-            "cy": 0.863,
-            "radius_norm": 0.073
-          },
-          "guided": {
-            "cx": 0.501,
-            "cy": 0.756,
-            "radius_norm": 0.079
-          },
-          "inputFrame": 95,
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  28,
-                  0.554,
-                  0.31
-                ],
-                [
-                  30,
-                  0.554,
-                  0.453
-                ],
-                [
-                  32,
-                  0.554,
-                  0.559
-                ],
-                [
-                  34,
-                  0.555,
-                  0.634
-                ],
-                [
-                  36,
-                  0.556,
-                  0.697
-                ],
-                [
-                  40,
-                  0.557,
-                  0.755
-                ],
-                [
-                  45,
-                  0.557,
-                  0.791
-                ],
-                [
-                  54,
-                  0.556,
-                  0.816
-                ],
-                [
-                  71,
-                  0.554,
-                  0.835
-                ],
-                [
-                  95,
-                  0.56,
-                  0.863
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.498,
-                  0.249
-                ],
-                [
-                  4,
-                  0.499,
-                  0.678
-                ],
-                [
-                  8,
-                  0.501,
-                  0.854
-                ],
-                [
-                  16,
-                  0.501,
-                  0.945
-                ],
-                [
-                  24,
-                  0.5,
-                  0.93
-                ],
-                [
-                  31,
-                  0.5,
-                  0.858
-                ],
-                [
-                  36,
-                  0.499,
-                  0.781
-                ],
-                [
-                  41,
-                  0.498,
-                  0.727
-                ],
-                [
-                  45,
-                  0.5,
-                  0.729
-                ],
-                [
-                  49,
-                  0.5,
-                  0.75
-                ],
-                [
-                  54,
-                  0.499,
-                  0.78
-                ],
-                [
-                  59,
-                  0.499,
-                  0.744
-                ],
-                [
-                  68,
-                  0.5,
-                  0.769
-                ],
-                [
-                  78,
-                  0.5,
-                  0.761
-                ],
-                [
-                  89,
-                  0.502,
-                  0.765
-                ],
-                [
-                  95,
-                  0.501,
-                  0.756
-                ]
-              ]
-            ],
-            "source": [
-              [
-                [
-                  0,
-                  0.5,
-                  0.249
-                ],
-                [
-                  4,
-                  0.5,
-                  0.681
-                ],
-                [
-                  6,
-                  0.5,
-                  0.795
-                ],
-                [
-                  8,
-                  0.5,
-                  0.858
-                ],
-                [
-                  14,
-                  0.5,
-                  0.937
-                ],
-                [
-                  22,
-                  0.498,
-                  0.94
-                ],
-                [
-                  32,
-                  0.497,
-                  0.941
-                ],
-                [
-                  40,
-                  0.496,
-                  0.947
-                ],
-                [
-                  65,
-                  0.501,
-                  0.948
-                ],
-                [
-                  95,
-                  0.5,
-                  0.947
-                ]
-              ]
-            ]
-          },
-          "input": {
-            "cx": 0.5,
-            "cy": 0.947,
-            "radius_norm": 0.052
-          },
-          "radii": {
-            "source": [
-              [
-                0,
-                0.063
-              ],
-              [
-                4,
-                0.063
-              ],
-              [
-                6,
-                0.063
-              ],
-              [
-                8,
-                0.063
-              ],
-              [
-                14,
-                0.052
-              ],
-              [
-                22,
-                0.052
-              ],
-              [
-                32,
-                0.052
-              ],
-              [
-                40,
-                0.052
-              ],
-              [
-                65,
-                0.052
-              ],
-              [
-                95,
-                0.052
-              ]
-            ]
-          },
-          "visibleFrames": {
-            "baseline": [
-              [
-                28,
-                95
-              ]
-            ]
-          },
-          "circles": true
+          "frame": 94,
+          "circles": false
         }
       },
       {
@@ -4210,35 +3949,36 @@
         }
       },
       {
-        "id": "B02",
-        "title": "Flip a bar magnet near a magnetometer",
-        "mode": "t2v",
-        "rev": "d5dfbe7da4bdab6b",
-        "fast": "3f3549d5ad31dcf8",
-        "case": "scivb_d1881d015117efe5f6dac97ee336b76fd579d9cc",
-        "benchmark": "sci_vbench",
+        "id": "B06",
+        "title": "Release a magnet and a plain puck on a copper ramp",
+        "mode": "i2v",
+        "rev": "4eb7ba14a51e291d",
+        "fast": "f419c209b4e33d94",
+        "case": "ple_P29_seed45",
+        "benchmark": "phys_last_exam",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "a28f8c186dd0904c75f5f03c0ba2259436e81a9f",
-          "baseline": "sci_vbench/minimax_h3_768p/scivb_d1881d015117efe5f6dac97ee336b76fd579d9cc.mp4",
-          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_d1881d015117efe5f6dac97ee336b76fd579d9cc.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
-          "width": 1344,
-          "height": 768,
-          "frames": 362,
+          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+          "baseline": "phys_last_exam/minimax_h3_768p/ple_P29_seed45.mp4",
+          "guided": "phys_last_exam/video_cap_v20_49_astra/ple_P29_seed45/video_cap_final.mp4",
+          "summary": "phys_last_exam/video_cap_v20_49_astra/ple_P29_seed45/summary.json",
+          "width": 1216,
+          "height": 800,
+          "frames": 124,
           "fps": 24.0
         },
         "program": {
-          "path": "scivb_d1881d015117efe5f6dac97ee336b76fd579d9cc/edit_video.py",
+          "path": "phys_last_exam/video_cap_v20_49_astra/ple_P29_seed45/summary.json#/post_render_critic/decision/code",
+          "sha256": "aa56b5acf1094166c1d63639dbba9c37c5763f97b66664034808e8afbe28f114",
           "lines": [
-            115,
-            116,
-            118
+            99,
+            100,
+            144
           ],
-          "highlight": 115
+          "highlight": 144
         },
         "comparison": {
-          "frame": 240,
+          "frame": 121,
           "circles": false
         }
       },

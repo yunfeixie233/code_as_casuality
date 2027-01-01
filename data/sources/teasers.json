@@ -18,11 +18,11 @@
         "fast": "422c846ac86d6c8f"
       },
       {
-        "id": "F11",
-        "title": "Make a bowling ball resurface in a pool",
-        "mode": "v2v",
-        "rev": "ee071c7fe6970ebb",
-        "fast": "bc8452af3b50217d"
+        "id": "F12",
+        "title": "Open the water and sand funnels together",
+        "mode": "i2v",
+        "rev": "79558396c5968133",
+        "fast": "0d5a5137ce644a45"
       },
       {
         "id": "C08",
@@ -257,11 +257,11 @@
         "fast": "a1abbfa0acee5c74"
       },
       {
-        "id": "B02",
-        "title": "Flip a bar magnet near a magnetometer",
-        "mode": "t2v",
-        "rev": "d5dfbe7da4bdab6b",
-        "fast": "3f3549d5ad31dcf8"
+        "id": "B06",
+        "title": "Release a magnet and a plain puck on a copper ramp",
+        "mode": "i2v",
+        "rev": "4eb7ba14a51e291d",
+        "fast": "f419c209b4e33d94"
       },
       {
         "id": "B03",
