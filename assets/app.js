@@ -962,9 +962,9 @@
   }
 
   /* ---------- worlds that take keys ---------- */
-  // The row of worlds that take keys, read left to right: a few rules take the keys and keep the state (with the
-  // size of the file they are in), then the frames those rules drew, then the video model's painting of those
-  // frames. The two films are the same play, with the held keys drawn into both.
+  // The row of worlds that take keys. On the left, a few rules take the keys and keep the state (with the size of
+  // the file they are in), over the frames those rules drew. On the right, and larger, the video model's painting
+  // of those frames. The two films are the same play, with the held keys drawn into both.
   function acts(row) {
     const file = (clip, leaf) => `${MEDIA}world/${clip.id}-${clip.style}/${leaf}`;
     const lawTitle = el("b"), lawCode = el("code"), ask = el("p", { class: "ask-text" }), size = el("span");
@@ -979,8 +979,8 @@
       return { video, cap, note, leaf, node: el("figure", { class: `duo-side ${side}` },
         el("div", { class: "duo-name" }, el("b", { text: name }), note), el("div", { class: "tile" }, video), cap) };
     });
-    const law = el("div", { class: "law" }, lawTitle, lawCode), pointer = arrow();
-    const flow = el("div", { class: "agent-flow" }, law, pointer);
+    const law = el("div", { class: "law" }, lawTitle, lawCode);
+    const flow = el("div", { class: "agent-flow" }, law);
     const agent = el("div", { class: "agent" },
       el("div", { class: "duo-name" }, el("b", { text: "Heuristic rules" }), size),
       flow);
@@ -990,9 +990,7 @@
         el("div", { class: "duo-prompt ask bubble" }, el("span", { class: "ask-kind", text: "Scripted keys" }), ask), rules),
       agent, draft.node, ours.node));
     duo.style.setProperty("--ar", "1280/768");
-    // The arrow leaves the rules for the draft they drew, which is the tile next to them.
-    const tile = $(".tile", draft.node), painted = $(".tile", ours.node);
-    const point = () => aim(pointer, flow, law, tile, law, draft.note);
+    const tile = $(".tile", draft.node), painted = $(".tile", ours.node), label = $(".duo-name", draft.node);
     const videos = [ours.video, draft.video], sides = [draft, ours];
 
     const grip = pausable([tile, painted], () => {
@@ -1033,25 +1031,33 @@
     }
 
     // On wide screens the stage keeps the height of its tallest case, so changing case does not move the buttons.
+    // There the rules and the draft share the film's height: the draft is as wide as their column, or as wide as
+    // the longest rule above it leaves room for, so that it ends where the film ends.
     function reserve() {
       duo.style.removeProperty("--tall");
+      duo.style.removeProperty("--draft");
       fixed = matchMedia("(min-width:1000px)").matches;
       if (!fixed) return;
-      let tall = 0;
+      const px = (node, side) => parseFloat(getComputedStyle(node)[side]);
+      let card = 0, tall = 0;
+      for (const clip of row.clips) {
+        lay(clip);
+        card = Math.max(card, px(law, "paddingTop") + lawTitle.offsetHeight + px(lawCode, "marginTop") + lawCode.offsetHeight + px(law, "paddingBottom"));
+      }
+      const room = painted.offsetHeight - card - px(label, "marginTop") - label.offsetHeight - px(tile, "marginTop");
+      duo.style.setProperty("--draft", `${Math.floor(Math.max(160, Math.min(draft.node.clientWidth, room * 1280 / 768)))}px`);
       for (const clip of row.clips) {
         lay(clip);
         tall = Math.max(tall, duo.offsetHeight);
       }
       duo.style.setProperty("--tall", `${tall}px`);
       lay(current);
-      point();
     }
 
     function write() {
       const text = current.law[1];
       clearTimeout(writing);
       agent.dataset.wrote = "1";
-      agent.classList.remove("sent");
       sides.forEach(side => side.node.classList.remove("lit"));
       lawCode.classList.add("typing");
       const step = Math.max(16, Math.min(34, 1100 / text.length));
@@ -1062,7 +1068,6 @@
         if (n < text.length) { writing = setTimeout(next, step, n + 1); return; }
         writing = setTimeout(() => {
           lawCode.classList.remove("typing");
-          agent.classList.add("sent");
           sides.forEach(side => side.node.classList.add("lit"));
         }, 180);
       })(0);
@@ -1080,7 +1085,6 @@
       });
       rests.get(clip.id)();
       lay(clip);
-      point();
       grip.release();
       [draft, ours].forEach(side => {
         side.video.pause();
@@ -1094,7 +1098,6 @@
         delete agent.dataset.wrote;
         lawCode.classList.remove("typing");
         sides.forEach(side => side.node.classList.remove("lit"));
-        agent.classList.toggle("sent", still);
       } else write();
       if (pair.seen) start(pair);
     }
@@ -1134,8 +1137,6 @@
     show(row.clips[0]);
     pairs.set(duo, pair);
     watcher.observe(duo);
-    const sized = new ResizeObserver(point);
-    [flow, law, tile].forEach(node => sized.observe(node));
     let width = 0;
     new ResizeObserver(([entry]) => {
       if (entry.contentRect.width === width) return;

@@ -368,10 +368,25 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
   .case-list,.grouped .case-list{display:flex;gap:4px;align-items:flex-start}
   .case,.grouped .case{flex:none;width:156px;padding:8px 8px 11px;scroll-snap-align:start}
 }
-/* the row of worlds that take keys: the rules first, then the draft they drew and the painted film, whole and side by side; six cases */
-@media (min-width:1000px){.duo.acts .duo-trio{grid-template-columns:var(--mid) minmax(0,1fr) minmax(0,1fr)}}
+/* the row of worlds that take keys: on the left the rules over the draft they drew, on the right the painted film, larger; six cases */
+.duo.acts .agent-flow{padding-bottom:0}
+@media (max-width:999px){.duo.acts .agent{margin-bottom:28px}}
+@media (min-width:1000px){
+  /* rows: the keys, the names, the rules, the draft's name, the draft, the captions. The film runs from the top of the rules to the foot of
+     the draft: its height sizes the rules' row, which takes what the draft leaves (app.js gives the draft its width, --draft). */
+  .duo.acts .duo-trio{grid-template-columns:max(300px,36cqw) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto auto}
+  .duo.acts .agent{grid-column:1;grid-row:2/4}
+  .duo.acts .agent-flow{display:grid;grid-row:2}
+  .duo.acts .draft{grid-column:1;grid-row:4/7}
+  .duo.acts .draft .duo-name{margin-top:18px}
+  .duo.acts .draft .tile{width:var(--draft,100%);justify-self:center}
+  .duo.acts .ours{grid-column:2;grid-row:2/7}
+  .duo.acts .ours .tile{grid-row:2/5;align-self:start}
+  .duo.acts .ours p{grid-row:5}
+}
 /* the draft answers the rules, and the film answers the draft */
-.duo.acts .ours.lit .tile{animation-delay:1.1s}
+.duo.acts .draft.lit .tile{animation-delay:.1s}
+.duo.acts .ours.lit .tile{animation-delay:.65s}
 .duo.acts .duo-side video,.acts-cases .case-pic video{object-position:50% 50%}
 .duo-side.draft .duo-name b{color:inherit}
 a.btn{text-decoration:none}
