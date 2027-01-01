@@ -57,6 +57,8 @@ the benchmarks, and then the downstream applications with an overview above thei
 - `hero.groups` in `data/site.js` is the teaser: three tasks with up to three cases each. All go through the
   same four steps (`hero.stops`): input, track, program, render. A case says what its first step takes in
   (`input`), and a world that takes keys names its film (`film`) and shows lines of its rules file.
+  A small video is named after its case's `chip` in the rows below, or by a `chip` of its own on the teaser
+  case where that name is too long for one line.
   A world painted under two prompts plays one film (`media/world/<id>-<style>/sweep.mp4`) that starts in the
   first look and is wiped to the second by a line about 4.7 s in. `sweep.at` is that second, `sweep.tag` the
   new prompt and `sweep.still` a frame of the second look. Both looks must be the same play, frame for frame.

@@ -523,7 +523,8 @@
       if (stage.getBoundingClientRect().top < 64) root.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
     }
 
-    // A teaser video carries the same short title as its case in the comparisons below.
+    // A teaser video carries the same short title as its case in the comparisons below, or a shorter one of its
+    // own (`chip`) where that title would not fit on one line.
     const chips = new Map([...SITE.world, SITE.acts].flatMap(row => (row.groups ? row.groups.flatMap(group => group.clips) : row.clips).map(clip => [clip.id, clip.chip])));
     const loops = [];
     const cards = cases.map((cfg, i) => {
@@ -532,7 +533,7 @@
       loops.push(loop);
       const card = el("button", { class: "case shot", type: "button", title: cfg.name, "aria-label": `${i + 1}. ${cfg.name}` },
         el("span", { class: "case-pic" }, loop, el("i", { class: "case-n", text: i + 1 }), el("i", { class: "case-bar" })),
-        el("span", { class: "case-text" }, el("b", { text: chips.get(cfg.id) || cfg.name })));
+        el("span", { class: "case-text" }, el("b", { text: cfg.chip || chips.get(cfg.id) || cfg.name })));
       card.addEventListener("click", () => choose(i));
       return card;
     });
