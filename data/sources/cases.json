@@ -4784,40 +4784,6 @@
     "title": "Robotics",
     "clips": [
       {
-        "id": "E14",
-        "title": "Open the upper door of the storage box",
-        "mode": "i2v",
-        "rev": "5de65a222be223a9",
-        "fast": "4140956234abc48a",
-        "case": "rbench__common_manipulation_0039",
-        "benchmark": "rbench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
-          "baseline": "rbench/minimax_h3_768p/rbench__common_manipulation_0039.mp4",
-          "guided": "rbench/video_cap_v20_48_astra/rbench__common_manipulation_0039.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/rbench_trajectories.tar.gz",
-          "width": 640,
-          "height": 352,
-          "frames": 120,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "rbench__common_manipulation_0039/edit_video.py",
-          "sha256": "c9866cc8bd5b94d4bcf453b9c8475dd5b2a6486a8753f5cb70d9ae412ca0dfe1",
-          "lines": [
-            165,
-            162,
-            180
-          ],
-          "highlight": 162
-        },
-        "comparison": {
-          "frame": 117,
-          "circles": false
-        }
-      },
-      {
         "id": "E13",
         "title": "Put the pink flowers in the vase",
         "mode": "i2v",
@@ -4852,18 +4818,18 @@
         }
       },
       {
-        "id": "E15",
-        "title": "Toss a bowl, turn it 180°, catch it and set it down",
+        "id": "E02",
+        "title": "Turn the chair 180 degrees",
         "mode": "i2v",
-        "rev": "fe65ab5f73fc5d74",
-        "fast": "7c8b752e42bcb025",
-        "case": "rbench__common_manipulation_0027",
+        "rev": "d9dd4505218e2a7a",
+        "fast": "9e1f5a97d2e5ff00",
+        "case": "rbench__common_manipulation_0025",
         "benchmark": "rbench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
-          "baseline": "rbench/minimax_h3_768p/rbench__common_manipulation_0027.mp4",
-          "guided": "rbench/video_cap_v20_48_astra/rbench__common_manipulation_0027.mp4",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "rbench/minimax_h3_768p/rbench__common_manipulation_0025.mp4",
+          "guided": "rbench/video_cap_v20_48_astra/rbench__common_manipulation_0025.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/rbench_trajectories.tar.gz",
           "width": 640,
           "height": 352,
@@ -4871,17 +4837,86 @@
           "fps": 24.0
         },
         "program": {
-          "path": "rbench__common_manipulation_0027/edit_video.py",
-          "sha256": "886bcd367b27d0ba257cb1b7d27d388c73e684f0da4848f082e2f35e0f0d5365",
+          "path": "rbench__common_manipulation_0025/edit_video.py",
           "lines": [
-            205,
-            210,
-            252
+            263,
+            264,
+            284
           ],
-          "highlight": 210
+          "highlight": 284
         },
         "comparison": {
-          "frame": 49,
+          "frame": 119,
+          "baseline": {
+            "cx": 0.467,
+            "cy": 0.708,
+            "radius_norm": 0.16
+          },
+          "guided": {
+            "cx": 0.465,
+            "cy": 0.714,
+            "radius_norm": 0.161
+          },
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.441,
+                  0.716
+                ],
+                [
+                  32,
+                  0.433,
+                  0.71
+                ],
+                [
+                  60,
+                  0.438,
+                  0.72
+                ],
+                [
+                  88,
+                  0.449,
+                  0.719
+                ],
+                [
+                  119,
+                  0.467,
+                  0.708
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.439,
+                  0.717
+                ],
+                [
+                  45,
+                  0.433,
+                  0.711
+                ],
+                [
+                  71,
+                  0.458,
+                  0.702
+                ],
+                [
+                  95,
+                  0.475,
+                  0.71
+                ],
+                [
+                  119,
+                  0.465,
+                  0.714
+                ]
+              ]
+            ]
+          },
           "circles": false
         }
       },
@@ -5046,109 +5081,6 @@
             ]
           },
           "circles": true
-        }
-      },
-      {
-        "id": "E02",
-        "title": "Turn the chair 180 degrees",
-        "mode": "i2v",
-        "rev": "d9dd4505218e2a7a",
-        "fast": "9e1f5a97d2e5ff00",
-        "case": "rbench__common_manipulation_0025",
-        "benchmark": "rbench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "rbench/minimax_h3_768p/rbench__common_manipulation_0025.mp4",
-          "guided": "rbench/video_cap_v20_48_astra/rbench__common_manipulation_0025.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/rbench_trajectories.tar.gz",
-          "width": 640,
-          "height": 352,
-          "frames": 120,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "rbench__common_manipulation_0025/edit_video.py",
-          "lines": [
-            263,
-            264,
-            284
-          ],
-          "highlight": 284
-        },
-        "comparison": {
-          "frame": 119,
-          "baseline": {
-            "cx": 0.467,
-            "cy": 0.708,
-            "radius_norm": 0.16
-          },
-          "guided": {
-            "cx": 0.465,
-            "cy": 0.714,
-            "radius_norm": 0.161
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.441,
-                  0.716
-                ],
-                [
-                  32,
-                  0.433,
-                  0.71
-                ],
-                [
-                  60,
-                  0.438,
-                  0.72
-                ],
-                [
-                  88,
-                  0.449,
-                  0.719
-                ],
-                [
-                  119,
-                  0.467,
-                  0.708
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.439,
-                  0.717
-                ],
-                [
-                  45,
-                  0.433,
-                  0.711
-                ],
-                [
-                  71,
-                  0.458,
-                  0.702
-                ],
-                [
-                  95,
-                  0.475,
-                  0.71
-                ],
-                [
-                  119,
-                  0.465,
-                  0.714
-                ]
-              ]
-            ]
-          },
-          "circles": false
         }
       }
     ]

@@ -455,13 +455,6 @@
     "title": "Robotics",
     "clips": [
       {
-        "id": "E14",
-        "title": "Open the upper door of the storage box",
-        "mode": "i2v",
-        "rev": "5de65a222be223a9",
-        "fast": "4140956234abc48a"
-      },
-      {
         "id": "E13",
         "title": "Put the pink flowers in the vase",
         "mode": "i2v",
@@ -469,11 +462,11 @@
         "fast": "09c5c8154dc335e4"
       },
       {
-        "id": "E15",
-        "title": "Toss a bowl, turn it 180°, catch it and set it down",
+        "id": "E02",
+        "title": "Turn the chair 180 degrees",
         "mode": "i2v",
-        "rev": "fe65ab5f73fc5d74",
-        "fast": "7c8b752e42bcb025"
+        "rev": "d9dd4505218e2a7a",
+        "fast": "9e1f5a97d2e5ff00"
       },
       {
         "id": "E07",
@@ -481,13 +474,6 @@
         "mode": "i2v",
         "rev": "fd1d1e3bd2b908e6",
         "fast": "20e35790db59cde4"
-      },
-      {
-        "id": "E02",
-        "title": "Turn the chair 180 degrees",
-        "mode": "i2v",
-        "rev": "d9dd4505218e2a7a",
-        "fast": "9e1f5a97d2e5ff00"
       }
     ]
   }

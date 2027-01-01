@@ -1626,7 +1626,8 @@
     ["world-portrait", "world-editing"], ["world-cause", "world-dynamics"],
     ["world-laws", "world-thermal"], ["world-microfluidics", "world-fluids"],
     ["world-micro", "world-chemistry"],
-    ["case-V07", "world-reasoning"], ["case-M02", "world-chemistry"]
+    ["case-V07", "world-reasoning"], ["case-M02", "world-chemistry"],
+    ["case-E14", "world-manipulation"], ["case-E15", "world-manipulation"]
   ]);
   function follow() {
     const id = location.hash.slice(1);
