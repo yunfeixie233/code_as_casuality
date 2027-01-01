@@ -140,6 +140,14 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 
 /* ---------- teaser: the pipeline in one take ---------- */
 .tz{padding-top:112px;text-align:center}
+/* who wrote it: names that link to their pages, then where they work and what the marks mean */
+.tz-who{margin:16px auto 0;font:400 var(--fs-3)/1.5 var(--text);text-wrap:balance}
+.tz-who .au{white-space:nowrap}
+.tz-who a{color:inherit;text-decoration:none}
+.tz-who a:hover{color:var(--blue)}
+.tz-who sup,.tz-eq sup{font-size:.7em;line-height:0;vertical-align:.4em}
+.tz-eq{margin:6px 0 0;font:400 var(--fs-2)/1.4 var(--text);color:var(--ink2);text-wrap:balance}
+.tz-eq span{display:inline-block;margin:0 8px}
 .tz-by{margin:20px auto 0;max-width:36em;font:400 var(--fs-3)/1.5 var(--text);text-wrap:balance}
 @media (min-width:735px){.tz-by{font-size:var(--fs-4)}}
 .hz{position:relative;display:grid;gap:14px 40px;grid-template-columns:minmax(0,1fr);grid-template-areas:"rail" "ask" "m" "reel" "cm" "code" "ca";max-width:760px;margin:30px auto 0;text-align:left;--s:0}
@@ -650,6 +658,14 @@ a.btn{text-decoration:none}
   .tz-by{margin-top:14px}
   .hz{margin-top:22px}
   .hz-rail{margin-bottom:6px}
+}
+/* shorter still: the names take two lines above the stage, so the header gives back what it can */
+@media (min-width:1000px) and (max-height:860px){
+  .tz{padding-top:88px}
+  .hx,.hx[data-len=l]{font-size:36px}
+  .tz-who{margin-top:12px}
+  .tz-by{margin-top:10px}
+  .hz{margin-top:16px}
 }
 @media (min-width:1200px) and (max-height:900px){.hz{max-width:1080px}}
 /* a tablet on its side: a little more room for the program */
