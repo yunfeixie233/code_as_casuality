@@ -64,7 +64,8 @@ the benchmarks, and then the downstream applications with an overview above thei
   `assets/app.js`, so they look alike: a prompt, then numbered steps on a rail (five for the method, six for the rules),
   each with a picture of one case. Where the page is wide the figure is a diagram with two lanes, each a dashed line: latent above and
   pixel below (`marks.axis`). A box is centred on the line of the space it is in, the frozen model works along
-  the latent line, and the only arrows from one line to the other are the encode and the decode. A prompt or a
+  the latent line (from noise, through its denoising steps, to a latent with no noise left, drawn as a dot), and
+  the only arrows from one line to the other are the encode and the decode. A prompt or a
   key is in neither space and stays above both. A step names its `view`. The view `track` draws the case's SAM 3 outlines over
   `first.jpg`, or over the step's own picture (`shots`) when it names one, as the rules do for the painted frame. The views `shot` and `keys` take their pictures from the step's `shots`
   (a second picture fades in over the first) and show what was asked for in the corner: a key (`chip`), or a

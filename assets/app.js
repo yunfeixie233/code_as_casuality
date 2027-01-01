@@ -629,8 +629,9 @@
   // and a new prompt.
   // The same round as a diagram, for a page wide enough to hold one. It has two lanes, each a dashed line: latent
   // above and pixel below. A box is centred on the line of the space it lives in, so the line says where a step
-  // happens. The frozen model works along the latent line, and only two kinds of arrow go from one line to the
-  // other: an encode, up, and a decode, down. What was asked for (a prompt, the keys) is in neither space and
+  // happens. The frozen model works along the latent line: it starts from noise (all of it at first, later the
+  // noise added to an encoded draft), denoises in steps, and ends in a latent with none left. Only two kinds of
+  // arrow go from one line to the other: an encode, up, and a decode, down. What was asked for (a prompt, the keys) is in neither space and
   // stays above both. Grey is the frozen model's first pass, green what the code made, blue the frozen model
   // painting again. A step's marks are one group, shown when its turn comes.
   // `fits` sizes the boxes drawn around text, and `late` holds the pictures until the figure is near the screen.
@@ -702,14 +703,17 @@
     const cross = (x, y0, y1, role, delay = 0) => [draw(line(`M${x} ${y0}V${y1 + (y1 < y0 ? 10 : -10)}`, role), delay, .4),
       fade(head(x, y1 + (y1 < y0 ? 2 : -2), y1 < y0 ? "up" : "down", role), delay + .35)];
     const word = (x, y, words, role, delay) => fade(text(x + 9, y, words, `pf-way ${role}`), delay);
-    // The frozen model's way. It starts from a noised frame and stays on the latent line, its stops on it, until
-    // it is above the box it makes. Then it is decoded, straight down to the pixel line. `from` is where its own
-    // stops begin, for a way that shares its first stretch with another.
-    const paint = (x0, to, role, delay, from = x0) => {
-      const x1 = cx(to), r = 14;
-      return [draw(line(`M${x0} ${lat}H${x1 - r}Q${x1} ${lat} ${x1} ${lat + r}V${to.y - 10}`, role), delay, 1),
-        [.2, .5, .8].map((t, i) => fade(S("circle", { cx: from + (x1 - r - from) * t, cy: lat, r: 4, class: `pf-bead ${role}` }), delay + .2 + i * .18)),
-        fade(head(x1, to.y - 2, "down", role), delay + .95), word(x1, way, say.decode, role, delay + .8)];
+    // The frozen model's way, in the order it happens. It starts from a latent with noise in it and denoises it
+    // along the latent line, its steps on the way, until no noise is left: the dot. Only that latent is decoded,
+    // by an arrow of its own, straight down to the pixel line. `dy` lifts a way off the line, so that two runs
+    // from the same noised latent are two ways and the second does not pass through the result of the first.
+    const paint = (x0, to, role, delay, dy = 0) => {
+      const x1 = cx(to), y = lat + dy, end = x1 - 16;
+      return [draw(line(`M${x0} ${y}H${end}`, role), delay, .7), fade(head(x1 - 8, y, "right", role), delay + .65),
+        [.22, .55, .84].map((t, i) => fade(S("circle", { cx: x0 + (end - x0) * t, cy: y, r: 4, class: `pf-bead ${role}` }), delay + .15 + i * .15)),
+        fade(text((x0 + end) / 2, y + (dy < 0 ? -10 : 19), say.denoise, `pf-way ${role}`, "middle"), delay + .4),
+        fade(S("circle", { cx: x1, cy: y, r: 5, class: `pf-node ${role}` }), delay + .75),
+        cross(x1, y + 5, to.y, role, delay + .8), word(x1, way, say.decode, role, delay + .95)];
     };
     const steps = M.steps.map(() => S("g", { class: "pf-s" }));
     const put = (i, ...marks) => steps[i].append(...marks.flat(Infinity).filter(Boolean));
@@ -718,7 +722,7 @@
     if (M.loop) {
       // The pixel lane holds four pictures and the program, so its boxes are as wide as 1200 allows.
       const wide = 154, h = Math.round(wide / ar);
-      const noise = { x: 68, y: 70, w: 92, h: 52 };
+      const noise = { x: 56, y: 70, w: 92, h: 52 };
       lat = noise.y + noise.h / 2;
       const noised = on(0, lat, 124);
       pix = noised.y + noised.h + 62 + Math.round(h / 2);
@@ -730,11 +734,12 @@
       const contour = shapes.filter(shape => shape.kind !== "prompts").flatMap(shape => [shape.points, ...(shape.parts || [])])
         .map(points => "M" + points.map(([x, y]) => `${(mask.x + x * mask.w).toFixed(1)} ${(mask.y + y * mask.h).toFixed(1)}`).join("L") + "Z").join("");
       H = turn + 14;
-      // 1. Latent: noise, which the frozen model turns into its first take and decodes. A video of your own is
-      // pixels already, and comes in along the pixel lane, whose line shows before the arrow starts.
-      put(0, fade(tile(noise, [["cut/noise.png"]])), fade(bubble(68, 2), .1),
-        paint(noise.x + noise.w + 2, first, "keep", .3), fade(text(noise.x + noise.w + 6, lat - 13, say.model, "pf-role pf-sub"), .7),
-        fade(tile(first, [["first.jpg"]]), 1.1), fade(name(first.x, under, 0), 1.2),
+      // 1. Latent: the round starts from noise and nothing else. The frozen model denoises it under the prompt,
+      // and the latent it ends in is decoded into its first take. A video of your own is pixels already, and
+      // comes in along the pixel lane, whose line shows before the arrow starts.
+      put(0, fade(tile(noise, [["cut/noise.png"]])), fade(text(noise.x, noise.y + noise.h + 15, say.start, "pf-sub"), .1), fade(bubble(noise.x, 2), .1),
+        paint(noise.x + noise.w + 2, first, "keep", .3), fade(text(noise.x + noise.w + 6, lat - 13, say.model, "pf-role pf-sub"), .5),
+        fade(tile(first, [["first.jpg"]]), 1.3), fade(name(first.x, under, 0), 1.4),
         fade(S("g", {}, line(`M104 ${pix}H${first.x - 11}`, "keep"), head(first.x - 3, pix, "right", "keep"), text(58, pix + 18, say.own, "pf-sub")), 1.5));
       // 2. Pixel: SAM 3's track of the object, as the mask the program will be handed.
       put(1, along(first.x + wide, mask.x, pix, "keep"), fade(text(mask.x - 22, pix - 9, say.tracker, "pf-sub", "middle"), .2),
@@ -745,14 +750,14 @@
         fade(card(code, [[M.sig || SITE.hero.sig.join(""), "sig", 0], [M.code, "rule", 2]], [say.masks, "code"]), .2), fade(name(code.x, under, 2), .3),
         along(code.x + code.w, draft.x, pix, "code", 1.5),
         fade(tile(draft, [["draft.jpg"]], "code"), 1.7), fade(text(draft.x, under, say.draft, "pf-role code"), 1.8));
-      // 4. Latent: the draft is encoded, noise goes where it changed, and the frozen model paints from there.
-      // Its result is decoded into the final video.
+      // 4. Latent: the draft is encoded, noise is added where it changed, and the frozen model denoises from
+      // there. The latent it ends in is decoded into the final video.
       put(3, cross(cx(draft), draft.y, noised.y + noised.h, "code"), word(cx(draft), way, say.encode, "code", .3),
         fade(tile(noised, [["noise.jpg"]]), .4), fade(name(noised.x, noised.y - 12, 3), .5),
         say.noise.map((words, i) => fade(text(noised.x - 12, lat - 4 + i * 17, words, "pf-role code halo", "end"), .6)),
         paint(noised.x + noised.w + 2, out, "flow", .8),
-        fade(text(W, lat - 14, say.again, "pf-role flow", "end"), 1.1), fade(tile(out, [["final.jpg"]], "flow"), 1.7),
-        fade(text(out.x, under, say.out, "pf-role flow"), 1.8));
+        fade(text(W, lat - 14, say.again, "pf-role flow", "end"), 1.1), fade(tile(out, [["final.jpg"]], "flow"), 1.9),
+        fade(text(out.x, under, say.out, "pf-role flow"), 2));
       // 5. Pixel: the agent's check. It accepts, or sends the round back to the program once.
       put(4, fade(S("g", { transform: `translate(${out.x + out.w - 18} ${foot - 18})`, class: "pf-ok" }, S("circle", { r: 12 }), S("path", { d: "M-5 .4-1.5 3.9 5.2-3.4" })), .1),
         fade(S("path", { d: `M${round} ${foot + 4}V${turn - 12}Q${round} ${turn} ${round - 12} ${turn}H${back + 12}Q${back} ${turn} ${back} ${turn - 12}V${foot + 12}`, class: "pf-loop" }), .5),
@@ -770,7 +775,8 @@
       const foot = draft.y + h, under = foot + 26, lit = M.steps[1].chip[0];
       noised.x = cx(draft) - noised.w / 2;
       way = Math.round((noised.y + noised.h + draft.y) / 2) + 4;
-      const from = noised.x + noised.w + 2;
+      // Two prompts are two runs from the same noised draft, one a little under the latent line and one over it.
+      const from = noised.x + noised.w + 2, apart = 8;
       const bytes = SITE.acts.clips.find(clip => clip.id === M.id).bytes;
       const key = (x, y, letter) => S("g", { class: letter === lit ? "pf-key lit" : "pf-key" }, S("rect", { x, y, width: 28, height: 28, rx: 6 }), text(x + 14, y + 18.4, letter, "", "middle"));
       const last = i => M.steps[i].shots.at(-1);
@@ -788,19 +794,19 @@
         fade(text(354, code.y - 44, say.state, "pf-sub halo", "middle"), .3),
         along(code.x + code.w, draft.x, pix, "code", .5),
         fade(tile(draft, [[last(2)]], "code"), .7), fade(name(draft.x, under, 2), .8));
-      // 4. Latent: the draft is encoded and noised all over, and the frozen model paints it under a prompt.
+      // 4. Latent: the draft is encoded, noise is added all over it, and the frozen model denoises it under a prompt.
       put(3, cross(cx(draft), draft.y, noised.y + noised.h, "code"), word(cx(draft), way, say.encode, "code", .3),
         fade(tile(noised, [[last(2)], ["cut/noise.png", .8]]), .5),
         say.noise.map((words, i) => fade(text(noised.x - 12, lat - 4 + i * 17, words, "pf-role code halo", "end"), .7)),
-        paint(from, one, "flow", .9), fade(text(W, lat - 14, say.again, "pf-role flow", "end"), 1.2),
-        fade(tile(one, [[last(3)]], "flow"), 1.8), fade(chip(one, M.steps[3].say[1], "said"), 2), fade(name(one.x, under, 3), 1.9));
+        paint(from, one, "flow", .9, apart), fade(text(W, lat - apart - 14, say.again, "pf-role flow", "end"), 1.2),
+        fade(tile(one, [[last(3)]], "flow"), 1.9), fade(chip(one, M.steps[3].say[1], "said"), 2), fade(name(one.x, under, 3), 1.9));
       // 5. Pixel: SAM 3's track of the object in the painting, which is held against the rules' state. Its name
       // goes to the right end of the picture it is drawn on, beside the name of the painting.
       const tracked = fade(S("g", { transform: `translate(${one.x + 92} 0)` }, name(0, under, 4, M.steps[4].by)), .2);
       fits.push(() => tracked.setAttribute("transform", `translate(${Math.round(one.x + one.w - tracked.getBBox().width)} 0)`));
       put(4, draw(S("path", { d: trace(one), class: "pf-seen", pathLength: 1 }), .1, .9), tracked);
-      // 6. Another prompt, from the same noised draft: further along the latent lane, and decoded again.
-      put(5, paint(from, two, "flow", 0, cx(one)), fade(tile(two, [[last(5)]], "flow"), .9),
+      // 6. Another prompt: the same noised draft is denoised again, a run of its own, and decoded again.
+      put(5, paint(from, two, "flow", 0, -apart), fade(tile(two, [[last(5)]], "flow"), 1.1),
         fade(chip(two, M.steps[5].say[1], "said"), 1.1), fade(name(two.x, under, 5), 1));
     }
     const svg = S("svg", { class: "pf", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": M.lede },

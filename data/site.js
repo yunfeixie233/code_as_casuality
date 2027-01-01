@@ -155,7 +155,7 @@ window.SITE = {
     code: "final=render(math.pi)",
     steps: [
       { view: "first", name: "Initial video", by: "video model",
-        note: "Start from the video model's first take, or your own video.",
+        note: "The frozen video model denoises random noise in latent space and decodes the result: its first take. Or start from your own video.",
         text: "We start with a clip from the video model, or your own video for editing. Here, the room looks real, but the chair stops turning halfway." },
       { view: "track", name: "Track objects", by: "SAM 3",
         note: "SAM 3 tracks the objects the agent names.",
@@ -164,7 +164,7 @@ window.SITE = {
         note: "The agent writes a short Python program that moves the tracked pixels into a rough draft.",
         text: "The agent writes a short Python program to move the tracked pixels, turning the chair a full 180° and creating a rough draft video." },
       { view: "noise", name: "Redraw", by: "video model",
-        note: "Noise goes only where the draft changed, and the frozen video model redraws that area.",
+        note: "The draft is encoded and noise is added only where it changed. The frozen video model denoises that area, and the result is decoded into the final video.",
         text: "We add noise only where the draft changed. The video model redraws that area for natural lighting and leaves the rest of the room untouched." },
       { view: "check", name: "Review", by: "coding agent",
         note: "The agent compares the three clips, then accepts the result or runs one more round.",
@@ -173,16 +173,16 @@ window.SITE = {
     triplet: ["initial", "draft", "final"],
     verdicts: ["Accept", "One more round"],
     loop: "One more round at most", back: ", starting again at Write code",
-    marks: { axis: ["latent", "pixel"], encode: "encode", decode: "decode", model: "frozen video model", own: "or your own video", tracker: "SAM 3", masks: "masks",
-      draft: "draft", noise: ["noise only where", "the draft changed"], again: "frozen video model redraws", out: "final video" }
+    marks: { axis: ["latent", "pixel"], start: "random noise", encode: "encode", denoise: "denoise", decode: "decode", model: "frozen video model", own: "or your own video", tracker: "SAM 3", masks: "masks",
+      draft: "draft", noise: ["add noise only where", "the draft changed"], again: "frozen video model redraws", out: "final video" }
   },
 
   // The same figure for a world that takes keys. The program is the world's rules, written once; the keys go to
   // the rules, the rules draw a draft, and the video model paints it under a prompt. `shots` are the pictures of
   // a step, the second fading in over the first: a cut of the case (media/cut/<id>-...), or a file under media/.
   // `chip` is a key in the corner of a picture, and `say` a prompt there: its kind, then the prompt. `note` and
-  // `marks` are for the diagram, as in the method: `axis` names its two lanes, and `encode` and `decode` the
-  // arrows that go from one lane to the other.
+  // `marks` are for the diagram, as in the method: `axis` names its two lanes, `encode` and `decode` the
+  // arrows that go from one lane to the other, and `denoise` what the frozen model does along the latent lane.
   rules: {
     id: "drive", kind: "Scripted keys", ask: "Gas, right turn, brake for the red light, left turn",
     title: ["Rules keep the world consistent.", "The video model makes it look real."],
@@ -199,7 +199,7 @@ window.SITE = {
         note: "The rules keep the state, draw every frame as a simple draft, and mark each object in it.",
         text: "The code tracks the car and the light, draws each frame as a simple draft, and marks where each object is." },
       { view: "shot", name: "Paint", by: "video model", shots: ["draft.jpg", "final.jpg"], say: ["Prompt", "A quiet town in late sun"],
-        note: "The frozen video model paints the draft under a prompt, with less noise on the marked objects so they stay in place.",
+        note: "The draft is encoded and noised, with less noise on the marked objects so they stay in place. The frozen video model denoises it under a prompt, and the result is decoded.",
         text: "The video model turns the draft into a street that looks real. The marked objects get less noise, so they stay where the rules put them." },
       { view: "track", name: "Track", by: "SAM 3", shots: ["final.jpg"],
         note: "SAM 3 tracks the car in the painted video, to check it against the rules’ state.",
@@ -208,7 +208,7 @@ window.SITE = {
         note: "A new prompt gives a new look, with the same rules and the same keys.",
         text: "A new prompt, a new look. The rules and the keys stay the same." }
     ],
-    marks: { axis: ["latent", "pixel"], encode: "encode", decode: "decode", state: "state, every frame", act: "act", noise: ["noise over", "the whole draft"], again: "frozen video model paints" }
+    marks: { axis: ["latent", "pixel"], encode: "encode", denoise: "denoise", decode: "decode", state: "state, every frame", act: "act", noise: ["add noise over", "the whole draft"], again: "frozen video model paints" }
   },
 
   // Each comparison belongs to one row, chosen by the main task or phenomenon.

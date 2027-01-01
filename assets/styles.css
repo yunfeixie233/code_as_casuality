@@ -349,6 +349,8 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .pf-head.flow{fill:var(--flow)}
 .pf-bead{fill:var(--page);stroke:var(--flow);stroke-width:2}
 .pf-bead.keep{stroke:var(--keep)}
+.pf-node{fill:var(--flow)}
+.pf-node.keep{fill:var(--keep)}
 .pf-back{fill:var(--page)}
 .pf-edge{fill:none;stroke:rgba(0,0,0,.16)}
 .pf-tile.code .pf-edge{stroke:var(--code);stroke-width:2.5}
