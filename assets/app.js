@@ -938,6 +938,8 @@
           rests.set(clip.id, rest);
           return button;
         }));
+        // A row with fewer cases keeps its buttons the same size, and in the middle.
+        list.style.setProperty("--n", group.clips.length);
         if (!group.name) return list;
         return el("div", { class: "case-group", role: "group", "aria-label": group.name }, el("p", { class: "case-kind", text: group.name }), list);
       }));

@@ -380,13 +380,6 @@
         "fast": "3df2f1e96f9af50f"
       },
       {
-        "id": "E13",
-        "title": "Fold the blue shorts in half",
-        "mode": "i2v",
-        "rev": "7a17b9126270f1fb",
-        "fast": "cf9d2a03d7a0994f"
-      },
-      {
         "id": "E02",
         "title": "Turn the chair 180 degrees",
         "mode": "i2v",
@@ -399,13 +392,6 @@
         "mode": "i2v",
         "rev": "fd1d1e3bd2b908e6",
         "fast": "20e35790db59cde4"
-      },
-      {
-        "id": "E08",
-        "title": "Wipe a whiteboard",
-        "mode": "i2v",
-        "rev": "b8282741e749630c",
-        "fast": "2a127353f0eec772"
       }
     ]
   },

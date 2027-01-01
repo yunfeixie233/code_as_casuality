@@ -323,7 +323,7 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 
 /* cases: a picture with one title under it, and nothing beside it */
 .cases{margin-top:22px}
-.case-list{display:grid;gap:8px 12px;grid-template-columns:repeat(5,minmax(0,232px));justify-content:center}
+.case-list{display:grid;gap:8px 12px;grid-template-columns:repeat(var(--n,5),minmax(0,232px));justify-content:center}
 .case{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0;padding:8px 8px 12px;border:0;border-radius:var(--r-l);background:none;text-align:center;transition:background-color .25s var(--ease)}
 .case[aria-pressed=true]{background:var(--band)}
 @media (hover:hover){.case:hover{z-index:3;background:var(--band)}}
@@ -356,7 +356,7 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 
 @media (max-width:999px){
   .cases,.cases.grouped{margin-top:30px}
-  .case-list{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .case-list{grid-template-columns:repeat(var(--n,5),minmax(0,calc((100% - 24px) / 5)));gap:6px}
   .case{gap:8px;padding:6px 6px 10px}
   .case-text b{font-size:var(--fs-2)}
   .cases.grouped{grid-template-columns:minmax(0,1fr)}

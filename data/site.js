@@ -297,10 +297,6 @@ window.SITE = {
           law: ["Apply gravity to the blocks.", "space.gravity=(0.,-24800.)"],
           base: "The stack stays upright even with the weight past the red support.",
           ours: "The yellow and blue blocks topple together. The red block stays upright." },
-        { id: "E13", chip: "Fold shorts", ask: "Fold the blue shorts in half",
-          law: ["Track the lower leg edge as the fold moves.", "ex=interp(q,oldx*(1-p)+newx*p)"],
-          base: "The lower leg vanishes mid-fold and the right gripper stays on the waistband.",
-          ours: "The shorts fold cleanly in half and both grippers pull clear." },
         { id: "E02", chip: "Half turn", ask: "Turn the chair 180 degrees",
           law: ["Finish the turn at 180 degrees.", "final=render(math.pi)"],
           base: "The robot stops partway through the turn, with the seat facing the camera.",
@@ -308,11 +304,7 @@ window.SITE = {
         { id: "E07", chip: "Dual grippers", ask: "Roll dough with two grippers",
           law: ["Measure the span of the rolling pin.", "length=np.hypot(r-l,d-b)"],
           base: "A T-shaped roller turns into a straight pin during the handoff.",
-          ours: "The straight pin keeps its shape as both grippers roll the dough." },
-        { id: "E08", chip: "Hand control", ask: "Wipe a whiteboard",
-          law: ["Limit the change in size at full reach.", "scale=float(np.clip(target[t],.69,1.))"],
-          base: "The hand and eraser grow larger each time the arm reaches out.",
-          ours: "The hand stays in proportion to the wrist through each stroke." }
+          ours: "The straight pin keeps its shape as both grippers roll the dough." }
       ]
     },
     {
@@ -421,10 +413,8 @@ window.SITE = {
     ["V06", "Solve the quartic equation step by step"],
     ["V07", "Find the radius of the inscribed circle"],
     ["E12", "Release the blue block on the overhang"],
-    ["E13", "Fold the blue shorts in half"],
     ["E02", "Turn the chair 180 degrees"],
     ["E07", "Roll dough with two grippers"],
-    ["E08", "Wipe a whiteboard"],
     ["N01", "Make a bicycle pedal itself"],
     ["N03", "Fill the shelf with copies of one book"],
     ["N06", "Make a split apple whole again"],
