@@ -15,7 +15,7 @@ assets/           what the page is made of
 data/             what the page shows
   site.js           every word and every case on the page (window.SITE)
   cuts.json         size of each comparison clip, timing of the teaser clips, cache revisions
-  outlines.json     the object outlines that SAM 3 traced, drawn in the teaser
+  outlines.json     SAM 3 outlines or recorded prompt points for the teaser
   sources/          records of where each case came from; the page does not load them
 media/            videos and images (run node tools/audit.mjs for current sizes)
   films/            one walkthrough per case: <ID>.mp4, <ID>-fast.mp4, <ID>.jpg, <ID>-thumb.jpg
@@ -69,6 +69,7 @@ For example, classify a draining soap film by its interference colors under opti
 vibrating plate by its nodal lines under mechanical waves. The input format is a separate field.
 
 Keep the three Robotics examples in order (E13 flowers, E02 chair, E07 dough).
+Keep the two supplemental Simulation examples together (S03 handprint, M01 methane).
 Use the same number of examples in each other comparison row. Choose four or five
 distinct cases whose differences are easy to see at playback speed. Check both results against the prompt,
 the original input for an edit, and the benchmark reference or scores when available.
@@ -85,8 +86,10 @@ When renaming a row, preserve its former anchor in `oldRows` in `assets/app.js`.
    one of the six teaser videos). A new row also needs a place in `parts`.
    The row "Action control" is `acts` in `data/site.js`: each case names a world in `world/replays.json`,
    and its `law` is a line copied from that world's rules file.
+   If only SAM 3 point prompts are available, use `kind: "prompts"` with the normalized positive
+   points from that frame, as in T17. Label these as prompt points in the teaser.
    A teaser case needs, in `media/cut/`: `<ID>-first.mp4` (what the first step plays) and `-first.jpg` (its
-   last frame, which SAM 3 traces into `data/outlines.json`), `-draft.jpg` and `-final.jpg` (the program's
+   last frame, with corresponding tracks in `data/outlines.json`), `-draft.jpg` and `-final.jpg` (the program's
    draft and the result at that frame), `-render.mp4` (noise over the draft, clearing to the result),
    `-ours.mp4` (the result, unless the case names a `film`), `-loop.mp4` and `-loop.jpg` (its button), and
    `stage` in `data/cuts.json`: the frame size and the seconds of `first` and `ours`.

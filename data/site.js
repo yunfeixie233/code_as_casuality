@@ -37,11 +37,11 @@ window.SITE = {
           steps: [["Restore the wall behind the cyclist.", "wall=shade+np.clip(texture,-18,15)"], ["Bring the pedals up to speed.", "speed=math.tau*.80*z*z*(3-2*z)"], ["Keep the two pedals half a turn apart.", "near,far=O+vec,O-vec"]] }
       ] },
       { id: "world", name: "World modeling", cases: [
-        { id: "S03", name: "Lift a warm hand from the desk",
-          ask: "Show a thermal view of a hand resting on a desk, then lifting away.",
+        { id: "T17", name: "Pour warm and chilled honey side by side",
+          ask: "Tilt both spoons together. Pour warm honey on the left and chilled honey on the right.",
           input: "the model’s first take",
-          tags: ["The hand leaves no heat trace", "SAM 3 tracks the hand", "The program’s draft", "Rendered by the same model"],
-          steps: [["Calculate heat transferred by touch.", "flux = 0.46*conductance*pressure*(1.0-surface)"], ["Let heat spread into the tabletop.", "exchange = 0.32*(surface-subsurface)"], ["Show the warm print after the hand lifts.", "patch[changed] = warmed[changed]"]] },
+          tags: ["Both streams land in quick succession", "SAM 3 prompt points", "The program’s draft", "Rendered by the same model"],
+          steps: [["Spread the warm honey across the plate.", "spread=float(smooth((f-52)/66.))"], ["Slow the pour on the right.", "q=min(float(clock(f)),T-1.)"], ["Delay contact with the plate.", "contact=float(smooth((f-109.)/5.))"]] },
         { id: "C03", edit: true, name: "Remove the ball resting on the table",
           ask: "Remove the orange ball sitting on the tabletop. Keep the ball that rolls down the ramp.",
           input: "your video",
@@ -67,7 +67,7 @@ window.SITE = {
   // `world` or of `acts`, in the order they are shown. A row that no part names is not on the page.
   parts: [
     { id: "video", title: ["Video generation", "and editing"], rows: ["editing", "sim", "reasoning"] },
-    { id: "world", title: ["World", "modeling"], rows: ["dynamics", "solids", "fluids", "thermal", "waves", "optics", "fields", "chemistry"] },
+    { id: "world", title: ["World", "modeling"], rows: ["dynamics", "solids", "fluids", "thermal", "waves", "optics", "fields", "chemistry", "simulation"] },
     { id: "action", title: ["Action-conditioned", "world model"], rows: ["actions", "manipulation"] }
   ],
 
@@ -280,11 +280,10 @@ window.SITE = {
           law: ["Advance each column at its own speed.", "origin = first_tip - speeds[p]*t"],
           base: "All three sets of arrows rise at nearly the same speed.",
           ours: "The arrows rise fastest over steel, slower over wood and slowest over rock wool." },
-        { id: "S03", chip: "Heat conduction", ask: "Lift a warm hand from the desk",
-          baselineNote: "Text to video",
-          law: ["Let heat spread into the tabletop.", "exchange = 0.32*(surface-subsurface)"],
-          base: "The hand leaves no heat trace.",
-          ours: "A warm handprint remains on the desk." },
+        { id: "T17", chip: "Honey viscosity", ask: "Pour warm and chilled honey side by side",
+          law: ["Delay contact with the plate.", "contact=float(smooth((f-109.)/5.))"],
+          base: "Both streams reach the plate in quick succession.",
+          ours: "The warm honey spreads into a pool while the chilled honey still hangs from the spoon." },
         { id: "D02", chip: "Film boiling", ask: "Drop water onto a 250 °C pan",
           law: ["Drive the bead smoothly across the vapor film.", "ax = 42.-.55*(x-620.)-.24*vx+24.*math.sin(3.7*s+.3)"],
           base: "The drop stays near the center of the pan.",
@@ -378,11 +377,10 @@ window.SITE = {
           law: ["Fade the dye as gas dissolves.", "dye*=np.exp(-.078*dissolved)"],
           base: "The liquid bubbles but still looks pink at the end.",
           ours: "The pink color fades until the liquid is nearly clear." },
-        { id: "M01", chip: "Methane", ask: "Build a methane molecule",
-          baselineNote: "Image to video",
-          law: ["Fold the flat bonds into a tetrahedron.", "dirs = planar*(1.0-fold)+tetra*fold"],
-          base: "The outer atoms turn into nitrogen, labeled N, and acquire extra bonds.",
-          ours: "Four hydrogens, labeled H, each bond to the same carbon." },
+        { id: "M09", chip: "Milk acidity", ask: "Add a pH indicator to three milk samples",
+          law: ["Spread the color through the milk.", "mixed=smooth(elapsed/29.)"],
+          base: "All three samples stay nearly white.",
+          ours: "The first sample turns green and the other two turn shades of yellow." },
         { id: "M08", chip: "Milk curdling", ask: "Stir vinegar into warm milk",
           law: ["Form curds where the acid builds up.", "coag += (1.-coag)*smoothstep(.32,.93,acid)*.047"],
           base: "The milk stays mostly smooth as the spoon moves through it.",
@@ -395,6 +393,21 @@ window.SITE = {
           law: ["Estimate oxygen uptake from shaking.", "oxygen += .19*(float(drive[t])-oxygen)"],
           base: "The liquid sloshes up the glass and stays yellow.",
           ours: "The liquid turns red as the flask is shaken." }
+      ]
+    },
+    {
+      id: "simulation", title: "Simulation",
+      clips: [
+        { id: "S03", chip: "Heat conduction", ask: "Lift a warm hand from the desk",
+          baselineNote: "Text to video",
+          law: ["Let heat spread into the tabletop.", "exchange = 0.32*(surface-subsurface)"],
+          base: "The hand leaves no heat trace.",
+          ours: "A warm handprint remains on the desk." },
+        { id: "M01", chip: "Methane", ask: "Build a methane molecule",
+          baselineNote: "Image to video",
+          law: ["Fold the flat bonds into a tetrahedron.", "dirs = planar*(1.0-fold)+tetra*fold"],
+          base: "The outer atoms turn into nitrogen, labeled N, and acquire extra bonds.",
+          ours: "Four hydrogens, labeled H, each bond to the same carbon." }
       ]
     },
     {
@@ -487,7 +500,7 @@ window.SITE = {
     ["D03", "Pour oil and food coloring into water"],
     ["T01", "Lower a lit match into a glass of water"],
     ["T15", "Compare heat flow through rock wool, steel and wood"],
-    ["S03", "Lift a warm hand from the desk"],
+    ["T17", "Pour warm and chilled honey side by side"],
     ["D02", "Drop water onto a 250 °C pan"],
     ["T16", "Show sunlit pavement and grass through a thermal camera"],
     ["W09", "Play a low tone through a speaker with a water tube attached"],
@@ -506,10 +519,12 @@ window.SITE = {
     ["B08", "Enter, pause and leave a room with a motion-activated lamp"],
     ["L02", "Bring a charged comb near running water"],
     ["M07", "Bubble gas through pink fuchsin solution"],
-    ["M01", "Build a methane molecule"],
+    ["M09", "Add a pH indicator to three milk samples"],
     ["M08", "Stir vinegar into warm milk"],
     ["D04", "Add water to aluminum and iodine powder"],
     ["M03", "Shake a yellow indicator solution"],
+    ["S03", "Lift a warm hand from the desk"],
+    ["M01", "Build a methane molecule"],
     ["E13", "Put the pink flowers in the vase"],
     ["E02", "Turn the chair 180 degrees"],
     ["E07", "Roll dough with two grippers"]

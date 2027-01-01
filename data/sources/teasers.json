@@ -264,11 +264,11 @@
         "fast": "172e9c8705058e98"
       },
       {
-        "id": "S03",
-        "title": "Lift a warm hand from the desk",
+        "id": "T17",
+        "title": "Pour warm and chilled honey side by side",
         "mode": "t2v",
-        "rev": "53faf09d92b61fcf",
-        "fast": "38689fff2d26ccac"
+        "rev": "f490263352734d93",
+        "fast": "299c495cd2d1586c"
       },
       {
         "id": "D02",
@@ -421,11 +421,11 @@
         "fast": "4906813c55ea86cf"
       },
       {
-        "id": "M01",
-        "title": "Build a methane molecule",
-        "mode": "i2v",
-        "rev": "22bce447daf5fac4",
-        "fast": "ce15aa86c3b08c74"
+        "id": "M09",
+        "title": "Add a pH indicator to three milk samples",
+        "mode": "t2v",
+        "rev": "3fe355bc7be8da19",
+        "fast": "1ec23487d831e34c"
       },
       {
         "id": "M08",
@@ -447,6 +447,26 @@
         "mode": "t2v",
         "rev": "40b251927d476f2c",
         "fast": "5fbb153604efe936"
+      }
+    ]
+  },
+  {
+    "id": "S",
+    "title": "Simulation",
+    "clips": [
+      {
+        "id": "S03",
+        "title": "Lift a warm hand from the desk",
+        "mode": "t2v",
+        "rev": "53faf09d92b61fcf",
+        "fast": "38689fff2d26ccac"
+      },
+      {
+        "id": "M01",
+        "title": "Build a methane molecule",
+        "mode": "i2v",
+        "rev": "22bce447daf5fac4",
+        "fast": "ce15aa86c3b08c74"
       }
     ]
   },

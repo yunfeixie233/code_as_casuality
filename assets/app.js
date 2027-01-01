@@ -54,8 +54,11 @@
     const contour = points => "M" + points.map(([x, y]) => `${(x * size.w).toFixed(1)} ${(y * size.h).toFixed(1)}`).join("L") + "Z";
     svg.replaceChildren(...shapes.map((shape, i) => {
       const path = document.createElementNS(NS, "path");
-      // A single tracked object can have disconnected parts, such as a sleeve behind hair.
-      path.setAttribute("d", [shape.points, ...(shape.parts || [])].map(contour).join(" "));
+      // Some archives only include SAM 3 prompt points. Show each point without inferring a boundary.
+      const paths = shape.kind === "prompts"
+        ? shape.points.map(([x, y]) => `M${x * size.w - 9} ${y * size.h}a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z`)
+        : [shape.points, ...(shape.parts || [])].map(contour);
+      path.setAttribute("d", paths.join(" "));
       path.setAttribute("pathLength", "1");
       path.style.setProperty("--i", i);
       return path;
