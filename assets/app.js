@@ -672,9 +672,9 @@
     const head = (x, y, way, role) => S("path", { class: `pf-head ${role}`, d: {
       down: `M${x - 5} ${y - 8}h10L${x} ${y}Z`, up: `M${x - 5} ${y + 8}h10L${x} ${y}Z`, right: `M${x - 8} ${y - 5}v10L${x} ${y}Z` }[way] });
     // A step's number and name, with the name's baseline at y, and after it what does the step where that is worth a word.
-    const name = (x, y, i, by) => S("g", {}, S("circle", { cx: x + 9, cy: y - 5, r: 9, class: "pf-dot" }),
-      text(x + 9, y - 1.2, String(i + 1), "pf-n", "middle"),
-      S("text", { x: x + 24, y, class: "pf-name" }, M.steps[i].name, by ? S("tspan", { dx: 7, class: "pf-sub" }, by) : null));
+    const name = (x, y, i, by) => S("g", {}, S("circle", { cx: x + 10, cy: y - 5, r: 10, class: "pf-dot" }),
+      text(x + 10, y - .8, String(i + 1), "pf-n", "middle"),
+      S("text", { x: x + 27, y, class: "pf-name" }, M.steps[i].name, by ? S("tspan", { dx: 7, class: "pf-sub" }, by) : null));
     // SAM 3's outlines of the objects, on a picture at `at`.
     const trace = at => shapes.filter(shape => shape.kind !== "prompts").flatMap(shape => [shape.points, ...(shape.parts || [])])
       .map(points => "M" + points.map(([x, y]) => `${(at.x + x * at.w).toFixed(1)} ${(at.y + y * at.h).toFixed(1)}`).join("L") + "Z").join("");
@@ -712,7 +712,7 @@
       const x1 = cx(to), y = lat + dy, end = x1 - 16;
       return [draw(line(`M${x0} ${y}H${end}`, role), delay, .7), fade(head(x1 - 8, y, "right", role), delay + .65),
         [.22, .55, .84].map((t, i) => fade(S("circle", { cx: x0 + (end - x0) * t, cy: y, r: 4, class: `pf-bead ${role}` }), delay + .15 + i * .15)),
-        fade(text((x0 + end) / 2, y + (dy < 0 ? -10 : 19), say.denoise, `pf-way ${role}`, "middle"), delay + .4),
+        fade(text((x0 + end) / 2, y + (dy < 0 ? -11 : 21), say.denoise, `pf-way ${role}`, "middle"), delay + .4),
         fade(S("circle", { cx: x1, cy: y, r: 5, class: `pf-node ${role}` }), delay + .75),
         cross(x1, y + 5, to.y, role, delay + .8), word(x1, way, say.decode, role, delay + .95)];
     };
@@ -722,12 +722,12 @@
 
     if (M.loop) {
       // The pixel lane holds four pictures and the program, so its boxes are as wide as 1200 allows.
-      const wide = 154, h = Math.round(wide / ar);
+      const wide = 152, h = Math.round(wide / ar);
       const noise = { x: 56, y: 70, w: 92, h: 52 };
       lat = noise.y + noise.h / 2;
       const noised = on(0, lat, 124);
       pix = noised.y + noised.h + 62 + Math.round(h / 2);
-      const first = on(170, pix, wide), mask = on(first.x + wide + 44, pix, wide), code = { x: mask.x + wide + 44, y: first.y, w: 258, h };
+      const first = on(170, pix, wide), mask = on(first.x + wide + 48, pix, wide), code = { x: mask.x + wide + 48, y: first.y, w: 258, h };
       const draft = on(code.x + code.w + 32, pix, wide), out = on(W - wide, pix, wide);
       const foot = first.y + h, under = foot + 22, turn = foot + 48, back = code.x + code.w - 34, round = out.x + wide - 32, gap = (back + round) / 2 - 125;
       noised.x = cx(draft) - noised.w / 2;
@@ -741,13 +741,13 @@
       put(0, fade(tile(noise, [["cut/noise.png"]])), fade(text(noise.x, noise.y + noise.h + 15, say.start, "pf-sub"), .1), fade(bubble(noise.x, 2), .1),
         paint(noise.x + noise.w + 2, first, "keep", .3), fade(text(noise.x + noise.w + 6, lat - 13, say.model, "pf-role pf-sub"), .5),
         fade(tile(first, [["first.jpg"]]), 1.3), fade(name(first.x, under, 0), 1.4),
-        fade(S("g", {}, line(`M104 ${pix}H${first.x - 11}`, "keep"), head(first.x - 3, pix, "right", "keep"), text(58, pix + 18, say.own, "pf-sub")), 1.5));
+        fade(S("g", {}, line(`M104 ${pix}H${first.x - 11}`, "keep"), head(first.x - 3, pix, "right", "keep"), text(52, pix + 19, say.own, "pf-sub")), 1.5));
       // 2. Pixel: SAM 3's track of the object, as the mask the program will be handed.
-      put(1, along(first.x + wide, mask.x, pix, "keep"), fade(text(mask.x - 22, pix - 9, say.tracker, "pf-sub", "middle"), .2),
+      put(1, along(first.x + wide, mask.x, pix, "keep"), fade(text(mask.x - 24, pix - 9, say.tracker, "pf-sub", "middle"), .2),
         fade(tile(mask, [["first.jpg", .4]], "", S("path", { d: contour, class: "pf-mask" })), .45), fade(chip(mask, shapes[0].name, "mono"), .8),
         fade(name(mask.x, under, 1), .5));
       // 3. Pixel: the program takes the frames and the masks, and its draft comes out.
-      put(2, along(mask.x + wide, code.x, pix, "code"), fade(text(code.x - 22, pix - 9, say.masks, "pf-mono code", "middle"), .2),
+      put(2, along(mask.x + wide, code.x, pix, "code"), fade(text(code.x - 24, pix - 9, say.masks, "pf-mono code", "middle"), .2),
         fade(card(code, [[M.sig || SITE.hero.sig.join(""), "sig", 0], [M.code, "rule", 2]], [say.masks, "code"]), .2), fade(name(code.x, under, 2), .3),
         along(code.x + code.w, draft.x, pix, "code", 1.5),
         fade(tile(draft, [["draft.jpg"]], "code"), 1.7), fade(text(draft.x, under, say.draft, "pf-role code"), 1.8));
@@ -763,9 +763,9 @@
       put(4, fade(S("g", { transform: `translate(${out.x + out.w - 18} ${foot - 18})`, class: "pf-ok" }, S("circle", { r: 12 }), S("path", { d: "M-5 .4-1.5 3.9 5.2-3.4" })), .1),
         fade(S("path", { d: `M${round} ${foot + 4}V${turn - 12}Q${round} ${turn} ${round - 12} ${turn}H${back + 12}Q${back} ${turn} ${back} ${turn - 12}V${foot + 12}`, class: "pf-loop" }), .5),
         fade(head(back, foot + 3, "up", "flow"), .9),
-        fade(S("g", {}, S("rect", { x: gap, y: turn - 12, width: 250, height: 24, class: "pf-gap" }), S("circle", { cx: gap + 19, cy: turn, r: 9, class: "pf-dot" }),
-          text(gap + 19, turn + 3.8, "5", "pf-n", "middle"),
-          S("text", { x: gap + 34, y: turn + 5, class: "pf-name" }, M.steps[4].name, S("tspan", { dx: 8, class: "pf-sub" }, M.loop.toLowerCase()))), .6));
+        fade(S("g", {}, S("rect", { x: gap, y: turn - 12, width: 250, height: 24, class: "pf-gap" }), S("circle", { cx: gap + 19, cy: turn, r: 10, class: "pf-dot" }),
+          text(gap + 19, turn + 4.2, "5", "pf-n", "middle"),
+          S("text", { x: gap + 36, y: turn + 5, class: "pf-name" }, M.steps[4].name, S("tspan", { dx: 8, class: "pf-sub" }, M.loop.toLowerCase()))), .6));
     } else {
       // What was asked for is above both lanes: the keys that were scripted, then the one held now.
       const keys = 60, h = Math.round(200 / ar);
@@ -812,7 +812,7 @@
     }
     const svg = S("svg", { class: "pf", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": M.lede },
       S("path", { d: `M52 ${lat}H${W}M52 ${pix}H${W}`, class: "pf-guide" }),
-      text(40, lat + 4, say.axis[0], "pf-lane", "end"), text(40, pix + 4, say.axis[1], "pf-lane", "end"), steps);
+      text(44, lat + 6, say.axis[0], "pf-lane", "end"), text(44, pix + 6, say.axis[1], "pf-lane", "end"), steps);
     return { svg, steps, fits, late };
   }
 
@@ -861,9 +861,9 @@
     fig.style.setProperty("--ar", `${size.w}/${size.h}`);
     // Where the page is wide the round is a diagram with a caption under it, and the list above is put away.
     const art = diagram(M, size, outlines[M.id]);
-    const notes = M.steps.map((step, i) => el("span", {}, el("i", { text: String(i + 1) }), step.note));
+    const notes = M.steps.map((step, i) => el("li", {}, el("i", { "aria-hidden": "true", text: String(i + 1) }), el("span", { text: step.note })));
     fig.append(el("p", { class: "mf-lede", text: M.lede }), el("div", { class: "mf-top" }, ask, again), flow, art.svg,
-      el("p", { class: "pf-cap" }, ...notes.flatMap(note => [note, " "])));
+      el("ol", { class: "pf-cap" }, ...notes));
     // The diagram's pictures load when the figure is near the screen, and only if the diagram is what shows.
     let near = false;
     const wake = () => {
@@ -935,7 +935,7 @@
       const W = Math.floor(plot.clientWidth);
       if (!W || W === drawn) return;
       drawn = W;
-      const tight = W < 600, size = 13, lh = size * 1.35, gap = 12;
+      const tight = W < 600, size = 14, lh = size * 1.35, gap = 12;
       card.classList.toggle("tight", tight);
       const pairs = rows.map(([, base, ours, top, unit]) => [show(base, top, unit), show(ours, top, unit)]);
       // The radius is what the labels beside the chart leave of the width.

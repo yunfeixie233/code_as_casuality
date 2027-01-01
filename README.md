@@ -37,6 +37,11 @@ preview picture) are public. Keep them where they are.
   take it from `.wrap`, so their edges line up. A block that is narrower (the teaser, which has to fit the
   height of the window, and the benchmark card) is centred in it. The sidebar stays open only where the
   margin beside the column has room for it; that breakpoint follows from `--wide`.
+- Type has a short scale, `--fs-1` to `--fs-7` at the top of `assets/styles.css`, and each size has one job:
+  40px (`--fs-6`) for a section's headline and 28px for a part's, 21px for the line under a headline and for
+  prompts, 17px for text that is read and for names, 14px for notes, captions and labels. 12px is only for
+  labels on small pictures, the numbers in dots and the pills of the top bar, and code is 13px. Use one of these
+  rather than a new size; the diagrams' SVG text uses the same variables.
 - After any change under `assets/` or `data/`, run `node tools/bump.mjs`. The page has one version number.
   It is `VERSION` in `sw.js` and the `?v=` on the page's files in `index.html`.
   A new number makes browsers and the service worker fetch the new files.

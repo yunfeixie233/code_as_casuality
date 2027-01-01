@@ -11,7 +11,12 @@
   /* The column of the page is no wider than 1200px, so that a row of videos with its name and its cases fits the height
      of a laptop's screen, and it keeps a margin (--gut) on both sides. */
   --gut:24px; --wide:1200px; --sec:88px;
-  /* All type on the page uses these sizes. Text is --ink, or --ink2 where it is secondary; --blue and --red name the two methods. */
+  /* All type on the page uses these sizes, and each has one job. Headlines: --fs-6 for a section (--fs-7 for the
+     title where the screen is tall), --fs-5 for a part of one. Text: --fs-4 is the line under a headline and every
+     prompt, --fs-3 what is read and the names of things, --fs-2 what is said about them (notes, captions, labels).
+     --fs-1 is kept for labels on or under small pictures, the numbers in dots and the pills of the top bar.
+     Code is --fs-code, a pixel under --fs-2, because monospace runs large. Weights are 600 for a headline or a
+     name and 400 for text. Text is --ink, or --ink2 where it is secondary; --blue and --red name the two methods. */
   --fs-1:12px; --fs-2:14px; --fs-3:17px; --fs-4:21px; --fs-5:28px; --fs-6:40px; --fs-7:48px; --fs-code:13px;
   --ease:cubic-bezier(.28,.11,.32,1);
   --lift:0 .5px 4px rgba(0,0,0,.12),0 6px 13px rgba(0,0,0,.12);
@@ -130,11 +135,13 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .hx[data-len=l]{font-size:clamp(var(--fs-5),4.55vw,var(--fs-7))}
 .hl-head{font:600 clamp(var(--fs-5),4.2vw,var(--fs-6))/1.1 var(--display);letter-spacing:-.012em;margin:0 auto;text-wrap:balance}
 .lede{font:400 var(--fs-3)/1.47 var(--text);margin:20px auto 0;max-width:40em;text-wrap:balance}
+/* the line under a section's headline is larger than the one under a part's, like the line under the title */
+@media (min-width:735px){.hl-head+.lede,.group-head+.lede{font-size:var(--fs-4);line-height:1.38;max-width:44em}}
 
 /* ---------- prompts ---------- */
 /* A prompt reads the same wherever it appears: its kind in small type, then the prompt in bold italic. Every prompt on the page is italic, and nothing else is. */
 .ask{min-width:0;text-align:left}
-.ask-kind{display:block;font:600 var(--fs-1)/1.3 var(--text);letter-spacing:0;color:var(--ink)}
+.ask-kind{display:block;font:600 var(--fs-2)/1.3 var(--text);letter-spacing:0;color:var(--ink)}
 .ask-text{display:block;margin:3px 0 0;font:italic 600 var(--fs-4)/1.3 var(--text);letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
 .ask.bubble{padding:13px 22px 16px;border-radius:var(--r-l);background:var(--fill)}
 
@@ -255,7 +262,7 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
    figure ends in the benchmarks: grey is the frozen model, blue is the method. A step is dim until its turn. */
 .mf{padding-top:var(--sec);text-align:center}
 .mf-fig{--g:20px;--node:26px;--base:#86868b;--ours:var(--blue);position:relative;margin-top:16px;text-align:left;container:mf / inline-size}
-.mf-lede{margin:0 auto;max-width:44em;text-align:center;font:500 var(--fs-4)/1.3 var(--display);letter-spacing:-.01em;text-wrap:balance}
+.mf-lede{margin:0 auto;max-width:44em;text-align:center;font:400 var(--fs-4)/1.38 var(--text);letter-spacing:-.01em;text-wrap:balance}
 .mf-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:26px;min-height:36px}
 .mf-ask.ask{margin:0;padding:10px 18px 12px}
 .mf-ask .ask-text{font-size:var(--fs-3)}
@@ -274,7 +281,7 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .mf-name b{font:600 var(--fs-3)/1.25 var(--display);letter-spacing:-.01em}
 .mf-step .tile{margin-top:10px;aspect-ratio:var(--ar,890/488);max-width:440px}
 .mf-step .tile>img,.mf-step .tile>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.mf-step p{margin:10px 0 0;max-width:34em;font:400 var(--fs-2)/1.45 var(--text)}
+.mf-step p{margin:10px 0 0;max-width:34em;font:400 var(--fs-3)/1.47 var(--text)}
 /* segment: the outline is drawn, then the object is named */
 .mf-step svg path{fill:rgba(255,255,255,0);stroke:#fff;stroke-width:4.2;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}
 .mf-step.on svg path{fill:rgba(255,255,255,.2);stroke-dashoffset:0;transition:stroke-dashoffset 1s .25s var(--ease),fill .4s 1.05s}
@@ -326,14 +333,16 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
    green what the code made, blue the model painting again. */
 .pf,.pf-cap{display:none}
 .pf{--keep:#8d95a3;--code:#0a8049;--flow:var(--blue);width:100%;height:auto;margin-top:22px;overflow:visible}
-.pf text{font:400 12px var(--text);fill:var(--ink)}
+/* Its type is the page's: the names of the two lanes and the prompt in --fs-3, every other word in --fs-2 (a name
+   or a role in bold), code in --fs-code, and --fs-1 only on the pictures and in the numbered dots. */
+.pf text{font:400 var(--fs-2) var(--text);fill:var(--ink)}
 .pf .pf-sub{fill:var(--ink2)}
-.pf .pf-name{font:600 14px var(--display);letter-spacing:-.01em}
+.pf .pf-name{font:600 var(--fs-2) var(--display);letter-spacing:-.01em}
 .pf .pf-name .pf-sub{font-weight:400}
-.pf .pf-role{font-size:14px;font-weight:600}
+.pf .pf-role{font-weight:600}
 .pf .pf-role.pf-sub{font-weight:400}
-.pf .pf-mono{font-family:var(--mono);font-weight:500}
-.pf .pf-lane{font-weight:600;fill:var(--ink2)}
+.pf .pf-mono{font:500 var(--fs-code) var(--mono)}
+.pf .pf-lane{font:600 var(--fs-3) var(--display);letter-spacing:-.01em}
 .pf .pf-way{font-weight:500}
 .pf text.keep{fill:var(--keep)}
 .pf text.code{fill:var(--code)}
@@ -359,15 +368,15 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 /* the same track on a painted picture: a white outline, as the teaser draws it */
 .pf-seen{fill:#fff;fill-opacity:0;stroke:#fff;stroke-width:1.8;stroke-linejoin:round;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.65))}
 .pf-dot{fill:var(--blue)}
-.pf .pf-n{font:600 11px var(--text);fill:#fff}
+.pf .pf-n{font:600 var(--fs-1) var(--text);fill:#fff}
 .pf-ask rect{fill:var(--fill)}
 .pf-ask .kind{font-weight:600}
-.pf-ask .ask{font:italic 600 17px var(--display);letter-spacing:-.012em}
+.pf-ask .ask{font:italic 600 var(--fs-3) var(--display);letter-spacing:-.012em}
 .pf-chip rect{fill:rgba(255,255,255,.94)}
-.pf-chip .mono{font:500 12px var(--mono)}
-.pf-chip .said{font:italic 600 12px var(--text);letter-spacing:-.01em}
+.pf-chip .mono{font:500 var(--fs-1) var(--mono)}
+.pf-chip .said{font:italic 600 var(--fs-1) var(--text);letter-spacing:-.01em}
 .pf-card>rect{fill:var(--band);stroke:#e2e2e7}
-.pf-card text{font:500 13px var(--mono)}
+.pf-card text{font:500 var(--fs-code) var(--mono)}
 .pf-card .sig{fill:var(--ink2)}
 .pf-card .code{fill:var(--code);font-weight:600}
 .pf-card .lead{fill:var(--ink);font-weight:600}
@@ -379,7 +388,7 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .pf-loop{fill:none;stroke:var(--flow);stroke-width:1.5;stroke-dasharray:5 4}
 .pf-gap{fill:var(--page)}
 .pf-key rect{fill:var(--page);stroke:var(--hair)}
-.pf-key text{font-weight:600;fill:var(--ink2)}
+.pf-key text{font-size:var(--fs-1);font-weight:600;fill:var(--ink2)}
 .pf-key.lit rect{fill:var(--ink);stroke:var(--ink)}
 .pf-key.lit text{fill:#fff}
 /* a step's marks wait for its turn: they fade in, lines draw themselves, and the program is typed */
@@ -389,11 +398,13 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .pf-s.on .w{stroke-dashoffset:0;transition:stroke-dashoffset var(--t,.7s) var(--ease) var(--d,0s)}
 .pf-s.on .pf-seen{fill-opacity:.08;transition:stroke-dashoffset var(--t,.7s) var(--ease) var(--d,0s),fill-opacity .4s var(--ease) 1s}
 .pf-s.on .pf-type{transform:scaleX(0);transition:transform calc(var(--n) * 22ms) steps(var(--n),end) var(--d,0s)}
-.pf-cap{margin:18px auto 0;max-width:68em;text-align:center;font:400 var(--fs-2)/1.65 var(--text);color:var(--ink2);text-wrap:balance}
-.pf-cap span{transition:color .5s var(--ease)}
-.pf-cap span.on{color:var(--ink)}
-.pf-cap i{display:inline-grid;place-items:center;width:16px;height:16px;margin-right:5px;border-radius:50%;background:#b9b9bf;color:#fff;font:600 10px/1 var(--text);font-style:normal;vertical-align:1px;transition:background-color .5s var(--ease)}
-.pf-cap span.on i{background:var(--blue)}
+/* Under the diagram, what each step does: a list in one column, numbered like the steps, in the page's text size. */
+.pf-cap{margin:28px auto 0;padding:0;max-width:50em;list-style:none;font:400 var(--fs-3)/1.47 var(--text);color:var(--ink2)}
+.pf-cap li{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:12px;transition:color .5s var(--ease)}
+.pf-cap li+li{margin-top:8px}
+.pf-cap li.on{color:var(--ink)}
+.pf-cap i{display:grid;place-items:center;width:22px;height:22px;margin-top:1.5px;border-radius:50%;background:#b9b9bf;color:#fff;font:600 var(--fs-1)/1 var(--text);font-style:normal;font-variant-numeric:tabular-nums;transition:background-color .5s var(--ease)}
+.pf-cap li.on i{background:var(--blue)}
 @container mf (min-width:1060px){
   .mf-flow,.mf-ask{display:none}
   .pf,.pf-cap{display:block}
@@ -671,7 +682,7 @@ span.map-part{font-weight:500}
 .sim-heading{display:flex;align-items:center;justify-content:space-between;gap:18px}
 .sim-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
 .sim-params{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;margin:15px 0 0;padding-top:12px;border-top:1px solid var(--hair)}
-.sim-params dt,.sim-solver{font:600 var(--fs-1)/1.35 var(--text)}
+.sim-params dt,.sim-solver{font:600 var(--fs-2)/1.35 var(--text)}
 .sim-params dd{margin:2px 0 0;font:400 var(--fs-2)/1.35 var(--text);font-variant-numeric:tabular-nums}
 .sim-details{margin-top:15px;padding-top:12px;border-top:1px solid var(--hair);font:400 var(--fs-2)/1.6 var(--text)}
 .sim-details p{max-width:90ch;margin:0;overflow-wrap:anywhere}
@@ -767,7 +778,7 @@ a.btn{text-decoration:none}
 .reel .case[aria-pressed=true] .case-text b{color:var(--ink)}
 /* the videos are small here: a thinner ring, a smaller number and a thinner bar */
 .reel .case[aria-pressed=true] .case-pic{box-shadow:0 0 0 1.5px var(--page),0 0 0 3.5px var(--ink)}
-.reel .case-n{left:3px;top:3px;width:16px;height:16px;font-size:10px}
+.reel .case-n{left:3px;top:3px;width:18px;height:18px}
 .reel .case-bar{height:3px}
 @media (hover:hover){.reel .case:not([aria-pressed=true]):hover .case-pic{box-shadow:0 0 0 1.5px var(--page),0 0 0 3.5px var(--hair)}}
 /* this bar is drawn on every frame, so it needs no glide and stops with the videos */
@@ -802,8 +813,7 @@ a.btn{text-decoration:none}
 }
 /* shorter still: the names take two lines above the stage, so the header gives back what it can */
 @media (min-width:1000px) and (max-height:860px){
-  .tz{padding-top:80px}
-  .hx,.hx[data-len=l]{font-size:36px}
+  .tz{padding-top:72px}
   .tz-who{margin-top:12px}
   .tz-by{margin-top:10px}
   .hz{margin-top:16px}
