@@ -76,25 +76,25 @@ window.SITE = {
   // and `back` ends the loop's name where the figure is one column and cannot draw the way back.
   method: {
     id: "E02", ask: "Turn the chair 180 degrees",
-    lede: "One round of edits on a frozen video model. Two at most.",
+    lede: "How our workflow combines both in five steps, without retraining the video model.",
     code: "final=render(math.pi)",
     steps: [
-      { view: "first", name: "First pass", by: "frozen video model",
-        text: "The model draws the room well and stops the turn partway. An edit starts from the input video instead." },
-      { view: "track", name: "Segment", by: "SAM 3",
-        text: "The agent names what it sees, and SAM 3 tracks each object through every frame. Objects become variables." },
-      { view: "draft", name: "Code", by: "coding agent",
-        text: "One Python function moves the pixels: a half turn is π radians. Rules become lines of code." },
-      { view: "noise", name: "Repaint", by: "frozen video model",
-        text: "Noise goes only where the draft differs from the input. The model repaints there and leaves the rest of the room alone." },
-      { view: "check", name: "Check", by: "coding agent",
-        text: "The agent compares input, draft and result. It accepts, or asks once for a new program or a different repaint." }
+      { view: "first", name: "Initial video", by: "video model",
+        text: "We start with a clip from the video model, or your own video for editing. Here, the room looks real, but the chair stops turning halfway." },
+      { view: "track", name: "Track objects", by: "SAM 3",
+        text: "The agent spots the key objects in the scene, and SAM 3 outlines and tracks each one across every frame so code can control them." },
+      { view: "draft", name: "Write code", by: "coding agent",
+        text: "The agent writes a short Python script to move the tracked pixels, turning the chair a full 180° and creating a rough draft video." },
+      { view: "noise", name: "Redraw", by: "video model",
+        text: "We add noise only where the draft changed. The video model redraws that area for natural lighting and leaves the rest of the room untouched." },
+      { view: "check", name: "Review", by: "coding agent",
+        text: "The agent compares the original, draft, and final clips. It either accepts the result or tries one more round to adjust the code or rendering." }
     ],
-    triplet: ["input", "draft", "result"],
+    triplet: ["original", "draft", "final"],
     verdicts: ["Accept", "One more round"],
-    loop: "Round 2, at most once", back: ", starting again at Code",
+    loop: "Optional second round", back: ", starting again at Write code",
     gains: "Consistent gains across nine benchmarks",
-    scale: "Each track runs from zero to the top of its metric’s scale, with PSNR drawn out of 40 dB. A tick marks zero where a score falls below it."
+    scale: "Each bar runs from zero to the top of its benchmark’s scale (40 dB for PSNR), with a tick at zero when a score is negative."
   },
 
   // Each comparison belongs to one row, chosen by the main task or phenomenon.
