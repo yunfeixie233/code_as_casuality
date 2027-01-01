@@ -1342,6 +1342,37 @@
     setTimeout(() => side.classList.remove("peek"), 2000);
   }
 
+  // Hide the top nav once scrolled down; reveal when the pointer nears the top edge (or on touch scroll-up).
+  function autohideNav() {
+    const nav = $(".nav");
+    if (!nav) return;
+    const fine = matchMedia("(hover: hover) and (pointer: fine)");
+    let near = false, over = false, lastY = scrollY, touchShow = false;
+    function sync() {
+      const hide = scrollY >= 96 && !near && !over && (fine.matches || !touchShow);
+      nav.classList.toggle("away", hide);
+    }
+    addEventListener("scroll", () => {
+      const y = scrollY;
+      if (!fine.matches) {
+        if (y < lastY - 8) touchShow = true;
+        else if (y > lastY + 4) touchShow = false;
+      }
+      lastY = y;
+      sync();
+    }, { passive: true });
+    addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse") return;
+      const next = e.clientY <= 84;
+      if (next !== near) { near = next; sync(); }
+    }, { passive: true });
+    document.addEventListener("mouseleave", () => { if (near) { near = false; sync(); } });
+    nav.addEventListener("pointerenter", () => { over = true; sync(); });
+    nav.addEventListener("pointerleave", () => { over = false; sync(); });
+    sync();
+  }
+  autohideNav();
+
   // The sections get their height after load.
   function follow() {
     const id = location.hash.slice(1);
