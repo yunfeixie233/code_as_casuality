@@ -475,39 +475,11 @@
     "title": "Robotics",
     "clips": [
       {
-        "id": "E13",
-        "title": "Put the pink flowers in the vase",
+        "id": "E15",
+        "title": "Toss a bowl, turn it 180\u00b0, catch it and set it down",
         "mode": "i2v",
-        "rev": "5217daefa22d903d",
-        "fast": "09c5c8154dc335e4"
-      },
-      {
-        "id": "E02",
-        "title": "Turn the chair 180 degrees",
-        "mode": "i2v",
-        "rev": "d9dd4505218e2a7a",
-        "fast": "9e1f5a97d2e5ff00"
-      },
-      {
-        "id": "E07",
-        "title": "Roll dough with two grippers",
-        "mode": "i2v",
-        "rev": "fd1d1e3bd2b908e6",
-        "fast": "20e35790db59cde4"
-      },
-      {
-        "id": "E08",
-        "title": "Wipe a whiteboard",
-        "mode": "i2v",
-        "rev": "b8282741e749630c",
-        "fast": "2a127353f0eec772"
-      },
-      {
-        "id": "E11",
-        "title": "Fold the blue shorts in half",
-        "mode": "i2v",
-        "rev": "7a17b9126270f1fb",
-        "fast": "cf9d2a03d7a0994f"
+        "rev": "fe65ab5f73fc5d74",
+        "fast": "7c8b752e42bcb025"
       },
       {
         "id": "E14",
@@ -517,11 +489,18 @@
         "fast": "4140956234abc48a"
       },
       {
-        "id": "E15",
-        "title": "Toss a bowl, turn it 180\u00b0, catch it and set it down",
+        "id": "E07",
+        "title": "Roll dough with two grippers",
         "mode": "i2v",
-        "rev": "fe65ab5f73fc5d74",
-        "fast": "7c8b752e42bcb025"
+        "rev": "fd1d1e3bd2b908e6",
+        "fast": "20e35790db59cde4"
+      },
+      {
+        "id": "E02",
+        "title": "Turn the chair 180 degrees",
+        "mode": "i2v",
+        "rev": "d9dd4505218e2a7a",
+        "fast": "9e1f5a97d2e5ff00"
       }
     ]
   }

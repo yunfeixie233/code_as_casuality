@@ -102,8 +102,7 @@ window.SITE = {
       { id: "world", title: ["World", "modeling"], parts: [
         { id: "simulation", title: "Simulation", rows: ["water-air", "particles-mechanics-heat", "simulation"],
           lede: "Where a numerical solver can compute what should happen, its result comes first and MiniMax-H3 starts from its first frame. Code as Causality edits the video MiniMax-H3 generates." },
-        { id: "phenomena", title: "Physical phenomena", rows: ["dynamics", "solids", "fluids", "thermal", "waves", "optics", "fields", "chemistry", "reasoning"] },
-        { id: "robotics", title: "Robotics", rows: ["manipulation"] }
+        { id: "phenomena", title: "Physical phenomena", rows: ["dynamics", "solids", "fluids", "thermal", "waves", "optics", "fields", "chemistry", "reasoning", "manipulation"] }
       ] },
       // An interactive world model with action control: the worlds that take keys.
       { id: "action", title: ["Heuristic", "world model"],
@@ -515,34 +514,22 @@ window.SITE = {
     {
       id: "manipulation", title: "Robotics",
       clips: [
-        { id: "E13", chip: "Grasp and release", ask: "Put the pink flowers in the vase",
-          law: ["Release the stems in the vase.", "release=ease(96,104,t)"],
-          base: "The robot still grips the stems when the clip ends.",
-          ours: "The fingers open and the hand moves away. The flowers stay in the vase." },
-        { id: "E02", chip: "Half turn", ask: "Turn the chair 180 degrees",
-          law: ["Finish the turn at 180 degrees.", "final=render(math.pi)"],
-          base: "The robot stops partway through the turn, with the seat facing the camera.",
-          ours: "The chair turns through 180 degrees and faces the robot." },
-        { id: "E07", chip: "Dual grippers", ask: "Roll dough with two grippers",
-          law: ["Measure the span of the rolling pin.", "length=np.hypot(r-l,d-b)"],
-          base: "A T-shaped roller turns into a straight pin during the handoff.",
-          ours: "The straight pin keeps its shape as both grippers roll the dough." },
-        { id: "E08", chip: "Hand control", ask: "Wipe a whiteboard",
-          law: ["Limit the change in size at full reach.", "scale=float(np.clip(target[t],.69,1.))"],
-          base: "The hand and eraser grow larger each time the arm reaches out.",
-          ours: "The hand stays in proportion to the wrist through each stroke." },
-        { id: "E11", chip: "Fold shorts", ask: "Fold the blue shorts in half",
-          law: ["Track the lower leg edge as the fold moves.", "ex=interp(q,oldx*(1-p)+newx*p)"],
-          base: "The lower leg vanishes mid-fold and the right gripper stays on the waistband.",
-          ours: "The shorts fold cleanly in half and both grippers pull clear." },
+        { id: "E15", chip: "Toss and catch", ask: "Toss a bowl, turn it 180°, catch it and set it down",
+          law: ["Turn halfway before the catch.", "theta=math.pi*u"],
+          base: "The bowl tips nearly vertical and most of it leaves the frame.",
+          ours: "The bowl stays level as the orange tab turns from right to left." },
         { id: "E14", chip: "Hinged door", ask: "Open the upper door of the storage box",
           law: ["Swing the door open.", "angle=math.radians(96.)*p"],
           base: "The whole door comes off in the gripper.",
           ours: "The door pivots on its right hinge and stays open when the gripper lets go." },
-        { id: "E15", chip: "Toss and catch", ask: "Toss a bowl, turn it 180°, catch it and set it down",
-          law: ["Turn halfway before the catch.", "theta=math.pi*u"],
-          base: "The bowl tips nearly vertical and most of it leaves the frame.",
-          ours: "The bowl stays level as the orange tab turns from right to left." }
+        { id: "E07", chip: "Dual grippers", ask: "Roll dough with two grippers",
+          law: ["Measure the span of the rolling pin.", "length=np.hypot(r-l,d-b)"],
+          base: "A T-shaped roller turns into a straight pin during the handoff.",
+          ours: "The straight pin keeps its shape as both grippers roll the dough." },
+        { id: "E02", chip: "Half turn", ask: "Turn the chair 180 degrees",
+          law: ["Finish the turn at 180 degrees.", "final=render(math.pi)"],
+          base: "The robot stops partway through the turn, with the seat facing the camera.",
+          ours: "The chair turns through 180 degrees and faces the robot." }
       ]
     }
   ],
@@ -637,12 +624,9 @@ window.SITE = {
     ["M03", "Shake a yellow indicator solution"],
     ["M01", "Build a methane molecule"],
     ["T15", "Compare heat flow through rock wool, steel and wood"],
-    ["E13", "Put the pink flowers in the vase"],
-    ["E02", "Turn the chair 180 degrees"],
-    ["E07", "Roll dough with two grippers"],
-    ["E08", "Wipe a whiteboard"],
-    ["E11", "Fold the blue shorts in half"],
+    ["E15", "Toss a bowl, turn it 180\u00b0, catch it and set it down"],
     ["E14", "Open the upper door of the storage box"],
-    ["E15", "Toss a bowl, turn it 180\u00b0, catch it and set it down"]
+    ["E07", "Roll dough with two grippers"],
+    ["E02", "Turn the chair 180 degrees"]
   ]
 };
