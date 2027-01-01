@@ -1,6 +1,6 @@
 /* Paired Hugging Face outputs plus the original thermal handprint from 3c24295. See data/sources/cases.json for sources and program lines. */
 window.SITE = {
-  // The benchmarks under the teaser. A row is a benchmark (with core causal/physics/completion metric),
+  // The benchmarks the method figure ends in. A row is a benchmark (with core causal/physics/completion metric),
   // the frozen model's score, the score with the method, the top of the scale, and an optional unit suffix.
   bench: {
     keys: ["MiniMax-H3", "with Code as Causality"],
@@ -71,13 +71,30 @@ window.SITE = {
     { id: "action", title: ["Action-conditioned", "world model"], rows: ["actions", "manipulation"] }
   ],
 
-  why: {
-    id: "E02",
-    cards: [
-      { view: "track", title: "Objects become variables", text: "SAM 3 traces the chair. The program can now set its angle in every frame." },
-      { view: "draft", title: "Rules become lines of code", text: "A half turn is π radians. This line finishes the turn that the video model stopped partway.", code: "final=render(math.pi)" },
-      { view: "noise", title: "Only the edit is redrawn", text: "The noise shows where the draft changed. The frozen model repaints the chair and the robot’s arm, and leaves the rest of the room alone." }
-    ]
+  // The method as one figure. A round runs through five steps, each with one frame of the same case. The agent's
+  // check may ask for one more round, and no more. `code` is the line of the recorded program the figure shows,
+  // and `back` ends the loop's name where the figure is one column and cannot draw the way back.
+  method: {
+    id: "E02", ask: "Turn the chair 180 degrees",
+    lede: "One round of edits on a frozen video model. Two at most.",
+    code: "final=render(math.pi)",
+    steps: [
+      { view: "first", name: "First pass", by: "frozen video model",
+        text: "The model draws the room well and stops the turn partway. An edit starts from the input video instead." },
+      { view: "track", name: "Segment", by: "SAM 3",
+        text: "The agent names what it sees, and SAM 3 tracks each object through every frame. Objects become variables." },
+      { view: "draft", name: "Code", by: "coding agent",
+        text: "One Python function moves the pixels: a half turn is π radians. Rules become lines of code." },
+      { view: "noise", name: "Repaint", by: "frozen video model",
+        text: "Noise goes only where the draft differs from the input. The model repaints there and leaves the rest of the room alone." },
+      { view: "check", name: "Check", by: "coding agent",
+        text: "The agent compares input, draft and result. It accepts, or asks once for a new program or a different repaint." }
+    ],
+    triplet: ["input", "draft", "result"],
+    verdicts: ["Accept", "One more round"],
+    loop: "Round 2, at most once", back: ", starting again at Code",
+    gains: "Consistent gains across nine benchmarks",
+    scale: "Each track runs from zero to the top of its metric’s scale, with PSNR drawn out of 40 dB. A tick marks zero where a score falls below it."
   },
 
   world: [
@@ -354,6 +371,12 @@ window.SITE = {
   // copied from) and the video model paints the frames they drew: media/world/<id>-<style>/.
   acts: {
     id: "actions", title: "Action control",
+    lede: "A world model steered by words alone is unstable, and one that calls a language model to steer every step is slow as well. Here code holds the control, and diffusion brings the invention and the light.",
+    points: [
+      ["A coding agent writes the rules once", "Each world is a few kilobytes of code: how the car answers the gas, when a fruit parts in two."],
+      ["The rules play on their own", "Keys run straight through the code. No language model is called while the world plays, so nothing waits on one."],
+      ["Words choose the scene", "The frozen video model paints the frames the rules drew. Another prompt sets the same play in another place, light or weather."]
+    ],
     clips: [
       { id: "drive", style: "town", bytes: 11122, chip: "Drive", ask: "Gas, right turn, brake for the red light, left turn",
         law: ["Gas pushes the car. The brake and the air hold it back.", "car.v = Math.max(0, car.v + pull * DT);"],

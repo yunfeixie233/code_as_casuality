@@ -602,23 +602,99 @@
     new IntersectionObserver(([entry]) => { near = entry.isIntersecting; roll(); }).observe(reel);
   }
 
-  /* ---------- insight ---------- */
-  function why(outlines, cuts) {
-    const { id, cards } = SITE.why, size = cuts[id].stage;
-    $("#whyGrid").append(...cards.map(card => {
-      const tile = el("div", { class: "tile" });
-      const image = { track: "first.jpg", draft: "draft.jpg", noise: "noise.jpg" }[card.view];
-      tile.append(el("img", { src: cut(id, image), alt: "", loading: "lazy", width: size.w, height: size.h }));
-      if (card.view === "track") {
+  /* ---------- method ---------- */
+  // The method as one figure. A round runs left to right along a rail: the first pass, SAM 3's tracks, the program
+  // and its draft, the repaint, and the agent's check, which may ask for one more round and no more. When the round
+  // has played, the figure ends in what it buys: each benchmark's score before and after, on that benchmark's own
+  // scale, from zero to its top.
+  function method(outlines, cuts) {
+    const M = SITE.method, size = cuts[M.id].stage, fig = $("#method");
+    const shot = (leaf, cls) => el("img", { class: cls || "", src: cut(M.id, leaf), alt: "", loading: "lazy", width: size.w, height: size.h });
+    const line = (text, cls) => {
+      const row = el("span", { class: `mf-ln ${cls}`, text });
+      row.style.setProperty("--n", text.length);
+      return row;
+    };
+    const views = {
+      first: () => [shot("first.jpg")],
+      track() {
         const svg = document.createElementNS(NS, "svg");
         svg.setAttribute("preserveAspectRatio", "none");
         svg.setAttribute("aria-hidden", "true");
-        outline(svg, outlines[id], size);
-        tile.append(svg);
-      }
-      if (card.code) tile.append(el("code", { text: card.code }));
-      return el("article", { class: "why-card" }, tile, el("b", { text: card.title }), el("p", {}, units(card.text)));
+        outline(svg, outlines[M.id], size);
+        return [shot("first.jpg"), svg, ...outlines[M.id].slice(0, 1).map(shape => el("i", { class: "mf-chip", text: shape.name }))];
+      },
+      // The program's signature, then the line of it that carries the rule.
+      draft: () => [shot("draft.jpg"), el("code", { class: "mf-code" }, line(SITE.hero.sig.join(""), "sig"), line(`  ${M.code}`, "rule"))],
+      noise: () => [shot("noise.jpg"), shot("final.jpg", "mf-after"), shot("noise.jpg", "mf-inset")],
+      check: () => [el("div", { class: "mf-trio", "aria-hidden": "true" },
+        ...["first.jpg", "draft.jpg", "final.jpg"].map((leaf, i) => el("span", {}, shot(leaf), M.triplet[i]))),
+        el("div", { class: "mf-verdict", "aria-hidden": "true" }, ...M.verdicts.map((text, i) => el("i", { class: i ? "more" : "ok", text })))]
+    };
+    const steps = M.steps.map((step, i) => el("li", { class: `mf-step ${step.view}` },
+      el("i", { class: "mf-node", "aria-hidden": "true", text: String(i + 1) }),
+      el("div", { class: "mf-name" }, el("b", { text: step.name }), el("span", { text: step.by })),
+      el("div", { class: "tile" }, ...views[step.view]()),
+      el("p", {}, units(step.text))));
+    const ask = el("p", { class: "mf-ask ask bubble" }, el("span", { class: "ask-kind", text: "Prompt" }), el("span", { class: "ask-text", text: M.ask }));
+    const loop = el("li", { class: "mf-loop", "aria-hidden": "true" }, el("span", { text: M.loop }), el("small", { text: M.back }));
+    const flow = el("ol", { class: "mf-flow" }, ...steps, loop);
+
+    // The benchmarks: a row each, the frozen model's score and the method's on one track.
+    const { keys, rows } = SITE.bench;
+    const show = (v, top, unit) => (unit ? `${v.toFixed(1)}${unit}` : top === 100 ? `${v.toFixed(1)}%` : v.toFixed(2)).replace("-", "−");
+    const list = el("ol", { class: "mf-rows", "aria-label": `${keys[0]}, then ${keys[1]}` }, ...rows.map(([name, base, ours, top, unit], i) => {
+      const low = Math.min(0, base, ours), at = v => `${((v - low) / (top - low) * 100).toFixed(2)}%`;
+      const track = el("span", { class: "mf-track", "aria-hidden": "true" },
+        ...(low < 0 ? [el("i", { class: "zero" })] : []), el("i", { class: "bar" }), el("i", { class: "base" }), el("i", { class: "ours" }));
+      const row = el("li", { class: "mf-row" }, el("span", { class: "mf-rn", text: name }), track,
+        el("span", { class: "mf-rv" }, show(base, top, unit), el("span", { class: "to" }, " → ", el("b", { text: show(ours, top, unit) }),
+          unit || top === 100 ? "" : el("small", { text: ` of ${top}` }))));
+      [["--a", at(base)], ["--b", at(ours)], ["--z", at(0)], ["--i", i]].forEach(([name, value]) => row.style.setProperty(name, value));
+      return row;
     }));
+    const key = el("p", { class: "mf-key" }, ...keys.map((name, k) => el("span", { class: k ? "ours" : "base" }, el("i", { "aria-hidden": "true" }), name)));
+    const gain = el("div", { class: "mf-gain", id: "benchmarks" },
+      el("div", { class: "mf-gain-head" }, el("h3", { text: M.gains }), key), list, el("p", { class: "mf-note", text: M.scale }));
+    const again = el("button", { class: "btn mf-again", type: "button", text: "Play again", hidden: "" });
+    fig.append(el("p", { class: "mf-lede", text: M.lede }), el("div", { class: "mf-top" }, ask, again), flow, gain);
+
+    // One step at a time, each when the one before it has had its say, and the gains last.
+    const WAIT = [900, 1500, 1900, 2200, 1900];
+    let timers = [];
+    const all = () => { [...steps, loop, gain].forEach(node => node.classList.add("on")); steps.forEach(node => node.classList.add("past")); };
+    function play() {
+      timers.forEach(clearTimeout);
+      timers = [];
+      [...steps, loop, gain].forEach(node => node.classList.remove("on", "past"));
+      again.hidden = true;
+      void fig.offsetWidth;
+      let t = 120;
+      steps.forEach((node, i) => {
+        timers.push(setTimeout(() => { node.classList.add("on"); if (i) steps[i - 1].classList.add("past"); }, t));
+        t += WAIT[i];
+      });
+      timers.push(setTimeout(() => loop.classList.add("on"), t - 700));
+      timers.push(setTimeout(() => { steps[steps.length - 1].classList.add("past"); gain.classList.add("on"); }, t + 500));
+      timers.push(setTimeout(() => { again.hidden = false; }, t + 2600));
+    }
+    again.addEventListener("click", play);
+    if (still) return all();
+    const seen = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      seen.disconnect();
+      play();
+    }, { rootMargin: "-30% 0px -30% 0px" });
+    seen.observe(flow);
+    // A reader who arrives at the benchmarks with the round above the window gets the figure whole, not its opening state.
+    new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting) || gain.classList.contains("on") || flow.getBoundingClientRect().bottom > innerHeight * .3) return;
+      seen.disconnect();
+      timers.forEach(clearTimeout);
+      timers = [];
+      all();
+      again.hidden = false;
+    }, { threshold: .4 }).observe(gain);
   }
 
   /* ---------- world model ---------- */
@@ -1148,8 +1224,11 @@
       reserve();
     }).observe(duo);
     document.fonts?.ready.then(reserve);
+    // What the row shows, said first: where the control comes from, then the three things that follow from it.
+    const why = el("div", { class: "acts-why" }, el("p", { class: "acts-lede" }, units(row.lede)),
+      el("ul", { class: "acts-points" }, ...row.points.map(([title, text]) => el("li", {}, el("b", { text: title }), el("p", {}, units(text))))));
     return el("article", { class: "wm", id: `world-${row.id}` },
-      el("div", { class: "wm-head" }, el("h3", { text: row.title })), duo, cases);
+      el("div", { class: "wm-head" }, el("h3", { text: row.title })), why, duo, cases);
   }
 
   /* ---------- the three parts ---------- */
@@ -1420,84 +1499,12 @@
     field.addEventListener("focusout", run);
   }
 
-  /* ---------- benchmarks ---------- */
-  // Pairs of scores on a radar, one axis a benchmark. An axis runs from zero to the better of its two scores, so a shape
-  // shows a share of the best.
-  function bench() {
-    const { keys, rows } = SITE.bench, box = $("#benchPair");
-    const show = (v, top, unit) => unit ? `${v.toFixed(1)}${unit}` : (top === 100 ? `${v.toFixed(1)}%` : v.toFixed(2));
-    const said = rows.map(([name, base, ours, top, unit]) => `${name}: ${show(base, top, unit)} to ${show(ours, top, unit)}`).join(", ");
-    const key = () => el("p", { class: "bn-key" },
-      ...keys.map((name, k) => el("span", { class: k ? "ours" : "base" }, el("i", { "aria-hidden": "true" }), name)));
-
-    // Where the names do not fit around the radar, its axes are numbered and this list names them.
-    const list = el("ol", { class: "bn-list" }, ...rows.map(([name, base, ours, top, unit], i) =>
-      el("li", {}, el("span", { class: "bn-n", text: String(i + 1) }), el("span", { text: name }),
-        el("span", { class: "bn-val" }, `${show(base, top, unit)} → `, el("b", { text: show(ours, top, unit) })))));
-    const plot = el("div", { class: "bn-plot" }), card = el("div", { class: "bn-card" }, plot, key(), list);
-    box.append(card);
-
-    const pen = document.createElement("canvas").getContext("2d");
-    const family = getComputedStyle(plot).fontFamily;
-    const wide = (text, weight, size) => { pen.font = `${weight} ${size}px ${family}`; return pen.measureText(text).width; };
-    const n = rows.length, angle = i => -Math.PI / 2 + i * 2 * Math.PI / n;
-    let drawn = 0;
-    function draw() {
-      const W = Math.floor(plot.clientWidth);
-      if (!W || W === drawn) return;
-      drawn = W;
-      const tight = W < 600, size = 13, lh = size * 1.35, gap = 12;
-      card.classList.toggle("tight", tight);
-      const pairs = rows.map(([, base, ours, top, unit]) => [show(base, top, unit), show(ours, top, unit)]);
-      // The radius is what the labels beside the chart leave of the width.
-      let R = tight ? Math.min(140, W / 2 - 30) : 140;
-      if (!tight) rows.forEach(([name], i) => {
-        const c = Math.abs(Math.cos(angle(i)));
-        const w = Math.max(wide(name, 600, size), wide(`${pairs[i][0]} → `, 400, size) + wide(pairs[i][1], 600, size));
-        if (c > .25) R = Math.min(R, (W / 2 - w - 2) / c - gap);
-      });
-      R = Math.max(48, Math.floor(R));
-      const pad = tight ? gap + size + 6 : gap + 2 * lh + 2, H = Math.ceil(2 * (R + pad)), cx = W / 2, cy = pad + R;
-      const at = (i, f) => [cx + R * f * Math.cos(angle(i)), cy + R * f * Math.sin(angle(i))].map(v => v.toFixed(1));
-      const share = (row, k) => Math.max(0.05, row[1 + k] / Math.max(row[1], row[2]));
-      const rings = [1, 2, 3, 4].map(k => `<circle class="bn-ring${k === 4 ? " out" : ""}" cx="${cx}" cy="${cy}" r="${(R * k / 4).toFixed(1)}"/>`).join("");
-      const spokes = rows.map((_, i) => `<path class="bn-spoke" d="M${cx} ${cy}L${at(i, 1).join(" ")}"/>`).join("");
-      const shapes = [0, 1].map(k => {
-        const points = rows.map((row, i) => at(i, share(row, k)));
-        return `<g style="--c:var(--${k ? "ours" : "base"})"><path class="bn-s${k ? " ours" : ""}" d="M${points.map(p => p.join(" ")).join("L")}Z"/>` +
-          points.map(([x, y]) => `<circle class="bn-dot" cx="${x}" cy="${y}" r="${k ? 4 : 3.5}"/>`).join("") + "</g>";
-      }).join("");
-      const labels = rows.map(([name], i) => {
-        const c = Math.cos(angle(i)), s = Math.sin(angle(i));
-        if (tight) return `<text class="bn-lab bn-n" text-anchor="middle" font-size="${size}" x="${(cx + (R + gap + 4) * c).toFixed(1)}" y="${(cy + (R + gap + 4) * s + size * .35).toFixed(1)}">${i + 1}</text>`;
-        const x = (cx + (R + gap) * c).toFixed(1), y = cy + (R + gap) * s;
-        const anchor = Math.abs(c) < .3 ? "middle" : c > 0 ? "start" : "end";
-        const y0 = s > .3 ? y + size * .8 : s < -.3 ? y - 3 - lh : y + size * .35 - lh / 2;
-        return `<text class="bn-lab" text-anchor="${anchor}" font-size="${size}" x="${x}" y="${y0.toFixed(1)}">${name.replace(/&/g, "&amp;").replace(/</g, "&lt;")}` +
-          `<tspan class="bn-v" x="${x}" dy="${lh.toFixed(1)}">${pairs[i][0]} → <tspan class="bn-o">${pairs[i][1]}</tspan></tspan></text>`;
-      }).join("");
-      plot.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${keys[0]}, then ${keys[1]}. ${said}">` +
-        `${rings}${spokes}<g class="bn-shapes" style="transform-origin:${cx}px ${cy}px">${shapes}</g>${labels}</svg>`;
-    }
-    new ResizeObserver(draw).observe(plot);
-    draw();
-
-    // The shapes grow when the chart comes into view.
-    if (still) return box.classList.add("on");
-    const seen = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
-      box.classList.add("on");
-      seen.disconnect();
-    }, { threshold: .25 });
-    seen.observe(box);
-  }
-
   /* ---------- sidebar ---------- */
   // A slim rail in the page margin that opens to the section names. Without a margin or a mouse it is a
   // floating button that names the section in view and opens the same list.
   function sidebar() {
     // A part of the page, then its rows. A row's third entry names the part it belongs to.
-    const items = [["how", "Pipeline"], ["benchmarks", "Benchmarks"], ["why", "Insight"],
+    const items = [["how", "Pipeline"], ["why", "Method"], ["benchmarks", "Benchmarks", "why"],
       ...SITE.parts.flatMap(part => [[part.id, part.title.join(" ")], ...part.rows.map(id => [`world-${id}`, rowOf.get(id).title, part.id])]),
       ["examples", "Examples"]];
     const links = items.map(([id, name, sub]) =>
@@ -1599,8 +1606,7 @@
     .then(([outlines, cuts]) => {
       for (const [id, cut] of Object.entries(cuts)) if (cut.rev) revisions.set(id, cut.rev);
       hero(outlines, cuts);
-      bench();
-      why(outlines, cuts);
+      method(outlines, cuts);
       parts(cuts);
       wall(cuts);
       sidebar();
