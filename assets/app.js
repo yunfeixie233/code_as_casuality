@@ -962,11 +962,12 @@
   }
 
   /* ---------- worlds that take keys ---------- */
-  // The row of worlds that take keys. A few rules take the keys and keep the state, and the video model paints
-  // the frames those rules drew. The two films are the same play, with the held keys drawn into both.
+  // The row of worlds that take keys, read left to right: a few rules take the keys and keep the state (with the
+  // size of the file they are in), then the frames those rules drew, then the video model's painting of those
+  // frames. The two films are the same play, with the held keys drawn into both.
   function acts(row) {
     const file = (clip, leaf) => `${MEDIA}world/${clip.id}-${clip.style}/${leaf}`;
-    const lawTitle = el("b"), lawCode = el("code"), ask = el("p", { class: "ask-text" });
+    const lawTitle = el("b"), lawCode = el("code"), ask = el("p", { class: "ask-text" }), size = el("span");
     const [draft, ours] = [
       ["base draft", "Program’s draft", "What the rules drew", "draft"],
       ["ours", "Code as Causality", "MiniMax-H3 paints the same frames", "film"]
@@ -981,19 +982,20 @@
     const law = el("div", { class: "law" }, lawTitle, lawCode), pointer = arrow();
     const flow = el("div", { class: "agent-flow" }, law, pointer);
     const agent = el("div", { class: "agent" },
-      el("div", { class: "duo-name" }, el("b", { text: "Coding agent" }), el("span", { text: "wrote this rule of the world" })),
+      el("div", { class: "duo-name" }, el("b", { text: "Heuristic rules" }), size),
       flow);
     const rules = el("a", { class: "btn", text: "Read every rule" });
     const duo = el("div", { class: "duo acts" }, el("div", { class: "duo-trio" },
       el("div", { class: "duo-top" },
         el("div", { class: "duo-prompt ask bubble" }, el("span", { class: "ask-kind", text: "Scripted keys" }), ask), rules),
-      draft.node, agent, ours.node));
+      agent, draft.node, ours.node));
     duo.style.setProperty("--ar", "1280/768");
-    const tile = $(".tile", ours.node), rival = $(".tile", draft.node);
-    const point = () => aim(pointer, flow, law, tile, rival, draft.note);
-    const videos = [ours.video, draft.video];
+    // The arrow leaves the rules for the draft they drew, which is the tile next to them.
+    const tile = $(".tile", draft.node), painted = $(".tile", ours.node);
+    const point = () => aim(pointer, flow, law, tile, law, draft.note);
+    const videos = [ours.video, draft.video], sides = [draft, ours];
 
-    const grip = pausable([rival, tile], () => {
+    const grip = pausable([tile, painted], () => {
       videos.forEach(video => video.pause());
       if (draft.video.readyState) draft.video.currentTime = ours.video.currentTime;
     }, () => start(pair));
@@ -1022,6 +1024,7 @@
 
     function lay(clip) {
       ask.textContent = clip.ask;
+      size.textContent = `${(clip.bytes / 1000).toFixed(1)} kB of code`;
       lawTitle.textContent = clip.law[0];
       lawCode.replaceChildren(codeText(clip.law[1], 0, clip.law[1].length));
       draft.cap.replaceChildren(units(clip.draft));
@@ -1049,7 +1052,7 @@
       clearTimeout(writing);
       agent.dataset.wrote = "1";
       agent.classList.remove("sent");
-      ours.node.classList.remove("lit");
+      sides.forEach(side => side.node.classList.remove("lit"));
       lawCode.classList.add("typing");
       const step = Math.max(16, Math.min(34, 1100 / text.length));
       (function next(n) {
@@ -1060,7 +1063,7 @@
         writing = setTimeout(() => {
           lawCode.classList.remove("typing");
           agent.classList.add("sent");
-          ours.node.classList.add("lit");
+          sides.forEach(side => side.node.classList.add("lit"));
         }, 180);
       })(0);
     }
@@ -1090,7 +1093,7 @@
         clearTimeout(writing);
         delete agent.dataset.wrote;
         lawCode.classList.remove("typing");
-        ours.node.classList.remove("lit");
+        sides.forEach(side => side.node.classList.remove("lit"));
         agent.classList.toggle("sent", still);
       } else write();
       if (pair.seen) start(pair);

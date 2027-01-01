@@ -72,11 +72,14 @@ const rowIds = new Set([...SITE.world.map(row => row.id), SITE.acts.id]), placed
 for (const id of placed) if (!rowIds.has(id)) gaps.push(`data/site.js: a part names the row "${id}", which does not exist`);
 for (const id of rowIds) if (placed.filter(row => row === id).length !== 1) gaps.push(`data/site.js: the row "${id}" is in ${placed.filter(row => row === id).length} parts, not one`);
 for (const group of SITE.hero.groups) if (!SITE.parts.some(part => part.id === group.id)) gaps.push(`data/site.js: the teaser task "${group.id}" has no part of the page`);
-// A world that takes keys is shown in the style world/ plays, and its rule is a line of its rules file.
+// A world that takes keys is shown in the style world/ plays, its rule is a line of its rules file, and the size
+// the page gives for those rules is that file's.
 const replays = JSON.parse(fs.readFileSync(at("world/replays.json"), "utf8"));
 for (const clip of SITE.acts.clips) {
   if (replays[clip.id] !== clip.style) gaps.push(`data/site.js shows ${clip.id}-${clip.style}, world/replays.json plays ${clip.id}-${replays[clip.id]}`);
   if (!fs.readFileSync(at(`world/scenes/${clip.id}.rules.js`), "utf8").includes(clip.law[1])) gaps.push(`world/scenes/${clip.id}.rules.js has no line: ${clip.law[1]}`);
+  const bytes = fs.statSync(at(`world/scenes/${clip.id}.rules.js`)).size;
+  if (clip.bytes !== bytes) gaps.push(`data/site.js gives ${clip.id}'s rules ${clip.bytes} bytes, world/scenes/${clip.id}.rules.js has ${bytes}`);
 }
 
 console.log("Weight by folder");
