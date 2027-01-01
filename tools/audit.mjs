@@ -29,6 +29,7 @@ const heroes = SITE.hero.groups.flatMap(group => group.cases);
 for (const cfg of heroes) {
   for (const leaf of ["first.mp4", "first.jpg", "render.mp4", "draft.jpg", "final.jpg", "loop.mp4", "loop.jpg"]) cut(cfg.id, leaf, "teaser");
   if (cfg.film) want(`media/${cfg.film}`, "teaser"); else cut(cfg.id, "ours.mp4", "teaser");
+  if (cfg.sweep) want(`media/${cfg.sweep.still}`, "teaser");
 }
 for (const leaf of ["first.jpg", "draft.jpg", "noise.jpg", "final.jpg"]) cut(SITE.method.id, leaf, "method");
 const clips = SITE.world.flatMap(row => row.groups ? row.groups.flatMap(group => group.clips) : row.clips);

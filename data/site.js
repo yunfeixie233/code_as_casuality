@@ -18,11 +18,14 @@ window.SITE = {
   },
   // The teaser: three tasks, two cases each, and the same four steps for all six. A case names what its
   // first step shows (`input`). A world that takes keys plays its own film (`film`, under media/) and
-  // shows the rules' step function instead of the Python one.
+  // shows the rules' step function instead of the Python one. Its film holds two looks of one play: the draft
+  // painted from one prompt, then, past a line that sweeps across, from another. `sweep` gives the second at which
+  // the line is halfway, the label from then on and the still the film ends on; `swept` is what stayed the same.
   hero: {
     stops: [["Input"], ["Track", "SAM 3"], ["Program", "coding agent"], ["Render", "frozen video model"]],
     sig: ["def edit_video(frames, ", "masks", "):"],
     agent: "edits pixels in Python",
+    swept: "Same rules, same keys. Only the words changed.",
     groups: [
       { id: "video", name: "Video generation and editing", cases: [
         { id: "H02", edit: true, name: "Change the yellow dress to navy",
@@ -49,15 +52,17 @@ window.SITE = {
           steps: [["Fill in the tabletop behind the ball.", "plate=p1*(1.-mix[...,None])+p0*mix[...,None]"], ["Move the remaining ball along the table.", "x+=vx*h"], ["Set its height above the surface.", "y=ground-height"]] }
       ] },
       { id: "action", name: "Heuristic world model", cases: [
-        { id: "drive", keys: true, film: "world/drive-town/film.mp4", name: "Drive through a town",
+        { id: "drive", keys: true, film: "world/drive-town/sweep.mp4", name: "Drive through a town",
+          sweep: { at: 7.55, tag: "New prompt: a neon boulevard at midnight", still: "world/drive-town/swept.jpg" },
           ask: "Gas, right turn, brake for the red light, left turn.",
           input: "a scene and keys", sig: ["function step(", "s", ", act) {"], agent: "writes the rules of the world",
-          tags: ["The scene and the keys", "SAM 3 tracks the car", "The rules’ draft", "Painted by the video model"],
+          tags: ["The scene and the keys", "SAM 3 tracks the car", "The rules’ draft", "Prompt: a quiet town in late sun"],
           steps: [["Gas pushes the car, the brake holds it back.", "car.v = Math.max(0, car.v + pull * DT);"], ["The car turns as far as its wheels point.", "car.h = wrap(car.h + car.v * clamp(want, -hold, hold) * DT);"], ["The light keeps its own time.", "s.light = since >= 0 && since % 20 < 12 ? \"green\" : \"red\";"]] },
-        { id: "glide", keys: true, film: "world/glide-hills/film.mp4", name: "Glide through the rings",
+        { id: "glide", keys: true, film: "world/glide-hills/sweep.mp4", name: "Glide through the rings",
+          sweep: { at: 7.55, tag: "New prompt: a sea of clouds at sunset", still: "world/glide-hills/swept.jpg" },
           ask: "Roll right through the rings, then level out.",
           input: "a scene and keys", sig: ["function step(", "s", ", act) {"], agent: "writes the rules of the world",
-          tags: ["The scene and the keys", "SAM 3 tracks the wing and the rings", "The rules’ draft", "Painted by the video model"],
+          tags: ["The scene and the keys", "SAM 3 tracks the wing and the rings", "The rules’ draft", "Prompt: green hills in late light"],
           steps: [["Too slow, and the nose drops.", "if (wing.v < WING.stall) nose = Math.min(nose, -0.3);"], ["A banked wing turns, faster when it flies slower.", "wing.h = wrap(wing.h + G * Math.tan(wing.bank) / wing.v * DT);"], ["Warm air carries the wing up.", "const lift = off < 1 ? THERMAL.lift * (1 - off * off) : 0;"]] }
       ] }
     ]

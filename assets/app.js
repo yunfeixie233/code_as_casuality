@@ -286,7 +286,7 @@
       past += ms;
     }
 
-    async function playThrough(video, seconds, speed, tok) {
+    async function playThrough(video, seconds, speed, tok, tick) {
       // The new clip may still be loading when a button is pressed.
       let over = false, now = 0, limit = 15000;
       const end = () => { over = true; };
@@ -304,6 +304,7 @@
         await clock(tok, t => {
           now = t;
           paint(video.currentTime * 1000 / speed);
+          if (tick) tick(video.currentTime);
           return over || t > limit;
         });
         past += seconds * 1000 / speed;
@@ -328,10 +329,12 @@
     }
 
     // A clip that plays faster than it was made says so next to its label.
+    // Once a world's film has swept to its second look, the label names the new prompt and what did not change.
     function label(i, speed = 1) {
-      const tag = $("#hzTag");
-      tag.textContent = current().tags[i] || "";
+      const tag = $("#hzTag"), cfg = current(), swept = i === 3 && cfg.sweep && stage.classList.contains("swept");
+      tag.textContent = (swept ? cfg.sweep.tag : cfg.tags[i]) || "";
       if (speed > 1.05 && tag.textContent) tag.append(el("i", { text: `${+speed.toFixed(1)}×` }));
+      if (swept) tag.append(el("small", { text: SITE.hero.swept }));
     }
 
     // A line of code is laid out whole from the start, so it wraps once and at an operator; typing only reveals it.
@@ -355,7 +358,8 @@
     function settle(step, shown = true) {
       [first, render, ours].forEach(v => v.pause());
       stage.style.setProperty("--stage", shown ? 1 : 0);
-      ["held", "tracked", "rendering", "replay", "final", "done"].forEach(name => stage.classList.remove(name));
+      ["held", "tracked", "rendering", "replay", "final", "done", "swept"].forEach(name => stage.classList.remove(name));
+      stage.classList.toggle("swept", step >= 3 && Boolean(current().sweep));
       stage.classList.toggle("held", step >= 0);
       stage.classList.toggle("tracked", step === 1);
       stage.classList.toggle("final", step >= 3);
@@ -379,7 +383,7 @@
       }
       $("#hzHold").src = cut(id, "first.jpg");
       $("#hzDraft").src = cut(id, "draft.jpg");
-      $("#hzFinal").src = cut(id, "final.jpg");
+      $("#hzFinal").src = cfg.sweep ? MEDIA + cfg.sweep.still : cut(id, "final.jpg");
       // A world's film is taller than the stage and carries its keys along its lower edge, so that edge stays.
       stage.classList.toggle("low", Boolean(cfg.keys));
       $("#hzSvg").setAttribute("preserveAspectRatio", cfg.keys ? "xMidYMax slice" : "xMidYMid slice");
@@ -458,7 +462,11 @@
         stage.classList.add("replay");
         const swift = rate(size.ours, oursPace(cfg));
         label(3, swift);
-        await playThrough(ours, size.ours, swift, tok);
+        await playThrough(ours, size.ours, swift, tok, cfg.sweep && (at => {
+          if (at < cfg.sweep.at || stage.classList.contains("swept")) return;
+          stage.classList.add("swept");
+          label(3, swift);
+        }));
         stage.classList.add("done");
         await spend(ms(PACE.end), tok);
         stage.style.setProperty("--stage", 0);
