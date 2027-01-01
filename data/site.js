@@ -45,11 +45,11 @@ window.SITE = {
           steps: [["Clear the wine that pooled in the glass.", "draft[holes] = clean[holes]"], ["Curve the stream back toward the rim.", "yy = lip+dep*(2.*q-q*q)"], ["Accelerate loose droplets upward.", "dy = sy+svy*a-.5*grav*a*a"]] }
       ] },
       { id: "world", name: "World modeling", cases: [
-        { id: "T17", name: "Pour warm and chilled honey side by side",
-          ask: "Tilt both spoons together. Pour warm honey on the left and chilled honey on the right.",
+        { id: "E02", name: "Turn the chair 180 degrees",
+          ask: "Turn the chair 180 degrees so it faces the robot.",
           input: "the model’s first take",
-          tags: ["Both streams land in quick succession", "SAM 3 prompt points", "The program’s draft", "Rendered by the same model"],
-          steps: [["Spread the warm honey across the plate.", "spread=float(smooth((f-52)/66.))"], ["Slow the pour on the right.", "q=min(float(clock(f)),T-1.)"], ["Delay contact with the plate.", "contact=float(smooth((f-109.)/5.))"]] },
+          tags: ["The chair stops halfway", "SAM 3 tracks the chair", "The program’s draft", "Rendered by the same model"],
+          steps: [["Set the angle for this frame.", "a=angle(t)"], ["Move the grip with the chair.", "dest=contact(t)"], ["Finish the turn at 180 degrees.", "final=render(math.pi)"]] },
         { id: "C03", edit: true, name: "Remove the ball resting on the table",
           ask: "Remove the orange ball sitting on the tabletop. Keep the ball that rolls down the ramp.",
           input: "your video",
