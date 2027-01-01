@@ -11,7 +11,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=78">
+<link rel="stylesheet" href="assets/styles.css?v=79">
 </head>
 <body>
 
@@ -80,157 +80,7 @@
 
   <section class="bench wrap" id="benchmarks">
     <h2 class="hl-head"><span class="ln">Consistent gains across six</span> <span class="ln">physics, science, and reasoning benchmarks</span></h2>
-    <p class="lede"><span class="ln">Frozen MiniMax-H3 with Astra&nbsp;6.3 prompt engineering versus the same model guided by Code as Causality,</span> <span class="ln">scored by each benchmark’s official evaluator.</span></p>
-    <div class="bench-leg" aria-label="Legend">
-      <span><i class="dot base" aria-hidden="true"></i>MiniMax-H3 (PE)</span>
-      <span><i class="dot ours" aria-hidden="true"></i>Code as Causality (Ours)</span>
-    </div>
-    <div class="bench-grid">
-      <article class="bcard">
-        <div class="bcard-top">
-          <div>
-            <h3>World Models’ Last Exam</h3>
-            <p class="bcard-meta">Physics · 40 tasks · 160 videos</p>
-          </div>
-          <span class="bdelta">+12.2%</span>
-        </div>
-        <p class="bcard-metric">Official Overall (evaluate.py, 0–100%)</p>
-        <div class="bbars">
-          <div class="brow base">
-            <span class="blab">MiniMax-H3 (PE)</span>
-            <div class="btrack"><span class="bfill" style="--w:58.37%"></span></div>
-            <span class="bval">58.4%</span>
-          </div>
-          <div class="brow ours">
-            <span class="blab">Ours</span>
-            <div class="btrack"><span class="bfill" style="--w:70.54%"></span></div>
-            <span class="bval">70.5%</span>
-          </div>
-        </div>
-        <p class="bcard-foot">Hard 38.6% → <b>62.4%</b> (+23.8%) · 40-Task <b>69.8%</b></p>
-      </article>
-
-      <article class="bcard">
-        <div class="bcard-top">
-          <div>
-            <h3>VBVR-Pro</h3>
-            <p class="bcard-meta">Visual Reasoning · 500 videos</p>
-          </div>
-          <span class="bdelta">+12.1%</span>
-        </div>
-        <p class="bcard-metric">Official Accuracy (0–100%)</p>
-        <div class="bbars">
-          <div class="brow base">
-            <span class="blab">MiniMax-H3 (PE)</span>
-            <div class="btrack"><span class="bfill" style="--w:73.68%"></span></div>
-            <span class="bval">73.7%</span>
-          </div>
-          <div class="brow ours">
-            <span class="blab">Ours</span>
-            <div class="btrack"><span class="bfill" style="--w:85.77%"></span></div>
-            <span class="bval">85.8%</span>
-          </div>
-        </div>
-        <p class="bcard-foot">ID 68.0% → <b>80.8%</b> · OOD 79.4% → <b>90.7%</b></p>
-      </article>
-
-      <article class="bcard">
-        <div class="bcard-top">
-          <div>
-            <h3>Sci-VBench</h3>
-            <p class="bcard-meta">Scientific Phenomena · 150 videos</p>
-          </div>
-          <span class="bdelta">+0.18</span>
-        </div>
-        <p class="bcard-metric">Official Overall (Qwen3.5-397B, 0–5)</p>
-        <div class="bbars">
-          <div class="brow base">
-            <span class="blab">MiniMax-H3 (PE)</span>
-            <div class="btrack"><span class="bfill" style="--w:67.86%"></span></div>
-            <span class="bval">3.39</span>
-          </div>
-          <div class="brow ours">
-            <span class="blab">Ours</span>
-            <div class="btrack"><span class="bfill" style="--w:71.36%"></span></div>
-            <span class="bval">3.57</span>
-          </div>
-        </div>
-        <p class="bcard-foot">Causal Coherence (SCC) 2.70 → <b>3.16</b> (+0.45)</p>
-      </article>
-
-      <article class="bcard">
-        <div class="bcard-top">
-          <div>
-            <h3>PhyCoVE (Real)</h3>
-            <p class="bcard-meta">Counterfactual Physics · 25 videos</p>
-          </div>
-          <span class="bdelta">2.33×</span>
-        </div>
-        <p class="bcard-metric">Joint Pass Rate (PC ≥ 4 &amp; EA ≥ 4)</p>
-        <div class="bbars">
-          <div class="brow base">
-            <span class="blab">MiniMax-H3 (PE)</span>
-            <div class="btrack"><span class="bfill" style="--w:12.0%"></span></div>
-            <span class="bval">12.0%</span>
-          </div>
-          <div class="brow ours">
-            <span class="blab">Ours</span>
-            <div class="btrack"><span class="bfill" style="--w:28.0%"></span></div>
-            <span class="bval">28.0%</span>
-          </div>
-        </div>
-        <p class="bcard-foot">Joint Pass 3/25 → <b>7/25</b> · Edit Acc 2.88 → <b>3.48</b></p>
-      </article>
-
-      <article class="bcard">
-        <div class="bcard-top">
-          <div>
-            <h3>VideoScience-Bench</h3>
-            <p class="bcard-meta">Physics &amp; Chemistry · 160 videos</p>
-          </div>
-          <span class="bdelta">+0.08</span>
-        </div>
-        <p class="bcard-metric">Official Overall (GPT-5.4, 0–5)</p>
-        <div class="bbars">
-          <div class="brow base">
-            <span class="blab">MiniMax-H3 (PE)</span>
-            <div class="btrack"><span class="bfill" style="--w:61.92%"></span></div>
-            <span class="bval">3.10</span>
-          </div>
-          <div class="brow ours">
-            <span class="blab">Ours</span>
-            <div class="btrack"><span class="bfill" style="--w:63.54%"></span></div>
-            <span class="bval">3.18</span>
-          </div>
-        </div>
-        <p class="bcard-foot">Expected Phenomenon 2.48 → <b>2.64</b> (+0.17)</p>
-      </article>
-
-      <article class="bcard">
-        <div class="bcard-top">
-          <div>
-            <h3>RBench</h3>
-            <p class="bcard-meta">Robot Manipulation · 50 videos</p>
-          </div>
-          <span class="bdelta">+2.9%</span>
-        </div>
-        <p class="bcard-metric">Normalized Overall (0–100%)</p>
-        <div class="bbars">
-          <div class="brow base">
-            <span class="blab">MiniMax-H3 (PE)</span>
-            <div class="btrack"><span class="bfill" style="--w:27.05%"></span></div>
-            <span class="bval">27.1%</span>
-          </div>
-          <div class="brow ours">
-            <span class="blab">Ours</span>
-            <div class="btrack"><span class="bfill" style="--w:29.90%"></span></div>
-            <span class="bval">29.9%</span>
-          </div>
-        </div>
-        <p class="bcard-foot">Task Completion 41.5% → <b>51.5%</b> (+10.0%)</p>
-      </article>
-    </div>
-    <p class="bench-note">Strict paired evaluation on identical Stage-1 MiniMax-H3 (6-section Astra&nbsp;6.3 PE) rollouts. Full videos, Python programs, and official evaluation logs are public on <a href="https://huggingface.co/datasets/Hongyang-Du/code_as_causal" target="_blank" rel="noopener">Hugging Face</a>.</p>
+    <div class="bn-pair" id="benchPair"></div>
   </section>
 
   <section class="why wrap" id="why">
@@ -257,7 +107,7 @@
   <button id="filmClose" class="film-btn film-x" type="button" aria-label="Close" autofocus><svg viewBox="0 0 16 16"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></button>
 </dialog>
 
-<script src="data/site.js?v=78"></script>
-<script src="assets/app.js?v=78" defer></script>
+<script src="data/site.js?v=79"></script>
+<script src="assets/app.js?v=79" defer></script>
 </body>
 </html>

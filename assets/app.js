@@ -1203,6 +1203,80 @@
         })))));
   }
 
+  /* ---------- benchmarks ---------- */
+  // The same six pairs of scores drawn twice. A bar is as long as its score on the benchmark's own scale.
+  // A radar axis runs from zero to the better of its two scores, so a shape shows a share of the best.
+  function bench() {
+    const { keys, rows } = SITE.bench, box = $("#benchPair");
+    const show = (v, top) => top === 100 ? `${v.toFixed(1)}%` : v.toFixed(2);
+    const said = rows.map(([name, base, ours, top]) => `${name}: ${show(base, top)} to ${show(ours, top)}`).join(", ");
+    const key = () => el("p", { class: "bn-key" },
+      ...keys.map((name, k) => el("span", { class: k ? "ours" : "base" }, el("i", { "aria-hidden": "true" }), name)));
+
+    const bars = el("div", { class: "bn-card" }, key(),
+      el("div", { class: "bn-rows" }, ...rows.map(([name, base, ours, top]) =>
+        el("div", { class: "bn-row" },
+          el("span", { class: "bn-name", text: name }),
+          el("span", { class: "bn-bars", "aria-hidden": "true" },
+            el("i", { style: `--f:${(base / top).toFixed(4)}` }), el("i", { class: "ours", style: `--f:${(ours / top).toFixed(4)}` })),
+          el("span", { class: "bn-val" }, show(base, top), el("em", { text: "→" }), el("b", { text: show(ours, top) }))))));
+
+    const plot = el("div", { class: "bn-plot" });
+    box.append(bars, el("div", { class: "bn-card bn-radar" }, plot, key()));
+
+    const pen = document.createElement("canvas").getContext("2d");
+    const family = getComputedStyle(plot).fontFamily;
+    const wide = (text, weight, size) => { pen.font = `${weight} ${size}px ${family}`; return pen.measureText(text).width; };
+    const n = rows.length, angle = i => -Math.PI / 2 + i * 2 * Math.PI / n;
+    let drawn = 0;
+    function draw() {
+      const W = Math.floor(plot.clientWidth);
+      if (!W || W === drawn) return;
+      drawn = W;
+      const size = W < 440 ? 12 : 14, lh = size * 1.35, gap = W < 440 ? 8 : 12;
+      const pairs = rows.map(([, base, ours, top]) => [show(base, top), show(ours, top)]);
+      // The radius is what the labels beside the chart leave of the width.
+      let R = 170;
+      rows.forEach(([name], i) => {
+        const c = Math.abs(Math.cos(angle(i)));
+        const w = Math.max(wide(name, 600, size), wide(`${pairs[i][0]} → `, 400, size) + wide(pairs[i][1], 600, size));
+        if (c > .3) R = Math.min(R, (W / 2 - w - 2) / c - gap);
+      });
+      R = Math.max(48, Math.floor(R));
+      const pad = gap + 2 * lh + 2, H = Math.ceil(2 * (R + pad)), cx = W / 2, cy = pad + R;
+      const at = (i, f) => [cx + R * f * Math.cos(angle(i)), cy + R * f * Math.sin(angle(i))].map(v => v.toFixed(1));
+      const share = (row, k) => row[1 + k] / Math.max(row[1], row[2]);
+      const rings = [1, 2, 3, 4].map(k => `<circle class="bn-ring${k === 4 ? " out" : ""}" cx="${cx}" cy="${cy}" r="${(R * k / 4).toFixed(1)}"/>`).join("");
+      const spokes = rows.map((_, i) => `<path class="bn-spoke" d="M${cx} ${cy}L${at(i, 1).join(" ")}"/>`).join("");
+      const shapes = [0, 1].map(k => {
+        const points = rows.map((row, i) => at(i, share(row, k)));
+        return `<g style="--c:var(--${k ? "ours" : "base"})"><path class="bn-s${k ? " ours" : ""}" d="M${points.map(p => p.join(" ")).join("L")}Z"/>` +
+          points.map(([x, y]) => `<circle class="bn-dot" cx="${x}" cy="${y}" r="${k ? 4 : 3.5}"/>`).join("") + "</g>";
+      }).join("");
+      const labels = rows.map(([name], i) => {
+        const c = Math.cos(angle(i)), s = Math.sin(angle(i));
+        const x = (cx + (R + gap) * c).toFixed(1), y = cy + (R + gap) * s;
+        const anchor = Math.abs(c) < .3 ? "middle" : c > 0 ? "start" : "end";
+        const y0 = s > .3 ? y + size * .8 : s < -.3 ? y - 3 - lh : y + size * .35 - lh / 2;
+        return `<text class="bn-lab" text-anchor="${anchor}" font-size="${size}" x="${x}" y="${y0.toFixed(1)}">${name.replace(/&/g, "&amp;").replace(/</g, "&lt;")}` +
+          `<tspan class="bn-v" x="${x}" dy="${lh.toFixed(1)}">${pairs[i][0]} → <tspan class="bn-o">${pairs[i][1]}</tspan></tspan></text>`;
+      }).join("");
+      plot.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${keys[0]}, then ${keys[1]}. ${said}">` +
+        `${rings}${spokes}<g class="bn-shapes" style="transform-origin:${cx}px ${cy}px">${shapes}</g>${labels}</svg>`;
+    }
+    new ResizeObserver(draw).observe(plot);
+    draw();
+
+    // The bars and the shapes grow when the charts come into view.
+    if (still) return box.classList.add("on");
+    const seen = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      box.classList.add("on");
+      seen.disconnect();
+    }, { threshold: .25 });
+    seen.observe(box);
+  }
+
   /* ---------- sidebar ---------- */
   // A slim rail in the page margin that opens to the section names. Without a margin or a mouse it is a
   // floating button that names the section in view and opens the same list.
@@ -1279,6 +1353,7 @@
     .then(([outlines, cuts]) => {
       for (const [id, cut] of Object.entries(cuts)) if (cut.rev) revisions.set(id, cut.rev);
       hero(outlines, cuts);
+      bench();
       why(outlines, cuts);
       parts(cuts);
       examples();

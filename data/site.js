@@ -1,5 +1,18 @@
 /* Paired Hugging Face outputs plus the original thermal handprint from 3c24295. See data/sources/cases.json for sources and program lines. */
 window.SITE = {
+  // The benchmarks under the teaser. A row is a benchmark, the frozen model's score, the score with the
+  // method, and the top of that benchmark's scale (100 for a percentage, 5 for a judge's 0 to 5).
+  bench: {
+    keys: ["MiniMax-H3", "with Code as Causality"],
+    rows: [
+      ["World Models’ Last Exam", 58.37, 70.54, 100],
+      ["VBVR-Pro", 73.68, 85.77, 100],
+      ["Sci-VBench", 3.393, 3.568, 5],
+      ["VideoScience-Bench", 3.096, 3.177, 5],
+      ["PhyCoVE (Real)", 12, 28, 100],
+      ["RBench", 27.05, 29.9, 100],
+    ],
+  },
   // The teaser: three tasks, two cases each, and the same four steps for all six. A case names what its
   // first step shows (`input`). A world that takes keys plays its own film (`film`, under media/) and
   // shows the rules' step function instead of the Python one.
