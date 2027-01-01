@@ -4,6 +4,7 @@
 // each folder against the 1 GB that GitHub Pages allows for a site.
 // Run:   node tools/audit.mjs          add --unused to list every unused file
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
@@ -18,6 +19,7 @@ vm.runInNewContext(fs.readFileSync(at("data/site.js"), "utf8"), sandbox);
 const SITE = sandbox.window.SITE;
 const cuts = JSON.parse(fs.readFileSync(at("data/cuts.json"), "utf8"));
 const outlines = JSON.parse(fs.readFileSync(at("data/outlines.json"), "utf8"));
+const simulations = JSON.parse(fs.readFileSync(at("data/simulation.json"), "utf8"));
 
 // The same addresses assets/app.js builds.
 const need = new Map();
@@ -33,6 +35,9 @@ for (const cfg of heroes) {
 }
 for (const leaf of ["first.jpg", "draft.jpg", "noise.jpg", "final.jpg"]) cut(SITE.method.id, leaf, "method");
 const clips = SITE.world.flatMap(row => row.groups ? row.groups.flatMap(group => group.clips) : row.clips);
+const tasks = SITE.simulations.flatMap(row => row.clips);
+const simFiles = ["simulation.mp4", "enhanced.mp4", "ours.mp4", "original.mp4", "initial.png", "mini.jpg"];
+for (const { id } of tasks) for (const file of simFiles) want(`media/simulation/${id}/${file}`, "simulation");
 for (const clip of clips) {
   for (const leaf of ["cmp.mp4", "cmp.jpg", "mini.jpg"]) cut(clip.id, leaf, "comparison");
   if (clip.edit) for (const leaf of ["src.mp4", "src.jpg"]) cut(clip.id, leaf, "comparison input");
@@ -59,6 +64,25 @@ const unused = [...have].filter(file => !need.has(file));
 
 // Every case in the data needs its sizes, and a teaser case its outline.
 const gaps = [];
+// The simulation namespace is separate from the walkthroughs (both have T01).
+if (SITE.simulations.length !== 2 || SITE.simulations.some(row => row.clips.length !== 5) ||
+    tasks.map(t => t.id).join() !== Object.keys(simulations).join())
+  gaps.push("data/site.js: the two simulation rows must match the ten imported tasks in order");
+for (const { id, ask, method, views, parameters } of tasks) {
+  const rec = simulations[id];
+  if (!rec?.case.startsWith(id + "-") || !rec.prompt || !rec.solver || !rec.unit || !(rec.duration > 0) ||
+      !rec.width || !rec.height || rec.frames !== 124 || rec.fps !== 24 ||
+      !["Left,Right", "Top,Bottom"].includes(rec.panels.join()))
+    gaps.push(`data/simulation.json: check the input, timing and panel order for ${id}`);
+  if (!ask.endsWith(".") || !method || views.length !== 2 || parameters.length !== 2 ||
+      parameters.some(([label, value]) => !label || !value))
+    gaps.push(`data/site.js: check the title and conditions for ${id}`);
+  for (const file of simFiles) {
+    const path = `media/simulation/${id}/${file}`;
+    if (have.has(path) && createHash("sha256").update(fs.readFileSync(at(path))).digest("hex") !== rec?.sha256[file])
+      gaps.push(`${path} differs from the imported simulation`);
+  }
+}
 for (const clip of clips) if (!cuts[clip.id]?.cmp) gaps.push(`data/cuts.json has no cmp size for ${clip.id}`);
 for (const cfg of heroes) {
   if (!cuts[cfg.id]?.stage?.first) gaps.push(`data/cuts.json has no stage timing for ${cfg.id}`);
@@ -73,14 +97,14 @@ for (const cfg of heroes) {
 // The keyboard demos live in SITE.acts and do not count as model comparisons.
 const simulation = SITE.world.find(row => row.id === "simulation");
 if (simulation?.clips?.map(clip => clip.id).join(",") !== "S03,M01,T15")
-  gaps.push("data/site.js: keep the handprint, methane and heat flow comparisons together in Simulation");
+  gaps.push("data/site.js: keep the handprint, methane and heat flow comparisons together in Scientific illustrations");
 const sizes = SITE.world.filter(row => row.id !== "manipulation" && row.id !== "simulation")
   .map(row => row.groups ? row.groups.flatMap(group => group.clips).length : row.clips.length);
 const robotics = SITE.world.find(row => row.id === "manipulation");
 if (robotics?.clips?.map(clip => clip.id).join(",") !== "E13,E02,E07")
   gaps.push("data/site.js: keep the Robotics comparisons in order (E13, E02, E07)");
 if (new Set(sizes).size !== 1 || ![4, 5].includes(sizes[0]))
-  gaps.push(`data/site.js: give each row except Simulation and Robotics the same number of comparisons, four or five (found ${sizes.join(", ")})`);
+  gaps.push(`data/site.js: give each row except Scientific illustrations and Robotics the same number of comparisons, four or five (found ${sizes.join(", ")})`);
 const byId = new Map(clips.map(clip => [clip.id, clip]));
 if (byId.size !== clips.length) gaps.push("data/site.js: a case ID occurs in multiple comparisons");
 const films = new Map(SITE.films);
@@ -106,7 +130,7 @@ for (const name of ["cases", "teasers"]) {
   }
 }
 // The page shows a row only if a part names it, and each part of the teaser leads to a part of the page.
-const rowIds = new Set([...SITE.world.map(row => row.id), SITE.acts.id]), placed = SITE.parts.flatMap(part => part.rows);
+const rowIds = new Set([...SITE.world, ...SITE.simulations, SITE.acts].map(row => row.id)), placed = SITE.parts.flatMap(part => part.rows);
 for (const id of placed) if (!rowIds.has(id)) gaps.push(`data/site.js: a part names the row "${id}", which does not exist`);
 for (const id of rowIds) if (placed.filter(row => row === id).length !== 1) gaps.push(`data/site.js: the row "${id}" is in ${placed.filter(row => row === id).length} parts, not one`);
 for (const group of SITE.hero.groups) if (!SITE.parts.some(part => part.id === group.id)) gaps.push(`data/site.js: the teaser task "${group.id}" has no part of the page`);

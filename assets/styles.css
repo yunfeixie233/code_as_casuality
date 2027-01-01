@@ -109,9 +109,9 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .pause.on{opacity:.4;transform:none}
 .pause:is(.show,:focus-visible){opacity:1;transform:none}
 .pause svg{width:24px;height:24px}
-:is(.pause,.hz-ctl) .bars{fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round}
-:is(.pause,.hz-ctl) .tri{fill:currentColor}
-:is(.pause,.hz-ctl):not(.on) .tri,:is(.pause,.hz-ctl).on .bars{display:none}
+:is(.pause,.hz-ctl,.sim-play) .bars{fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round}
+:is(.pause,.hz-ctl,.sim-play) .tri{fill:currentColor}
+:is(.pause,.hz-ctl,.sim-play):not(.on) .tri,:is(.pause,.hz-ctl,.sim-play).on .bars{display:none}
 .hz-stage .pause{width:68px;height:68px}
 .hz-stage .pause svg{width:29px;height:29px}
 @media (max-width:560px){.hz-stage .pause{width:56px;height:56px}.hz-stage .pause svg{width:24px;height:24px}}
@@ -525,6 +525,61 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
   .cases:not(.acts-cases,.grouped) .case:nth-child(4):nth-last-child(2){grid-column:2/span 2}
   .cases:not(.acts-cases,.grouped) .case-text b{font-size:var(--fs-1);overflow-wrap:anywhere}
 }
+/* ---------- simulation ---------- */
+#simulation{padding-top:0;margin-top:var(--sec)}
+#simulation .wm:first-child{margin-top:32px}
+.sim-task{margin:22px 0}
+.sim-heading{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.sim-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.sim-params{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;margin:15px 0 0;padding-top:12px;border-top:1px solid var(--hair)}
+.sim-params dt,.sim-solver{font:600 var(--fs-1)/1.35 var(--text)}
+.sim-params dd{margin:2px 0 0;font:400 var(--fs-2)/1.35 var(--text);font-variant-numeric:tabular-nums}
+.sim-details{margin-top:15px;padding-top:12px;border-top:1px solid var(--hair);font:400 var(--fs-2)/1.6 var(--text)}
+.sim-details p{max-width:90ch;margin:0;overflow-wrap:anywhere}
+.sim-details p span{display:block;margin-top:10px}
+.sim-details .sim-solver{margin-top:12px}
+.sim-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.sim .duo-side{margin:0}
+.sim .duo-side .tile{max-width:none}
+.sim .duo-side video,.sim .case-pic video{object-fit:contain;object-position:center;background:#080e18}
+.sim .pause{width:42px;height:42px}
+.sim .pause.on:not(.show,:focus-visible){opacity:0}
+.sim-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.sim-play{display:grid;place-items:center;flex:none;width:36px;height:36px;border:0;border-radius:var(--r-m);padding:0;background:var(--band)}
+.sim-play:hover{background:var(--fill)}
+.sim-play svg{width:18px;height:18px}
+.sim-controls input{flex:1;min-width:60px;height:34px;cursor:pointer;accent-color:var(--blue);margin:0}
+.sim-time{font:500 var(--fs-2)/1.25 var(--text);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:9.5em;text-align:right}
+.sim-error{width:100%;color:var(--red);font-size:var(--fs-2)}
+.sim .cases{margin-top:14px}
+@media (max-width:1000px){
+  .sim-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sim-params{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* On phones, keep the floating menu clear of the timeline and case buttons. */
+@media (max-width:899px),(hover:none){
+  .side:has([href="#simulation"]:is(.within,[aria-current])){top:max(10px,env(safe-area-inset-top));bottom:auto}
+  .side:has([href="#simulation"]:is(.within,[aria-current])) .side-list{top:calc(100% + 10px);bottom:auto}
+  .nav:not(.away) + .side:has([href="#simulation"]:is(.within,[aria-current])){top:calc(64px + max(8px,env(safe-area-inset-top)))}
+}
+@media (max-width:640px){
+  .sim .wm-head{align-items:flex-start}
+  .sim .sim-task{padding:14px 16px 16px;margin:16px 0 18px}
+  .sim-heading>div{display:contents}
+  .sim-heading{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
+  .sim-heading .ask-text{grid-column:1/-1;margin:0;font-size:var(--fs-3)}
+  .sim-toggle{grid-area:1/2;height:32px;padding:0 10px;font-size:var(--fs-1)}
+  .sim-params{gap:10px 16px;margin-top:12px}
+  .sim-grid{gap:14px 10px}
+  .sim .duo-side{display:flex;flex-direction:column;justify-content:flex-end}
+  .sim .duo-name b{font-size:var(--fs-2)}
+  .sim .duo-name span{font-size:var(--fs-1)}
+  .sim .duo-side .tile{width:100%;margin-top:6px;border-radius:var(--r-m)}
+  .sim .pause{width:32px;height:32px}
+  .sim .pause svg{width:17px;height:17px}
+  .sim-time{font-size:var(--fs-1)}
+}
+
 /* what the row of worlds claims, said before it: a sentence, then three short points on one panel, the grey of the teaser's */
 .acts-why{margin:16px 0 4px}
 .acts-lede{margin:0;max-width:54em;font:400 var(--fs-3)/1.45 var(--text);text-wrap:pretty}

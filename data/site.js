@@ -68,12 +68,53 @@ window.SITE = {
     ]
   },
 
-  // The page below the teaser has the same three parts. Each names its rows, by the `id` of a row in
-  // `world` or of `acts`, in the order they are shown. A row that no part names is not on the page.
+  // Each part names its rows in reading order. Simulation adds the numerical
+  // references to the three kinds of video task introduced in the teaser.
   parts: [
     { id: "video", title: ["Video generation", "and editing"], rows: ["editing", "sim", "reasoning"] },
     { id: "world", title: ["World", "modeling"], rows: ["dynamics", "solids", "fluids", "thermal", "waves", "optics", "fields", "chemistry", "simulation"] },
-    { id: "action", title: ["Heuristic", "world model"], rows: ["actions", "manipulation"] }
+    { id: "action", title: ["Heuristic", "world model"], rows: ["actions", "manipulation"] },
+    { id: "simulation", title: ["Simulation"], rows: ["water-air", "particles-mechanics-heat"],
+      lede: "Both MiniMax-H3 runs start from the simulation’s first frame. Code as Causality edits the video generated with the enhanced prompt." }
+  ],
+
+  // These two rows use the original prompts and paired films in data/simulation.json.
+  // The first two values describe the two views within each video, in panel order.
+  simulations: [
+    { id: "water-air", title: "Water and air", clips: [
+      { id: "F01", method: "OpenFOAM", chip: "Tank exchange", ask: "Move the outlet and compare how fast fresh water replaces old water.",
+        views: ["Outlet on the inlet side", "Outlet on the opposite side"],
+        parameters: [["Tank volume", "100 L"], ["Inlet speed", "2 mm/s"]] },
+      { id: "F02", method: "OpenFOAM", chip: "Dam break", ask: "Compare how a low barrier changes the wave after a dam breaks.",
+        views: ["Flat floor", "4.672 cm barrier"],
+        parameters: [["Tank width", "58.4 cm"], ["Water depth", "29.2 cm"]] },
+      { id: "F04", method: "OpenFOAM", chip: "Droplet", ask: "Drop identical water droplets from two heights and compare the splashes.",
+        views: ["27 mm fall", "81 mm fall"],
+        parameters: [["Drop diameter", "27 mm"], ["Pool depth", "45 mm"]] },
+      { id: "A01", method: "OpenFOAM", chip: "Cylinder wake", ask: "Compare the wakes behind a round post and a square post.",
+        views: ["Round post", "Square post"],
+        parameters: [["Post width", "20 mm"], ["Air speed", "0.075 m/s"]] },
+      { id: "A05", method: "OpenFOAM", chip: "Windbreak", ask: "Compare the wind behind a solid fence and a slotted fence.",
+        views: ["Solid fence", "Three 1 mm slots"],
+        parameters: [["Fence height", "10 mm"], ["Wind speed", "0.30 m/s"]] }
+    ] },
+    { id: "particles-mechanics-heat", title: "Particles, mechanics and heat", clips: [
+      { id: "P04", method: "LAMMPS", chip: "Pegboard", ask: "Compare how beads bounce through two pegboards.",
+        views: ["Low damping, 900 s⁻¹", "High damping, 7,800 s⁻¹"],
+        parameters: [["Beads per board", "66"], ["Bead diameter", "8 mm"]] },
+      { id: "M02", method: "scikit-fem", chip: "Moving load", ask: "Move the same load across two beams at different speeds.",
+        views: ["104 ms crossing", "208 ms crossing"],
+        parameters: [["Load", "120 kN"], ["Beam length", "8 m"]] },
+      { id: "M04", method: "scikit-fem", chip: "Bouncing ball", ask: "Drop identical balls onto nets with different tensions.",
+        views: ["120 N tension", "480 N tension"],
+        parameters: [["Ball mass", "1 kg"], ["Drop height", "24 cm"]] },
+      { id: "T05", method: "Finite volumes", chip: "Hot pan", ask: "Heat a copper pan and a cast-iron pan on identical burners.",
+        views: ["Copper", "Cast iron"],
+        parameters: [["Power per pan", "300 W"], ["Starting temperature", "20 °C"]] },
+      { id: "T01", method: "Heat equation", chip: "Spoons", ask: "Compare how fast heat travels up steel and wooden spoon handles.",
+        views: ["Stainless steel", "Wood"],
+        parameters: [["Handle length", "10 cm"], ["Water temperature", "95 °C"]] }
+    ] }
   ],
 
   // The method as one figure. A round runs through five steps, each with one frame of the same case. The agent's
@@ -402,7 +443,7 @@ window.SITE = {
       ]
     },
     {
-      id: "simulation", title: "Simulation",
+      id: "simulation", title: "Scientific illustrations",
       clips: [
         { id: "S03", chip: "Heat conduction", ask: "Lift a warm hand from the desk",
           baselineNote: "Text to video",

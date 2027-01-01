@@ -16,6 +16,7 @@
     (/^(cmp|src)\./.test(leaf) ? version(id) : "");
   // A film is a whole walkthrough, with a smaller copy, a poster and a thumbnail: media/films/E02-fast.mp4.
   const filmFile = (id, leaf) => `${MEDIA}films/${id}${leaf}`;
+  const simulationFile = (id, record, leaf) => `${MEDIA}simulation/${id}/${leaf}?v=${record.sha256[leaf].slice(0, 12)}`;
   const NS = "http://www.w3.org/2000/svg";
   // Every prompt on the page is the same two lines: which kind it is, then the prompt.
   const kindOf = clip => clip.keys ? "Scripted keys" : clip.edit ? "Editing prompt" : "Generation prompt";
@@ -101,8 +102,8 @@
   // A set can also be held without a click, for as long as something else asks: see hold().
   const HOLD = 260;
   const GLYPH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M8.6 5.5v13M15.4 5.5v13"/><path class="tri" d="M8 4.9c0-.8.9-1.3 1.6-.9l10.6 7.1c.6.4.6 1.4 0 1.8L9.6 20c-.7.4-1.6-.1-1.6-.9z"/></svg>';
-  function pausable(tiles, stop, resume) {
-    if (still) return { paused: false, release() {}, toggle() {}, hold() {}, watch() {} };
+  function pausable(tiles, stop, resume, manual = false) {
+    if (still && !manual) return { paused: false, release() {}, toggle() {}, hold() {}, watch() {} };
     // `user` is a pause the reader asked for. `soft` is a hold that ends by itself.
     let user = false, soft = false, paused = false, heard = () => {};
 
@@ -713,7 +714,9 @@
   const pairs = new Map();
   // A comparison that has played through is not simply played again: its row decides what comes next.
   const start = pair => {
-    if (still || pair.grip.paused || dialog.open) return;
+    if (pair.grip.paused || dialog.open) return;
+    if (pair.play) return pair.play();
+    if (still) return;
     if (pair.over) pair.next();
     else pair.videos.forEach(v => v.play().catch(() => {}));
   };
@@ -845,6 +848,11 @@
 
   // One row of comparisons: a stage for the case in view, and a button for every case of the row.
   const caseLinks = new Map();
+  function caseLink() {
+    const link = el("a", { class: "case-link", title: "Link to this example" });
+    link.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
+    return link;
+  }
   function comparison(cuts, row) {
     const groups = row.groups || [{ name: "", clips: row.clips }];
     const clips = groups.flatMap(group => group.clips);
@@ -867,8 +875,7 @@
     });
     const defaultBaselineNote = [...base.note.childNodes];
     const defaultGuidedNote = [...ours.note.childNodes];
-    const link = el("a", { class: "case-link", title: "Link to this example" });
-    link.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
+    const link = caseLink();
     const law = el("div", { class: "law" }, lawTitle, lawCode), pointer = arrow();
     const flow = el("div", { class: "agent-flow" }, law, pointer);
     const agent = el("div", { class: "agent" },
@@ -1080,6 +1087,222 @@
       el("div", { class: "wm-head" }, el("h3", { text: row.title }), link), duo, cases);
   }
 
+  /* ---------- simulation ---------- */
+  // Each film contains both physical setups. The four films are the reference
+  // and the three generations, all sampled at the same 124 instants.
+  function simulation(row, records) {
+    const article = el("article", { class: "wm sim", id: `world-${row.id}` });
+    const link = caseLink();
+    article.append(el("div", { class: "wm-head" }, el("h3", { text: row.title }), link));
+    if (!records) {
+      article.append(el("p", { text: "The simulation data could not load. Reload the page to try again." }));
+      return article;
+    }
+
+    const kind = el("span", { class: "ask-kind" }), task = el("h4", { class: "ask-text" });
+    const params = el("dl", { class: "sim-params" });
+    const prompt = el("p"), solver = el("p", { class: "sim-solver" });
+    const details = el("div", { class: "sim-details", id: `prompt-${row.id}`, hidden: "" }, prompt, solver);
+    const label = el("span", { text: "Full prompt" });
+    const toggle = el("button", { class: "btn sim-toggle", type: "button", "aria-controls": details.id, "aria-expanded": "false" }, label);
+    toggle.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    function expand(open) {
+      details.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      label.textContent = open ? "Hide prompt" : "Full prompt";
+    }
+    toggle.addEventListener("click", () => expand(details.hidden));
+    article.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !details.hidden) { expand(false); toggle.focus(); }
+    });
+    article.append(el("div", { class: "sim-task ask bubble" },
+      el("div", { class: "sim-heading" }, el("div", {}, kind, task), toggle), params, details));
+
+    const arms = [
+      ["simulation", "Simulation", ""],
+      ["enhanced", "MiniMax-H3", "base", "Enhanced prompt"],
+      ["ours", "Code as Causality", "ours", "Code and diffusion"],
+      ["original", "MiniMax-H3", "base", "Original prompt"]
+    ];
+    const grid = el("div", { class: "sim-grid" });
+    const method = el("span");
+    const videos = arms.map(([file, name, side, note]) => {
+      const id = `${row.id}-${file}`;
+      const caption = el("figcaption", { id, class: "duo-name" },
+        el("b", { text: name }), note ? el("span", { text: note }) : method);
+      const video = el("video", { playsinline: "", preload: "none", "aria-labelledby": id });
+      video.muted = true;
+      grid.append(el("figure", { class: `duo-side ${side}` }, caption, el("div", { class: "tile" }, video)));
+      return video;
+    });
+    const lead = videos[0], play = el("button", { class: "sim-play", type: "button" });
+    play.innerHTML = GLYPH;
+    const range = el("input", { type: "range", min: 0, step: 1, value: 0, "aria-label": "Simulation time" });
+    const clock = el("span", { class: "sim-time", "aria-hidden": "true" });
+    const error = el("span", { class: "sim-error", role: "status", hidden: "", text: "Video unavailable. Press play to retry." });
+    article.append(grid, el("div", { class: "sim-controls" }, play, range, clock, error));
+
+    const buttons = new Map(), waiting = new Set();
+    let current, record, frame = 0, replay;
+    // The last frame represents the end of the physical interval, not the
+    // video duration. Seeking inside a frame avoids landing on its boundary.
+    function display(index) {
+      frame = Math.min(index, record.frames - 1);
+      const fraction = frame / (record.frames - 1);
+      const time = +(fraction * record.duration).toFixed(record.duration < 2 ? 3 : 1);
+      range.value = frame;
+      clock.textContent = `${time} / ${record.duration} ${record.unit}`;
+      range.setAttribute("aria-valuetext", `${time} ${record.unit} of ${record.duration} ${record.unit}`);
+      buttons.get(current.id).button.style.setProperty("--p", fraction);
+    }
+    function seek(video) {
+      video.playbackRate = 1;
+      if (video.readyState) video.currentTime = (frame + 0.1) / record.fps;
+      else video.preload = "auto";
+    }
+    function stop() {
+      clearTimeout(replay);
+      videos.forEach(video => video.pause());
+      display(Math.floor(lead.currentTime * record.fps));
+      videos.forEach(video => { if (video.readyState) seek(video); });
+    }
+    const grip = pausable($$(".tile", grid), stop, () => start(pair), true);
+    const pair = { videos, grip, seen: false, enter() {}, play() {
+      if (!pair.seen) return;
+      clearTimeout(replay);
+      if (!error.hidden) { show(current); return; }
+      if (frame === record.frames - 1) { display(0); videos.forEach(seek); }
+      // Load only visible sets. A fast connection to one of the four files
+      // must not let that player run ahead while the others decode frame one.
+      if (waiting.size) {
+        for (const video of waiting) video.preload = "auto";
+        return;
+      }
+      for (const video of videos) {
+        video.play().catch(err => {
+          if (err.name === "NotAllowedError" && !grip.paused) grip.toggle();
+        });
+      }
+    } };
+    function status() {
+      play.classList.toggle("on", grip.paused);
+      play.setAttribute("aria-label", grip.paused ? "Play comparison" : "Pause comparison");
+    }
+    grip.watch(status);
+    play.addEventListener("click", grip.toggle);
+    range.addEventListener("input", () => {
+      const next = +range.value;
+      if (!grip.paused) grip.toggle();
+      display(next);
+      videos.forEach(seek);
+    });
+    for (const video of videos) {
+      video.addEventListener("loadedmetadata", () => { if (frame) seek(video); });
+      video.addEventListener("canplay", () => {
+        if (waiting.delete(video) && !waiting.size) start(pair);
+      });
+      video.addEventListener("waiting", () => {
+        if (video.paused || video.seeking || video.readyState >= 3) return;
+        waiting.add(video);
+        videos.forEach(other => other.pause());
+      });
+      video.addEventListener("error", () => {
+        error.hidden = false;
+        if (!grip.paused) grip.toggle();
+      });
+    }
+    const followers = videos.slice(1);
+    let ticking;
+    function tick() {
+      if (lead.paused) return;
+      const index = Math.floor(lead.currentTime * record.fps);
+      if (frame !== index) {
+        display(index);
+        // Correct clock drift gradually. Repeated hard seeks make the slower
+        // decoders fall further behind, especially when all four start at once.
+        for (const video of followers) {
+          if (video.paused || video.seeking) continue;
+          const drift = lead.currentTime - video.currentTime;
+          if (Math.abs(drift) > 0.25) seek(video);
+          else {
+            const rate = Math.abs(drift) < 0.008 ? 1 : 1 + Math.max(-0.3, Math.min(0.3, 6 * drift));
+            if (Math.abs(rate - video.playbackRate) > 0.01) video.playbackRate = rate;
+          }
+        }
+      }
+      ticking = requestAnimationFrame(tick);
+    }
+    lead.addEventListener("playing", () => {
+      cancelAnimationFrame(ticking);
+      tick();
+    });
+    // Keep the selected task and its parameters in view while the films loop.
+    lead.addEventListener("ended", () => {
+      stop();
+      replay = setTimeout(() => start(pair), 850);
+    });
+
+    function show(clip) {
+      clearTimeout(replay);
+      current = clip;
+      record = records[clip.id];
+      link.href = `#case-sim-${clip.id}`;
+      link.setAttribute("aria-label", `Link to ${clip.chip}`);
+      kind.textContent = `${clip.id} · ${clip.chip}`;
+      task.textContent = clip.ask;
+      method.textContent = clip.method;
+      const fields = record.panels.map((panel, i) => [panel, clip.views[i]]);
+      params.replaceChildren(...[...fields, ...clip.parameters].map(([name, value]) =>
+        el("div", {}, el("dt", { text: name }), el("dd", { text: value }))));
+      // Break before the rendering instructions without changing the prompt.
+      const split = record.prompt.indexOf("Render 124 ");
+      if (split > 0) prompt.replaceChildren(record.prompt.slice(0, split), el("span", { text: record.prompt.slice(split) }));
+      else prompt.textContent = record.prompt;
+      solver.textContent = `Reference simulation · ${record.solver}`;
+      expand(false);
+      buttons.forEach(({ button }, id) => button.setAttribute("aria-pressed", String(id === clip.id)));
+      buttons.get(clip.id).rest();
+      grid.style.setProperty("--ar", `${record.width}/${record.height}`);
+      range.max = record.frames - 1;
+      display(0);
+      error.hidden = true;
+      videos.forEach((video, i) => {
+        video.pause();
+        waiting.add(video);
+        video.playbackRate = 1;
+        video.preload = "none";
+        video.poster = simulationFile(clip.id, record, "initial.png");
+        video.src = simulationFile(clip.id, record, arms[i][0] + ".mp4");
+      });
+      if (pair.seen) start(pair);
+    }
+    function pick(clip) {
+      show(clip);
+      history.replaceState(history.state, "", link.hash);
+      if (article.getBoundingClientRect().top < 0) article.scrollIntoView({ behavior: still ? "auto" : "smooth" });
+    }
+    const list = el("div", { class: "case-list" }, ...row.clips.map(clip => {
+      const file = leaf => simulationFile(clip.id, records[clip.id], leaf);
+      const [button, rest] = caseButton(clip, null, pick, {
+        h: 320, still: file("mini.jpg"), video: file("ours.mp4"), label: `${clip.chip}. ${clip.ask}`
+      });
+      button.dataset.id = `sim-${clip.id}`;
+      buttons.set(clip.id, { button, rest });
+      caseLinks.set(`case-sim-${clip.id}`, () => {
+        if (current !== clip) show(clip);
+        return article;
+      });
+      return button;
+    }));
+    article.append(el("div", { class: "cases", role: "group", "aria-label": `${row.title} examples` }, list));
+    show(row.clips.find(clip => location.hash === `#case-sim-${clip.id}`) || row.clips[0]);
+    if (still) grip.toggle();
+    status();
+    pairs.set(grid, pair);
+    watcher.observe(grid);
+    return article;
+  }
+
   /* ---------- worlds that take keys ---------- */
   // The row of worlds that take keys. On the left, a few rules take the keys and keep the state (with the size of
   // the file they are in), over the frames those rules drew. On the right, and larger, the video model's painting
@@ -1270,16 +1493,20 @@
       el("div", { class: "wm-head" }, el("h3", { text: row.title })), why, duo, cases);
   }
 
-  /* ---------- the three parts ---------- */
-  // The page below the teaser is sorted as the teaser is. A part is a heading and its rows, named in
-  // SITE.parts by the id of a row of comparisons or of the row of worlds that take keys.
+  /* ---------- sections below the method ---------- */
   const clipsOf = row => row.groups ? row.groups.flatMap(group => group.clips) : row.clips;
-  const rowOf = new Map([...SITE.world, SITE.acts].map(row => [row.id, row]));
-  function parts(cuts) {
+  const rowOf = new Map([...SITE.world, ...SITE.simulations, SITE.acts].map(row => [row.id, row]));
+  function parts(cuts, records) {
+    function build(row) {
+      if (row === SITE.acts) return acts(row);
+      if (SITE.simulations.includes(row)) return simulation(row, records);
+      return comparison(cuts, row);
+    }
     $("#parts").append(...SITE.parts.map(part =>
       el("section", { class: "world wrap", id: part.id },
         el("h2", { class: "hl-head" }, ...part.title.flatMap((line, i) => [...(i ? [" "] : []), el("span", { class: "ln", text: line })])),
-        el("div", {}, ...part.rows.map(id => id === SITE.acts.id ? acts(SITE.acts) : comparison(cuts, rowOf.get(id)))))));
+        ...(part.lede ? [el("p", { class: "lede", text: part.lede })] : []),
+        el("div", {}, ...part.rows.map(id => build(rowOf.get(id)))))));
   }
 
   /* ---------- walkthroughs ---------- */
@@ -1316,12 +1543,12 @@
 
   /* ---------- the wall ---------- */
   // Every case as a tile on a wall that drifts to the left and comes round again. Pointing at a tile plays
-  // its result, a click opens its walkthrough, and the wall can be dragged. The tiles near the pointer sway.
+  // its result, a click opens its walkthrough or simulation, and the wall can be dragged.
   // SIZES is how large the five tiles of a column are, column after column.
   const SIZES = [[.47, .52, 1.14, .47, .42], [1.05, .64, .47, .52, .57], [.44, .41, .56, 1.02, .83],
     [.4, .72, .5, .45, .44], [.4, .9, .5, .68, 1.1], [.8, .89, .7, .41, .45]];
   const STEP = 18;   // seconds the wall takes to drift one column
-  function wall(cuts) {
+  function wall(cuts, records) {
     const field = $("#wall"), deep = SIZES[0].length;
     // A case shows the right panel of its comparison clip, which is the result with the method. A wide
     // panel fills the tile. A tall one is shown whole, as it is in the still.
@@ -1335,8 +1562,15 @@
       const dir = `${MEDIA}world/${clip.id}-${clip.style}/`, title = `${clip.chip}: ${clip.ask}`;
       return { title, still: `${dir}mini.jpg`, clip: `${dir}film.mp4`, open: tile => openFilm(`${dir}film.mp4`, `${dir}poster.jpg`, title, tile) };
     });
+    const simulations = records ? SITE.simulations.flatMap(row => row.clips).map(({ id, ask }) => {
+      const file = leaf => simulationFile(id, records[id], leaf);
+      const hash = `#case-sim-${id}`;
+      return { title: ask, still: file("mini.jpg"), clip: file("ours.mp4"),
+        shape: "width:100%;object-fit:contain;background:#080e18",
+        open() { if (location.hash === hash) follow(); else location.hash = hash; } };
+    }) : [];
     // Neighbours on the page are far apart on the wall.
-    const all = [...cases, ...worlds], stride = [7, 5, 3, 1].find(k => all.length % k) || 1;
+    const all = [...cases, ...worlds, ...simulations], stride = [7, 5, 3, 1].find(k => all.length % k) || 1;
     const items = all.map((_, i) => all[i * stride % all.length]);
     const count = SIZES.length * Math.max(2, Math.ceil(items.length / (deep * SIZES.length)));
 
@@ -1510,7 +1744,7 @@
       if (!entry) return;
       hush();
       entry.item.open(entry.tile);
-      entry.tile.classList.add("held");
+      if (dialog.open) entry.tile.classList.add("held");
     });
 
     // The arrow keys go from tile to tile, and the wall turns to show the one that has the focus.
@@ -1650,13 +1884,14 @@
   }
   addEventListener("hashchange", follow);
 
-  Promise.all([fetch(`data/outlines.json${BUILD}`).then(r => r.json()), fetch(`data/cuts.json${BUILD}`).then(r => r.json())])
-    .then(([outlines, cuts]) => {
+  const read = name => fetch(`data/${name}.json${BUILD}`).then(r => r.json());
+  Promise.all([read("outlines"), read("cuts"), read("simulation").catch(() => null)])
+    .then(([outlines, cuts, records]) => {
       for (const [id, cut] of Object.entries(cuts)) if (cut.rev) revisions.set(id, cut.rev);
       hero(outlines, cuts);
       method(outlines, cuts);
-      parts(cuts);
-      wall(cuts);
+      parts(cuts, records);
+      wall(cuts, records);
       sidebar();
       follow();
     });

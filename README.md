@@ -13,13 +13,15 @@ assets/           what the page is made of
   styles.css        all styles, also used by world/
   inter.woff2       the page's font (inter-italic.woff2 is its italic, used for prompts)
 data/             what the page shows
-  site.js           every word and every case on the page (window.SITE)
+  site.js           the section order, cases and short titles (window.SITE)
+  simulation.json   original prompts, panel order, simulation time, solver names and media hashes
   cuts.json         size of each comparison clip, timing of the teaser clips, cache revisions
   outlines.json     SAM 3 outlines or recorded prompt points for the teaser
   sources/          records of where each case came from; the page does not load them
 media/            videos and images (run node tools/audit.mjs for current sizes)
   films/            one walkthrough per case: <ID>.mp4, <ID>-fast.mp4, <ID>.jpg, <ID>-thumb.jpg
   cut/              short clips and stills cut for a case: <ID>-cmp.mp4, <ID>-first.mp4, ...
+  simulation/       four synchronized videos, an initial frame and a thumbnail per case
   world/            films of the worlds that take keys, one folder per world: film.mp4, draft.mp4 and a still of each
 pusht2/           a playable demo. It is a page of its own and keeps its own copies of what it needs.
 world/            the worlds that take keys: their rules (scenes/<id>.rules.js) and a page with every rule
@@ -46,30 +48,45 @@ preview picture) are public. Keep them where they are.
 - Teaser speed is the `PACE` table in `assets/app.js`. To try another pace without editing, open the page
   with `?pace=1.5` (slower) or `?pace=0.8` (faster).
 
-## Three parts
+## Page sections
 
-The teaser and the page below it are sorted the same way: video generation and editing, world modeling,
-heuristic world model.
+The page covers video generation and editing, world modeling, heuristic world models and
+simulation. The Simulation section compares numerical references with model outputs.
 
 - `hero.groups` in `data/site.js` is the teaser: three tasks with two cases each. All six go through the
   same four steps (`hero.stops`): input, track, program, render. A case says what its first step takes in
   (`input`), and a world that takes keys names its film (`film`) and shows lines of its rules file.
 - `parts` in `data/site.js` is the page: each part lists its rows by `id`, in the order they are shown.
   Moving a row to another part, or changing the order, is an edit of those lists. The sidebar follows them.
-- The band of drifting pictures at the end is the wall (`wall()` in `assets/app.js`): every case in `films` and every world
-  in `acts`, as tiles that drift to the left. A tile plays the case's result when pointed at and opens its
-  walkthrough on a click. How fast it drifts is `STEP`, and the sizes of the tiles are `SIZES`.
+- The band of drifting pictures at the end (`wall()` in `assets/app.js`) includes cases from
+  `films`, `acts` and `simulations`. Hovering over a tile previews the result. Clicking opens its
+  walkthrough or the full simulation comparison. `STEP` controls speed and `SIZES` controls tile sizes.
+
+## Simulation
+
+The two rows in `SITE.simulations` use the case IDs in `data/simulation.json`. Each `ask` is a short
+sentence. The two `views` follow the order of the panels supplied by the solver. Two more
+`parameters` describe the shared setup. The **Full prompt** button shows the original instruction.
+The timeline maps frames 0 through 123 to the simulation interval including both endpoints.
+Direct links such as `#case-sim-T01` keep the spoon experiment separate from the older `#case-T01`.
+
+Run `python3 tools/import-simulations.py /path/to/video-cap-v1/work` with FFmpeg available to
+refresh the selected cases. The importer checks the shared inputs, the MiniMax-H3 prompt modes
+and the source video used by Code as Causality before copying any media. The four columns show
+the solver, MiniMax-H3 with prompt enhancement, Code as Causality and MiniMax-H3 with the original
+prompt. Use `node tools/audit.mjs` to check the files and `node tools/bump.mjs` before publishing.
 
 ## Classifying comparisons
 
-The three parts describe the task. For a world modeling example, use the physical or chemical
+The sections describe the task. For a world modeling example, use the physical or chemical
 phenomenon that decides whether the result is correct. An edit that removes a collision belongs
 in dynamics. Changing a dress color belongs in scene editing. Use one home per comparison.
 For example, classify a draining soap film by its interference colors under optics, and a
 vibrating plate by its nodal lines under mechanical waves. The input format is a separate field.
 
 Keep the three Robotics examples in order (E13 flowers, E02 chair, E07 dough).
-Keep the Simulation examples together (S03 handprint, M01 methane, T15 heat flow).
+Keep the Scientific illustrations examples together (S03 handprint, M01 methane, T15 heat flow).
+This row still uses the original `#world-simulation` link.
 Use the same number of examples in each other comparison row. Choose four or five
 distinct cases whose differences are easy to see at playback speed. Check both results against the prompt,
 the original input for an edit, and the benchmark reference or scores when available.

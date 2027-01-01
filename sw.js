@@ -3,12 +3,12 @@ const ROOT = new URL(self.registration.scope);
 const PREFIX = 'causality-' + ROOT.pathname;
 // One number for the whole page. index.html asks for its files with ?v=VERSION, and a new number replaces
 // the cached page. tools/bump.mjs raises it here and in the pages together.
-const VERSION = 107;
+const VERSION = 108;
 const SHELL = PREFIX + 'shell-' + VERSION;
 const MEDIA = PREFIX + 'media';
 const LIMIT = 384 * 1024 * 1024;
 const shellFiles = ['index.html', 'assets/inter.woff2', 'assets/inter-italic.woff2',
-  ...['assets/app.js', 'assets/styles.css', 'data/site.js', 'data/cuts.json', 'data/outlines.json'].map(file => file + '?v=' + VERSION)];
+  ...['assets/app.js', 'assets/styles.css', 'data/site.js', 'data/cuts.json', 'data/outlines.json', 'data/simulation.json'].map(file => file + '?v=' + VERSION)];
 const files = ['./', ...shellFiles];
 
 self.addEventListener('install', event => {
