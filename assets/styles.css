@@ -471,17 +471,27 @@ a.btn{text-decoration:none}
 .bn-lab.bn-n{fill:var(--ink2)}
 @media (prefers-reduced-motion:reduce){.bn-shapes{transition:none}}
 
-/* ---------- every walkthrough ---------- */
-.ex{padding-top:var(--sec);text-align:center}
-.ex-set{margin-top:48px}
-.ex-set+.ex-set{margin-top:36px}
-.ex .case-kind{margin:0 0 14px}
-.ex-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-@media (min-width:735px){.ex-grid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}}
-.ex-item{position:relative;aspect-ratio:16/10;padding:0;border:0;border-radius:var(--r-m);overflow:hidden;background:var(--band)}
-.ex-item img{width:100%;height:100%;object-fit:cover}
-.ex-item::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:box-shadow .2s var(--ease)}
-.ex-item:hover::after,.ex-item:focus-visible::after{box-shadow:inset 0 0 0 2.5px var(--ink)}
+/* ---------- the wall ---------- */
+/* Every case on a black band: columns of five tiles that app.js moves to the left. A tile's size is --scale. */
+.wl{--rows:5;--edge:16px;--row:clamp(64px,min(27vw,(100svh - 160px) / var(--rows)),208px);--tile:calc(1.72 * var(--row));position:relative;z-index:41;margin-top:var(--sec);background:#000}
+.wl-field{position:relative;height:calc(var(--rows) * var(--row) + 2 * var(--edge));overflow:hidden;overflow:clip;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;cursor:grab}
+.wl-field.dragging,.wl-field.dragging .wl-tile{cursor:grabbing}
+.wl-col{position:absolute;left:0;top:var(--edge);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(var(--rows),var(--row));place-items:center;width:max(100px,10vw,1.82 * var(--row));pointer-events:none;will-change:transform}
+.wl-col:has(.wl-tile:hover),.wl-col:has(.wl-tile:focus-visible){z-index:2}
+.wl-tile{position:relative;left:15%;width:clamp(min(80px,1.4 * var(--row)),var(--scale) * var(--tile),1.48 * var(--row));max-width:none;aspect-ratio:16/9;padding:0;border:0;background:#141414;overflow:hidden;pointer-events:auto;cursor:pointer;transition:scale .32s cubic-bezier(.22,.7,.19,1)}
+.wl-tile:nth-child(2n){left:-36%}
+.wl-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+/* A comparison clip is two panels wide. Its frame shows only the right panel, the result with the method. */
+.wl-clip{position:absolute;left:50%;top:50%;translate:-50% -50%;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .22s var(--ease)}
+.wl-tile.live .wl-clip{opacity:1}
+.wl-clip video{position:absolute;inset:0 0 0 auto;width:auto;max-width:none;height:100%}
+.wl-clip video.whole{inset:0;width:100%;object-fit:cover}
+@media (hover:hover){.wl-field:not(.dragging) .wl-tile:hover{scale:1.08;z-index:1}}
+.wl-tile:focus-visible{scale:1.08;z-index:1;outline:2px solid #fff;outline-offset:3px}
+.wl-field:not(.dragging) .wl-tile:active{scale:.97}
+.wl-tile.held{opacity:0}
+@media (max-height:520px){.wl{--rows:3}.wl-tile:nth-child(n+4){display:none}}
+main:has(.wl)+.foot{margin-top:0;border-top:0}
 
 .foot{margin-top:var(--sec);padding:20px 0 44px;border-top:1px solid var(--hair)}
 .foot p{margin:0;font:400 var(--fs-2)/1.4 var(--text);color:var(--ink2)}
@@ -491,7 +501,7 @@ a.btn{text-decoration:none}
 dialog.film{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:max(64px,env(safe-area-inset-top)) 16px 24px;border:0;background:rgba(0,0,0,.86);color:#fff;display:none;align-items:center;justify-content:center}
 dialog.film[open]{display:flex}
 dialog.film::backdrop{background:rgba(0,0,0,.5)}
-.film video{width:min(1200px,100%);max-height:calc(100dvh - 112px);border-radius:var(--r-l);background:#fff}
+.film video{width:min(1200px,100%);aspect-ratio:auto 16/9;max-height:calc(100dvh - 112px);border-radius:var(--r-l);background:#fff}
 .film-btn{position:absolute;z-index:1;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(66,66,69,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:#fff;display:grid;place-items:center}
 .film-btn:hover{background:rgba(88,88,92,.8)}
 .film-btn svg{width:14px;height:14px}
