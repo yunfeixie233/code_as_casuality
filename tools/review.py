@@ -5,18 +5,18 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / '.build' / 'review'
-TITLE = 'Code as Frames: Language Model Programs for Better Video Diffusion and World Modeling'
-URL = 'http://127.0.0.1:3000/static/causality/index.html'
+TITLE = 'Code as Causality: Language Model Programs for Video World Modeling'
+URL = 'https://yunfeixie233.github.io/code_as_casuality/'
 
 def playing(page, key):
     page.wait_for_function("""key => {
         const videos = [...document.querySelectorAll('video')].filter(v => !v.paused);
         if (videos.length !== 1) return false;
         const v = videos[0], s = v.closest('section');
-        return s.dataset.case === key && v.currentSrc.includes('/'+key+'.mp4')
+        return s.dataset.case === key && v.currentSrc && ['.mp4','-fast.mp4'].some(ext=>new URL(v.currentSrc).pathname.endsWith('/'+key+ext))
           && v.currentTime > 0.08 && !v.error && v.readyState >= 2
-          && v.videoWidth === 1920 && v.videoHeight === 1080 && v.muted && v.loop
-          && s.querySelectorAll('[aria-pressed=true]').length === 1;
+          && [1280,1920].includes(v.videoWidth) && v.videoHeight*16 === v.videoWidth*9 && v.muted && v.loop
+          && s.querySelectorAll('.choice[aria-pressed=true]').length === 1;
     }""", arg=key, timeout=12000)
 
 def layout(page):
@@ -27,7 +27,7 @@ def layout(page):
         const r = s.querySelector('video').getBoundingClientRect();
         if (Math.abs(r.x + r.width/2 - innerWidth/2) > 1) bad.push('center '+s.id);
         let last = 0;
-        for (const b of s.querySelectorAll('button')) {
+        for (const b of s.querySelectorAll('.picker button')) {
           const x = b.getBoundingClientRect();
           if (x.width < 30 || x.left < last || x.right > innerWidth) bad.push('control '+s.id);
           last = x.right;
@@ -55,6 +55,7 @@ def cycle(browser, url, width, height, number, partial):
     page.on('response', lambda r: errors.append((r.status,r.url)) if r.status>=400 else None)
     page.goto(url)
     page.wait_for_selector('video')
+    assert page.locator(".saved, .playback, [data-quality]").count() == 0
     groups = page.evaluate("carousels.map(item=>[item.section.id, item.clips.map(c=>c.id)])")
     if not partial:
         assert page.locator('.placeholder').count()==0
@@ -63,6 +64,12 @@ def cycle(browser, url, width, height, number, partial):
         assert page.locator('.placeholder h2').inner_text().startswith('General Editing')
     assert page.locator('h1').inner_text().replace('\n',' ').split() == TITLE.split()
     first = groups[0][1][0]
+    game = page.locator('[data-pusht]')
+    if game.is_visible():
+        page.wait_for_selector('[data-pusht][data-ready=true]')
+        assert game.locator('canvas').count() == 1
+        assert page.evaluate("Array.from(document.querySelectorAll('video')).every(v=>v.paused)")
+        page.locator("video").first.evaluate("v=>v.scrollIntoView({block:'center'})")
     playing(page,first)
     page.wait_for_function('Array.from(document.images).every(img=>img.complete && img.naturalWidth)')
     layout(page)
@@ -115,6 +122,9 @@ def cycle(browser, url, width, height, number, partial):
     video.evaluate('v=>v.pause()')
     page.wait_for_timeout(120)
     page.evaluate('window.scrollTo(0,0)')
+    if game.is_visible():
+        page.wait_for_function("Array.from(document.querySelectorAll('video')).every(v=>v.paused)")
+        page.locator('video').first.evaluate("v=>v.scrollIntoView({block:'center'})")
     playing(page,first)
     page.evaluate('window.scrollTo(0,document.body.scrollHeight)')
     page.wait_for_timeout(280)

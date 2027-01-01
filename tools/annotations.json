@@ -111,6 +111,7 @@
     ]
   },
   "G04": {
+    "source_pause_frame": 96,
     "prompt": "Remove the wheelie so the rider drives steadily with both wheels on the road.",
     "bold": [
       "Remove the wheelie",
@@ -181,6 +182,849 @@
           0.14
         ],
         "The hand lifts the nugget from the soil."
+      ]
+    ]
+  },
+  "P08": {
+    "prompt": "Keep pouring red liquid from the dispenser into the glass on the tray.",
+    "bold": [
+      "Keep pouring",
+      "glass on the tray"
+    ],
+    "steps": [
+      [
+        74,
+        "Add up the liquid reaching the glass."
+      ],
+      [
+        75,
+        "Calculate how much spills over the rim."
+      ],
+      [
+        107,
+        "Collect the overflow on the tray."
+      ]
+    ],
+    "pairs": [
+      [
+        [
+          0.42,
+          0.69,
+          0.123
+        ],
+        "The tray stays dry as the glass fills.",
+        [
+          0.42,
+          0.66,
+          0.123
+        ],
+        "Excess liquid spills onto the tray."
+      ]
+    ]
+  },
+  "P05": {
+    "prompt": "Rotate the stick into the first block and let the blocks fall in sequence.",
+    "bold": [
+      "Rotate the stick",
+      "fall in sequence"
+    ],
+    "steps": [
+      [
+        162,
+        "Rotate the stick toward the first block."
+      ],
+      [
+        165,
+        "Simulate each impact."
+      ],
+      [
+        172,
+        "Update the position and tilt of each block."
+      ]
+    ],
+    "pairs": [
+      [
+        [
+          0.47,
+          0.56,
+          0.128
+        ],
+        "The blocks stay upright.",
+        [
+          0.435,
+          0.58,
+          0.15
+        ],
+        "The impact tips the blocks in sequence."
+      ]
+    ]
+  },
+  "P19": {
+    "prompt": "Release the blue block on the overhanging end of the yellow block.",
+    "bold": [
+      "Release the blue block",
+      "overhanging end"
+    ],
+    "steps": [
+      [
+        45,
+        "Apply gravity to the blocks."
+      ],
+      [
+        103,
+        "Start when the gripper lets go."
+      ],
+      [
+        107,
+        "Calculate how the stack tips and falls."
+      ]
+    ],
+    "pairs": [
+      [
+        [
+          0.66,
+          0.335,
+          0.094
+        ],
+        "The blue block stays upright.",
+        [
+          0.828,
+          0.84,
+          0.1
+        ],
+        "The blue block falls onto its side."
+      ],
+      [
+        [
+          0.526,
+          0.6,
+          0.09
+        ],
+        "The yellow block stays balanced.",
+        [
+          0.657,
+          0.73,
+          0.068
+        ],
+        "The yellow block slips off its support."
+      ]
+    ]
+  },
+  "P01": {
+    "prompt": "Remove the stationary ball on the right. Keep the other ball rolling down the ramp.",
+    "bold": [
+      "Remove the stationary ball",
+      "Keep the other ball rolling"
+    ],
+    "steps": [
+      [
+        51,
+        "Estimate the moving ball’s speed."
+      ],
+      [
+        114,
+        "Erase the stationary ball and its shadow."
+      ],
+      [
+        140,
+        "Keep the rolling ball on its path."
+      ]
+    ],
+    "pairs": [
+      [
+        [
+          0.722,
+          0.83,
+          0.078
+        ],
+        "The stationary ball is still there.",
+        [
+          0.745,
+          0.866,
+          0.061
+        ],
+        "The stationary ball is gone."
+      ]
+    ]
+  },
+  "P07": {
+    "prompt": "Remove the falling red-capped bottle. Keep the other bottle and the cup upright.",
+    "bold": [
+      "Remove the falling",
+      "upright"
+    ],
+    "steps": [
+      [
+        26,
+        "Locate the falling bottle’s reflection."
+      ],
+      [
+        35,
+        "Find a clear frame before the collision."
+      ],
+      [
+        96,
+        "Restore the upright objects and the floor."
+      ]
+    ],
+    "pairs": [
+      [
+        [
+          0.44,
+          0.742,
+          0.084
+        ],
+        "The falling bottle is still visible.",
+        [
+          0.399,
+          0.77,
+          0.079
+        ],
+        "The falling bottle is gone."
+      ],
+      [
+        [
+          0.64,
+          0.585,
+          0.103
+        ],
+        "The cup tips over.",
+        [
+          0.53,
+          0.506,
+          0.093
+        ],
+        "The cup stays upright."
+      ]
+    ]
+  },
+  "R19": {
+    "prompt": "Connect each pair of matching colors. Keep the curves apart and clear of other shapes.",
+    "bold": [
+      "matching colors",
+      "Keep the curves apart"
+    ],
+    "steps": [
+      [
+        80,
+        "Clear the tangled lines."
+      ],
+      [
+        89,
+        "Plan one route per matching pair."
+      ],
+      [
+        95,
+        "Stop each line at the shape’s edge."
+      ]
+    ],
+    "pairs": [
+      [
+        [
+          0.68,
+          0.27,
+          0.102
+        ],
+        "The curves cross each other.",
+        [
+          0.62,
+          0.195,
+          0.114
+        ],
+        "The green curve stays above the others."
+      ],
+      [
+        [
+          0.268,
+          0.46,
+          0.114
+        ],
+        "A red line cuts through the blue circle.",
+        [
+          0.306,
+          0.472,
+          0.117
+        ],
+        "Only the blue line touches the circle."
+      ]
+    ]
+  },
+  "R14": {
+    "prompt": "Solve the puzzle in 11 moves. Slide one tile at a time and leave the last space empty.",
+    "bold": [
+      "11 moves",
+      "one tile at a time"
+    ],
+    "steps": [
+      [
+        10,
+        "Set the target order with a blank at the end."
+      ],
+      [
+        31,
+        "Slide a neighbor into the blank space."
+      ],
+      [
+        36,
+        "Check that the solution takes 11 moves."
+      ]
+    ],
+    "pairs": [
+      [
+        [
+          0.18,
+          0.176,
+          0.14
+        ],
+        "Tile 5 is in the first position.",
+        [
+          0.18,
+          0.176,
+          0.14
+        ],
+        "The first row starts with 1."
+      ],
+      [
+        [
+          0.5,
+          0.5,
+          0.14
+        ],
+        "Tile 8 is in the center.",
+        [
+          0.5,
+          0.5,
+          0.14
+        ],
+        "Tile 5 is in the center."
+      ]
+    ]
+  },
+  "R16": {
+    "prompt": "Rotate all four pipes together to make one closed loop. Keep the tiles fixed.",
+    "bold": [
+      "Rotate all four pipes",
+      "one closed loop"
+    ],
+    "steps": [
+      [
+        107,
+        "Read each pipe’s starting and target angles."
+      ],
+      [
+        108,
+        "Turn all four pipes at the same pace."
+      ],
+      [
+        110,
+        "Stop when the ends connect."
+      ]
+    ],
+    "pairs": [
+      [
+        [
+          0.62,
+          0.305,
+          0.107
+        ],
+        "The top right pipe opens upward.",
+        [
+          0.62,
+          0.397,
+          0.107
+        ],
+        "The pipe turns down to close the loop."
+      ]
+    ]
+  },
+  "R02": {
+    "prompt": "Drop identical objects into four liquids. Only the green liquid is denser than the objects.",
+    "bold": [
+      "identical objects",
+      "Only the green liquid"
+    ],
+    "steps": [
+      [
+        124,
+        "Find the height where the object floats."
+      ],
+      [
+        130,
+        "Measure how much is underwater."
+      ],
+      [
+        132,
+        "Update its speed as buoyancy changes."
+      ]
+    ],
+    "pairs": [
+      [
+        [
+          0.875,
+          0.76,
+          0.094
+        ],
+        "The object sinks in the green liquid.",
+        [
+          0.875,
+          0.59,
+          0.094
+        ],
+        "It floats at the green surface."
+      ]
+    ]
+  },
+  "R01": {
+    "prompt": "Push the first domino. Stop the chain at the widest gap.",
+    "bold": [
+      "first domino",
+      "widest gap"
+    ],
+    "steps": [
+      [
+        51,
+        "Find the widest gap in the row."
+      ],
+      [
+        52,
+        "Locate the first domino beyond it."
+      ],
+      [
+        232,
+        "Tip only the dominoes before the gap."
+      ]
+    ],
+    "pairs": [
+      [
+        [
+          0.72,
+          0.673,
+          0.144
+        ],
+        "Dominoes fall beyond the gap.",
+        [
+          0.72,
+          0.65,
+          0.144
+        ],
+        "The row beyond the gap stays upright."
+      ]
+    ]
+  },
+  "S03": {
+    "prompt": "Show a thermal view of a hand resting on a desk, then lifting away.",
+    "bold": [
+      "thermal view",
+      "lifting away"
+    ],
+    "steps": [
+      [
+        133,
+        "Calculate heat transferred by touch."
+      ],
+      [
+        134,
+        "Let heat spread into the tabletop."
+      ],
+      [
+        179,
+        "Show the warm print after the hand lifts."
+      ]
+    ],
+    "pairs": [
+      [
+        [
+          0.605,
+          0.55,
+          0.177
+        ],
+        "The hand leaves no heat trace.",
+        [
+          0.59,
+          0.56,
+          0.181
+        ],
+        "A warm handprint remains on the desk."
+      ]
+    ]
+  },
+  "S02": {
+    "prompt": "Add iodine to a slice of apple and a slice of raw potato with a pipette.",
+    "bold": [
+      "iodine",
+      "apple",
+      "raw potato"
+    ],
+    "steps": [
+      [
+        122,
+        "Track where each drop spreads."
+      ],
+      [
+        136,
+        "Calculate iodine binding to potato starch."
+      ],
+      [
+        143,
+        "Let the amber stain fade on the apple."
+      ]
+    ],
+    "pairs": [
+      [
+        [
+          0.725,
+          0.601,
+          0.147
+        ],
+        "The potato stays amber like the apple.",
+        [
+          0.725,
+          0.601,
+          0.147
+        ],
+        "The potato turns blue-black."
+      ]
+    ]
+  },
+  "S08": {
+    "prompt": "Gently heat a piece of chocolate on a metal pan and show how it melts.",
+    "bold": [
+      "heat",
+      "chocolate",
+      "melts"
+    ],
+    "steps": [
+      [
+        44,
+        "Calculate how much chocolate has melted."
+      ],
+      [
+        45,
+        "Track the layers touching the hot pan."
+      ],
+      [
+        197,
+        "Spread the melted chocolate at the base."
+      ]
+    ],
+    "pairs": [
+      [
+        [
+          0.605,
+          0.733,
+          0.115
+        ],
+        "The base keeps its solid edge.",
+        [
+          0.65,
+          0.708,
+          0.115
+        ],
+        "Melted chocolate pools at the base."
+      ]
+    ]
+  },
+  "S06": {
+    "prompt": "Shake two jars of oil and water. Add dish soap only to the jar on the right.",
+    "bold": [
+      "oil and water",
+      "dish soap only",
+      "right"
+    ],
+    "steps": [
+      [
+        125,
+        "Track how strongly the jars shake."
+      ],
+      [
+        126,
+        "Mix more droplets in the soapy jar."
+      ],
+      [
+        127,
+        "Let the jar without soap separate faster."
+      ]
+    ],
+    "pairs": [
+      [
+        [
+          0.284,
+          0.565,
+          0.123
+        ],
+        "The left jar stays cloudy.",
+        [
+          0.284,
+          0.44,
+          0.123
+        ],
+        "Oil and water separate on the left."
+      ],
+      [
+        [
+          0.711,
+          0.542,
+          0.123
+        ],
+        "The right jar looks like plain oil.",
+        [
+          0.711,
+          0.542,
+          0.123
+        ],
+        "Soap keeps the right jar milky."
+      ]
+    ]
+  },
+  "S17": {
+    "prompt": "Move a bar magnet over a nail, copper wire and aluminum sheet in turn.",
+    "bold": [
+      "bar magnet",
+      "nail",
+      "copper wire",
+      "aluminum sheet"
+    ],
+    "steps": [
+      [
+        59,
+        "Locate the nail in each frame."
+      ],
+      [
+        146,
+        "Find the frame when the magnet lifts."
+      ],
+      [
+        268,
+        "Move the nail with the rising magnet."
+      ]
+    ],
+    "pairs": [
+      [
+        [
+          0.24,
+          0.813,
+          0.096
+        ],
+        "The nail stays on the table.",
+        [
+          0.405,
+          0.519,
+          0.105
+        ],
+        "The nail lifts with the magnet."
+      ]
+    ]
+  },
+  "A02": {
+    "prompt": "Start with one coin. Keep splitting each coin into two.",
+    "bold": [
+      "one coin",
+      "splitting each coin into two"
+    ],
+    "steps": [
+      [
+        188,
+        "Create two branches for every coin."
+      ],
+      [
+        193,
+        "Give each new coin a separate identity."
+      ],
+      [
+        206,
+        "Move the copies to their next positions."
+      ]
+    ],
+    "pairs": [
+      [
+        [
+          0.255,
+          0.489,
+          0.167
+        ],
+        "Splitting stops after two coins.",
+        [
+          0.523,
+          0.504,
+          0.18
+        ],
+        "The coins keep doubling to 32."
+      ]
+    ]
+  },
+  "A05": {
+    "prompt": "Let two cars pass through each other without damage or a change in direction.",
+    "bold": [
+      "pass through each other",
+      "without damage"
+    ],
+    "steps": [
+      [
+        210,
+        "Find where the cars overlap."
+      ],
+      [
+        221,
+        "Blend the cars through the overlap."
+      ],
+      [
+        242,
+        "Add a shimmer along the crossing edges."
+      ]
+    ],
+    "pairs": [
+      [
+        [
+          0.385,
+          0.541,
+          0.13
+        ],
+        "The black car turns away.",
+        [
+          0.62,
+          0.56,
+          0.115
+        ],
+        "The black car crosses to the right."
+      ],
+      [
+        [
+          0.644,
+          0.412,
+          0.106
+        ],
+        "The silver car stays on the right.",
+        [
+          0.436,
+          0.403,
+          0.091
+        ],
+        "The silver car crosses to the left."
+      ]
+    ]
+  },
+  "A12": {
+    "prompt": "Make the books rise one by one and stack against the ceiling.",
+    "bold": [
+      "one by one",
+      "stack against the ceiling"
+    ],
+    "steps": [
+      [
+        219,
+        "Choose when each book leaves the pile."
+      ],
+      [
+        222,
+        "Calculate when it reaches the ceiling."
+      ],
+      [
+        348,
+        "Count the books still on the table."
+      ]
+    ],
+    "pairs": [
+      [
+        [
+          0.5,
+          0.735,
+          0.123
+        ],
+        "Books are still scattered above the table.",
+        [
+          0.492,
+          0.367,
+          0.145
+        ],
+        "The books form one stack at the ceiling."
+      ]
+    ]
+  },
+  "A14": {
+    "prompt": "Show a person walking backward. Erase each footprint as the foot lifts.",
+    "bold": [
+      "walking backward",
+      "Erase each footprint"
+    ],
+    "steps": [
+      [
+        126,
+        "Count frames since the foot lifted."
+      ],
+      [
+        130,
+        "Gradually smooth out the impression."
+      ],
+      [
+        138,
+        "Include the edges of each footprint."
+      ]
+    ],
+    "pairs": [
+      [
+        [
+          0.511,
+          0.6,
+          0.12
+        ],
+        "A deep footprint remains.",
+        [
+          0.51,
+          0.6,
+          0.12
+        ],
+        "The sand is smooth after the step."
+      ],
+      [
+        [
+          0.372,
+          0.123,
+          0.068
+        ],
+        "The walker is missing.",
+        [
+          0.375,
+          0.133,
+          0.068
+        ],
+        "A foot steps back over the prints."
+      ]
+    ]
+  },
+  "A20": {
+    "prompt": "Cut a loaf of bread. After each cut, make the slice merge back into the loaf.",
+    "bold": [
+      "each cut",
+      "merge back"
+    ],
+    "steps": [
+      [
+        103,
+        "Restore the reflection of the intact loaf."
+      ],
+      [
+        221,
+        "Rebuild the loaf after each cut."
+      ],
+      [
+        222,
+        "Keep the knife moving as it pulls away."
+      ]
+    ],
+    "pairs": [
+      [
+        [
+          0.314,
+          0.714,
+          0.153
+        ],
+        "Cut slices pile up on the table.",
+        [
+          0.395,
+          0.51,
+          0.175
+        ],
+        "The loaf becomes whole again."
       ]
     ]
   }

@@ -1,14 +1,24 @@
-# Code as Frames: Language Model Programs for Better Video Diffusion and World Modeling
+# Code as Causality: Language Model Programs for Better Video Diffusion and World Modeling
 
 [Open the project page](https://yunfeixie233.github.io/code_as_casuality/) on GitHub Pages.
 
-The page has five parts. The teaser plays the pipeline for one generation case and
+The published site is the `gh-pages` branch, and the page is edited there: `index.html`,
+`assets/`, `data/site.js`, the worlds page in `world/`, the PushT2 demo in `pusht2/` and the
+media. After a change on that branch, `node tools/bump.mjs` raises the page's version and
+`node tools/audit.mjs` checks that nothing the page needs is missing. This branch holds the
+sources: the tools and selection data behind the clips, the worlds' rules and drawings, the
+T Pushing game, the PushT2 demo, and in `gallery/` an earlier state of the page's shell.
+
+## The shell in `gallery/`
+
+`gallery/index.html` has five parts. The teaser plays the pipeline for one generation case and
 one editing case: first pass or input video, SAM 3 tracks, the program, the render.
 Three stills state the insight. The world model section compares MiniMax-H3 with
-Code as Frames for physical laws, causality, motion simulation and microscopic
+Code as Causality for physical laws, causality, motion simulation and microscopic
 dynamics, with the program line that carries each law. The playable T-pushing scene
-is mounted from `pusht/`, which is kept on the `gh-pages` branch. The last grid opens
-every full walkthrough.
+is mounted from `gallery/pusht/`. The last grid opens every full walkthrough. The published
+page has changed since: it no longer mounts the game, and its worlds are the "Action
+control" row.
 
 `gallery/sw.js` serves the page files cache-first. After changing one, raise its
 `?v=` number in `gallery/index.html` and `gallery/sw.js`, and raise `SHELL`.
@@ -157,33 +167,72 @@ has since been replaced by another render.
 every object in the painted video with SAM 3 and reports its overlap with the masks the code
 drew: that is how far the picture obeys the code.
 
+## T Pushing
+
+The game is in `gallery/pusht/`. It is not on the published site at present.
+Use WASD on the left and IJKL on the right, drag an arm or hold the on-screen
+keys. Select **Edit target** to move, turn or hide the outline. The game pauses
+at 90% intersection over union. A new move resumes the simulation. R resets
+the arms and block while keeping the target. The game runs on the device
+using [one segmented frame and Planck.js](gallery/pusht/README.md).
+
 ## Build on the controller
 
-Set `VIDEO_CAP_ROOT` to the Video CaP checkout if it is not next to this repository.
-The build uses its Python environment, teaser exporter, benchmark manifests, final
-MiniMax-H3 and Video CaP v20.48 outputs, recorded drafts and Python programs.
-Raw experiments and review frames stay on the controller. The `gh-pages` branch
-contains the static site, finished comparison videos, posters and thumbnails.
-The `main` branch contains the source and selection data.
+The static game is in `gallery/pusht/`. To refresh the camera assets and
+game from the controller checkout, run `python3 tools/pusht.py`. Copy that
+directory alongside the site shell into the Pages worktree. To check the
+deployed game, run
+`../video-cap-v1/work/venv/bin/python tools/review_pusht.py`. Its `--url`
+option takes the gallery root including its trailing slash.
+
+Set `VIDEO_CAP_ROOT` to the Video CaP checkout if it is in a different location.
+The build uses its Python environment, Playwright Chromium, the teaser exporter,
+benchmark manifests and recorded results. Raw experiments and inspection frames
+stay on the controller. The following commands rebuild two cases and both
+playback qualities. The last command refreshes the local website catalog.
 
 ```sh
-tools/run.sh --audit P05
-tools/run.sh --jobs 3
+tools/run.sh --audit P07 P08
+tools/run.sh --force --jobs 2 P07 P08
+python3 tools/fast.py P07 P08
 tools/run.sh --deploy
-../video-cap-v1/work/venv/bin/python tools/review.py --loops 2
 ```
 
-The build publishes each finished teaser to the private Studio preview at
-`/static/causality/index.html`. The public site updates only when the
-`gh-pages` branch is pushed. Use `--force P05`
-to replace one. Use `--deploy` on its own after changing the gallery UI.
-Review captures are under `.build/review/` for desktop and emulated phone widths.
+To rebuild the earlier collection, run
+`../video-cap-v1/work/venv/bin/python tools/collection.py`. The collection uses the
+reviewed specs in `work/teaser_50/clarity-v5/specs` and separate comparison points
+for the corrected results. To update one existing example, pass its number,
+such as `13` for T13.
 
-Rows in `tools/cases.json` give the shortlist ID, task, zero-based comparison
-frame, inclusive one-based program line range, and code caption. The two output
-panels share a playback clock. The comparison pauses at the selected frame before
-showing the recorded draft, a program excerpt, and a replay. Timing is condensed
-for presentation. These are qualitative selections.
+Review the frames under `.build/<ID>/audit/`. The catalog and every referenced
+stream, poster and thumbnail go to the `gh-pages` worktree. The page's own files on
+that branch are edited in place, not copied from `gallery/`. Push that branch to publish.
+Run `../video-cap-v1/work/venv/bin/python tools/review.py --loops 1` for browser
+checks against the public gallery.
+
+## How the animation works
+
+`tools/cases.json` identifies each main selection and its zero-based pause frame.
+`tools/annotations.json` pairs the red and blue markers with explanations and
+selects one-based lines of the recorded Python program. Set `source_pause_frame`
+there when the reference action happens at a different time from the error.
+The older line ranges in the selection list are retained for compatibility.
+
+Both feeds use the shared template in `$VIDEO_CAP_ROOT/teaser/web`.
+Start with `teaser/TEMPLATE.md` and `teaser/web/template.json` in that checkout.
+Change labels and timing there. The comparison, Python walkthrough, marker
+placement and diffusion effects each have their own module.
+
+The opening centers the input video, condition image or generation prompt.
+The input slides left and stays still while MiniMax-H3 plays on the right.
+Both hold as Code as Causality enters. The stage diagram then rises.
+Stage One connects the prompt and any reference to a wireframe video stack.
+The recorded MiniMax-H3 result fills the stack and slides into the left slot
+for Stage Two. The Python program appears on the right. A wipe reveals the recorded Code Draft before the mosaic diffusion
+sequence. All three panels return for the full replay. Red and blue circles
+and explanations stay visible through the last frame. Edit positions for
+moving objects in `tools/replay_tracks.json`, in defect order. The template
+guide explains how to add points and how the player interpolates them.
 
 ## Sources
 

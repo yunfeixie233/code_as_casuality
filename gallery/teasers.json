@@ -1,0 +1,118 @@
+[
+  {
+    "id": "E",
+    "title": "Editing motion and objects",
+    "clips": [
+      {
+        "id": "T01",
+        "title": "Roll a glass marble across the map",
+        "mode": "v2v",
+        "rev": "ab0a57480c9cd979",
+        "fast": "ceaba5fb7edc2b6e"
+      },
+      {
+        "id": "T02",
+        "title": "Slide one abacus bead",
+        "mode": "v2v",
+        "rev": "c9f96342d2d55b94",
+        "fast": "fd5bedd596606245"
+      },
+      {
+        "id": "T03",
+        "title": "Roll a ball toward the gull",
+        "mode": "v2v",
+        "rev": "ed2059ae1fc9517a",
+        "fast": "7e74a7ed298d5797"
+      },
+      {
+        "id": "T04",
+        "title": "Replace the two ibises with swans",
+        "mode": "v2v",
+        "rev": "4ed01510b28fa104",
+        "fast": "7f80056235e69c89"
+      },
+      {
+        "id": "T05",
+        "title": "Put the hydrant on a city street",
+        "mode": "v2v",
+        "rev": "981217179efdcc35",
+        "fast": "c0be48b3ff1ded16"
+      }
+    ]
+  },
+  {
+    "id": "V",
+    "title": "Editing style and appearance",
+    "clips": [
+      {
+        "id": "T06",
+        "title": "Paint the scene in watercolor",
+        "mode": "v2v",
+        "rev": "3911c4b53d26d985",
+        "fast": "da8857acd9c0a8d1"
+      },
+      {
+        "id": "T07",
+        "title": "Restyle the forest scene as anime",
+        "mode": "v2v",
+        "rev": "cd40f798d8662e28",
+        "fast": "e0212a51763509b6"
+      },
+      {
+        "id": "T08",
+        "title": "Change the dress from blue to red",
+        "mode": "v2v",
+        "rev": "d75f12201064cb99",
+        "fast": "a6fc3bb55e774457"
+      },
+      {
+        "id": "T09",
+        "title": "Give the bowl a matte black finish",
+        "mode": "v2v",
+        "rev": "d8b25d68c84c0057",
+        "fast": "3c87c990fb17bd45"
+      }
+    ]
+  },
+  {
+    "id": "D",
+    "title": "Physics and chemistry",
+    "clips": [
+      {
+        "id": "T10",
+        "title": "Increase friction on the blue mallet",
+        "mode": "v2v",
+        "rev": "d535bd066201879b",
+        "fast": "91306be2688181f8"
+      },
+      {
+        "id": "T11",
+        "title": "Remove the stationary ball",
+        "mode": "v2v",
+        "rev": "a1a981acccb5c19b",
+        "fast": "2d486f95f546c896"
+      },
+      {
+        "id": "T12",
+        "title": "Set the tennis ball on the table",
+        "mode": "i2v",
+        "rev": "2398895b929c6c8b",
+        "fast": "d8d08a49e9ae4ac5"
+      },
+      {
+        "id": "T13",
+        "title": "Red cabbage as a pH indicator",
+        "mode": "t2v",
+        "rev": "2073bb86831aab8e",
+        "fast": "a59dd09ff56c12b5"
+      },
+      {
+        "id": "T14",
+        "title": "Putting out candles with carbon dioxide",
+        "mode": "t2v",
+        "rev": "97a174ce24831863",
+        "fast": "c25c4a7ba6639aed"
+      }
+    ]
+  }
+]

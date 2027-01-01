@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import shutil
 import sys
-import textwrap
+import hashlib
 
 import cv2
 
@@ -19,14 +19,11 @@ CAP = Path(os.environ.get("VIDEO_CAP_ROOT", ROOT.parent / "video-cap-v1")).resol
 sys.path[:0] = [str(CAP), str(CAP / "src")]
 from teaser.render import export_mp4
 from teaser.render.verify_exports import check_mp4
-from teaser.spec.extract_spec import extract_case_spec
-from teaser.spec.schema import validate_spec
-from studio import registry
+from teaser.spec.schema import template_timings, validate_spec
 
 cv2.setNumThreads(1)
-export_mp4.WEB_DIR = TOOLS / "teaser"
-RUN = CAP / "work/runs/causality-teasers"
-STUDIO = CAP / 'studio/static/causality'
+TRACKS = json.loads((TOOLS/'replay_tracks.json').read_text())
+NOTES = json.loads((TOOLS/'annotations.json').read_text())
 GROUPS = dict(G="General Editing", P="Real-World Physical Laws",
               R="Symbolic & Visual Reasoning", S="Scientific Domains",
               A="Anti-Physics Counterfactuals")
@@ -54,15 +51,6 @@ def link(src, dst):
         shutil.copyfile(src,tmp)
     os.replace(tmp,dst)
 
-def attach(src, dst):
-    # Studio includes inode change time in revision checks. Linking a raw
-    # experiment would make a new teaser look like a rerender of the original.
-    if dst.exists() and dst.samefile(src):
-        return
-    tmp = dst.with_suffix('.partial')
-    shutil.copy2(src,tmp)
-    tmp.replace(dst)
-
 def write(path, data):
     tmp = path.with_suffix('.tmp.'+str(os.getpid()))
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n')
@@ -74,26 +62,31 @@ def prepare(pick):
     summary = json.loads((cap/'summary.json').read_text())
     if summary.get('streaming_preliminary'):
         raise ValueError(f'{key} is awaiting final review')
-    spec=extract_case_spec(case_id=key,vcap_case_dir=cap,h3_case_dir=h3,
-        domain=GROUPS[key[0]], mode=row['task_mode'], title_override=title, use_vlm=False)
-    code=(cap/'edit_video.py').read_text().splitlines()
-    excerpt=textwrap.dedent('\n'.join(code[start-1:end])).strip("\n")
-    if not excerpt or max(map(len,excerpt.splitlines()))>78:
-        raise ValueError(f'Review snippet for {key}')
-    spec['code_panel']['lines']=excerpt.splitlines()
-    spec['failure'].update(pause_frame=hold,source='manual',caption=action)
-    spec['diffusion'].update(compare_frame=hold,value_callout=action)
-    spec['benchmark']=row['benchmark']
-    # Both full comparisons share the same time base. Hold the chosen moment
-    # before switching to the actual program, its recorded draft and the wipe.
-    spec['timings_s'].update(act0_source=4.5,act1_h3_fail=1.5,act2_code=2.5,
-                             act3_draft=2.5,act4_diffusion=1,act5_final_replay=5.5)
-    if 'act4_diffusion' not in validate_spec(spec)['timings_s']:
-        spec['timings_s']['act3_draft'] += spec['timings_s'].pop('act4_diffusion')
-    if row["task_mode"] != 'v2v':
-        spec['media']['source']=''
-    elif not spec['media'].get('source'):
-        spec['media']['source']=row['video_path']
+    info = NOTES[key]
+    code = (cap/'edit_video.py').read_text().splitlines()
+    steps = []
+    for number, note in info["steps"]:
+        snippet = code[number-1].strip()
+        if not snippet or len(snippet)>58 or snippet.startswith("#"):
+            raise ValueError(f"Review program {key} line {number}: {snippet}")
+        steps.append(dict(code=snippet, note=note))
+    def region(box):
+        x,y,r=box
+        return dict(cx=x,cy=y,radius_norm=r)
+    defects = [dict(roi=region(bad), caption=error, correct_roi=region(good), correction=fix)
+               for bad,error,good,fix in info["pairs"]]
+    media = dict(h3_baseline=str(h3/'minimax_h3_final.mp4'), draft=str(cap/'draft.mp4'),
+                 final=str(cap/'video_cap_final.mp4'), write_mask=str(cap/'write_mask.mp4'),
+                 noise_strength=str(cap/'noise_strength.mp4'))
+    if row['task_mode']=='v2v':
+        media["source"]=str(cap/'source.mp4') if (cap/'source.mp4').exists() else row['video_path']
+    elif row['task_mode'] in ('i2v','it2v'):
+        media['condition_image']=row['cond_image_path']
+    spec=dict(case_id=key,title=title,domain=GROUPS[key[0]],benchmark=row['benchmark'],
+              mode=row['task_mode'],media=media,objective_bold=info['prompt'],bold_phrases=info['bold'],
+              failure=dict(pause_frame=hold,source="manual",defects=defects),
+              code_panel=dict(lines=steps),vcap_label='Code as Causality',
+              diffusion=dict(sigma_start=(summary.get("program") or {}).get("sigma_start") or .58))
     for k in ('h3_baseline','draft','final'):
         p=Path(spec['media'][k])
         if not p.is_file():raise FileNotFoundError(p)
@@ -102,7 +95,12 @@ def prepare(pick):
         v.release()
         if k=='h3_baseline': length=n
         if n!=length or not 0<=hold<n:raise ValueError((key,k,n,length,hold))
+    if "source_pause_frame" in info:
+        spec["failure"]["source_pause_frame"] = info["source_pause_frame"]
+    if key in TRACKS:
+        spec["replay_tracks"] = TRACKS[key]
     spec=validate_spec(spec)
+    spec["timings_s"]["act5_final_replay"]=length/24
     path=BUILD/key
     path.mkdir(parents=True,exist_ok=True)
     write(path/'spec.json',spec)
@@ -114,7 +112,16 @@ def poster(video, n, target):
     ok,frame=v.read()
     v.release()
     if not ok:raise ValueError(f'Cannot decode {video} at frame {n}')
-    width=1280 if target.name=='poster.jpg' else 320
+    save_jpeg(frame, target, 320)
+
+def opening_poster(base):
+    """Match the first frame so loading the player never flashes the comparison."""
+    image = cv2.imread(str(base/'audit/00_intro.png'))
+    if image is None:
+        raise ValueError(f'Missing intro still for {base.name}')
+    save_jpeg(image, base/'poster.jpg', 1280)
+
+def save_jpeg(frame, target, width):
     frame=cv2.resize(frame,(width,round(width*frame.shape[0]/frame.shape[1])),interpolation=cv2.INTER_AREA)
     if not cv2.imwrite(str(target),frame,[cv2.IMWRITE_JPEG_QUALITY,92]):
         raise OSError(target)
@@ -130,50 +137,34 @@ def render(pick,audit):
     problems=res['layout_issues'] or (not audit and check_mp4(tmp))
     if problems:raise ValueError(f'{key}: {problems}')
     if not audit:
-        poster(tmp,125,base/'poster.jpg')
+        opening_poster(base)
         poster(spec['media']['final'],pick[2],base/'thumb.jpg')
         tmp.replace(base/'teaser.mp4')
     return key
 
-def deploy():
-    STUDIO.mkdir(parents=True,exist_ok=True)
-    for file in SITE.iterdir():
-        if file.is_file() and not file.name.startswith('.'):
-            link(file,STUDIO/file.name)
-    for file in (SITE/'media').rglob('*'):
-        if file.is_file():link(file,STUDIO/file.relative_to(SITE))
-
 def publish(key):
     base=BUILD/key
-    row,h3,cap=sources(key)
-    spec=json.loads((base/'spec.json').read_text())
-    run_case=RUN/'results'/key
-    run_case.mkdir(parents=True,exist_ok=True)
-    for name in ['sam_draft.mp4','draft.mp4','write_mask.mp4','noise_strength.mp4','edit_video.py',
-                 'turn1_program.json','authored_bundle.json','post_render_critic.json','source.mp4']:
-        if (cap/name).is_file():attach(cap/name,run_case/name)
-    attach(h3/'minimax_h3_final.mp4',run_case/'minimax_h3_final.mp4')
-    summary=json.loads((cap/'summary.json').read_text())
-    summary.update(case=key,original_case=row['case'],instruction=spec['title'],benchmark=row['benchmark'],
-                   num_frames=round(sum(spec['timings_s'].values())*24),width=1920,height=1080,fps=24,teaser=True)
-    write(run_case/'summary.json',summary)
-    link(base/'teaser.mp4',run_case/'video_cap_final.mp4')
     for leaf,suffix in [('teaser.mp4','.mp4'),('poster.jpg','.jpg'),('thumb.jpg','-thumb.jpg')]:
         link(base/leaf,SITE/'media'/(key+suffix))
-    n=len(list((RUN/'results').glob('*/video_cap_final.mp4')))
-    registry.register_run(run_dir=RUN,version_id='causality-teasers',title=f'Code as Frames ({n}/25)',
-        description='MiniMax-H3 and Video CaP v20.48',tags=['teaser','v20.48'],overwrite=True,async_media=True)
-    print('Published',key,n,flush=True)
+    print('Built',key,flush=True)
 
 def catalog():
     data=[]
     for group,name in GROUPS.items():
-        clips=[dict(id=k,title=title,case=sources(k)[0]['case'],
-                    rev=format((SITE/'media'/(k+'.mp4')).stat().st_mtime_ns,'x')) for k,title,*_ in PICKS
-               if k.startswith(group) and (SITE/'media'/(k+'.mp4')).exists()]
+        clips=[]
+        for k,title,*_ in PICKS:
+            video=SITE/'media'/(k+'.mp4')
+            if not k.startswith(group) or not video.exists():
+                continue
+            row=sources(k)[0]
+            item=dict(id=k,title=title,case=row['case'],mode=row['task_mode'],
+                      rev=hashlib.sha256(video.read_bytes()).hexdigest()[:16])
+            fast=video.with_name(k+'-fast.mp4')
+            if fast.exists() and fast.stat().st_mtime_ns >= video.stat().st_mtime_ns:
+                item["fast"]=hashlib.sha256(fast.read_bytes()).hexdigest()[:16]
+            clips.append(item)
         if clips:data.append(dict(id=group,title=name,clips=clips))
     write(SITE/'cases.json',data)
-    deploy()
 
 def main():
     parser=argparse.ArgumentParser()
