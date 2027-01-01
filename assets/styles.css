@@ -354,6 +354,8 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .pf-tile.code .pf-edge{stroke:var(--code);stroke-width:2.5}
 .pf-tile.flow .pf-edge{stroke:var(--flow);stroke-width:3}
 .pf-mask{fill:var(--code);fill-opacity:.5;stroke:var(--code);stroke-width:1.5;stroke-linejoin:round}
+/* the same track on a painted picture: a white outline, as the teaser draws it */
+.pf-seen{fill:#fff;fill-opacity:0;stroke:#fff;stroke-width:1.8;stroke-linejoin:round;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.65))}
 .pf-dot{fill:var(--blue)}
 .pf .pf-n{font:600 11px var(--text);fill:#fff}
 .pf-ask rect{fill:var(--fill)}
@@ -383,6 +385,7 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .pf-s.on .a{opacity:1;transition:opacity .5s var(--ease) var(--d,0s)}
 .pf-s .w{stroke-dasharray:1 2;stroke-dashoffset:1}
 .pf-s.on .w{stroke-dashoffset:0;transition:stroke-dashoffset var(--t,.7s) var(--ease) var(--d,0s)}
+.pf-s.on .pf-seen{fill-opacity:.08;transition:stroke-dashoffset var(--t,.7s) var(--ease) var(--d,0s),fill-opacity .4s var(--ease) 1s}
 .pf-s.on .pf-type{transform:scaleX(0);transition:transform calc(var(--n) * 22ms) steps(var(--n),end) var(--d,0s)}
 .pf-cap{margin:18px auto 0;max-width:68em;text-align:center;font:400 var(--fs-2)/1.65 var(--text);color:var(--ink2);text-wrap:balance}
 .pf-cap span{transition:color .5s var(--ease)}

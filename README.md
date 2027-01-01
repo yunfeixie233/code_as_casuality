@@ -61,11 +61,12 @@ the benchmarks, and then the downstream applications with an overview above thei
   first look and is wiped to the second by a line about 4.7 s in. `sweep.at` is that second, `sweep.tag` the
   new prompt and `sweep.still` a frame of the second look. Both looks must be the same play, frame for frame.
 - `method` and `rules` in `data/site.js` are the two pipeline figures. Both are drawn by `pipeline()` in
-  `assets/app.js`, so they look alike: a prompt, then five numbered steps on a rail, each with a picture of
-  one case. Where the page is wide the figure is a diagram with two lanes, each a dashed line: latent above and
+  `assets/app.js`, so they look alike: a prompt, then numbered steps on a rail (five for the method, six for the rules),
+  each with a picture of one case. Where the page is wide the figure is a diagram with two lanes, each a dashed line: latent above and
   pixel below (`marks.axis`). A box is centred on the line of the space it is in, the frozen model works along
   the latent line, and the only arrows from one line to the other are the encode and the decode. A prompt or a
-  key is in neither space and stays above both. A step names its `view`. The views `shot` and `keys` take their pictures from the step's `shots`
+  key is in neither space and stays above both. A step names its `view`. The view `track` draws the case's SAM 3 outlines over
+  `first.jpg`, or over the step's own picture (`shots`) when it names one, as the rules do for the painted frame. The views `shot` and `keys` take their pictures from the step's `shots`
   (a second picture fades in over the first) and show what was asked for in the corner: a key (`chip`), or a
   prompt after its kind (`say`).
 - `bench` in `data/site.js` is the benchmark section: a title and one row per benchmark, drawn as a radar by

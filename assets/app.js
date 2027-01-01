@@ -625,7 +625,8 @@
   // A pipeline as one figure: a round runs left to right along a rail, one step after another, each with a
   // picture of the same case. The method's round is the first pass, SAM 3's tracks, the program and its draft,
   // the repaint, and the agent's check, which may ask for one more round and no more. A world that takes keys
-  // uses the same figure: its program is the world's rules, and its last steps are the painting and a new prompt.
+  // uses the same figure: its program is the world's rules, and its last steps are the painting, SAM 3's track of it
+  // and a new prompt.
   // The same round as a diagram, for a page wide enough to hold one. It has two lanes, each a dashed line: latent
   // above and pixel below. A box is centred on the line of the space it lives in, so the line says where a step
   // happens. The frozen model works along the latent line, and only two kinds of arrow go from one line to the
@@ -668,9 +669,13 @@
     // An arrowhead with its tip at a point.
     const head = (x, y, way, role) => S("path", { class: `pf-head ${role}`, d: {
       down: `M${x - 5} ${y - 8}h10L${x} ${y}Z`, up: `M${x - 5} ${y + 8}h10L${x} ${y}Z`, right: `M${x - 8} ${y - 5}v10L${x} ${y}Z` }[way] });
-    // A step's number and name, with the name's baseline at y.
-    const name = (x, y, i) => S("g", {}, S("circle", { cx: x + 9, cy: y - 5, r: 9, class: "pf-dot" }),
-      text(x + 9, y - 1.2, String(i + 1), "pf-n", "middle"), text(x + 24, y, M.steps[i].name, "pf-name"));
+    // A step's number and name, with the name's baseline at y, and after it what does the step where that is worth a word.
+    const name = (x, y, i, by) => S("g", {}, S("circle", { cx: x + 9, cy: y - 5, r: 9, class: "pf-dot" }),
+      text(x + 9, y - 1.2, String(i + 1), "pf-n", "middle"),
+      S("text", { x: x + 24, y, class: "pf-name" }, M.steps[i].name, by ? S("tspan", { dx: 7, class: "pf-sub" }, by) : null));
+    // SAM 3's outlines of the objects, on a picture at `at`.
+    const trace = at => shapes.filter(shape => shape.kind !== "prompts").flatMap(shape => [shape.points, ...(shape.parts || [])])
+      .map(points => "M" + points.map(([x, y]) => `${(at.x + x * at.w).toFixed(1)} ${(at.y + y * at.h).toFixed(1)}`).join("L") + "Z").join("");
     // Words on a plate that takes their width once they are measured.
     const plate = (x, y, h, pad, cls, rows) => {
       const back = S("rect", { x, y, height: h, rx: Math.min(12, h / 2 - 2), width: 2 * pad + Math.max(...rows.map(([words]) => words.length)) * 7 });
@@ -789,9 +794,14 @@
         say.noise.map((words, i) => fade(text(noised.x - 12, lat - 4 + i * 17, words, "pf-role code halo", "end"), .7)),
         paint(from, one, "flow", .9), fade(text(W, lat - 14, say.again, "pf-role flow", "end"), 1.2),
         fade(tile(one, [[last(3)]], "flow"), 1.8), fade(chip(one, M.steps[3].say[1], "said"), 2), fade(name(one.x, under, 3), 1.9));
-      // 5. Another prompt, from the same noised draft: further along the latent lane, and decoded again.
-      put(4, paint(from, two, "flow", 0, cx(one)), fade(tile(two, [[last(4)]], "flow"), .9),
-        fade(chip(two, M.steps[4].say[1], "said"), 1.1), fade(name(two.x, under, 4), 1));
+      // 5. Pixel: SAM 3's track of the object in the painting, which is held against the rules' state. Its name
+      // goes to the right end of the picture it is drawn on, beside the name of the painting.
+      const tracked = fade(S("g", { transform: `translate(${one.x + 92} 0)` }, name(0, under, 4, M.steps[4].by)), .2);
+      fits.push(() => tracked.setAttribute("transform", `translate(${Math.round(one.x + one.w - tracked.getBBox().width)} 0)`));
+      put(4, draw(S("path", { d: trace(one), class: "pf-seen", pathLength: 1 }), .1, .9), tracked);
+      // 6. Another prompt, from the same noised draft: further along the latent lane, and decoded again.
+      put(5, paint(from, two, "flow", 0, cx(one)), fade(tile(two, [[last(5)]], "flow"), .9),
+        fade(chip(two, M.steps[5].say[1], "said"), 1.1), fade(name(two.x, under, 5), 1));
     }
     const svg = S("svg", { class: "pf", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": M.lede },
       S("path", { d: `M52 ${lat}H${W}M52 ${pix}H${W}`, class: "pf-guide" }),
@@ -813,12 +823,12 @@
       : step.chip ? [el("i", { class: "mf-chip say", text: step.chip })] : [];
     const views = {
       first: () => [shot("first.jpg")],
-      track() {
+      track(step) {
         const svg = document.createElementNS(NS, "svg");
         svg.setAttribute("preserveAspectRatio", "none");
         svg.setAttribute("aria-hidden", "true");
         outline(svg, outlines[M.id], size);
-        return [shot("first.jpg"), svg, ...outlines[M.id].slice(0, 1).map(shape => el("i", { class: "mf-chip", text: shape.name }))];
+        return [shot(step.shots ? step.shots[0] : "first.jpg"), svg, ...outlines[M.id].slice(0, 1).map(shape => el("i", { class: "mf-chip", text: shape.name }))];
       },
       // The program's signature, then the line of it that carries the rule.
       draft: () => [shot("draft.jpg"), el("code", { class: "mf-code" }, line(M.sig || SITE.hero.sig.join(""), "sig"), line(`  ${M.code}`, "rule"))],
