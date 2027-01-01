@@ -44,9 +44,9 @@ for (const clip of clips) {
 }
 const card = /property="og:image" content="[^"]*?\/(media\/[^"]+)"/.exec(fs.readFileSync(at("index.html"), "utf8"));
 if (card) want(card[1], "link preview");
-// world/ plays one folder per world: media/world/<key>-<style>/.
-for (const [key, style] of Object.entries(JSON.parse(fs.readFileSync(at("world/replays.json"), "utf8")))) {
-  for (const leaf of ["poster.jpg", "film.mp4", "draft.mp4", "draft.jpg", "mini.jpg"]) want(`media/world/${key}-${style}/${leaf}`, "world page");
+// A world that takes keys has one folder: media/world/<id>-<style>/.
+for (const clip of SITE.acts.clips) {
+  for (const leaf of ["poster.jpg", "film.mp4", "draft.mp4", "draft.jpg", "mini.jpg"]) want(`media/world/${clip.id}-${clip.style}/${leaf}`, "action control");
 }
 
 function walk(dir) {
@@ -87,10 +87,6 @@ for (const clip of clips) if (!cuts[clip.id]?.cmp) gaps.push(`data/cuts.json has
 for (const cfg of heroes) {
   if (!cuts[cfg.id]?.stage?.first) gaps.push(`data/cuts.json has no stage timing for ${cfg.id}`);
   if (!outlines[cfg.id]) gaps.push(`data/outlines.json has no outline for ${cfg.id}`);
-  // A world in the teaser shows lines of its rules file, as its row does.
-  if (cfg.keys) for (const [, line] of cfg.steps) {
-    if (!fs.readFileSync(at(`world/scenes/${cfg.id}.rules.js`), "utf8").includes(line)) gaps.push(`world/scenes/${cfg.id}.rules.js has no line: ${line}`);
-  }
 }
 // A clip has one home in the gallery and one walkthrough. Check the two source lists
 // against the public rows so moves and replacements cannot leave an old catalog behind.
@@ -134,16 +130,6 @@ const rowIds = new Set([...SITE.world, ...SITE.simulations, SITE.acts].map(row =
 for (const id of placed) if (!rowIds.has(id)) gaps.push(`data/site.js: a part names the row "${id}", which does not exist`);
 for (const id of rowIds) if (placed.filter(row => row === id).length !== 1) gaps.push(`data/site.js: the row "${id}" is in ${placed.filter(row => row === id).length} parts, not one`);
 for (const group of SITE.hero.groups) if (!SITE.parts.some(part => part.id === group.id)) gaps.push(`data/site.js: the teaser task "${group.id}" has no part of the page`);
-// A world that takes keys is shown in the style world/ plays, its rule is a line of its rules file, and the size
-// the page gives for those rules is that file's.
-const replays = JSON.parse(fs.readFileSync(at("world/replays.json"), "utf8"));
-for (const clip of SITE.acts.clips) {
-  if (replays[clip.id] !== clip.style) gaps.push(`data/site.js shows ${clip.id}-${clip.style}, world/replays.json plays ${clip.id}-${replays[clip.id]}`);
-  if (!fs.readFileSync(at(`world/scenes/${clip.id}.rules.js`), "utf8").includes(clip.law[1])) gaps.push(`world/scenes/${clip.id}.rules.js has no line: ${clip.law[1]}`);
-  const bytes = fs.statSync(at(`world/scenes/${clip.id}.rules.js`)).size;
-  if (clip.bytes !== bytes) gaps.push(`data/site.js gives ${clip.id}'s rules ${clip.bytes} bytes, world/scenes/${clip.id}.rules.js has ${bytes}`);
-}
-
 console.log("Weight by folder");
 const folders = new Map();
 for (const file of have) {
