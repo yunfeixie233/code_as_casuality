@@ -1236,7 +1236,7 @@
       const size = W < 440 ? 12 : 14, lh = size * 1.35, gap = W < 440 ? 8 : 12;
       const pairs = rows.map(([, base, ours, top]) => [show(base, top), show(ours, top)]);
       // The radius is what the labels beside the chart leave of the width.
-      let R = 170;
+      let R = 132;
       rows.forEach(([name], i) => {
         const c = Math.abs(Math.cos(angle(i)));
         const w = Math.max(wide(name, 600, size), wide(`${pairs[i][0]} → `, 400, size) + wide(pairs[i][1], 600, size));
