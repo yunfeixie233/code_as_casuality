@@ -70,5 +70,52 @@
     ]
    }
   }
+ },
+ "W07": {
+  "case": "vsb_physics_3",
+  "benchmark": "videoscience_bench",
+  "run": "video_cap_v20_48_astra",
+  "dataset": {
+   "name": "Hongyang-Du/code_as_causal",
+   "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+   "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz"
+  },
+  "first": {
+   "file": "videoscience_bench/minimax_h3_768p/vsb_physics_3.mp4",
+   "sha256": "43cdb5de708789b301f4d2144f64d201ac77ebffa95f62c8b4f02996772d49bc",
+   "what": "MiniMax-H3 with prompt enhancement; the run's draft is this video with the program's pixels written in"
+  },
+  "draft": {
+   "file": "vsb_physics_3/draft.mp4",
+   "sha256": "05ec81d85376962c53139b3c2a31aaf8594801911dfabeb8af85dad7b5a3a605"
+  },
+  "final": {
+   "file": "vsb_physics_3/video_cap_final.mp4",
+   "sha256": "62a074fbcf30e4c542e2f4f073b6b8f852f652618f8210cf4e3d7e3833527ee4",
+   "what": "the same frames as videoscience_bench/video_cap_v20_48_astra/vsb_physics_3.mp4"
+  },
+  "program": {
+   "file": "vsb_physics_3/edit_video.py",
+   "sha256": "5516d759baaba05f7beac3f447aefecf8dd1a82c47ebf72745d66b0535df4da2",
+   "lines": [
+    140,
+    145,
+    151
+   ]
+  },
+  "hold": 122,
+  "stage": {
+   "w": 1280,
+   "h": 704
+  },
+  "render": {
+   "what": "noise in 8 px cells over the part of the draft that differs from the first take at the hold frame, clearing to the result"
+  },
+  "tracks": {
+   "what": "the trajectory keeps the run's SAM 3 concept names and point prompts but not its masks; the outline is SAM 3 run again on the hold frame of the first take with the run's concept name",
+   "shapes": {
+    "plate": "square metal plate"
+   }
+  }
  }
 }
