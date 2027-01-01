@@ -48,7 +48,7 @@ const card = /property="og:image" content="[^"]*?\/(media\/[^"]+)"/.exec(fs.read
 if (card) want(card[1], "link preview");
 // A world that takes keys has one folder: media/world/<id>-<style>/.
 for (const clip of SITE.acts.clips) {
-  for (const leaf of ["poster.jpg", "film.mp4", "draft.mp4", "draft.jpg", "mini.jpg"]) want(`media/world/${clip.id}-${clip.style}/${leaf}`, "action control");
+  for (const leaf of ["poster.jpg", "film.mp4", "draft.mp4", "draft.jpg", "mini.jpg"]) want(`media/world/${clip.id}-${clip.style}/${leaf}`, "heuristic world model");
 }
 
 function walk(dir) {

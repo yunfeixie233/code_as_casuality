@@ -58,17 +58,23 @@ the benchmarks, and then the downstream applications with an overview above thei
 - `method` and `rules` in `data/site.js` are the two pipeline figures. Both are drawn by `pipeline()` in
   `assets/app.js`, so they look alike: a prompt, then five numbered steps on a rail, each with a picture of
   one case. A step names its `view`. The views `shot` and `keys` take their pictures from the step's `shots`
-  (a second picture fades in over the first) and show the step's `chip` in the corner.
+  (a second picture fades in over the first) and show what was asked for in the corner: a key (`chip`), or a
+  prompt after its kind (`say`).
 - `bench` in `data/site.js` is the benchmark section: a title and one row per benchmark, drawn as a radar by
   `bench()`. Adding or removing a row changes the number of axes. Change the count in the title with it.
-- `apps` in `data/site.js` is everything under "Downstream applications". It has groups, a group has parts,
-  and a part lists its rows by `id`, in the order they are shown. Moving a row to another part, or changing
-  the order, is an edit of those lists. The overview at the top and the sidebar follow them.
-- A part shows one row at a time. Its rows are the tabs under its title, so a part is about one screen tall
-  however many rows it has. A row plays its cases one after another, then hands over to the next tab. A link to
-  a row or to a case (`#world-optics`, `#case-W08`) opens its tab.
-- The overview (`apps()` in `assets/app.js`) draws one tile per row. One tile at a time plays the result of one
-  of its cases, and the tile under the pointer keeps playing. `STAY` is how long a tile keeps the light.
+- `apps` in `data/site.js` is everything under "Downstream applications". It has three groups (video
+  generation and editing, world modeling, heuristic world model), a group has parts, and a part lists its
+  rows by `id`, in the order they are shown. Moving a row to another part, or changing the order, is an edit
+  of those lists. The overview at the top and the sidebar follow them.
+- A part lists its rows as lines, one under another: the name of the row, then a button for each of its
+  cases. Every case is in sight while scrolling, and nothing is behind a tab. One row of a part has its stage
+  open under its line: the first one, then whichever row a case is picked from. A row plays its cases one
+  after another, then hands over to the row under it. A link to a row or to a case (`#world-optics`,
+  `#case-W08`) opens its stage. A part of one row (Robotics, the heuristic world model) has its buttons over
+  its stage, without a name beside them.
+- The overview (`apps()` in `assets/app.js`) is three columns, a group each. A part with several rows has a
+  tile for each row, and a part of one row has a tile for each of its cases. One tile at a time plays a
+  result, and the tile under the pointer keeps playing. `STAY` is how long a tile keeps the light.
 - The band of drifting pictures at the end (`wall()` in `assets/app.js`) includes cases from
   `films`, `acts` and `simulations`. Hovering over a tile previews the result. Clicking opens its
   walkthrough or the full simulation comparison. `STEP` controls speed and `SIZES` controls tile sizes.
@@ -91,7 +97,7 @@ Use `node tools/audit.mjs` to check the files and `node tools/bump.mjs` before p
 The credit under MiniMax-H3 and Code as Causality is written once, as `AUTHOR` and `NOTES` at the top of
 `assets/app.js`, so the Simulation columns and every other comparison name the same model in the same words.
 
-The Simulation part has a third tab, Molecules and heat flow (M01 methane, T15 heat flow). These two are
+The Simulation part has a third row, Molecules and heat flow (M01 methane, T15 heat flow). These two are
 drawn animations without a solver reference, so they use the ordinary two-column comparison.
 
 ## Classifying comparisons
@@ -119,7 +125,7 @@ When renaming a row, preserve its former anchor in `oldRows` in `assets/app.js`.
 1. Put its walkthrough in `media/films/` and its cuts in `media/cut/`, named by the case ID.
 2. Add its sizes to `data/cuts.json` and its text to `data/site.js` (`world`, `films`, and `hero` if it is
    one of the six teaser videos). A new row also needs a place in a part of `apps`.
-   The row "Action control" is `acts` in `data/site.js`: each case names a world by `id` and `style` (its
+   The row "Heuristic world model" is `acts` in `data/site.js`: each case names a world by `id` and `style` (its
    films are in `media/world/<id>-<style>/`), and its `law` is a line copied from that world's rules.
    If only SAM 3 point prompts are available, use `kind: "prompts"` with the normalized positive
    points from that frame, as in T17. Label these as prompt points in the teaser.

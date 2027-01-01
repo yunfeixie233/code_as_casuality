@@ -68,13 +68,14 @@ window.SITE = {
     ]
   },
 
-  // What the method is used for, in two groups. A group has one or more parts, and a part names its rows in
-  // reading order. A part shows one row at a time: its rows are the tabs under its title, so a part stays about
-  // one screen tall however many rows it has. The overview above the groups is drawn from this list, one tile a row.
+  // What the method is used for, in three groups. A group has one or more parts, and a part names its rows in
+  // reading order. A part lists its rows as lines, one under another: a row's name, then a button for each of
+  // its cases. One row of a part has its stage open, under its line. The overview above the groups is drawn
+  // from this list, a column a group: a tile for each row, or for each case where a part is one row.
   // `short` is a group's name where there is little room: in the overview and in the sidebar.
   apps: {
     title: "Downstream applications",
-    lede: "One workflow, {tasks} kinds of task and {cases} examples. Pick a task to see its examples.",
+    lede: "One workflow, three kinds of application, {cases} examples. Pick a tile to go to its examples.",
     groups: [
       { id: "video", title: ["Character and scene video", "generation and editing"], short: "Video generation and editing", parts: [
         { id: "video-rows", rows: ["editing", "sim"] }
@@ -83,8 +84,14 @@ window.SITE = {
         { id: "simulation", title: "Simulation", rows: ["water-air", "particles-mechanics-heat", "simulation"],
           lede: "Where a numerical solver can compute what should happen, its result comes first and MiniMax-H3 starts from its first frame. Code as Causality edits the video MiniMax-H3 generates." },
         { id: "phenomena", title: "Physical phenomena", rows: ["dynamics", "solids", "fluids", "thermal", "waves", "optics", "fields", "chemistry", "reasoning"] },
-        { id: "action", title: "Heuristic world model", rows: ["actions", "manipulation"] }
-      ] }
+        { id: "robotics", title: "Robotics", rows: ["manipulation"] }
+      ] },
+      // An interactive world model with action control: the worlds that take keys.
+      { id: "action", title: ["Heuristic", "world model"],
+        lede: "Worlds you steer with keys. Rules written in code answer each key, and the video model paints what they draw.",
+        parts: [
+          { id: "action-rows", rows: ["actions"] }
+        ] }
     ]
   },
 
@@ -154,6 +161,7 @@ window.SITE = {
   // The same figure for a world that takes keys. The program is the world's rules, written once; the keys go to
   // the rules, the rules draw a draft, and the video model paints it under a prompt. `shots` are the pictures of
   // a step, the second fading in over the first: a cut of the case (media/cut/<id>-...), or a file under media/.
+  // `chip` is a key in the corner of a picture, and `say` a prompt there: its kind, then the prompt.
   rules: {
     id: "drive", kind: "Scripted keys", ask: "Gas, right turn, brake for the red light, left turn",
     title: ["Rules keep the world consistent.", "The video model makes it look real."],
@@ -161,15 +169,15 @@ window.SITE = {
     sig: "function step(s, act) {", code: "car.v = Math.max(0, car.v + pull * DT);",
     steps: [
       { view: "draft", name: "Write the rules", by: "coding agent", shots: ["draft.jpg"],
-        text: "A coding agent writes the world once, as a few kilobytes of code: what the gas does to the car, when the light turns red." },
+        text: "A coding agent writes the rules once, in code: how the car moves, when the light changes." },
       { view: "keys", name: "Press a key", by: "you", shots: ["draft.jpg"], chip: "W: gas",
-        text: "Each key goes straight to the rules, and the code answers right away. No language model runs while you play, so there is nothing to wait for." },
+        text: "Each key goes straight to the code, so the world answers at once." },
       { view: "shot", name: "Draw the draft", by: "rules", shots: ["draft.jpg"],
-        text: "The rules keep the car’s speed, its heading and the light, and draw every frame as a plain draft." },
-      { view: "shot", name: "Paint", by: "video model", shots: ["draft.jpg", "final.jpg"], chip: "Prompt: a quiet town in late sun",
-        text: "The video model paints over the draft. The car takes the same corners, now in a street that looks real." },
-      { view: "shot", name: "Change the prompt", by: "video model", shots: ["final.jpg", "world/drive-town/swept.jpg"], chip: "New prompt: a neon boulevard at midnight",
-        text: "Change the prompt and the same play happens in another place, light or weather. The rules and the keys stay as they are." }
+        text: "The code tracks the car and the light, and draws each frame as a simple draft." },
+      { view: "shot", name: "Paint", by: "video model", shots: ["draft.jpg", "final.jpg"], say: ["Prompt", "A quiet town in late sun"],
+        text: "The video model turns the draft into a street that looks real." },
+      { view: "shot", name: "Change the prompt", by: "video model", shots: ["final.jpg", "world/drive-town/swept.jpg"], say: ["New prompt", "A neon boulevard at midnight"],
+        text: "A new prompt, a new look. The rules and the keys stay the same." }
     ]
   },
 
@@ -492,7 +500,7 @@ window.SITE = {
   // Worlds that take keys. A few rules keep the state (world/scenes/<id>.rules.js, where each `law` line is
   // copied from) and the video model paints the frames they drew: media/world/<id>-<style>/.
   acts: {
-    id: "actions", title: "Action control",
+    id: "actions", title: "Heuristic world model",
     clips: [
       { id: "drive", style: "town", bytes: 11122, chip: "Drive", ask: "Gas, right turn, brake for the red light, left turn",
         law: ["Gas pushes the car. The brake and the air hold it back.", "car.v = Math.max(0, car.v + pull * DT);"],

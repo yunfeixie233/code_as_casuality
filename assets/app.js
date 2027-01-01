@@ -632,7 +632,9 @@
       row.style.setProperty("--n", text.length);
       return row;
     };
-    const said = step => step.chip ? [el("i", { class: "mf-chip say", text: step.chip })] : [];
+    // What was asked for at a step, in the corner of its picture: a key, or a prompt after its kind.
+    const said = step => step.say ? [el("i", { class: "mf-chip say" }, el("span", { text: step.say[0] }), " ", el("em", { text: step.say[1] }))]
+      : step.chip ? [el("i", { class: "mf-chip say", text: step.chip })] : [];
     const views = {
       first: () => [shot("first.jpg")],
       track() {
@@ -905,14 +907,23 @@
     return [button, rest];
   }
 
-  // One row of comparisons: a stage for the case in view, and a button for every case of the row.
-  const caseLinks = new Map();
+  // A row is a line and a stage. The line has the row's name and a button for every case, and is always in
+  // sight. The stage, under it, plays the case in view, and only one row of a part has its stage open: `host`
+  // is what the part gives a row to open itself with (see part()). `marks` presses the button of the case on
+  // an open stage, and of none while the stage is shut.
+  const caseLinks = new Map(), marks = new WeakMap();
+  function shell(row, host, cases, stage, mark, cls = "wm") {
+    const line = el("div", { class: "wm-line" }, ...(host.named ? [el(host.level, { class: "wm-name", text: row.title })] : []), cases);
+    const article = el("article", { class: cls, id: `world-${row.id}` }, line, stage);
+    marks.set(article, mark);
+    return article;
+  }
   function caseLink() {
     const link = el("a", { class: "case-link", title: "Link to this example" });
     link.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
     return link;
   }
-  function comparison(cuts, row, onward) {
+  function comparison(cuts, row, host) {
     const groups = row.groups || [{ name: "", clips: row.clips }];
     const clips = groups.flatMap(group => group.clips);
     const lawTitle = el("b"), lawCode = el("code");
@@ -979,7 +990,7 @@
           // Paused or scrolled away during the fade: the case stays, and goes on when it plays again.
           if (!pair.seen || grip.paused || dialog.open) return;
           // After its last case the row hands over to the next row of its part, and waits there at its first case.
-          if (current === clips.at(-1) && onward(duo)) { pair.seen = false; show(clips[0]); }
+          if (current === clips.at(-1) && host.onward()) { pair.seen = false; show(clips[0]); }
           else show(after());
         }, FADE);
       } };
@@ -1042,6 +1053,7 @@
     }
 
     const buttons = new Map(), rests = new Map();
+    const mark = () => buttons.forEach((button, id) => button.setAttribute("aria-pressed", String(host.shown && id === current.id)));
     function show(clip) {
       current = clip;
       link.href = `#case-${clip.id}`;
@@ -1049,10 +1061,8 @@
       clearTimeout(turn);
       pair.over = false;
       duo.classList.remove("turn");
-      buttons.forEach((button, id) => {
-        button.setAttribute("aria-pressed", String(id === clip.id));
-        button.style.removeProperty("--p");
-      });
+      buttons.forEach(button => button.style.removeProperty("--p"));
+      mark();
       rests.get(clip.id)();
       lay(clip);
       point();
@@ -1080,9 +1090,9 @@
     }
 
     function pick(clip) {
+      host.open();
       show(clip);
-      // On a phone the buttons sit below the stage. Bring the stage back into view.
-      if (duo.getBoundingClientRect().top < 60) duo.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+      host.settle();
     }
 
     // Hold the first frame of each panel until the others are ready. Even the two
@@ -1145,19 +1155,17 @@
       reserve();
     }).observe(duo);
     document.fonts?.ready.then(reserve);
-    return el("article", { class: "wm", id: `world-${row.id}` }, duo, cases);
+    return shell(row, host, cases, el("div", { class: "wm-stage" }, duo), mark);
   }
 
   /* ---------- simulation ---------- */
   // Each film contains both physical setups. The three films are the reference
   // and the two generations, all sampled at the same 124 instants.
-  function simulation(row, records) {
-    const article = el("article", { class: "wm sim", id: `world-${row.id}` });
+  function simulation(row, records, host) {
     const link = caseLink();
-    if (!records) {
-      article.append(el("p", { text: "The simulation data could not load. Reload the page to try again." }));
-      return article;
-    }
+    if (!records) return el("article", { class: "wm sim", id: `world-${row.id}` },
+      el("p", { text: "The simulation data could not load. Reload the page to try again." }));
+    const stage = el("div", { class: "wm-stage" });
 
     const kind = el("span", { class: "ask-kind" }), task = el("h4", { class: "ask-text" });
     const params = el("dl", { class: "sim-params" });
@@ -1172,10 +1180,10 @@
       label.textContent = open ? "Hide prompt" : "Full prompt";
     }
     toggle.addEventListener("click", () => expand(details.hidden));
-    article.addEventListener("keydown", event => {
+    stage.addEventListener("keydown", event => {
       if (event.key === "Escape" && !details.hidden) { expand(false); toggle.focus(); }
     });
-    article.append(el("div", { class: "sim-task ask bubble" },
+    stage.append(el("div", { class: "sim-task ask bubble" },
       el("div", { class: "sim-heading" }, el("div", {}, kind, task), el("div", { class: "sim-tools" }, toggle, link)), params, details));
 
     // The reference, then the two results under the names they have in every other row.
@@ -1200,10 +1208,11 @@
     const range = el("input", { type: "range", min: 0, step: 1, value: 0, "aria-label": "Simulation time" });
     const clock = el("span", { class: "sim-time", "aria-hidden": "true" });
     const error = el("span", { class: "sim-error", role: "status", hidden: "", text: "Video unavailable. Press play to retry." });
-    article.append(grid, el("div", { class: "sim-controls" }, play, range, clock, error));
+    stage.append(grid, el("div", { class: "sim-controls" }, play, range, clock, error));
 
     const buttons = new Map(), waiting = new Set();
     let current, record, frame = 0, replay;
+    const mark = () => buttons.forEach(({ button }, id) => button.setAttribute("aria-pressed", String(host.shown && id === current.id)));
     // The last frame represents the end of the physical interval, not the
     // video duration. Seeking inside a frame avoids landing on its boundary.
     function display(index) {
@@ -1320,7 +1329,7 @@
       else prompt.textContent = record.prompt;
       solver.textContent = `Reference simulation · ${record.solver}`;
       expand(false);
-      buttons.forEach(({ button }, id) => button.setAttribute("aria-pressed", String(id === clip.id)));
+      mark();
       buttons.get(clip.id).rest();
       grid.style.setProperty("--ar", `${record.width}/${record.height}`);
       range.max = record.frames - 1;
@@ -1337,9 +1346,10 @@
       if (pair.seen) start(pair);
     }
     function pick(clip) {
+      host.open();
       show(clip);
       history.replaceState(history.state, "", link.hash);
-      if (article.getBoundingClientRect().top < 0) article.scrollIntoView({ behavior: still ? "auto" : "smooth" });
+      host.settle();
     }
     const list = el("div", { class: "case-list" }, ...row.clips.map(clip => {
       const file = leaf => simulationFile(clip.id, records[clip.id], leaf);
@@ -1354,7 +1364,7 @@
       });
       return button;
     }));
-    article.append(el("div", { class: "cases", role: "group", "aria-label": `${row.title} examples` }, list));
+    const article = shell(row, host, el("div", { class: "cases", role: "group", "aria-label": `${row.title} examples` }, list), stage, mark, "wm sim");
     show(row.clips.find(clip => location.hash === `#case-sim-${clip.id}`) || row.clips[0]);
     if (still) grip.toggle();
     status();
@@ -1367,7 +1377,7 @@
   // The row of worlds that take keys. On the left, a few rules take the keys and keep the state (with the size of
   // the file they are in), over the frames those rules drew. On the right, and larger, the video model's painting
   // of those frames. The two films are the same play, with the held keys drawn into both.
-  function acts(row, onward) {
+  function acts(row, host) {
     const file = (clip, leaf) => `${MEDIA}world/${clip.id}-${clip.style}/${leaf}`;
     const lawTitle = el("b"), lawCode = el("code"), ask = el("p", { class: "ask-text" }), size = el("span");
     const [draft, ours] = [
@@ -1418,7 +1428,7 @@
         turn = setTimeout(() => {
           duo.classList.remove("turn");
           if (!pair.seen || grip.paused || dialog.open) return;
-          if (current === row.clips.at(-1) && onward(duo)) { pair.seen = false; show(row.clips[0]); }
+          if (current === row.clips.at(-1) && host.onward()) { pair.seen = false; show(row.clips[0]); }
           else show(after());
         }, FADE);
       } };
@@ -1432,7 +1442,7 @@
       ours.cap.replaceChildren(units(clip.ours));
     }
 
-    // On wide screens the stage keeps the height of its tallest case, so changing case does not move the buttons.
+    // On wide screens the stage keeps the height of its tallest case, so changing case does not move the page under it.
     // There the rules and the draft share the film's height: the draft is as wide as their column, or as wide as
     // the longest rule above it leaves room for, so that it ends where the film ends.
     function reserve() {
@@ -1476,15 +1486,14 @@
     }
 
     const buttons = new Map(), rests = new Map();
+    const mark = () => buttons.forEach((button, id) => button.setAttribute("aria-pressed", String(host.shown && id === current.id)));
     function show(clip) {
       current = clip;
       clearTimeout(turn);
       pair.over = false;
       duo.classList.remove("turn");
-      buttons.forEach((button, id) => {
-        button.setAttribute("aria-pressed", String(id === clip.id));
-        button.style.removeProperty("--p");
-      });
+      buttons.forEach(button => button.style.removeProperty("--p"));
+      mark();
       rests.get(clip.id)();
       lay(clip);
       grip.release();
@@ -1505,8 +1514,9 @@
     }
 
     function pick(clip) {
+      host.open();
       show(clip);
-      if (duo.getBoundingClientRect().top < 60) duo.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+      host.settle();
     }
 
     // The draft is a file of its own. Keep it on the same frame as the painted film.
@@ -1533,6 +1543,10 @@
           { h: 584 * 768 / 1280, still: file(clip, "mini.jpg"), video: file(clip, "film.mp4"), label: `${clip.chip}. Scripted keys: ${clip.ask}` });
         buttons.set(clip.id, button);
         rests.set(clip.id, rest);
+        caseLinks.set(`case-${clip.id}`, () => {
+          show(clip);
+          return duo.closest(".wm");
+        });
         return button;
       })));
 
@@ -1546,115 +1560,132 @@
       reserve();
     }).observe(duo);
     document.fonts?.ready.then(reserve);
-    return el("article", { class: "wm", id: `world-${row.id}` }, duo, cases);
+    return shell(row, host, cases, el("div", { class: "wm-stage" }, duo), mark);
   }
 
   /* ---------- sections below the method ---------- */
   const clipsOf = row => row.groups ? row.groups.flatMap(group => group.clips) : row.clips;
   const rowOf = new Map([...SITE.world, ...SITE.simulations, SITE.acts].map(row => [row.id, row]));
-  // The applications come in groups, and a group has one or more parts. A part shows one of its rows at a
-  // time, and the tabs under its title name them all. So a part is about one screen tall, however many rows it
-  // has. A row that has played its last case hands over to the next row.
-  // `reveals` brings a row into view for a link to it, and gives what to scroll to.
+  // The applications come in groups, and a group has one or more parts. A part lists its rows as lines, one
+  // under another, so every case of the part is in sight while scrolling. One row of the part has its stage
+  // open, under its line: the first, then whichever row a case is picked from. A row that has played its last
+  // case hands over to the row under it.
+  // `reveals` opens a row for a link to it.
   const reveals = new WeakMap();
   const groupName = group => group.short || group.title.join(" ");
+  const lines = texts => texts.flatMap((line, i) => [...(i ? [" "] : []), el("span", { class: "ln", text: line })]);
   function apps(cuts, records) {
     const A = SITE.apps;
-    function build(row, onward) {
-      if (row === SITE.acts) return acts(row, onward);
-      if (SITE.simulations.includes(row)) return simulation(row, records);
-      return comparison(cuts, row, onward);
+    const isSim = row => SITE.simulations.includes(row);
+    function build(row, host) {
+      if (row === SITE.acts) return acts(row, host);
+      if (isSim(row)) return simulation(row, records, host);
+      return comparison(cuts, row, host);
     }
     function part({ id, title, lede, rows }, name) {
-      const many = rows.length > 1;
-      const strip = el("div", { class: "tabs", role: "tablist", "aria-label": name });
-      const tabs = [], panels = [];
-      function select(i) {
-        tabs.forEach((tab, j) => {
-          tab.setAttribute("aria-selected", String(j === i));
-          tab.tabIndex = j === i ? 0 : -1;
+      const many = rows.length > 1, panels = [];
+      const stageOf = panel => $(".wm-stage", panel);
+      let at = -1;
+      // `from` and `to` are one place before and after the change, and it stays where it is in the window:
+      // a stage that shuts above the reader would otherwise move everything under it.
+      function open(i, from, to) {
+        if (i === at) return;
+        const y = from?.getBoundingClientRect().top;
+        at = i;
+        panels.forEach((panel, j) => {
+          panel.classList.toggle("open", j === i);
+          const stage = stageOf(panel);
+          if (stage) stage.hidden = j !== i;
+          marks.get(panel)?.();
         });
-        panels.forEach((panel, j) => { panel.hidden = j !== i; });
-        // On a phone the tabs are one line that scrolls sideways. Keep the chosen one in sight.
-        const tab = tabs[i];
-        if (strip.scrollWidth > strip.clientWidth)
-          strip.scrollTo({ left: tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2, behavior: still ? "auto" : "smooth" });
+        if (from) scrollBy({ top: to.getBoundingClientRect().top - y, behavior: "instant" });
       }
-      // A row goes on to the next one only under a reader who is still looking at it: the rows differ in
-      // height, and a reader further down the page would see it move.
-      const onward = i => stage => {
-        if (stage.getBoundingClientRect().bottom < innerHeight / 2) return false;
-        select((i + 1) % rows.length);
-        return true;
-      };
       rows.forEach((rowId, i) => {
-        const row = rowOf.get(rowId), panel = build(row, many ? onward(i) : () => false);
+        const row = rowOf.get(rowId);
+        const panel = build(row, {
+          named: many, level: title ? "h4" : "h3",
+          get shown() { return at === i; },
+          // A case of this row was picked: its line stays under the pointer.
+          open() { open(i, panel.firstElementChild, panel.firstElementChild); },
+          // The stage that opens lower than two fifths down the window would show little of itself.
+          settle() {
+            const { top } = stageOf(panel).getBoundingClientRect();
+            if (top < 60 || top > innerHeight * .4) panel.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+          },
+          // The row under this one takes the stage, in the same place in the window. The last row of a part
+          // starts again instead, and so does a row whose reader is already past it.
+          onward() {
+            const stage = stageOf(panel), next = panels[i + 1] && stageOf(panels[i + 1]);
+            if (!next || stage.getBoundingClientRect().bottom < innerHeight / 2) return false;
+            open(i + 1, stage, next);
+            return true;
+          }
+        });
         panels.push(panel);
-        if (!many) return panel.setAttribute("aria-label", name);
-        const tab = el("button", { class: "tab", type: "button", role: "tab", id: `tab-${row.id}`, "aria-controls": panel.id, text: row.title });
-        tab.addEventListener("click", () => select(i));
-        tabs.push(tab);
-        panel.setAttribute("role", "tabpanel");
-        panel.setAttribute("aria-labelledby", tab.id);
-        reveals.set(panel, () => { select(i); return strip; });
+        if (many) reveals.set(panel, () => open(i));
+        else panel.setAttribute("aria-label", name);
       });
-      strip.append(...tabs);
-      strip.addEventListener("keydown", event => {
-        const at = tabs.indexOf(document.activeElement);
-        const to = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: tabs.length - 1 }[event.key];
-        if (at < 0 || to === undefined || event.altKey || event.ctrlKey || event.metaKey) return;
-        event.preventDefault();
-        const next = (to + tabs.length) % tabs.length;
-        select(next);
-        tabs[next].focus();
-      });
-      if (many) select(0);
-      return el("div", { class: "part", id },
+      open(0);
+      const list = el("div", { class: "rows" }, ...panels);
+      // The lines of a part share their columns, as many as its longest row has cases.
+      list.style.setProperty("--cols", Math.max(...rows.map(rowId => clipsOf(rowOf.get(rowId)).length)));
+      return el("div", { class: many ? "part lines" : "part", id },
         ...(title ? [el("h3", { class: "part-head", text: title })] : []),
         ...(lede ? [el("p", { class: "lede", text: lede })] : []),
-        ...(many ? [strip] : []),
-        el("div", { class: "rows" }, ...panels));
+        list);
     }
     const sections = A.groups.map(group => el("section", { class: "world wrap", id: group.id },
-      el("h2", { class: "group-head" }, ...group.title.flatMap((line, i) => [...(i ? [" "] : []), el("span", { class: "ln", text: line })])),
+      el("h2", { class: "group-head" }, ...lines(group.title)),
+      ...(group.lede ? [el("p", { class: "lede", text: group.lede })] : []),
       ...group.parts.map(item => part(item, item.title || groupName(group)))));
 
-    // The overview: every row as a tile under its part and its group, so the whole range is in sight before
-    // the examples begin. A tile goes through the cases of its row, and leads to the row.
+    // The overview: the three groups side by side, so the whole range is in sight before the examples begin.
+    // A part with several rows has a tile for each row, which goes through the cases of that row. A part with
+    // one row has a tile for each of its cases. A tile leads to what it shows.
     const still1 = (row, clip) => row === SITE.acts ? `${MEDIA}world/${clip.id}-${clip.style}/mini.jpg`
-      : SITE.simulations.includes(row) ? simulationFile(clip.id, records[clip.id], "mini.jpg") : cut(clip.id, "mini.jpg");
+      : isSim(row) ? simulationFile(clip.id, records[clip.id], "mini.jpg") : cut(clip.id, "mini.jpg");
     const clip1 = (row, clip) => row === SITE.acts ? { src: `${MEDIA}world/${clip.id}-${clip.style}/film.mp4` }
-      : SITE.simulations.includes(row) ? { src: simulationFile(clip.id, records[clip.id], "ours.mp4") }
+      : isSim(row) ? { src: simulationFile(clip.id, records[clip.id], "ours.mp4") }
         : { src: cut(clip.id, "cmp.mp4"), panel: 584 / cuts[clip.id].cmp.h };
     const tiles = [];
-    const lanes = group => group.parts.map(item => {
-      const shown = item.rows.map(id => rowOf.get(id)).filter(row => records || !SITE.simulations.includes(row));
+    const count = entries => entries.reduce((sum, entry) => sum + entry.clips.length, 0);
+    const lanes = group => group.parts.flatMap(item => {
+      const rows = item.rows.map(id => rowOf.get(id)).filter(row => records || !isSim(row));
+      if (!rows.length) return [];
+      const entries = rows.length > 1
+        ? rows.map(row => ({ row, clips: clipsOf(row), name: row.title, href: `#world-${row.id}` }))
+        : clipsOf(rows[0]).map(clip => ({ row: rows[0], clips: [clip], name: clip.chip, href: `#case-${isSim(rows[0]) ? "sim-" : ""}${clip.id}` }));
+      // Over its tiles a lane has its name, or where it has none, how many examples it leads to.
       const lane = el("div", { class: "map-lane" },
-        // A lane without a name keeps the line a name would take, so the tiles of every lane start level.
-        item.title ? el("a", { class: "map-part", href: `#${item.id}`, text: item.title }) : el("span", { class: "map-part", "aria-hidden": "true" }),
-        el("div", { class: "map-tiles" }, ...shown.map(row => {
-          const clips = clipsOf(row), pic = el("span", { class: "map-pic" },
-            el("img", { src: still1(row, clips[0]), alt: "", loading: "lazy", width: 480, height: 263 }));
-          const tile = el("a", { class: "map-tile", href: `#world-${row.id}` }, pic, el("b", { text: row.title }));
-          tiles.push({ tile, pic, row, clips, at: 0 });
-          return tile;
+        item.title ? el("a", { class: "map-part", href: `#${item.id}`, text: item.title }) : el("span", { class: "map-part", text: `${count(entries)} examples` }),
+        el("div", { class: "map-tiles" }, ...entries.map(entry => {
+          entry.pic = el("span", { class: "map-pic" },
+            el("img", { src: still1(entry.row, entry.clips[0]), alt: "", loading: "lazy", width: 480, height: 263 }));
+          entry.tile = el("a", { class: "map-tile", href: entry.href }, entry.pic, el("b", { text: entry.name }));
+          entry.at = 0;
+          tiles.push(entry);
+          return entry.tile;
         })));
-      // Two rows make two large tiles, three a column, more of them three columns.
-      const n = shown.length, cols = n > 3 ? 3 : 1, wide = n > 3 ? 3 : n < 3 ? 2 : 1;
+      // Three tiles make a column, and more of them make more columns. Two tiles are large ones, as wide as two columns.
+      const n = entries.length, cols = Math.ceil(n / 3), wide = n < 3 ? 2 : cols;
       if (n < 3) lane.classList.add("big");
       lane.style.setProperty("--cols", cols);
       lane.style.setProperty("--w", wide);
       lane.dataset.w = wide;
-      return lane;
+      lane.dataset.n = count(entries);
+      return [lane];
     });
-    const count = tiles => tiles.reduce((sum, entry) => sum + entry.clips.length, 0);
     const map = el("div", { class: "map" }, ...A.groups.map(group => {
-      const box = el("div", { class: "map-group" }, el("a", { class: "map-head", href: `#${group.id}`, text: groupName(group) }),
-        el("div", { class: "map-lanes" }, ...lanes(group)));
-      box.style.setProperty("--w", $$(".map-lane", box).reduce((sum, lane) => sum + +lane.dataset.w, 0));
+      // A group whose lanes all have names says how many examples it has after its own name.
+      const all = lanes(group), n = all.reduce((sum, lane) => sum + +lane.dataset.n, 0);
+      const box = el("div", { class: "map-group" },
+        el("a", { class: "map-head", href: `#${group.id}` }, el("b", { text: groupName(group) }),
+          ...(group.parts.every(item => item.title) ? [el("span", { text: `${n} examples` })] : [])),
+        el("div", { class: "map-lanes" }, ...all));
+      box.style.setProperty("--w", all.reduce((sum, lane) => sum + +lane.dataset.w, 0));
       return box;
     }));
-    const lede = A.lede.replace("{tasks}", tiles.length).replace("{cases}", count(tiles));
+    const lede = A.lede.replace("{cases}", count(tiles));
     $("#parts").append(el("section", { class: "apps wrap", id: "apps" },
       el("h2", { class: "hl-head", text: A.title }), el("p", { class: "lede", text: lede }), map), ...sections);
 
@@ -1984,7 +2015,8 @@
     const items = [["how", "Pipeline"], ["why", "Method"], ["rules", "Heuristic pipeline"], ["benchmarks", "Benchmarks"], ["apps", "Applications"],
       ...SITE.apps.groups.flatMap(group => [[group.id, groupName(group)], ...group.parts.flatMap(part => [
         ...(part.title ? [[part.id, part.title]] : []),
-        ...part.rows.map(id => [`world-${id}`, rowOf.get(id).title, part.title ? part.id : group.id])])]),
+        // A part with one row is that row.
+        ...(part.rows.length > 1 ? part.rows.map(id => [`world-${id}`, rowOf.get(id).title, part.title ? part.id : group.id]) : [])])]),
       ["examples", "Examples"]];
     const links = items.map(([id, name, sub]) =>
       el("a", { href: `#${id}`, class: sub ? "sub" : "" }, el("i", { "aria-hidden": "true" }), el("span", { text: name })));
@@ -2005,9 +2037,9 @@
       const line = Math.min(260, innerHeight * .35), end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
       let next = 0;
       targets.forEach((target, i) => {
-        // A row behind a tab keeps its link, which opens it. It is the place in view only while it is shown.
-        const shown = target.getClientRects().length > 0;
-        links[i].hidden = !shown && !reveals.has(target);
+        // What did not load has no place on the page, and no link.
+        const shown = target && target.getClientRects().length > 0;
+        links[i].hidden = !shown;
         if (shown && (end || target.getBoundingClientRect().top <= line)) next = i;
       });
       side.classList.toggle("start", scrollY < innerHeight * .6);
@@ -2097,9 +2129,9 @@
     const id = location.hash.slice(1), key = oldRows.get(id) || id;
     const target = caseLinks.get(key)?.() || document.getElementById(key);
     if (!target) return;
-    // A row may be behind a tab. Open it, and show its tabs with it.
-    const tabs = reveals.get(target.closest(".wm"))?.();
-    (tabs || target).scrollIntoView();
+    // A link to a row, or to a case of it, opens its stage.
+    reveals.get(target.closest(".wm"))?.();
+    target.scrollIntoView();
   }
   addEventListener("hashchange", follow);
 
@@ -2110,7 +2142,7 @@
       hero(outlines, cuts);
       pipeline($("#method"), SITE.method, outlines, cuts);
       pipeline($("#rulesFig"), SITE.rules, outlines, cuts);
-      $("#rulesTitle").replaceChildren(...SITE.rules.title.flatMap((line, i) => [...(i ? [" "] : []), el("span", { class: "ln", text: line })]));
+      $("#rulesTitle").replaceChildren(...lines(SITE.rules.title));
       bench();
       apps(cuts, records);
       wall(cuts, records);
