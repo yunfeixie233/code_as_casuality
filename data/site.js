@@ -54,7 +54,14 @@ window.SITE = {
           ask: "Remove the orange ball sitting on the tabletop. Keep the ball that rolls down the ramp.",
           input: "your video",
           tags: ["Input video", "SAM 3 tracks both balls", "The program’s draft", "Rendered by the video model"],
-          steps: [["Fill in the tabletop behind the ball.", "plate=p1*(1.-mix[...,None])+p0*mix[...,None]"], ["Move the remaining ball along the table.", "x+=vx*h"], ["Set its height above the surface.", "y=ground-height"]] }
+          steps: [["Fill in the tabletop behind the ball.", "plate=p1*(1.-mix[...,None])+p0*mix[...,None]"], ["Move the remaining ball along the table.", "x+=vx*h"], ["Set its height above the surface.", "y=ground-height"]] },
+        // A simulation task (`simulations` below), under its id there. Its run is two tanks, one above the other,
+        // so its clips sit between two bands of their own background to fill the stage.
+        { id: "F01", chip: "Flushing", name: "Flush two tanks with the outlet on opposite sides",
+          ask: "Move the outlet and compare how fast fresh water replaces old water.",
+          input: "the model’s first take",
+          tags: ["Fresh water enters at the outlets", "SAM 3 tracks the water and the arrows", "The program’s draft", "Rendered by the same model"],
+          steps: [["Push fresh water in on the left.", "a[:, inlet, 0] = inlet_speed"], ["Open the second tank’s outlet on the far wall.", "a[1, outlet, -1] = a[1, outlet, -2]"], ["Carry the old water along with the flow.", "cc = c + dt * dc"]] }
       ] },
       { id: "action", name: "Heuristic world model", cases: [
         { id: "drive", keys: true, film: "world/drive-town/sweep.mp4", name: "Drive through a town",

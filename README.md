@@ -67,6 +67,11 @@ the benchmarks, and then the downstream applications with an overview above thei
   A world painted under two prompts plays one film (`media/world/<id>-<style>/sweep.mp4`) that starts in the
   first look and is wiped to the second by a line about 4.7 s in. `sweep.at` is that second, `sweep.tag` the
   new prompt and `sweep.still` a frame of the second look. Both looks must be the same play, frame for frame.
+  A simulation task can be a teaser case too, under its id in `simulations` (F01, the tank exchange). Its clips
+  come from its Physics 25 run: the first take, the program's draft, the result, three lines of the recorded
+  program, and the run's SAM 3 tracks at the frame the stage holds. Its videos are not the stage's shape (two
+  tanks, one above the other), so each frame sits at the stage's height between two bands that continue its own
+  border. `data/sources/hero.json` records the files, the program lines and the tracks.
 - `method` and `rules` in `data/site.js` are the two pipeline figures. Both are drawn by `pipeline()` in
   `assets/app.js`, so they look alike: a prompt, then numbered steps on a rail (five for the method, six for the rules),
   each with a picture of one case. Where the page is wide the figure is a diagram with two lanes, each a dashed line: latent above and
