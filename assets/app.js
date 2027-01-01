@@ -1204,26 +1204,21 @@
   }
 
   /* ---------- benchmarks ---------- */
-  // The same six pairs of scores drawn twice. A bar is as long as its score on the benchmark's own scale.
-  // A radar axis runs from zero to the better of its two scores, so a shape shows a share of the best.
+  // Pairs of scores on a radar, one axis a benchmark. An axis runs from zero to the better of its two scores, so a shape
+  // shows a share of the best.
   function bench() {
     const { keys, rows } = SITE.bench, box = $("#benchPair");
     const show = (v, top, unit) => unit ? `${v.toFixed(1)}${unit}` : (top === 100 ? `${v.toFixed(1)}%` : v.toFixed(2));
-    const frac = (v, top) => Math.max(v <= 0 ? .02 : 0, Math.min(1, v / top));
     const said = rows.map(([name, base, ours, top, unit]) => `${name}: ${show(base, top, unit)} to ${show(ours, top, unit)}`).join(", ");
     const key = () => el("p", { class: "bn-key" },
       ...keys.map((name, k) => el("span", { class: k ? "ours" : "base" }, el("i", { "aria-hidden": "true" }), name)));
 
-    const bars = el("div", { class: "bn-card" }, key(),
-      el("div", { class: "bn-rows" }, ...rows.map(([name, base, ours, top, unit]) =>
-        el("div", { class: "bn-row" },
-          el("span", { class: "bn-name", text: name }),
-          el("span", { class: "bn-bars", "aria-hidden": "true" },
-            el("i", { style: `--f:${frac(base, top).toFixed(4)}` }), el("i", { class: "ours", style: `--f:${frac(ours, top).toFixed(4)}` })),
-          el("span", { class: "bn-val" }, show(base, top, unit), el("em", { text: "→" }), el("b", { text: show(ours, top, unit) }))))));
-
-    const plot = el("div", { class: "bn-plot" });
-    box.append(bars, el("div", { class: "bn-card bn-radar" }, plot, key()));
+    // Where the names do not fit around the radar, its axes are numbered and this list names them.
+    const list = el("ol", { class: "bn-list" }, ...rows.map(([name, base, ours, top, unit], i) =>
+      el("li", {}, el("span", { class: "bn-n", text: String(i + 1) }), el("span", { text: name }),
+        el("span", { class: "bn-val" }, `${show(base, top, unit)} → `, el("b", { text: show(ours, top, unit) })))));
+    const plot = el("div", { class: "bn-plot" }), card = el("div", { class: "bn-card" }, plot, key(), list);
+    box.append(card);
 
     const pen = document.createElement("canvas").getContext("2d");
     const family = getComputedStyle(plot).fontFamily;
@@ -1234,17 +1229,18 @@
       const W = Math.floor(plot.clientWidth);
       if (!W || W === drawn) return;
       drawn = W;
-      const size = W < 440 ? 11 : 13, lh = size * 1.35, gap = W < 440 ? 8 : 12;
+      const tight = W < 600, size = 13, lh = size * 1.35, gap = 12;
+      card.classList.toggle("tight", tight);
       const pairs = rows.map(([, base, ours, top, unit]) => [show(base, top, unit), show(ours, top, unit)]);
       // The radius is what the labels beside the chart leave of the width.
-      let R = 132;
-      rows.forEach(([name], i) => {
+      let R = tight ? Math.min(140, W / 2 - 30) : 140;
+      if (!tight) rows.forEach(([name], i) => {
         const c = Math.abs(Math.cos(angle(i)));
         const w = Math.max(wide(name, 600, size), wide(`${pairs[i][0]} → `, 400, size) + wide(pairs[i][1], 600, size));
         if (c > .25) R = Math.min(R, (W / 2 - w - 2) / c - gap);
       });
       R = Math.max(48, Math.floor(R));
-      const pad = gap + 2 * lh + 2, H = Math.ceil(2 * (R + pad)), cx = W / 2, cy = pad + R;
+      const pad = tight ? gap + size + 6 : gap + 2 * lh + 2, H = Math.ceil(2 * (R + pad)), cx = W / 2, cy = pad + R;
       const at = (i, f) => [cx + R * f * Math.cos(angle(i)), cy + R * f * Math.sin(angle(i))].map(v => v.toFixed(1));
       const share = (row, k) => Math.max(0.05, row[1 + k] / Math.max(row[1], row[2]));
       const rings = [1, 2, 3, 4].map(k => `<circle class="bn-ring${k === 4 ? " out" : ""}" cx="${cx}" cy="${cy}" r="${(R * k / 4).toFixed(1)}"/>`).join("");
@@ -1256,6 +1252,7 @@
       }).join("");
       const labels = rows.map(([name], i) => {
         const c = Math.cos(angle(i)), s = Math.sin(angle(i));
+        if (tight) return `<text class="bn-lab bn-n" text-anchor="middle" font-size="${size}" x="${(cx + (R + gap + 4) * c).toFixed(1)}" y="${(cy + (R + gap + 4) * s + size * .35).toFixed(1)}">${i + 1}</text>`;
         const x = (cx + (R + gap) * c).toFixed(1), y = cy + (R + gap) * s;
         const anchor = Math.abs(c) < .3 ? "middle" : c > 0 ? "start" : "end";
         const y0 = s > .3 ? y + size * .8 : s < -.3 ? y - 3 - lh : y + size * .35 - lh / 2;
@@ -1268,7 +1265,7 @@
     new ResizeObserver(draw).observe(plot);
     draw();
 
-    // The bars and the shapes grow when the charts come into view.
+    // The shapes grow when the chart comes into view.
     if (still) return box.classList.add("on");
     const seen = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return;
