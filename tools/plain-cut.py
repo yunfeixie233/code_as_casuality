@@ -3,6 +3,7 @@
 
 The clip is the two raw results side by side with a gap between them: baseline | gap | Code as Causality.
 The page shows the left half of the file in one panel and the right half in the other.
+The optional comparison.start_frame and the poster frame both use zero-based source frames.
 
 Run:   python3 tools/plain-cut.py RAW_ROOT ID [ID ...]
        RAW_ROOT is a checkout of the dataset named in data/sources/cases.json (source.dataset).
@@ -50,6 +51,12 @@ def main():
         if probe(guided) != (width, height, fps, count):
             sys.exit(f"{case_id}: the two results differ in size, rate or length")
 
+        # Trim the joined stream so both panels start on exactly the same frame.
+        start = case["comparison"].get("start_frame", 0)
+        if not 0 <= start < count:
+            sys.exit(f"{case_id}: start_frame must be between 0 and {count - 1}")
+        trim = f",trim=start_frame={start},setpts=PTS-STARTPTS" if start else ""
+
         # The page lays a comparison out as 584 + 36 + 584, so the gap is 36/584 of one panel.
         gap = 2 * round(width * 36 / 584 / 2)
         num, _, den = fps.partition("/")
@@ -59,20 +66,20 @@ def main():
             ["ffmpeg", "-v", "error", "-y", "-i", str(baseline), "-i", str(guided),
              "-f", "lavfi", "-i", f"color={GAP}:s={gap}x{height}:r={fps}",
              "-filter_complex",
-             "[0:v]setsar=1[a];[1:v]setsar=1[c];[2:v]setsar=1[m];[a][m][c]hstack=3:shortest=1[v]",
+             f"[0:v]setsar=1[a];[1:v]setsar=1[c];[2:v]setsar=1[m];[a][m][c]hstack=3:shortest=1{trim}[v]",
              "-map", "[v]", "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p",
              "-g", str(two_seconds), "-keyint_min", str(two_seconds), "-sc_threshold", "0", "-r", fps,
              "-movflags", "+faststart", "-map_metadata", "-1", str(clip)], check=True)
 
         # The poster is the frame the case was chosen for.
-        frame = min(case["comparison"]["frame"], count - 1)
+        frame = max(0, min(case["comparison"]["frame"], count - 1) - start)
         subprocess.run(
             ["ffmpeg", "-v", "error", "-y", "-i", str(clip), "-vf", f"select=eq(n\\,{frame})", "-frames:v", "1",
              "-q:v", "1", "-qmin", "1", "-pix_fmt", "yuvj420p", str(clip.with_suffix(".jpg"))], check=True)
 
         cuts[case_id]["cmp"] = {"w": 1204, "h": round(584 * height / width, 3)}
         cuts[case_id]["rev"] = hashlib.sha256(clip.read_bytes()).hexdigest()[:16]
-        print(f"{case_id}: {2 * width + gap}x{height}, {count} frames, poster at frame {frame}")
+        print(f"{case_id}: {2 * width + gap}x{height}, {count - start} frames, poster at frame {frame}")
 
     cuts_file.write_text(json.dumps(cuts, indent=2) + "\n")
 
