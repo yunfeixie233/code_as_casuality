@@ -15,7 +15,7 @@ assets/           what the page is made of
 data/             what the page shows
   site.js           every word and every case on the page (window.SITE)
   cuts.json         size of each comparison clip, timing of the teaser clips, cache revisions
-  outlines.json     the traced object outlines drawn in the teaser
+  outlines.json     the object outlines that SAM 3 traced, drawn in the teaser
   sources/          records of where each case came from; the page does not load them
 media/            the heavy part (about 570 MB)
   films/            one walkthrough per case: <ID>.mp4, <ID>-fast.mp4, <ID>.jpg, <ID>-thumb.jpg
@@ -42,13 +42,30 @@ preview picture) are public. Keep them where they are.
 - Teaser speed is the `PACE` table in `assets/app.js`. To try another pace without editing, open the page
   with `?pace=1.5` (slower) or `?pace=0.8` (faster).
 
+## Three parts
+
+The teaser and the page below it are sorted the same way: video generation and editing, world modeling,
+action-conditioned world model.
+
+- `hero.groups` in `data/site.js` is the teaser: three tasks with two cases each. All six go through the
+  same four steps (`hero.stops`): input, track, program, render. A case says what its first step takes in
+  (`input`), and a world that takes keys names its film (`film`) and shows lines of its rules file.
+- `parts` in `data/site.js` is the page: each part lists its rows by `id`, in the order they are shown.
+  Moving a row to another part, or changing the order, is an edit of those lists. The sidebar and the
+  grid of walkthroughs at the end follow them.
+
 ## Adding a case
 
 1. Put its walkthrough in `media/films/` and its cuts in `media/cut/`, named by the case ID.
 2. Add its sizes to `data/cuts.json` and its text to `data/site.js` (`world`, `films`, and `hero` if it is
-   one of the four teaser videos, which also needs an entry in `data/outlines.json`).
-   The last row of the world model, "Action control", is `acts` in `data/site.js`: each case names a world
-   in `world/replays.json`, and its `law` is a line copied from that world's rules file.
+   one of the six teaser videos). A new row also needs a place in `parts`.
+   The row "Action control" is `acts` in `data/site.js`: each case names a world in `world/replays.json`,
+   and its `law` is a line copied from that world's rules file.
+   A teaser case needs, in `media/cut/`: `<ID>-first.mp4` (what the first step plays) and `-first.jpg` (its
+   last frame, which SAM 3 traces into `data/outlines.json`), `-draft.jpg` and `-final.jpg` (the program's
+   draft and the result at that frame), `-render.mp4` (noise over the draft, clearing to the result),
+   `-ours.mp4` (the result, unless the case names a `film`), `-loop.mp4` and `-loop.jpg` (its button), and
+   `stage` in `data/cuts.json`: the frame size and the seconds of `first` and `ours`.
 3. Run `node tools/audit.mjs`. It fails if the page asks for a file that is not there.
 4. Run `node tools/bump.mjs`.
 

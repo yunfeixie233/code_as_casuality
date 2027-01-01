@@ -1,35 +1,59 @@
 /* Paired Hugging Face outputs plus the original thermal handprint from 3c24295. See data/sources/cases.json for sources and program lines. */
 window.SITE = {
+  // The teaser: three tasks, two cases each, and the same four steps for all six. A case names what its
+  // first step shows (`input`). A world that takes keys plays its own film (`film`, under media/) and
+  // shows the rules' step function instead of the Python one.
   hero: {
-    "gen-object": {
-      id: "E02", name: "Turn the chair 180 degrees",
-      ask: "Turn the chair 180 degrees so it faces the robot.",
-      stops: [["Generate", "frozen video model"], ["Track", "SAM 3"], ["Program", "coding agent"], ["Render", "frozen video model"]],
-      tags: ["The chair stops halfway", "SAM 3 tracks the chair", "The program’s draft", "Rendered by the same model"],
-      steps: [["Set the angle for this frame.", "a=angle(t)"], ["Move the grip with the chair.", "dest=contact(t)"], ["Finish the turn at 180 degrees.", "final=render(math.pi)"]]
-    },
-    "gen-character": {
-      id: "N07", name: "Make wine flow back up",
-      ask: "Make wine flow back up over the rim and leave the glass empty.",
-      stops: [["Generate", "frozen video model"], ["Track", "SAM 3"], ["Program", "coding agent"], ["Render", "frozen video model"]],
-      tags: ["The glass fills up", "SAM 3 tracks the glass", "The program’s draft", "Rendered by the same model"],
-      steps: [["Clear the wine that pooled in the glass.", "draft[holes] = clean[holes]"], ["Curve the stream back toward the rim.", "yy = lip+dep*(2.*q-q*q)"], ["Accelerate loose droplets upward.", "dy = sy+svy*a-.5*grav*a*a"]]
-    },
-    "edit-object": {
-      id: "F11", edit: true, name: "Make a bowling ball resurface in a pool",
-      ask: "Make a bowling ball resurface in a pool by doubling the liquid density.",
-      stops: [["Input", "your video"], ["Track", "SAM 3"], ["Program", "coding agent"], ["Render", "frozen video model"]],
-      tags: ["Input video", "SAM 3 tracks the ball", "The program’s draft", "Rendered by the video model"],
-      steps: [["Double the density of the pool liquid.", "rho=2.*1000."], ["Calculate the drag on the moving ball.", "drag=.5*rho*.48*area*wetted(z)*vel*abs(vel)"], ["Start a new ripple as the ball resurfaces.", "events.append((emerge-2,6.5,155.,25.))"]]
-    },
-    "edit-character": {
-      id: "H02", edit: true, name: "Change the yellow dress to navy",
-      ask: "Change the yellow dress to navy. Keep all three presenters in view.",
-      stops: [["Input", "your video"], ["Track", "SAM 3"], ["Program", "coding agent"], ["Render", "frozen video model"]],
-      tags: ["Input video", "SAM 3 tracks the dress", "The program’s draft", "Rendered by the video model"],
-      steps: [["Protect the hair and exposed skin.", "protected = erode(hair_roi, k3) | erode(skin, k3)"], ["Shade the navy fabric along its folds.", "fabric = light[...,None]*navy+sheen[...,None]*satin"], ["Change only the selected dress pixels.", "draft_roi[changed] = out[changed]"]]
-    }
+    stops: [["Input"], ["Track", "SAM 3"], ["Program", "coding agent"], ["Render", "frozen video model"]],
+    sig: ["def edit_video(frames, ", "masks", "):"],
+    agent: "edits pixels in Python",
+    groups: [
+      { id: "video", name: "Video generation and editing", cases: [
+        { id: "H02", edit: true, name: "Change the yellow dress to navy",
+          ask: "Change the yellow dress to navy. Keep all three presenters in view.",
+          input: "your video",
+          tags: ["Input video", "SAM 3 tracks the dress", "The program’s draft", "Rendered by the video model"],
+          steps: [["Protect the hair and exposed skin.", "protected = erode(hair_roi, k3) | erode(skin, k3)"], ["Shade the navy fabric along its folds.", "fabric = light[...,None]*navy+sheen[...,None]*satin"], ["Change only the selected dress pixels.", "draft_roi[changed] = out[changed]"]] },
+        { id: "N01", name: "Make a bicycle pedal itself",
+          ask: "Make the pedals on a stationary bicycle turn on their own. Leave the saddle empty.",
+          input: "the model’s first take",
+          tags: ["A cyclist turns the pedals", "SAM 3 tracks the bicycle and the rider", "The program’s draft", "Rendered by the same model"],
+          steps: [["Restore the wall behind the cyclist.", "wall=shade+np.clip(texture,-18,15)"], ["Bring the pedals up to speed.", "speed=math.tau*.80*z*z*(3-2*z)"], ["Keep the two pedals half a turn apart.", "near,far=O+vec,O-vec"]] }
+      ] },
+      { id: "world", name: "World modeling", cases: [
+        { id: "S03", name: "Lift a warm hand from the desk",
+          ask: "Show a thermal view of a hand resting on a desk, then lifting away.",
+          input: "the model’s first take",
+          tags: ["The hand leaves no heat trace", "SAM 3 tracks the hand", "The program’s draft", "Rendered by the same model"],
+          steps: [["Calculate heat transferred by touch.", "flux = 0.46*conductance*pressure*(1.0-surface)"], ["Let heat spread into the tabletop.", "exchange = 0.32*(surface-subsurface)"], ["Show the warm print after the hand lifts.", "patch[changed] = warmed[changed]"]] },
+        { id: "C03", edit: true, name: "Remove the ball resting on the table",
+          ask: "Remove the orange ball sitting on the tabletop. Keep the ball that rolls down the ramp.",
+          input: "your video",
+          tags: ["Input video", "SAM 3 tracks both balls", "The program’s draft", "Rendered by the video model"],
+          steps: [["Fill in the tabletop behind the ball.", "plate=p1*(1.-mix[...,None])+p0*mix[...,None]"], ["Move the remaining ball along the table.", "x+=vx*h"], ["Set its height above the surface.", "y=ground-height"]] }
+      ] },
+      { id: "action", name: "Action-conditioned world model", cases: [
+        { id: "drive", keys: true, film: "world/drive-town/film.mp4", name: "Drive through a town",
+          ask: "Gas, right turn, brake for the red light, left turn.",
+          input: "a scene and keys", sig: ["function step(", "s", ", act) {"], agent: "writes the rules of the world",
+          tags: ["The scene and the keys", "SAM 3 tracks the car", "The rules’ draft", "Painted by the video model"],
+          steps: [["Gas pushes the car, the brake holds it back.", "car.v = Math.max(0, car.v + pull * DT);"], ["The car turns as far as its wheels point.", "car.h = wrap(car.h + car.v * clamp(want, -hold, hold) * DT);"], ["The light keeps its own time.", "s.light = since >= 0 && since % 20 < 12 ? \"green\" : \"red\";"]] },
+        { id: "glide", keys: true, film: "world/glide-hills/film.mp4", name: "Glide through the rings",
+          ask: "Roll right through the rings, then level out.",
+          input: "a scene and keys", sig: ["function step(", "s", ", act) {"], agent: "writes the rules of the world",
+          tags: ["The scene and the keys", "SAM 3 tracks the wing and the rings", "The rules’ draft", "Painted by the video model"],
+          steps: [["Too slow, and the nose drops.", "if (wing.v < WING.stall) nose = Math.min(nose, -0.3);"], ["A banked wing turns, faster when it flies slower.", "wing.h = wrap(wing.h + G * Math.tan(wing.bank) / wing.v * DT);"], ["Warm air carries the wing up.", "const lift = off < 1 ? THERMAL.lift * (1 - off * off) : 0;"]] }
+      ] }
+    ]
   },
+
+  // The page below the teaser has the same three parts. Each names its rows, by the `id` of a row in
+  // `world` or of `acts`, in the order they are shown. A row that no part names is not on the page.
+  parts: [
+    { id: "video", title: ["Video generation", "and editing"], rows: ["portrait", "sim", "reasoning"] },
+    { id: "world", title: ["World", "modeling"], rows: ["cause", "laws", "fluids", "waves", "microfluidics", "fields", "micro"] },
+    { id: "action", title: ["Action-conditioned", "world model"], rows: ["actions", "manipulation"] }
+  ],
 
   why: {
     id: "E02",

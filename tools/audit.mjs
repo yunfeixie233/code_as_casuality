@@ -24,8 +24,11 @@ const need = new Map();
 const want = (file, why) => { if (!need.has(file)) need.set(file, why); };
 const cut = (id, leaf, why) => want(`media/cut/${id}-${leaf}`, why);
 for (const [id] of SITE.films) for (const leaf of [".mp4", "-fast.mp4", ".jpg", "-thumb.jpg"]) want(`media/films/${id}${leaf}`, "walkthrough");
-for (const cfg of Object.values(SITE.hero)) {
-  for (const leaf of ["first.mp4", "first.jpg", "render.mp4", "draft.jpg", "ours.mp4", "final.jpg", "loop.mp4", "loop.jpg"]) cut(cfg.id, leaf, "teaser");
+// The teaser's cases: three tasks with two each. One that names a film of its own plays that and has no ours.mp4.
+const heroes = SITE.hero.groups.flatMap(group => group.cases);
+for (const cfg of heroes) {
+  for (const leaf of ["first.mp4", "first.jpg", "render.mp4", "draft.jpg", "final.jpg", "loop.mp4", "loop.jpg"]) cut(cfg.id, leaf, "teaser");
+  if (cfg.film) want(`media/${cfg.film}`, "teaser"); else cut(cfg.id, "ours.mp4", "teaser");
 }
 for (const leaf of ["first.jpg", "draft.jpg", "noise.jpg"]) cut(SITE.why.id, leaf, "insight");
 const clips = SITE.world.flatMap(row => row.groups ? row.groups.flatMap(group => group.clips) : row.clips);
@@ -56,10 +59,19 @@ const unused = [...have].filter(file => !need.has(file));
 // Every case in the data needs its sizes, and a teaser case its outline.
 const gaps = [];
 for (const clip of clips) if (!cuts[clip.id]?.cmp) gaps.push(`data/cuts.json has no cmp size for ${clip.id}`);
-for (const cfg of Object.values(SITE.hero)) {
+for (const cfg of heroes) {
   if (!cuts[cfg.id]?.stage?.first) gaps.push(`data/cuts.json has no stage timing for ${cfg.id}`);
   if (!outlines[cfg.id]) gaps.push(`data/outlines.json has no outline for ${cfg.id}`);
+  // A world in the teaser shows lines of its rules file, as its row does.
+  if (cfg.keys) for (const [, line] of cfg.steps) {
+    if (!fs.readFileSync(at(`world/scenes/${cfg.id}.rules.js`), "utf8").includes(line)) gaps.push(`world/scenes/${cfg.id}.rules.js has no line: ${line}`);
+  }
 }
+// The page shows a row only if a part names it, and each part of the teaser leads to a part of the page.
+const rowIds = new Set([...SITE.world.map(row => row.id), SITE.acts.id]), placed = SITE.parts.flatMap(part => part.rows);
+for (const id of placed) if (!rowIds.has(id)) gaps.push(`data/site.js: a part names the row "${id}", which does not exist`);
+for (const id of rowIds) if (placed.filter(row => row === id).length !== 1) gaps.push(`data/site.js: the row "${id}" is in ${placed.filter(row => row === id).length} parts, not one`);
+for (const group of SITE.hero.groups) if (!SITE.parts.some(part => part.id === group.id)) gaps.push(`data/site.js: the teaser task "${group.id}" has no part of the page`);
 // A world that takes keys is shown in the style world/ plays, and its rule is a line of its rules file.
 const replays = JSON.parse(fs.readFileSync(at("world/replays.json"), "utf8"));
 for (const clip of SITE.acts.clips) {
