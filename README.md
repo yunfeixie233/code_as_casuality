@@ -32,6 +32,10 @@ preview picture) are public. Keep them where they are.
 ## Changing the page
 
 - Words and cases: `data/site.js`. Layout and motion: `assets/app.js` and `assets/styles.css`.
+- The page has one width: `--wide` at the top of `assets/styles.css`. The top bar, every section and the footer
+  take it from `.wrap`, so their edges line up. A block that is narrower (the teaser, which has to fit the
+  height of the window, and the benchmark card) is centred in it. The sidebar stays open only where the
+  margin beside the column has room for it; that breakpoint follows from `--wide`.
 - After any change under `assets/` or `data/`, run `node tools/bump.mjs`. The page has one version number.
   It is `VERSION` in `sw.js` and the `?v=` on the page's files in `index.html` and `world/index.html`.
   A new number makes browsers and the service worker fetch the new files.

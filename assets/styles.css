@@ -8,7 +8,7 @@
   --text:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
   --r-l:12px; --r-m:8px; --r-s:6px;
-  --gut:24px; --wide:1260px; --sec:88px;
+  --gut:24px; --wide:1440px; --sec:88px;
   /* All type on the page uses these sizes. Text is --ink, or --ink2 where it is secondary; --blue and --red name the two methods. */
   --fs-1:12px; --fs-2:14px; --fs-3:17px; --fs-4:21px; --fs-5:28px; --fs-6:40px; --fs-7:48px; --fs-code:13px;
   --ease:cubic-bezier(.28,.11,.32,1);
@@ -26,7 +26,7 @@ img,video{display:block;max-width:100%}
 .wrap{width:min(var(--wide), calc(100% - 2 * var(--gut)));margin-inline:auto}
 
 /* ---------- nav pill ---------- */
-.nav{position:fixed;z-index:50;top:max(8px, env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(760px, calc(100% - 16px));height:54px;display:flex;align-items:center;gap:8px;padding:0 10px 0 20px;border-radius:var(--r-l);background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 0 0 1px rgba(0,0,0,.06), 0 6px 24px rgba(0,0,0,.04);transition:transform .32s var(--ease),opacity .26s var(--ease)}
+.nav{position:fixed;z-index:50;top:max(8px, env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:calc(100% - 16px);height:54px;display:flex;align-items:center;gap:8px;padding:0 10px 0 20px;border-radius:var(--r-l);background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 0 0 1px rgba(0,0,0,.06), 0 6px 24px rgba(0,0,0,.04);transition:transform .32s var(--ease),opacity .26s var(--ease)}
 .nav.away:not(:hover):not(:focus-within){transform:translate(-50%,calc(-100% - 24px));opacity:0;pointer-events:none}
 .nav-title{font:600 var(--fs-3)/1 var(--display);letter-spacing:-.01em;margin-right:auto;white-space:nowrap;color:inherit;text-decoration:none}
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:30px;padding:0 13px;border-radius:var(--r-m);font:500 var(--fs-1)/1 var(--text);letter-spacing:0;white-space:nowrap;border:1px solid var(--ink2);background:none;color:var(--ink);text-decoration:none;transition:background-color .2s var(--ease)}
@@ -49,6 +49,8 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
   .pill.soon small{display:none}
 }
 @media (max-width:430px){.nav{gap:6px;padding:0 10px 0 16px}.nav-title{font-size:var(--fs-3)}}
+/* from a tablet up the bar is as wide as the page's column, so its ends line up with what is under it */
+@media (min-width:735px){.nav{width:min(var(--wide), calc(100% - 2 * var(--gut)))}}
 
 /* ---------- sidebar ---------- */
 .side{position:fixed;z-index:40}
@@ -72,8 +74,8 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
   .side:is(:hover,.peek,:has(:focus-visible)) .side-list{width:264px;border-radius:var(--r-l);background:rgba(255,255,255,.96);overflow-y:auto;scrollbar-width:none;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 10px 34px rgba(0,0,0,.14)}
   .side:is(:hover,.peek,:has(:focus-visible)) a span{opacity:1}
 }
-/* wide screens have room to keep the names in view */
-@media (min-width:1912px) and (hover:hover){
+/* wide screens have room to keep the names in view: the list, 12px before it and 16px after, in the margin beside the column (--wide) */
+@media (min-width:2024px) and (hover:hover){
   .side{left:12px}
   .side .side-list{width:264px;border-radius:var(--r-l);overflow-y:auto;scrollbar-width:none}
   .side a span{opacity:1}
@@ -355,7 +357,7 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 @media (prefers-reduced-motion:reduce){.mf-fig *,.mf-fig ::before,.mf-fig ::after{transition:none!important}}
 
 /* ---------- world model ---------- */
-.world{padding-top:var(--sec);text-align:center;width:min(1440px, calc(100% - 2 * var(--gut)))}
+.world{padding-top:var(--sec);text-align:center}
 .wm{margin-top:48px;padding-top:28px;border-top:1px solid var(--hair);text-align:left}
 .wm+.wm{margin-top:76px}
 .wm-head:has(.case-link){display:flex;align-items:center;gap:8px}
