@@ -1817,10 +1817,17 @@
           get shown() { return at === i; },
           // A case of this row was picked: its line stays under the pointer.
           open() { open(i, panel.firstElementChild, panel.firstElementChild); },
-          // The stage that opens lower than two fifths down the window would show little of itself.
+          // The stage that was asked for has to be in sight, and the page moves no further than that takes. A row
+          // that fits in the window stays where it is. Otherwise the page moves until the end of the stage is
+          // in the window, but never so far that the line that was just pressed leaves by the top; a line that
+          // is under the top bar comes down from under it.
           settle() {
-            const { top } = stageOf(panel).getBoundingClientRect();
-            if (top < 60 || top > innerHeight * .4) panel.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+            const stage = stageOf(panel), box = stage.getBoundingClientRect();
+            const head = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+            const room = panel.getBoundingClientRect().top - head;
+            const past = box.bottom - parseFloat(getComputedStyle(stage).paddingBottom) + 16 - innerHeight;
+            const by = room < 0 ? room : Math.min(Math.max(0, past), room);
+            if (Math.abs(by) > 8) scrollBy({ top: by, behavior: still ? "auto" : "smooth" });
           },
           // The row under this one takes the stage, in the same place in the window. The last row of a part
           // starts again instead, and so does a row whose reader is already past it.
