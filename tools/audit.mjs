@@ -100,8 +100,8 @@ if (simulation?.clips?.map(clip => clip.id).join(",") !== "M01,T15")
 const sizes = SITE.world.filter(row => row.id !== "manipulation" && row.id !== "simulation")
   .map(row => row.groups ? row.groups.flatMap(group => group.clips).length : row.clips.length);
 const robotics = SITE.world.find(row => row.id === "manipulation");
-if (robotics?.clips?.map(clip => clip.id).join(",") !== "E13,E02,E07")
-  gaps.push("data/site.js: keep the Robotics comparisons in order (E13, E02, E07)");
+if (robotics?.clips?.map(clip => clip.id).join(",") !== "E13,E02,E07,E08,E11,E14,E15")
+  gaps.push("data/site.js: keep the Robotics comparisons in order (E13, E02, E07, E08, E11, E14, E15)");
 if (sizes.some(size => size < 4 || size > 6))
   gaps.push(`data/site.js: give each row except Molecules and heat flow and Robotics four to six comparisons (found ${sizes.join(", ")})`);
 const byId = new Map(clips.map(clip => [clip.id, clip]));
