@@ -27,7 +27,7 @@ window.SITE = {
     agent: "edits pixels in Python",
     swept: "Same rules, same keys. Only the words changed.",
     groups: [
-      { id: "video", name: "Video generation and editing", cases: [
+      { id: "video", name: "Video generation", cases: [
         { id: "H02", edit: true, name: "Change the yellow dress to navy",
           ask: "Change the yellow dress to navy. Keep all three presenters in view.",
           input: "your video",
