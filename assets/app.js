@@ -2364,7 +2364,7 @@
   }
   autohideNav();
 
-  // Keep old section links and send retired examples to their discipline.
+  // Keep old links working when a section moves or a comparison is replaced.
   const oldRows = new Map([
     ["world-portrait", "world-editing"], ["world-cause", "world-dynamics"],
     ["world-laws", "world-thermal"], ["world-microfluidics", "world-fluids"],
@@ -2372,10 +2372,11 @@
     ["case-W10", "world-waves"],
     ["case-B08", "world-fields"],
     ["case-V07", "world-reasoning"], ["case-M02", "world-chemistry"],
-    ["case-E14", "world-manipulation"], ["case-E15", "world-manipulation"]
+    ["case-E14", "case-E19"]
   ]);
   function follow() {
     const id = location.hash.slice(1), key = oldRows.get(id) || id;
+    if (key !== id && caseLinks.has(key)) history.replaceState(history.state, "", "#" + key);
     const target = caseLinks.get(key)?.() || document.getElementById(key);
     if (!target) return;
     // A link to a row, or to a case of it, opens its stage.
