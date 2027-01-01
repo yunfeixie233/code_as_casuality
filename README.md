@@ -52,7 +52,7 @@ action-conditioned world model.
   (`input`), and a world that takes keys names its film (`film`) and shows lines of its rules file.
 - `parts` in `data/site.js` is the page: each part lists its rows by `id`, in the order they are shown.
   Moving a row to another part, or changing the order, is an edit of those lists. The sidebar follows them.
-- The black band at the end is the wall (`wall()` in `assets/app.js`): every case in `films` and every world
+- The band of drifting pictures at the end is the wall (`wall()` in `assets/app.js`): every case in `films` and every world
   in `acts`, as tiles that drift to the left. A tile plays the case's result when pointed at and opens its
   walkthrough on a click. How fast it drifts is `STEP`, and the sizes of the tiles are `SIZES`.
 
