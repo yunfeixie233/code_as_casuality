@@ -372,6 +372,8 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .duo-trio{display:grid;gap:0 var(--gap);grid-template-columns:minmax(0,1fr);justify-items:center}
 .duo-side,.agent{min-width:0;margin:0;width:100%;text-align:center}
 .duo-name b{display:block;font:600 var(--fs-3)/1.25 var(--text);letter-spacing:-.01em}
+.duo-name:not(.sized) span{display:block;margin-top:2px;font:400 var(--fs-2)/1.35 var(--text)}
+.duo-name i{font-style:normal;white-space:nowrap}
 /* a name with a figure after it, on one line: the size of the rules */
 .duo-name.sized{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 8px}
 .duo-name.sized span{font:400 var(--fs-3)/1.25 var(--text);color:var(--ink2);font-variant-numeric:tabular-nums}
@@ -425,6 +427,7 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 @media (max-width:640px){
   .duo-top{flex-direction:column;align-items:flex-start}
   .duo:not(.acts) .duo-name b{font-size:var(--fs-2);text-wrap:balance}
+  .duo:not(.acts) .duo-name span{font-size:var(--fs-1);text-wrap:balance}
   .duo:not(.acts) .duo-side p{padding:0;text-wrap:pretty}
   .duo:not(.acts) .duo-side .tile{border-radius:var(--r-m)}
   .duo:not(.acts) .ask.bubble{padding:12px 16px 14px}

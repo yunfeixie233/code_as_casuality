@@ -844,20 +844,27 @@
     const kind = el("span", { class: "ask-kind" }), ask = el("p", { class: "ask-text" });
     // The two results read the same file: one shows its left half, the other its right half.
     // An editing case also shows the video it starts from.
-    const [source, base, ours] = [["source", "Original video"], ["base", "MiniMax-H3"], ["ours", "Code as Causality"]].map(([side, name]) => {
+    const [source, base, ours] = [
+      ["source", "Original video", "Input to both results"],
+      ["base", "MiniMax-H3", "Prompt Enhancement", "by GPT-6.3 Astra"],
+      ["ours", "Code as Causality", "Pixel-editing program", "by GPT-6.3 Astra"]
+    ].map(([side, name, text, author]) => {
       const video = el("video", { playsinline: "", preload: "none" });
       video.muted = true;
       video.controls = still;
-      const cap = el("p"), title = el("b", { text: name });
-      return { video, cap, title, node: el("figure", { class: `duo-side ${side}` },
-        el("div", { class: "duo-name" }, title), el("div", { class: "tile" }, video), cap) };
+      const cap = el("p");
+      const note = el("span", {}, text, ...(author ? [" ", el("i", { text: author })] : []));
+      return { video, cap, note, node: el("figure", { class: `duo-side ${side}` },
+        el("div", { class: "duo-name" }, el("b", { text: name }), note), el("div", { class: "tile" }, video), cap) };
     });
+    const defaultBaselineNote = [...base.note.childNodes];
+    const defaultGuidedNote = [...ours.note.childNodes];
     const link = el("a", { class: "case-link", title: "Link to this example" });
     link.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
     const law = el("div", { class: "law" }, lawTitle, lawCode), pointer = arrow();
     const flow = el("div", { class: "agent-flow" }, law, pointer);
     const agent = el("div", { class: "agent" },
-      el("div", { class: "duo-name" }, el("b", { text: "Coding agent" })),
+      el("div", { class: "duo-name" }, el("b", { text: "Coding agent" }), el("span", { text: "wrote this line of Python" })),
       flow);
     const full = el("button", { class: "btn", type: "button" });
     full.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8L10.4 6z" fill="currentColor"/></svg>Watch the walkthrough';
@@ -865,7 +872,7 @@
       el("div", { class: "duo-top" }, el("div", { class: "duo-prompt ask bubble" }, kind, ask), full),
       source.node, base.node, agent, ours.node));
     const tile = $(".tile", ours.node), rival = $(".tile", base.node);
-    const point = () => aim(pointer, flow, law, tile, rival, base.title);
+    const point = () => aim(pointer, flow, law, tile, rival, base.note);
 
     const waiting = new Set();
     // Pausing one video stops every video of this comparison, all on the same frame.
@@ -913,6 +920,8 @@
       ask.replaceChildren(...joined(clip.ask));
       lawTitle.textContent = clip.law[0];
       lawCode.replaceChildren(codeText(clip.law[1], 0, clip.law[1].length));
+      base.note.replaceChildren(...(clip.baselineNote ? [clip.baselineNote] : defaultBaselineNote));
+      ours.note.replaceChildren(...(clip.guidedNote ? [clip.guidedNote] : defaultGuidedNote));
       base.cap.replaceChildren(units(clip.base));
       ours.cap.replaceChildren(units(clip.ours));
     }
@@ -1070,13 +1079,16 @@
   function acts(row) {
     const file = (clip, leaf) => `${MEDIA}world/${clip.id}-${clip.style}/${leaf}`;
     const lawTitle = el("b"), lawCode = el("code"), ask = el("p", { class: "ask-text" }), size = el("span");
-    const [draft, ours] = [["base draft", "Program’s draft", "draft"], ["ours", "Code as Causality", "film"]].map(([side, name, leaf]) => {
+    const [draft, ours] = [
+      ["base draft", "Program’s draft", "What the rules drew", "draft"],
+      ["ours", "Code as Causality", "MiniMax-H3 paints the same frames", "film"]
+    ].map(([side, name, text, leaf]) => {
       const video = el("video", { playsinline: "", preload: "none" });
       video.muted = true;
       video.controls = still;
-      const cap = el("p");
-      return { video, cap, leaf, node: el("figure", { class: `duo-side ${side}` },
-        el("div", { class: "duo-name" }, el("b", { text: name })), el("div", { class: "tile" }, video), cap) };
+      const cap = el("p"), note = el("span", { text });
+      return { video, cap, note, leaf, node: el("figure", { class: `duo-side ${side}` },
+        el("div", { class: "duo-name" }, el("b", { text: name }), note), el("div", { class: "tile" }, video), cap) };
     });
     const law = el("div", { class: "law" }, lawTitle, lawCode);
     const flow = el("div", { class: "agent-flow" }, law);
