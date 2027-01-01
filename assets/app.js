@@ -832,6 +832,7 @@
   }
 
   // One row of comparisons: a stage for the case in view, and a button for every case of the row.
+  const caseLinks = new Map();
   function comparison(cuts, row) {
     const groups = row.groups || [{ name: "", clips: row.clips }];
     const clips = groups.flatMap(group => group.clips);
@@ -853,6 +854,9 @@
         el("div", { class: "duo-name" }, el("b", { text: name }), note), el("div", { class: "tile" }, video), cap) };
     });
     const defaultBaselineNote = [...base.note.childNodes];
+    const defaultGuidedNote = [...ours.note.childNodes];
+    const link = el("a", { class: "case-link", title: "Link to this example" });
+    link.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
     const law = el("div", { class: "law" }, lawTitle, lawCode), pointer = arrow();
     const flow = el("div", { class: "agent-flow" }, law, pointer);
     const agent = el("div", { class: "agent" },
@@ -884,7 +888,8 @@
         clearTimeout(turn);
         // Where cases differ in height, the next one moves everything below the stage. A reader who is already
         // past the stage, with only its end left in the upper half of the window, sees this case again instead.
-        if (!fixed && duo.getBoundingClientRect().bottom < innerHeight / 2) {
+        // A direct link keeps its comparison in view for another look.
+        if (location.hash === link.hash || (!fixed && duo.getBoundingClientRect().bottom < innerHeight / 2)) {
           pair.over = false;
           pair.videos.forEach(v => { v.currentTime = 0; });
           return start(pair);
@@ -909,6 +914,7 @@
       lawTitle.textContent = clip.law[0];
       lawCode.replaceChildren(codeText(clip.law[1], 0, clip.law[1].length));
       base.note.replaceChildren(...(clip.baselineNote ? [clip.baselineNote] : defaultBaselineNote));
+      ours.note.replaceChildren(...(clip.guidedNote ? [clip.guidedNote] : defaultGuidedNote));
       base.cap.replaceChildren(units(clip.base));
       ours.cap.replaceChildren(units(clip.ours));
     }
@@ -954,6 +960,8 @@
     const buttons = new Map(), rests = new Map();
     function show(clip) {
       current = clip;
+      link.href = `#case-${clip.id}`;
+      link.setAttribute("aria-label", `Link to this example. ${clip.ask}`);
       clearTimeout(turn);
       pair.over = false;
       duo.classList.remove("turn");
@@ -1014,6 +1022,10 @@
       ...groups.map(group => {
         const list = el("div", { class: "case-list" }, ...group.clips.map(clip => {
           const [button, rest] = caseButton(clip, cuts, pick);
+          caseLinks.set(`case-${clip.id}`, () => {
+            show(clip);
+            return duo.closest(".wm");
+          });
           buttons.set(clip.id, button);
           rests.set(clip.id, rest);
           return button;
@@ -1038,7 +1050,7 @@
     }).observe(duo);
     document.fonts?.ready.then(reserve);
     return el("article", { class: "wm", id: `world-${row.id}` },
-      el("div", { class: "wm-head" }, el("h3", { text: row.title })), duo, cases);
+      el("div", { class: "wm-head" }, el("h3", { text: row.title }), link), duo, cases);
   }
 
   /* ---------- worlds that take keys ---------- */
@@ -1594,10 +1606,15 @@
   }
   autohideNav();
 
-  // The sections get their height after load.
+  // Keep links to the former sections working after moving their cases.
+  const oldRows = new Map([
+    ["world-portrait", "world-editing"], ["world-cause", "world-dynamics"],
+    ["world-laws", "world-thermal"], ["world-microfluidics", "world-fluids"],
+    ["world-micro", "world-chemistry"]
+  ]);
   function follow() {
     const id = location.hash.slice(1);
-    const target = id && document.getElementById(id);
+    const target = caseLinks.get(id)?.() || document.getElementById(oldRows.get(id) || id);
     if (target) target.scrollIntoView();
   }
   addEventListener("hashchange", follow);

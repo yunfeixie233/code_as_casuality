@@ -56,6 +56,18 @@ action-conditioned world model.
   in `acts`, as tiles that drift to the left. A tile plays the case's result when pointed at and opens its
   walkthrough on a click. How fast it drifts is `STEP`, and the sizes of the tiles are `SIZES`.
 
+## Classifying comparisons
+
+The three parts describe the task. For a world modeling example, use the physical or chemical
+phenomenon that decides whether the result is correct. An edit that removes a collision belongs
+in dynamics. Changing a dress color belongs in scene editing. Use one home per comparison.
+For example, classify a draining soap film by its interference colors under optics, and a
+vibrating plate by its nodal lines under mechanical waves. The input format is a separate field.
+
+Keep the clip ID when a case moves. The link beside a row heading targets the current example
+(e.g. `#case-C13`) and keeps it playing. A regular row link cycles through the examples.
+When renaming a row, preserve its former anchor in `oldRows` in `assets/app.js`.
+
 ## Adding a case
 
 1. Put its walkthrough in `media/films/` and its cuts in `media/cut/`, named by the case ID.
@@ -68,8 +80,12 @@ action-conditioned world model.
    draft and the result at that frame), `-render.mp4` (noise over the draft, clearing to the result),
    `-ours.mp4` (the result, unless the case names a `film`), `-loop.mp4` and `-loop.jpg` (its button), and
    `stage` in `data/cuts.json`: the frame size and the seconds of `first` and `ours`.
-3. Run `node tools/audit.mjs`. It fails if the page asks for a file that is not there.
-4. Run `node tools/bump.mjs`.
+3. Mirror the row titles, order, clips and input modes in `data/sources/cases.json` and
+   `data/sources/teasers.json`. Record the source revision, paired outputs and program lines.
+   Check the baseline's prompt setting in the run metadata. Use `baselineNote` to override the
+   default enhanced-prompt credit when needed and `guidedNote` for a different coding setup.
+4. Run `node tools/audit.mjs` to check the files and the gallery records.
+5. Run `node tools/bump.mjs`.
 
 ## Circles on a comparison
 

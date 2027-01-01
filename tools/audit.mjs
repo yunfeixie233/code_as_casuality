@@ -67,6 +67,32 @@ for (const cfg of heroes) {
     if (!fs.readFileSync(at(`world/scenes/${cfg.id}.rules.js`), "utf8").includes(line)) gaps.push(`world/scenes/${cfg.id}.rules.js has no line: ${line}`);
   }
 }
+// A clip has one home in the gallery and one walkthrough. Check the two source lists
+// against the public rows so moves and replacements cannot leave an old catalog behind.
+const byId = new Map(clips.map(clip => [clip.id, clip]));
+if (byId.size !== clips.length) gaps.push("data/site.js: a case ID occurs in multiple comparisons");
+const films = new Map(SITE.films);
+if (films.size !== SITE.films.length) gaps.push("data/site.js: a walkthrough is listed twice");
+for (const { id, ask } of clips) if (films.get(id) !== ask) gaps.push(`data/site.js: missing or mismatched walkthrough for ${id}`);
+for (const id of films.keys()) if (!byId.has(id)) gaps.push(`data/site.js: no comparison for walkthrough ${id}`);
+for (const name of ["cases", "teasers"]) {
+  const file = `data/sources/${name}.json`;
+  const groups = JSON.parse(fs.readFileSync(at(file), "utf8"));
+  if (groups.length !== SITE.world.length) gaps.push(`${file}: unexpected row count`);
+  for (const [i, row] of SITE.world.entries()) {
+    const actual = groups[i];
+    const expected = row.groups ? row.groups.flatMap(group => group.clips) : row.clips;
+    if (actual?.title !== row.title || actual?.clips?.length !== expected.length) {
+      gaps.push(`${file}: check the title and size of ${row.id}`);
+      continue;
+    }
+    for (const [j, clip] of expected.entries()) {
+      const record = actual.clips[j];
+      if (record.id !== clip.id || record.title !== clip.ask || (record.mode === "v2v") !== Boolean(clip.edit))
+        gaps.push(`${file}: check the ID, title and input mode of ${clip.id} in ${row.id}`);
+    }
+  }
+}
 // The page shows a row only if a part names it, and each part of the teaser leads to a part of the page.
 const rowIds = new Set([...SITE.world.map(row => row.id), SITE.acts.id]), placed = SITE.parts.flatMap(part => part.rows);
 for (const id of placed) if (!rowIds.has(id)) gaps.push(`data/site.js: a part names the row "${id}", which does not exist`);
