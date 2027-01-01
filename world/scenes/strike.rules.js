@@ -123,19 +123,19 @@ export function describe(rows, from, to) {
   const part = rows.slice(from, to), first = part[0], last = part[part.length - 1];
   const side = part.reduce((sum, row) => sum + row[15], 0) / part.length, back = part.some(row => row[14] < 0), walks = part.some(row => row[14] > 0);
   const sky = part.some(row => row[13] > 0) ? " A fork of lightning splits the clouds and lights the whole moor white for an instant." : "";
-  const one = " Exactly one golem is in the picture, seen once, with no doubles; there is no other creature and no person on the moor.";
+  const one = " Exactly one such creature is in the picture, seen once, with no doubles; there is no other creature and no person on the moor.";
   if (first[11] > 0) {
-    return `The smoke drifts away on the wind and the last clods of earth fall back. The golem is gone for good: where it stood there is now a wide, deep crater blasted into the ground, black scorched earth with a rim of thrown-up soil, a few embers glowing in it, steaming in the rain. ${walks ? "The viewer walks forward to the edge of the crater, stops there and looks down into it" : "The viewer stands and looks at the crater"}: for the last second nothing moves but the rain.${sky}`;
+    return `The smoke drifts away on the wind and the last clods of earth fall back. The creature is gone for good: where it stood there is now a wide, deep crater blasted into the ground, black scorched earth with a rim of thrown-up soil, a few embers glowing in it, steaming in the rain. ${walks ? "The viewer walks forward to the edge of the crater, stops there and looks down into it" : "The viewer stands and looks at the crater"}: for the last second nothing moves but the rain.${sky}`;
   }
   const told = [];
-  if (!first[7]) told.push("Out of the rain a hulking golem of cracked black volcanic rock, taller than a person, with molten orange light glowing in the cracks of its body and in a hollow in its chest, lumbers straight at the viewer across the wet grass.");
-  else if (first[7] < FOE.blows) told.push("The golem charges at the viewer again, faster than before, throwing up spray.");
-  if (Math.abs(side) > 0.12) told.push(`The viewer sidesteps to the ${side > 0 ? "right" : "left"}, keeping the golem in the middle of the picture, so the moor behind it slides to the ${side > 0 ? "left" : "right"}.`);
+  if (!first[7]) told.push("Out of the rain a towering creature of living rock, taller than a person, comes straight at the viewer across the wet grass with heavy steps: rough, wet, black basalt like cooled lava, split by deep cracks in which molten rock glows orange, with a furnace glow in a hollow of its chest.");
+  else if (first[7] < FOE.blows) told.push("The creature charges at the viewer again, faster than before, throwing up spray.");
+  if (Math.abs(side) > 0.12) told.push(`The viewer sidesteps to the ${side > 0 ? "right" : "left"}, keeping the creature in the middle of the picture, so the moor behind it slides to the ${side > 0 ? "left" : "right"}.`);
   if (last[7] > first[7]) {
-    told.push(`It stops an arm's length away and the glow in its chest flares bright orange. The viewer swings the crystal sword once, from the upper right down to the lower left: the blow lands in a burst of sparks and spray, the glow in its chest dies down, and the golem is knocked ${last[7] >= FOE.blows ? "far back, skidding through the puddles, and stays where it stops, hunched over" : "back several steps, sliding over the wet grass, and stands swaying"}.`);
+    told.push(`It stops an arm's length away and the glow in its chest flares bright orange. The viewer swings the crystal sword once, from the upper right down to the lower left: the blow lands in a burst of sparks and spray, the glow in its chest dies down, and the creature is knocked ${last[7] >= FOE.blows ? "far back, skidding through the puddles, and stays where it stops, hunched over" : "back several steps, sliding over the wet grass, and stands swaying"}.`);
   }
   if (last[11] > 0) {
-    told.push(`The golem does not come again. It stands where it stopped, and its whole body flashes white-hot, on and off, faster and faster, steam pouring off it in the rain${back ? ", while the viewer backs away from it" : ""}. Then it blows itself apart in one huge explosion: a blinding white flash, a rolling orange fireball, and earth and stones thrown high into the air.`);
+    told.push(`The creature does not come again. It stands where it stopped, and its whole body flashes white-hot, on and off, faster and faster, steam pouring off it in the rain${back ? ", while the viewer backs away from it" : ""}. Then it blows itself apart in one huge explosion: a blinding white flash, a rolling orange fireball, and earth and stones thrown high into the air.`);
   }
   return told.join(" ") + sky + one;
 }
