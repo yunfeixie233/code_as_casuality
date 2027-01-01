@@ -276,10 +276,10 @@ window.SITE = {
           law: ["Fade the flame on contact.", "extinguish=float(smooth((t-contact+1)/2.))"],
           base: "The flame grows brighter as the match sinks deeper into the water.",
           ours: "The flame goes out as the tip enters the water and stays out." },
-        { id: "T15", chip: "Heat flow", ask: "Compare heat flow through rock wool, steel and wood",
-          law: ["Advance each column at its own speed.", "origin = first_tip - speeds[p]*t"],
-          base: "All three sets of arrows rise at nearly the same speed.",
-          ours: "The arrows rise fastest over steel, slower over wood and slowest over rock wool." },
+        { id: "T18", chip: "Fizzing tablets", ask: "Drop identical fizzing tablets into ice water and hot water",
+          law: ["Shorten the lifetime in hot water.", "life = 10.0 if hot else 44."],
+          base: "Both tablets rise back up and stay almost the same size.",
+          ours: "The tablet in hot water dissolves first. A piece remains at the bottom of the cold glass." },
         { id: "T17", chip: "Honey viscosity", ask: "Pour warm and chilled honey side by side",
           law: ["Delay contact with the plate.", "contact=float(smooth((f-109.)/5.))"],
           base: "Both streams reach the plate in quick succession.",
@@ -408,7 +408,11 @@ window.SITE = {
           baselineNote: "Image to video",
           law: ["Fold the flat bonds into a tetrahedron.", "dirs = planar*(1.0-fold)+tetra*fold"],
           base: "The outer atoms turn into nitrogen, labeled N, and acquire extra bonds.",
-          ours: "Four hydrogens, labeled H, each bond to the same carbon." }
+          ours: "Four hydrogens, labeled H, each bond to the same carbon." },
+        { id: "T15", chip: "Heat flow", ask: "Compare heat flow through rock wool, steel and wood",
+          law: ["Advance each column at its own speed.", "origin = first_tip - speeds[p]*t"],
+          base: "All three sets of arrows rise at nearly the same speed.",
+          ours: "The arrows rise fastest over steel, slower over wood and slowest over rock wool." }
       ]
     },
     {
@@ -500,7 +504,7 @@ window.SITE = {
     ["D01", "Compare capillary rise in water and oil"],
     ["D03", "Pour oil and food coloring into water"],
     ["T01", "Lower a lit match into a glass of water"],
-    ["T15", "Compare heat flow through rock wool, steel and wood"],
+    ["T18", "Drop identical fizzing tablets into ice water and hot water"],
     ["T17", "Pour warm and chilled honey side by side"],
     ["D02", "Drop water onto a 250 °C pan"],
     ["T16", "Show sunlit pavement and grass through a thermal camera"],
@@ -526,6 +530,7 @@ window.SITE = {
     ["M03", "Shake a yellow indicator solution"],
     ["S03", "Lift a warm hand from the desk"],
     ["M01", "Build a methane molecule"],
+    ["T15", "Compare heat flow through rock wool, steel and wood"],
     ["E13", "Put the pink flowers in the vase"],
     ["E02", "Turn the chair 180 degrees"],
     ["E07", "Roll dough with two grippers"]

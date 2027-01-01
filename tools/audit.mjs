@@ -71,8 +71,8 @@ for (const cfg of heroes) {
 // against the public rows so moves and replacements cannot leave an old catalog behind.
 // The keyboard demos live in SITE.acts and do not count as model comparisons.
 const simulation = SITE.world.find(row => row.id === "simulation");
-if (simulation?.clips?.map(clip => clip.id).join(",") !== "S03,M01")
-  gaps.push("data/site.js: keep the handprint and methane comparisons together in Simulation");
+if (simulation?.clips?.map(clip => clip.id).join(",") !== "S03,M01,T15")
+  gaps.push("data/site.js: keep the handprint, methane and heat flow comparisons together in Simulation");
 const sizes = SITE.world.filter(row => row.id !== "manipulation" && row.id !== "simulation")
   .map(row => row.groups ? row.groups.flatMap(group => group.clips).length : row.clips.length);
 const robotics = SITE.world.find(row => row.id === "manipulation");

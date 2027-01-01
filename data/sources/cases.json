@@ -3154,18 +3154,18 @@
         }
       },
       {
-        "id": "T15",
-        "title": "Compare heat flow through rock wool, steel and wood",
+        "id": "T18",
+        "title": "Drop identical fizzing tablets into ice water and hot water",
         "mode": "t2v",
-        "rev": "39079f876d6c2ec3",
-        "fast": "172e9c8705058e98",
-        "case": "scivb_25400be0d7ba9f2084cb7453dbbb1d2cae3bb20ac",
+        "rev": "4817159969836028",
+        "fast": "29f4c28715f0a41b",
+        "case": "scivb_bb55a7b75c34749ecc3c41ec6092730ea4ab1d0f",
         "benchmark": "sci_vbench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
           "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
-          "baseline": "sci_vbench/minimax_h3_768p/scivb_25400be0d7ba9f2084cb7453dbbb1d2cae3bb20ac.mp4",
-          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_25400be0d7ba9f2084cb7453dbbb1d2cae3bb20ac.mp4",
+          "baseline": "sci_vbench/minimax_h3_768p/scivb_bb55a7b75c34749ecc3c41ec6092730ea4ab1d0f.mp4",
+          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_bb55a7b75c34749ecc3c41ec6092730ea4ab1d0f.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
           "width": 1344,
           "height": 768,
@@ -3173,18 +3173,19 @@
           "fps": 24.0
         },
         "program": {
-          "path": "scivb_25400be0d7ba9f2084cb7453dbbb1d2cae3bb20ac/edit_video.py",
-          "sha256": "e831c884aaeb3099a108cdab2f93234f933c4cf1b240a40ecd529a89af3ffed3",
+          "path": "scivb_bb55a7b75c34749ecc3c41ec6092730ea4ab1d0f/edit_video.py",
+          "sha256": "1db81c4747cf56b8f2e46c376958d159e02b669de91d32187fb5d8607d0fae08",
           "lines": [
-            93,
-            95,
-            129
+            106,
+            94,
+            96
           ],
-          "highlight": 129
+          "highlight": 94
         },
         "comparison": {
-          "frame": 155,
-          "circles": false
+          "frame": 340,
+          "circles": false,
+          "start_frame": 48
         }
       },
       {
@@ -4861,6 +4862,40 @@
               ]
             ]
           },
+          "circles": false
+        }
+      },
+      {
+        "id": "T15",
+        "title": "Compare heat flow through rock wool, steel and wood",
+        "mode": "t2v",
+        "rev": "39079f876d6c2ec3",
+        "fast": "172e9c8705058e98",
+        "case": "scivb_25400be0d7ba9f2084cb7453dbbb1d2cae3bb20ac",
+        "benchmark": "sci_vbench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+          "baseline": "sci_vbench/minimax_h3_768p/scivb_25400be0d7ba9f2084cb7453dbbb1d2cae3bb20ac.mp4",
+          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_25400be0d7ba9f2084cb7453dbbb1d2cae3bb20ac.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
+          "width": 1344,
+          "height": 768,
+          "frames": 362,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "scivb_25400be0d7ba9f2084cb7453dbbb1d2cae3bb20ac/edit_video.py",
+          "sha256": "e831c884aaeb3099a108cdab2f93234f933c4cf1b240a40ecd529a89af3ffed3",
+          "lines": [
+            93,
+            95,
+            129
+          ],
+          "highlight": 129
+        },
+        "comparison": {
+          "frame": 155,
           "circles": false
         }
       }

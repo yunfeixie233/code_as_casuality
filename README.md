@@ -69,7 +69,7 @@ For example, classify a draining soap film by its interference colors under opti
 vibrating plate by its nodal lines under mechanical waves. The input format is a separate field.
 
 Keep the three Robotics examples in order (E13 flowers, E02 chair, E07 dough).
-Keep the two supplemental Simulation examples together (S03 handprint, M01 methane).
+Keep the Simulation examples together (S03 handprint, M01 methane, T15 heat flow).
 Use the same number of examples in each other comparison row. Choose four or five
 distinct cases whose differences are easy to see at playback speed. Check both results against the prompt,
 the original input for an edit, and the benchmark reference or scores when available.
