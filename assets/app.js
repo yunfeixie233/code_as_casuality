@@ -859,11 +859,9 @@
     const flow = el("ol", { class: M.steps[0].view === "draft" ? "mf-flow lead" : "mf-flow" }, ...steps, ...loop);
     const again = el("button", { class: "btn mf-again", type: "button", text: "Play again", hidden: "" });
     fig.style.setProperty("--ar", `${size.w}/${size.h}`);
-    // Where the page is wide the round is a diagram with a caption under it, and the list above is put away.
+    // Where the page is wide the round is a diagram, and the list above is put away.
     const art = diagram(M, size, outlines[M.id]);
-    const notes = M.steps.map((step, i) => el("li", {}, el("i", { "aria-hidden": "true", text: String(i + 1) }), el("span", { text: step.note })));
-    fig.append(el("p", { class: "mf-lede", text: M.lede }), el("div", { class: "mf-top" }, ask, again), flow, art.svg,
-      el("ol", { class: "pf-cap" }, ...notes));
+    fig.append(...(M.lede ? [el("p", { class: "mf-lede", text: M.lede })] : []), el("div", { class: "mf-top" }, ask, again), flow, art.svg);
     // The diagram's pictures load when the figure is near the screen, and only if the diagram is what shows.
     let near = false;
     const wake = () => {
@@ -878,7 +876,7 @@
     // One step at a time, each when the one before it has had its say.
     const WAIT = [1700, 1500, 2400, 2500, 1900];
     let timers = [];
-    const parts = [...steps, ...loop, ...art.steps, ...notes];
+    const parts = [...steps, ...loop, ...art.steps];
     const all = () => { parts.forEach(node => node.classList.add("on")); steps.forEach(node => node.classList.add("past")); };
     function play() {
       timers.forEach(clearTimeout);
@@ -888,7 +886,7 @@
       void fig.offsetWidth;
       let t = 120;
       steps.forEach((node, i) => {
-        timers.push(setTimeout(() => { [node, art.steps[i], notes[i]].forEach(part => part.classList.add("on")); if (i) steps[i - 1].classList.add("past"); }, t));
+        timers.push(setTimeout(() => { [node, art.steps[i]].forEach(part => part.classList.add("on")); if (i) steps[i - 1].classList.add("past"); }, t));
         t += WAIT[i % WAIT.length];
       });
       loop.forEach(node => timers.push(setTimeout(() => node.classList.add("on"), t - 700)));
@@ -1784,7 +1782,7 @@
   const reveals = new WeakMap();
   const groupName = group => group.short || group.title.join(" ");
   const lines = texts => texts.flatMap((line, i) => [...(i ? [" "] : []), el("span", { class: "ln", text: line })]);
-  function apps(cuts, records) {
+  function apps(cuts, records, outlines) {
     const A = SITE.apps;
     const isSim = row => SITE.simulations.includes(row);
     function build(row, host) {
@@ -1851,10 +1849,17 @@
         ...(lede ? [el("p", { class: "lede", text: lede })] : []),
         list);
     }
-    const sections = A.groups.map(group => el("section", { class: "world wrap", id: group.id },
-      el("h2", { class: "group-head" }, ...lines(group.title)),
-      ...(group.lede ? [el("p", { class: "lede", text: group.lede })] : []),
-      ...group.parts.map(item => part(item, item.title || groupName(group)))));
+    // A group that names a pipeline has that figure between its lede and its examples.
+    const figures = [];
+    const sections = A.groups.map(group => {
+      const fig = group.pipeline && el("div", { class: "mf-fig", id: group.pipeline });
+      if (fig) figures.push([fig, SITE[group.pipeline]]);
+      return el("section", { class: "world wrap", id: group.id },
+        el("h2", { class: "group-head" }, ...lines(group.title)),
+        ...(group.lede ? [el("p", { class: "lede" }, ...lines([group.lede].flat()))] : []),
+        ...(fig ? [fig] : []),
+        ...group.parts.map(item => part(item, item.title || groupName(group))));
+    });
 
     // The overview: the three groups side by side, so the whole range is in sight before the examples begin.
     // A part with several rows has a tile for each row, which goes through the cases of that row. A part with
@@ -1905,6 +1910,8 @@
     const lede = A.lede.replace("{cases}", count(tiles));
     $("#parts").append(el("section", { class: "apps wrap", id: "apps" },
       el("h2", { class: "hl-head", text: A.title }), el("p", { class: "lede", text: lede }), map), ...sections);
+    // A figure is drawn once it is on the page.
+    figures.forEach(([fig, M]) => pipeline(fig, M, outlines, cuts));
 
     // One tile at a time plays the result of its case, and the light moves on to another tile. The tile under
     // the pointer keeps it. Where motion is not wanted, the tiles stay as they are.
@@ -2229,7 +2236,7 @@
   // floating button that names the section in view and opens the same list.
   function sidebar() {
     // A part of the page, then its rows. A row's third entry names the part it belongs to.
-    const items = [["how", "Pipeline"], ["why", "Method"], ["rules", "Heuristic pipeline"], ["benchmarks", "Benchmarks"], ["apps", "Applications"],
+    const items = [["how", "Pipeline"], ["why", "Method"], ["benchmarks", "Benchmarks"], ["apps", "Applications"],
       ...SITE.apps.groups.flatMap(group => [[group.id, groupName(group)], ...group.parts.flatMap(part => [
         ...(part.title ? [[part.id, part.title]] : []),
         // A part with one row is that row.
@@ -2358,10 +2365,8 @@
       for (const [id, cut] of Object.entries(cuts)) if (cut.rev) revisions.set(id, cut.rev);
       hero(outlines, cuts);
       pipeline($("#method"), SITE.method, outlines, cuts);
-      pipeline($("#rulesFig"), SITE.rules, outlines, cuts);
-      $("#rulesTitle").replaceChildren(...lines(SITE.rules.title));
       bench();
-      apps(cuts, records);
+      apps(cuts, records, outlines);
       wall(cuts, records);
       sidebar();
       follow();

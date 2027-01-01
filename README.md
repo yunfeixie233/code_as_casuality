@@ -74,7 +74,8 @@ the benchmarks, and then the downstream applications with an overview above thei
   border. `data/sources/hero.json` records the files, the program lines and the tracks.
 - `method` and `rules` in `data/site.js` are the two pipeline figures. Both are drawn by `pipeline()` in
   `assets/app.js`, so they look alike: a prompt, then numbered steps on a rail (five for the method, six for the rules),
-  each with a picture of one case. Where the page is wide the figure is a diagram with two lanes, each a dashed line: latent above and
+  each with a picture of one case. The method has its own section. The rules are inside the heuristic world
+  model group: a group in `apps` that names a `pipeline` has that figure between its lede and its examples. Where the page is wide the figure is a diagram with two lanes, each a dashed line: latent above and
   pixel below (`marks.axis`). A box is centred on the line of the space it is in, the frozen model works along
   the latent line (from noise, through its denoising steps, to a latent with no noise left, drawn as a dot), and
   the only arrows from one line to the other are the encode and the decode. A prompt or a

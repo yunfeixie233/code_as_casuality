@@ -58,7 +58,7 @@ window.SITE = {
           steps: [["Fill in the tabletop behind the ball.", "plate=p1*(1.-mix[...,None])+p0*mix[...,None]"], ["Move the remaining ball along the table.", "x+=vx*h"], ["Set its height above the surface.", "y=ground-height"]] },
         // A simulation task (`simulations` below), under its id there. Its run is two tanks, one above the other,
         // so its clips sit between two bands of their own background to fill the stage.
-        { id: "F01", chip: "Flushing", name: "Flush two tanks with the outlet on opposite sides",
+        { id: "F01", chip: "Fluid", name: "Flush two tanks with the outlet on opposite sides",
           ask: "Move the outlet and compare how fast fresh water replaces old water.",
           input: "the model’s first take",
           tags: ["Fresh water enters at the outlets", "SAM 3 tracks the water and the arrows", "The program’s draft", "Rendered by the same model"],
@@ -106,7 +106,7 @@ window.SITE = {
       ] },
       // An interactive world model with action control: the worlds that take keys.
       { id: "action", title: ["Heuristic", "world model"],
-        lede: "Worlds you steer with keys. Rules written in code answer each key, and the video model paints what they draw.",
+        lede: ["Rules keep the world consistent.", "The video model makes it look real."], pipeline: "rules",
         parts: [
           { id: "action-rows", rows: ["actions"] }
         ] }
@@ -162,19 +162,14 @@ window.SITE = {
     code: "final=render(math.pi)",
     steps: [
       { view: "first", name: "Initial video", by: "video model",
-        note: "The frozen video model denoises random noise in latent space and decodes the result: its first take. Or start from your own video.",
         text: "We start with a clip from the video model, or your own video for editing. Here, the room looks real, but the chair stops turning halfway." },
       { view: "track", name: "Track objects", by: "SAM 3",
-        note: "SAM 3 tracks the objects the agent names.",
         text: "The agent spots the key objects in the scene, and SAM 3 outlines and tracks each one across every frame so code can control them." },
       { view: "draft", name: "Write code", by: "coding agent",
-        note: "The agent writes a short Python program that moves the tracked pixels into a rough draft.",
         text: "The agent writes a short Python program to move the tracked pixels, turning the chair a full 180° and creating a rough draft video." },
       { view: "noise", name: "Redraw", by: "video model",
-        note: "The draft is encoded and noise is added only where it changed. The frozen video model denoises that area, and the result is decoded into the final video.",
         text: "We add noise only where the draft changed. The video model redraws that area for natural lighting and leaves the rest of the room untouched." },
       { view: "check", name: "Review", by: "coding agent",
-        note: "The agent compares the three clips, then accepts the result or runs one more round.",
         text: "The agent compares the initial, draft, and final clips. It either accepts the result or tries one more round to adjust the code or rendering." }
     ],
     triplet: ["initial", "draft", "final"],
@@ -192,27 +187,19 @@ window.SITE = {
   // arrows that go from one lane to the other, and `denoise` what the frozen model does along the latent lane.
   rules: {
     id: "drive", kind: "Scripted keys", ask: "Gas, right turn, brake for the red light, left turn",
-    title: ["Rules keep the world consistent.", "The video model makes it look real."],
-    lede: "How the same workflow becomes a heuristic world model you steer with keys.",
     sig: "function step(s, act) {", code: "car.v = Math.max(0, car.v + pull * DT);",
     steps: [
       { view: "draft", name: "Write the rules", by: "coding agent", shots: ["draft.jpg"],
-        note: "A coding agent writes the rules once: how the car moves, when the light changes.",
         text: "A coding agent writes the rules once, in code: how the car moves, when the light changes." },
       { view: "keys", name: "Press a key", by: "you", shots: ["draft.jpg"], chip: "W: gas",
-        note: "Each key goes straight to the code, with no language model in between.",
         text: "Each key goes straight to the code, so the world answers at once." },
       { view: "shot", name: "Draw the draft", by: "rules", shots: ["draft.jpg"],
-        note: "The rules keep the state, draw every frame as a simple draft, and mark each object in it.",
         text: "The code tracks the car and the light, draws each frame as a simple draft, and marks where each object is." },
       { view: "shot", name: "Paint", by: "video model", shots: ["draft.jpg", "final.jpg"], say: ["Prompt", "A quiet town in late sun"],
-        note: "The draft is encoded and noised, with less noise on the marked objects so they stay in place. The frozen video model denoises it under a prompt, and the result is decoded.",
         text: "The video model turns the draft into a street that looks real. The marked objects get less noise, so they stay where the rules put them." },
       { view: "track", name: "Track", by: "SAM 3", shots: ["final.jpg"],
-        note: "SAM 3 tracks the car in the painted video, to check it against the rules’ state.",
         text: "SAM 3 tracks the car in the painted video. Its overlap with the rules’ mark says how much of the state the painting kept." },
       { view: "shot", name: "Change the prompt", by: "video model", shots: ["final.jpg", "world/drive-town/swept.jpg"], say: ["New prompt", "A neon boulevard at midnight"],
-        note: "A new prompt gives a new look, with the same rules and the same keys.",
         text: "A new prompt, a new look. The rules and the keys stay the same." }
     ],
     marks: { axis: ["latent", "pixel"], encode: "encode", denoise: "denoise", decode: "decode", state: "state, every frame", act: "act", noise: ["add noise over", "the whole draft"], again: "frozen video model paints" }
@@ -248,7 +235,7 @@ window.SITE = {
       ]
     },
     {
-      id: "sim", title: "Impossible events",
+      id: "sim", title: "Counterfactual",
       clips: [
         { id: "N01", chip: "Bicycle", ask: "Make a bicycle pedal itself",
           law: ["Keep the two pedals half a turn apart.", "near,far=O+vec,O-vec"],
