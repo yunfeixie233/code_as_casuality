@@ -1581,49 +1581,6 @@
           },
           "circles": false
         }
-      },
-      {
-        "id": "V07",
-        "title": "Find the radius of the inscribed circle",
-        "mode": "i2v",
-        "rev": "38fab9846979c125",
-        "fast": "747bdb1a1be19fcb",
-        "case": "wrb_spatial_geometry_3-b-19",
-        "benchmark": "worldreasonbench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "7f3e2248f2e1febbca5d5ccf029400fde0d26580",
-          "baseline": "worldreasonbench/minimax_h3_768p/wrb_spatial_geometry_3-b-19.mp4",
-          "guided": "worldreasonbench/video_cap_v20_48_astra/wrb_spatial_geometry_3-b-19.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/worldreasonbench_trajectories.tar.gz",
-          "width": 1216,
-          "height": 544,
-          "frames": 124,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "wrb_spatial_geometry_3-b-19/edit_video.py",
-          "lines": [
-            132,
-            160,
-            170
-          ],
-          "highlight": 160
-        },
-        "comparison": {
-          "frame": 120,
-          "baseline": {
-            "cx": 0.56,
-            "cy": 0.53,
-            "radius_norm": 0.14
-          },
-          "guided": {
-            "cx": 0.56,
-            "cy": 0.9,
-            "radius_norm": 0.14
-          },
-          "circles": false
-        }
       }
     ]
   },
@@ -2437,7 +2394,7 @@
   },
   {
     "id": "L",
-    "title": "Statics and elasticity",
+    "title": "Solid mechanics",
     "clips": [
       {
         "id": "E12",
@@ -2544,6 +2501,53 @@
               ]
             ]
           },
+          "circles": false
+        }
+      },
+      {
+        "id": "L08",
+        "title": "Increase friction eightfold as the toy car climbs",
+        "mode": "v2v",
+        "rev": "afa26786c1be64f0",
+        "fast": "e6befed0bc8c5169",
+        "case": "car_ramp_climb__edit_grippy_wheels_mid_climb",
+        "benchmark": "pcve_rigidbench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+          "baseline": "pcve_rigidbench/minimax_h3_768p/car_ramp_climb__edit_grippy_wheels_mid_climb.mp4",
+          "guided": "pcve_rigidbench/video_cap_v20_40a_r6_astra/car_ramp_climb__edit_grippy_wheels_mid_climb.mp4",
+          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/pcve_rigidbench_trajectories.tar.gz",
+          "input": {
+            "dataset": "ccmoony/PCVE-RigidBench",
+            "revision": "772f7b50c9be0648a5b5598861b70211d8b73907",
+            "path": "scenes/car_ramp_climb/cases/car_ramp_climb_baseline/video.mp4",
+            "sha256": "3edbdbd19bfccbebb9cc06b1bd94695a986594e6e3120507dc5e71336e31ca9a",
+            "scale": "1280:704"
+          },
+          "target": {
+            "dataset": "ccmoony/PCVE-RigidBench",
+            "revision": "772f7b50c9be0648a5b5598861b70211d8b73907",
+            "path": "scenes/car_ramp_climb/cases/edit_grippy_wheels_mid_climb/video.mp4",
+            "sha256": "68688036168998d08679f558ee3818012c3ea2fcad6a14caec5c5baf7eee6459"
+          },
+          "width": 1280,
+          "height": 704,
+          "frames": 96,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "car_ramp_climb__edit_grippy_wheels_mid_climb/edit_video.py",
+          "sha256": "97a3f04f6fa5ca5bd74d347a2027bc4b86761d05d266ff5e50fdb6ee0aa7b664",
+          "lines": [
+            58,
+            71,
+            72
+          ],
+          "highlight": 58
+        },
+        "comparison": {
+          "frame": 80,
           "circles": false
         }
       },
@@ -2821,6 +2825,40 @@
             "radius_norm": 0.125
           },
           "circles": true
+        }
+      },
+      {
+        "id": "L07",
+        "title": "Lower one weight onto sand and drop another of equal mass",
+        "mode": "t2v",
+        "rev": "faee951101e992a1",
+        "fast": "5ed35f12cb65eff7",
+        "case": "scivb_244da2bf47de44eb69201368b430e0f94a3688e17",
+        "benchmark": "sci_vbench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+          "baseline": "sci_vbench/minimax_h3_768p/scivb_244da2bf47de44eb69201368b430e0f94a3688e17.mp4",
+          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_244da2bf47de44eb69201368b430e0f94a3688e17.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
+          "width": 1344,
+          "height": 768,
+          "frames": 362,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "scivb_244da2bf47de44eb69201368b430e0f94a3688e17/edit_video.py",
+          "sha256": "41f0e3f8a7bdb35defa78ab9098bde9b2433576c89c12aa6235b1c40fe70d8ba",
+          "lines": [
+            85,
+            96,
+            98
+          ],
+          "highlight": 98
+        },
+        "comparison": {
+          "frame": 351,
+          "circles": false
         }
       }
     ]
@@ -3116,6 +3154,40 @@
         }
       },
       {
+        "id": "T15",
+        "title": "Compare heat flow through rock wool, steel and wood",
+        "mode": "t2v",
+        "rev": "39079f876d6c2ec3",
+        "fast": "172e9c8705058e98",
+        "case": "scivb_25400be0d7ba9f2084cb7453dbbb1d2cae3bb20ac",
+        "benchmark": "sci_vbench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+          "baseline": "sci_vbench/minimax_h3_768p/scivb_25400be0d7ba9f2084cb7453dbbb1d2cae3bb20ac.mp4",
+          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_25400be0d7ba9f2084cb7453dbbb1d2cae3bb20ac.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
+          "width": 1344,
+          "height": 768,
+          "frames": 362,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "scivb_25400be0d7ba9f2084cb7453dbbb1d2cae3bb20ac/edit_video.py",
+          "sha256": "e831c884aaeb3099a108cdab2f93234f933c4cf1b240a40ecd529a89af3ffed3",
+          "lines": [
+            93,
+            95,
+            129
+          ],
+          "highlight": 129
+        },
+        "comparison": {
+          "frame": 155,
+          "circles": false
+        }
+      },
+      {
         "id": "S03",
         "title": "Lift a warm hand from the desk",
         "case": "scivb_4d2afcfd9b2bb1cbf5197d0a9ea34fc6f9955800",
@@ -3193,6 +3265,40 @@
           "frame": 101,
           "circles": false
         }
+      },
+      {
+        "id": "T16",
+        "title": "Show sunlit pavement and grass through a thermal camera",
+        "mode": "t2v",
+        "rev": "d83d338cc6fc6a3e",
+        "fast": "304b0418491813da",
+        "case": "scivb_2f9006852be52906b7f71ccc73c6fac1f5515b86",
+        "benchmark": "sci_vbench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+          "baseline": "sci_vbench/minimax_h3_768p/scivb_2f9006852be52906b7f71ccc73c6fac1f5515b86.mp4",
+          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_2f9006852be52906b7f71ccc73c6fac1f5515b86.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
+          "width": 1344,
+          "height": 768,
+          "frames": 362,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "scivb_2f9006852be52906b7f71ccc73c6fac1f5515b86/edit_video.py",
+          "sha256": "6b69a1c86fafdba6890de9144ada695e75ddc826b2ee2c3b8d3ded5c460f516a",
+          "lines": [
+            85,
+            108,
+            116
+          ],
+          "highlight": 85
+        },
+        "comparison": {
+          "frame": 311,
+          "circles": false
+        }
       }
     ]
   },
@@ -3200,6 +3306,40 @@
     "id": "W",
     "title": "Mechanical waves",
     "clips": [
+      {
+        "id": "W09",
+        "title": "Play a low tone through a speaker with a water tube attached",
+        "mode": "t2v",
+        "rev": "e2956c5b1e2d8ba7",
+        "fast": "e4dc1ff44caea8be",
+        "case": "vsb_physics_13",
+        "benchmark": "videoscience_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_13.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_13.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 124,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "vsb_physics_13/edit_video.py",
+          "sha256": "ed0b957230f89faa1af7bb92df40e59bb0e1e7f1e472e6fbc8c8eb315f9d8a9b",
+          "lines": [
+            113,
+            137,
+            140
+          ],
+          "highlight": 140
+        },
+        "comparison": {
+          "frame": 78,
+          "circles": false
+        }
+      },
       {
         "id": "W07",
         "title": "Increase the vibration frequency of a plate covered in salt",
@@ -3231,6 +3371,47 @@
         },
         "comparison": {
           "frame": 122,
+          "circles": false
+        }
+      },
+      {
+        "id": "W10",
+        "title": "Drop one rock into a pool of lava",
+        "mode": "v2v",
+        "rev": "c2d03f80f759df7c",
+        "fast": "97458ee816ca8737",
+        "case": "CoW-0085",
+        "benchmark": "cow_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+          "baseline": "cow_bench/minimax_h3_768p/CoW-0085.mp4",
+          "guided": "cow_bench/video_cap_v20_40a_r6_astra/CoW-0085.mp4",
+          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/cow_bench_trajectories.tar.gz",
+          "input": {
+            "dataset": "SpXace/CoW-Bench",
+            "revision": "dac6e7b22ea2425195bee475392bfa0bf9177e40",
+            "path": "videos/CoW-0085.mp4",
+            "sha256": "6d243948f92af496c4ca5a9b0d9be004e5b3bc058a5a99bb36420fcf614a1fb3",
+            "scale": "832:480"
+          },
+          "width": 832,
+          "height": 480,
+          "frames": 192,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "CoW-0085/edit_video.py",
+          "sha256": "1c7cc77b704fe04baef8712a3317d16d5cc10c7cf5af80fa77a303a9b06d8dbe",
+          "lines": [
+            9,
+            114,
+            106
+          ],
+          "highlight": 114
+        },
+        "comparison": {
+          "frame": 85,
           "circles": false
         }
       },
@@ -3873,7 +4054,7 @@
   },
   {
     "id": "B",
-    "title": "Electromagnetism",
+    "title": "Electricity and magnetism",
     "clips": [
       {
         "id": "L06",
@@ -3949,6 +4130,74 @@
         },
         "comparison": {
           "frame": 121,
+          "circles": false
+        }
+      },
+      {
+        "id": "B07",
+        "title": "Rub a balloon on hair and release it against a wall",
+        "mode": "t2v",
+        "rev": "1de2bdc39508309f",
+        "fast": "7c810a46130f74f7",
+        "case": "vsb_physics_47",
+        "benchmark": "videoscience_bench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+          "baseline": "videoscience_bench/minimax_h3_768p/vsb_physics_47.mp4",
+          "guided": "videoscience_bench/video_cap_v20_48_astra/vsb_physics_47.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/videoscience_bench_trajectories.tar.gz",
+          "width": 1280,
+          "height": 704,
+          "frames": 124,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "vsb_physics_47/edit_video.py",
+          "sha256": "7ad000567578c16d7810597928c5600c170a5b2f9102c54494f9d293723e05dd",
+          "lines": [
+            207,
+            217,
+            198
+          ],
+          "highlight": 207
+        },
+        "comparison": {
+          "frame": 116,
+          "circles": false
+        }
+      },
+      {
+        "id": "B08",
+        "title": "Enter, pause and leave a room with a motion-activated lamp",
+        "mode": "t2v",
+        "rev": "1c0dcf16b47e9282",
+        "fast": "ccbba452c34b00b8",
+        "case": "scivb_f14a91e160f11811cb436f813ff35dd3e6ebe924",
+        "benchmark": "sci_vbench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+          "baseline": "sci_vbench/minimax_h3_768p/scivb_f14a91e160f11811cb436f813ff35dd3e6ebe924.mp4",
+          "guided": "sci_vbench/video_cap_v20_48_astra/scivb_f14a91e160f11811cb436f813ff35dd3e6ebe924.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/sci_vbench_trajectories.tar.gz",
+          "width": 1344,
+          "height": 768,
+          "frames": 362,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "scivb_f14a91e160f11811cb436f813ff35dd3e6ebe924/edit_video.py",
+          "sha256": "91618318e28a7e46a618f9b64dd1085a2131b088f6bf3e713374b6bb9718c5d4",
+          "lines": [
+            24,
+            31,
+            41
+          ],
+          "highlight": 31
+        },
+        "comparison": {
+          "frame": 204,
           "circles": false
         }
       },
@@ -4287,94 +4536,6 @@
         }
       },
       {
-        "id": "M02",
-        "title": "Join two carbon atoms in acetylene",
-        "mode": "i2v",
-        "rev": "1b4b29f692f110b5",
-        "fast": "95b52eedaa45ebc1",
-        "case": "wrb_spatial_geometry_3-b-24",
-        "benchmark": "worldreasonbench",
-        "source": {
-          "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "worldreasonbench/minimax_h3_768p/wrb_spatial_geometry_3-b-24.mp4",
-          "guided": "worldreasonbench/video_cap_v20_48_astra/wrb_spatial_geometry_3-b-24.mp4",
-          "trajectory": "trajectories/video_cap_v20_48_astra/worldreasonbench_trajectories.tar.gz",
-          "width": 1344,
-          "height": 736,
-          "frames": 124,
-          "fps": 24.0
-        },
-        "program": {
-          "path": "wrb_spatial_geometry_3-b-24/edit_video.py",
-          "lines": [
-            155,
-            186,
-            187
-          ],
-          "highlight": 155
-        },
-        "comparison": {
-          "frame": 123,
-          "baseline": {
-            "cx": 0.265,
-            "cy": 0.625,
-            "radius_norm": 0.166
-          },
-          "guided": {
-            "cx": 0.325,
-            "cy": 0.55,
-            "radius_norm": 0.188
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.265,
-                  0.625
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.247,
-                  0.602
-                ],
-                [
-                  23,
-                  0.229,
-                  0.599
-                ],
-                [
-                  47,
-                  0.251,
-                  0.563
-                ],
-                [
-                  72,
-                  0.307,
-                  0.557
-                ],
-                [
-                  106,
-                  0.323,
-                  0.555
-                ],
-                [
-                  123,
-                  0.325,
-                  0.55
-                ]
-              ]
-            ]
-          },
-          "circles": false
-        }
-      },
-      {
         "id": "D04",
         "title": "Add water to aluminum and iodine powder",
         "mode": "t2v",
@@ -4622,6 +4783,40 @@
     "title": "Robotics",
     "clips": [
       {
+        "id": "E14",
+        "title": "Open the upper door of the storage box",
+        "mode": "i2v",
+        "rev": "5de65a222be223a9",
+        "fast": "4140956234abc48a",
+        "case": "rbench__common_manipulation_0039",
+        "benchmark": "rbench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+          "baseline": "rbench/minimax_h3_768p/rbench__common_manipulation_0039.mp4",
+          "guided": "rbench/video_cap_v20_48_astra/rbench__common_manipulation_0039.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/rbench_trajectories.tar.gz",
+          "width": 640,
+          "height": 352,
+          "frames": 120,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "rbench__common_manipulation_0039/edit_video.py",
+          "sha256": "c9866cc8bd5b94d4bcf453b9c8475dd5b2a6486a8753f5cb70d9ae412ca0dfe1",
+          "lines": [
+            165,
+            162,
+            180
+          ],
+          "highlight": 162
+        },
+        "comparison": {
+          "frame": 117,
+          "circles": false
+        }
+      },
+      {
         "id": "E13",
         "title": "Put the pink flowers in the vase",
         "mode": "i2v",
@@ -4656,18 +4851,18 @@
         }
       },
       {
-        "id": "E02",
-        "title": "Turn the chair 180 degrees",
+        "id": "E15",
+        "title": "Toss a bowl, turn it 180°, catch it and set it down",
         "mode": "i2v",
-        "rev": "d9dd4505218e2a7a",
-        "fast": "9e1f5a97d2e5ff00",
-        "case": "rbench__common_manipulation_0025",
+        "rev": "fe65ab5f73fc5d74",
+        "fast": "7c8b752e42bcb025",
+        "case": "rbench__common_manipulation_0027",
         "benchmark": "rbench",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
-          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
-          "baseline": "rbench/minimax_h3_768p/rbench__common_manipulation_0025.mp4",
-          "guided": "rbench/video_cap_v20_48_astra/rbench__common_manipulation_0025.mp4",
+          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+          "baseline": "rbench/minimax_h3_768p/rbench__common_manipulation_0027.mp4",
+          "guided": "rbench/video_cap_v20_48_astra/rbench__common_manipulation_0027.mp4",
           "trajectory": "trajectories/video_cap_v20_48_astra/rbench_trajectories.tar.gz",
           "width": 640,
           "height": 352,
@@ -4675,86 +4870,17 @@
           "fps": 24.0
         },
         "program": {
-          "path": "rbench__common_manipulation_0025/edit_video.py",
+          "path": "rbench__common_manipulation_0027/edit_video.py",
+          "sha256": "886bcd367b27d0ba257cb1b7d27d388c73e684f0da4848f082e2f35e0f0d5365",
           "lines": [
-            263,
-            264,
-            284
+            205,
+            210,
+            252
           ],
-          "highlight": 284
+          "highlight": 210
         },
         "comparison": {
-          "frame": 119,
-          "baseline": {
-            "cx": 0.467,
-            "cy": 0.708,
-            "radius_norm": 0.16
-          },
-          "guided": {
-            "cx": 0.465,
-            "cy": 0.714,
-            "radius_norm": 0.161
-          },
-          "tracks": {
-            "baseline": [
-              [
-                [
-                  0,
-                  0.441,
-                  0.716
-                ],
-                [
-                  32,
-                  0.433,
-                  0.71
-                ],
-                [
-                  60,
-                  0.438,
-                  0.72
-                ],
-                [
-                  88,
-                  0.449,
-                  0.719
-                ],
-                [
-                  119,
-                  0.467,
-                  0.708
-                ]
-              ]
-            ],
-            "final": [
-              [
-                [
-                  0,
-                  0.439,
-                  0.717
-                ],
-                [
-                  45,
-                  0.433,
-                  0.711
-                ],
-                [
-                  71,
-                  0.458,
-                  0.702
-                ],
-                [
-                  95,
-                  0.475,
-                  0.71
-                ],
-                [
-                  119,
-                  0.465,
-                  0.714
-                ]
-              ]
-            ]
-          },
+          "frame": 49,
           "circles": false
         }
       },
@@ -4919,6 +5045,109 @@
             ]
           },
           "circles": true
+        }
+      },
+      {
+        "id": "E02",
+        "title": "Turn the chair 180 degrees",
+        "mode": "i2v",
+        "rev": "d9dd4505218e2a7a",
+        "fast": "9e1f5a97d2e5ff00",
+        "case": "rbench__common_manipulation_0025",
+        "benchmark": "rbench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "221d4d1abdf428b83da0115e81561a42cbb72466",
+          "baseline": "rbench/minimax_h3_768p/rbench__common_manipulation_0025.mp4",
+          "guided": "rbench/video_cap_v20_48_astra/rbench__common_manipulation_0025.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/rbench_trajectories.tar.gz",
+          "width": 640,
+          "height": 352,
+          "frames": 120,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "rbench__common_manipulation_0025/edit_video.py",
+          "lines": [
+            263,
+            264,
+            284
+          ],
+          "highlight": 284
+        },
+        "comparison": {
+          "frame": 119,
+          "baseline": {
+            "cx": 0.467,
+            "cy": 0.708,
+            "radius_norm": 0.16
+          },
+          "guided": {
+            "cx": 0.465,
+            "cy": 0.714,
+            "radius_norm": 0.161
+          },
+          "tracks": {
+            "baseline": [
+              [
+                [
+                  0,
+                  0.441,
+                  0.716
+                ],
+                [
+                  32,
+                  0.433,
+                  0.71
+                ],
+                [
+                  60,
+                  0.438,
+                  0.72
+                ],
+                [
+                  88,
+                  0.449,
+                  0.719
+                ],
+                [
+                  119,
+                  0.467,
+                  0.708
+                ]
+              ]
+            ],
+            "final": [
+              [
+                [
+                  0,
+                  0.439,
+                  0.717
+                ],
+                [
+                  45,
+                  0.433,
+                  0.711
+                ],
+                [
+                  71,
+                  0.458,
+                  0.702
+                ],
+                [
+                  95,
+                  0.475,
+                  0.71
+                ],
+                [
+                  119,
+                  0.465,
+                  0.714
+                ]
+              ]
+            ]
+          },
+          "circles": false
         }
       }
     ]

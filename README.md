@@ -17,7 +17,7 @@ data/             what the page shows
   cuts.json         size of each comparison clip, timing of the teaser clips, cache revisions
   outlines.json     the object outlines that SAM 3 traced, drawn in the teaser
   sources/          records of where each case came from; the page does not load them
-media/            the heavy part (about 570 MB)
+media/            videos and images (run node tools/audit.mjs for current sizes)
   films/            one walkthrough per case: <ID>.mp4, <ID>-fast.mp4, <ID>.jpg, <ID>-thumb.jpg
   cut/              short clips and stills cut for a case: <ID>-cmp.mp4, <ID>-first.mp4, ...
   world/            films of the worlds that take keys, one folder per world: film.mp4, draft.mp4 and a still of each
@@ -67,6 +67,11 @@ phenomenon that decides whether the result is correct. An edit that removes a co
 in dynamics. Changing a dress color belongs in scene editing. Use one home per comparison.
 For example, classify a draining soap film by its interference colors under optics, and a
 vibrating plate by its nodal lines under mechanical waves. The input format is a separate field.
+
+Use the same number of examples in each comparison row. Choose four or five distinct cases
+whose differences are easy to see at playback speed. Check both results against the prompt,
+the original input for an edit, and the benchmark reference or scores when available.
+The playable worlds in `acts` have their own controls and are counted separately.
 
 Keep the clip ID when a case moves. The link beside a row heading targets the current example
 (e.g. `#case-C13`) and keeps it playing. A regular row link cycles through the examples.

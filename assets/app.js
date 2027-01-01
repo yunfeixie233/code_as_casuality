@@ -870,6 +870,7 @@
     const tile = $(".tile", ours.node), rival = $(".tile", base.node);
     const point = () => aim(pointer, flow, law, tile, rival, base.note);
 
+    const waiting = new Set();
     // Pausing one video stops every video of this comparison, all on the same frame.
     const grip = pausable([source, base, ours].map(side => $(".tile", side.node)), () => {
       pair.videos.forEach(video => video.pause());
@@ -907,6 +908,8 @@
     function lay(clip) {
       const { h } = cuts[clip.id].cmp;
       duo.classList.toggle("edit", Boolean(clip.edit));
+      // Keep one keyboard pause control in the first visible panel.
+      if (!still) $(".pause", base.node).tabIndex = clip.edit ? -1 : 0;
       duo.style.setProperty("--ar", `584/${h}`);
       duo.style.setProperty("--fit", Math.min(1, LIMIT / h).toFixed(4));
       kind.textContent = kindOf(clip);
@@ -975,7 +978,9 @@
       grip.release();
       pair.videos.forEach(video => video.pause());
       pair.videos = clip.edit ? [base.video, ours.video, source.video] : [base.video, ours.video];
+      waiting.clear();
       pair.videos.forEach(video => {
+        if (!still) waiting.add(video);
         const leaf = video === source.video ? "src" : "cmp";
         video.poster = cut(clip.id, `${leaf}.jpg`);
         video.src = cut(clip.id, `${leaf}.mp4`);
@@ -999,16 +1004,26 @@
       if (duo.getBoundingClientRect().top < 60) duo.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
     }
 
-    // The original is a file of its own. Keep it on the same frame as the results.
-    const sync = () => {
-      const { video } = source, lead = base.video;
-      if (current.edit && !lead.paused && !video.seeking && Math.abs(video.currentTime - lead.currentTime) > .08) video.currentTime = lead.currentTime;
-    };
-    source.video.addEventListener("playing", sync);
+    // Hold the first frame of each panel until the others are ready. Even the two
+    // crops of the same file can start at different times on a cold load.
+    function ready({ currentTarget: video }) {
+      if (!waiting.delete(video)) return;
+      if (waiting.size) video.pause();
+      else if (pair.seen && !pair.over) start(pair);
+    }
+    for (const { video } of [base, ours, source]) {
+      video.addEventListener("playing", ready);
+      video.addEventListener("error", ready);
+      // If a panel buffers mid-clip, let it refill before the others advance.
+      video.addEventListener("waiting", () => {
+        if (still || video.paused || video.seeking || !pair.videos.includes(video)) return;
+        waiting.add(video);
+        for (const other of pair.videos) if (!waiting.has(other)) other.pause();
+      });
+    }
     base.video.addEventListener("timeupdate", () => {
       const { currentTime, duration } = base.video;
       if (duration) buttons.get(current.id).style.setProperty("--p", (currentTime / duration).toFixed(3));
-      if (!still) sync();
     });
     base.video.addEventListener("ended", () => {
       // Without motion the reader plays each case by hand, so it goes back to its start.
@@ -1606,11 +1621,12 @@
   }
   autohideNav();
 
-  // Keep links to the former sections working after moving their cases.
+  // Keep old section links and send retired examples to their discipline.
   const oldRows = new Map([
     ["world-portrait", "world-editing"], ["world-cause", "world-dynamics"],
     ["world-laws", "world-thermal"], ["world-microfluidics", "world-fluids"],
-    ["world-micro", "world-chemistry"]
+    ["world-micro", "world-chemistry"],
+    ["case-V07", "world-reasoning"], ["case-M02", "world-chemistry"]
   ]);
   function follow() {
     const id = location.hash.slice(1);

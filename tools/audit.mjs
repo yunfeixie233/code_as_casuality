@@ -69,6 +69,10 @@ for (const cfg of heroes) {
 }
 // A clip has one home in the gallery and one walkthrough. Check the two source lists
 // against the public rows so moves and replacements cannot leave an old catalog behind.
+// The keyboard demos live in SITE.acts and do not count as model comparisons.
+const sizes = SITE.world.map(row => row.groups ? row.groups.flatMap(group => group.clips).length : row.clips.length);
+if (new Set(sizes).size !== 1 || ![4, 5].includes(sizes[0]))
+  gaps.push(`data/site.js: give each row the same number of comparisons, four or five (found ${sizes.join(", ")})`);
 const byId = new Map(clips.map(clip => [clip.id, clip]));
 if (byId.size !== clips.length) gaps.push("data/site.js: a case ID occurs in multiple comparisons");
 const films = new Map(SITE.films);
