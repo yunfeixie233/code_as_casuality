@@ -3369,43 +3369,49 @@
         }
       },
       {
-        "id": "W10",
-        "title": "Drop one rock into a pool of lava",
+        "id": "W11",
+        "title": "Replace the splashing waves beside the boat with calm water",
         "mode": "v2v",
-        "rev": "c2d03f80f759df7c",
-        "fast": "97458ee816ca8737",
-        "case": "CoW-0085",
-        "benchmark": "cow_bench",
+        "rev": "44d371e4aa331c11",
+        "fast": "b88ff44158a8d7fa",
+        "case": "ive_short_0043",
+        "benchmark": "ivebench_short",
         "source": {
           "dataset": "Hongyang-Du/code_as_causal",
           "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
-          "baseline": "cow_bench/minimax_h3_768p/CoW-0085.mp4",
-          "guided": "cow_bench/video_cap_v20_40a_r6_astra/CoW-0085.mp4",
-          "trajectory": "trajectories/video_cap_v20_40a_r6_astra/cow_bench_trajectories.tar.gz",
+          "baseline": "ivebench_short/minimax_h3_base/ive_short_0043.mp4",
+          "guided": "ivebench_short/video_cap_v1_sol/ive_short_0043.mp4",
+          "width": 640,
+          "height": 384,
+          "frames": 114,
+          "fps": 24.0,
+          "trajectory": "trajectories/video_cap_v1_sol/ivebench_short_trajectories.tar.gz",
           "input": {
-            "dataset": "SpXace/CoW-Bench",
-            "revision": "dac6e7b22ea2425195bee475392bfa0bf9177e40",
-            "path": "videos/CoW-0085.mp4",
-            "sha256": "6d243948f92af496c4ca5a9b0d9be004e5b3bc058a5a99bb36420fcf614a1fb3",
-            "scale": "832:480"
-          },
-          "width": 832,
-          "height": 480,
-          "frames": 192,
-          "fps": 24.0
+            "dataset": "Coraxor/IVEBench",
+            "revision": "1e6cb655c0a537f6093edcf18e2607fb03e76734",
+            "path": "ivebenchdb_mp4_short/short_0043.mp4",
+            "sha256": "c3f79578a39f415d7b8c5dfb6545c20e3c68872ee7ff869674f5a58df05f9340",
+            "scale": "640:384",
+            "fit": "center crop",
+            "pre_crop": [
+              682,
+              384
+            ],
+            "crop_left": 21
+          }
         },
         "program": {
-          "path": "CoW-0085/edit_video.py",
-          "sha256": "1c7cc77b704fe04baef8712a3317d16d5cc10c7cf5af80fa77a303a9b06d8dbe",
+          "path": "ive_short_0043/edit_video.py",
+          "sha256": "7005a8dca2e357d05bbae4e7b6a9bf8f7657ea1572789cf8f0a0b39e7b0e5f19",
           "lines": [
-            9,
-            114,
-            106
+            5,
+            138,
+            152
           ],
-          "highlight": 114
+          "highlight": 138
         },
         "comparison": {
-          "frame": 85,
+          "frame": 18,
           "circles": false
         }
       },
