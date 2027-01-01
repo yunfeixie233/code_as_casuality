@@ -1326,10 +1326,9 @@
     const agent = el("div", { class: "agent" },
       el("div", { class: "duo-name sized" }, el("b", { text: "Heuristic rules" }), size),
       flow);
-    const rules = el("a", { class: "btn", text: "Read every rule" });
     const duo = el("div", { class: "duo acts" }, el("div", { class: "duo-trio" },
       el("div", { class: "duo-top" },
-        el("div", { class: "duo-prompt ask bubble" }, el("span", { class: "ask-kind", text: "Scripted keys" }), ask), rules),
+        el("div", { class: "duo-prompt ask bubble" }, el("span", { class: "ask-kind", text: "Scripted keys" }), ask)),
       agent, draft.node, ours.node));
     duo.style.setProperty("--ar", "1280/768");
     const tile = $(".tile", draft.node), painted = $(".tile", ours.node), label = $(".duo-name", draft.node);
@@ -1369,7 +1368,6 @@
       lawCode.replaceChildren(codeText(clip.law[1], 0, clip.law[1].length));
       draft.cap.replaceChildren(units(clip.draft));
       ours.cap.replaceChildren(units(clip.ours));
-      rules.href = `world/#${clip.id}`;
     }
 
     // On wide screens the stage keeps the height of its tallest case, so changing case does not move the buttons.

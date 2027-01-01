@@ -17,7 +17,7 @@ write("sw.js", worker.replace(found[0], `const VERSION = ${next};`));
 
 // Only the files that belong to the main page.
 const own = /((?:assets\/(?:app\.js|styles\.css)|data\/site\.js)\?v=)\d+/g;
-for (const page of ["index.html", "world/index.html"]) {
+for (const page of ["index.html"]) {
   const html = read(page), hits = html.match(own);
   if (!hits) throw new Error(`${page} links none of the page's files`);
   write(page, html.replace(own, `$1${next}`));
