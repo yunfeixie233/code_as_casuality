@@ -48,7 +48,7 @@ window.SITE = {
           tags: ["Input video", "SAM 3 tracks both balls", "The program’s draft", "Rendered by the video model"],
           steps: [["Fill in the tabletop behind the ball.", "plate=p1*(1.-mix[...,None])+p0*mix[...,None]"], ["Move the remaining ball along the table.", "x+=vx*h"], ["Set its height above the surface.", "y=ground-height"]] }
       ] },
-      { id: "action", name: "Action-conditioned world model", cases: [
+      { id: "action", name: "Heuristic world model", cases: [
         { id: "drive", keys: true, film: "world/drive-town/film.mp4", name: "Drive through a town",
           ask: "Gas, right turn, brake for the red light, left turn.",
           input: "a scene and keys", sig: ["function step(", "s", ", act) {"], agent: "writes the rules of the world",
@@ -68,7 +68,7 @@ window.SITE = {
   parts: [
     { id: "video", title: ["Video generation", "and editing"], rows: ["editing", "sim", "reasoning"] },
     { id: "world", title: ["World", "modeling"], rows: ["dynamics", "solids", "fluids", "thermal", "waves", "optics", "fields", "chemistry", "simulation"] },
-    { id: "action", title: ["Action-conditioned", "world model"], rows: ["actions", "manipulation"] }
+    { id: "action", title: ["Heuristic", "world model"], rows: ["actions", "manipulation"] }
   ],
 
   // The method as one figure. A round runs through five steps, each with one frame of the same case. The agent's
@@ -438,11 +438,11 @@ window.SITE = {
   // copied from) and the video model paints the frames they drew: media/world/<id>-<style>/.
   acts: {
     id: "actions", title: "Action control",
-    lede: "A world model steered by words alone is unstable, and one that calls a language model to steer every step is slow as well. Here code holds the control, and diffusion brings the invention and the light.",
+    lede: "Steering a world with words alone is shaky, and asking a language model at every step is slow. So a few simple rules in code do the steering, and the video model makes it look real.",
     points: [
-      ["A coding agent writes the rules once", "Each world is a few kilobytes of code: how the car answers the gas, when a fruit parts in two."],
-      ["The rules play on their own", "Keys run straight through the code. No language model is called while the world plays, so nothing waits on one."],
-      ["Words choose the scene", "The frozen video model paints the frames the rules drew. Another prompt sets the same play in another place, light or weather."]
+      ["The rules are written once", "A coding agent writes a few kilobytes of code for each world: what the gas does to the car, when a fruit splits in two."],
+      ["Keys go straight to the rules", "Press a key and the code answers right away. No language model runs while you play, so there is nothing to wait for."],
+      ["A prompt picks the look", "The video model paints over what the rules drew. Change the prompt and the same play happens in another place, light or weather."]
     ],
     clips: [
       { id: "drive", style: "town", bytes: 11122, chip: "Drive", ask: "Gas, right turn, brake for the red light, left turn",

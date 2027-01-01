@@ -49,7 +49,7 @@ preview picture) are public. Keep them where they are.
 ## Three parts
 
 The teaser and the page below it are sorted the same way: video generation and editing, world modeling,
-action-conditioned world model.
+heuristic world model.
 
 - `hero.groups` in `data/site.js` is the teaser: three tasks with two cases each. All six go through the
   same four steps (`hero.stops`): input, track, program, render. A case says what its first step takes in

@@ -523,14 +523,14 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
   .cases:not(.acts-cases,.grouped) .case:nth-child(4):nth-last-child(2){grid-column:2/span 2}
   .cases:not(.acts-cases,.grouped) .case-text b{font-size:var(--fs-1);overflow-wrap:anywhere}
 }
-/* what the row of worlds claims, said before it: a sentence, then three short points */
+/* what the row of worlds claims, said before it: a sentence, then three short points on one panel, the grey of the teaser's */
 .acts-why{margin:16px 0 4px}
 .acts-lede{margin:0;max-width:54em;font:400 var(--fs-3)/1.45 var(--text);text-wrap:pretty}
-.acts-points{display:grid;gap:16px 28px;margin:22px 0 0;padding:0;list-style:none}
+.acts-points{display:grid;gap:18px 36px;margin:20px 0 0;padding:22px 28px 24px;border-radius:var(--r-l);background:var(--band);list-style:none}
 @media (min-width:860px){.acts-points{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.acts-points li{padding-top:12px;border-top:1px solid var(--hair)}
 .acts-points b{display:block;font:600 var(--fs-3)/1.25 var(--display);letter-spacing:-.01em;text-wrap:balance}
-.acts-points p{margin:5px 0 0;font:400 var(--fs-2)/1.45 var(--text);color:var(--ink2)}
+.acts-points p{margin:5px 0 0;font:400 var(--fs-2)/1.45 var(--text);color:var(--ink2);text-wrap:pretty}
+@media (max-width:640px){.acts-points{padding:18px 18px 20px}}
 /* the row of worlds that take keys: on the left the rules over the draft they drew, on the right the painted film, larger; six cases */
 .duo.acts .agent-flow{padding-bottom:0}
 @media (max-width:999px){.duo.acts .agent{margin-bottom:28px}}
