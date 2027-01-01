@@ -1208,18 +1208,19 @@
   // A radar axis runs from zero to the better of its two scores, so a shape shows a share of the best.
   function bench() {
     const { keys, rows } = SITE.bench, box = $("#benchPair");
-    const show = (v, top) => top === 100 ? `${v.toFixed(1)}%` : v.toFixed(2);
-    const said = rows.map(([name, base, ours, top]) => `${name}: ${show(base, top)} to ${show(ours, top)}`).join(", ");
+    const show = (v, top, unit) => unit ? `${v.toFixed(1)}${unit}` : (top === 100 ? `${v.toFixed(1)}%` : v.toFixed(2));
+    const frac = (v, top) => Math.max(v <= 0 ? .02 : 0, Math.min(1, v / top));
+    const said = rows.map(([name, base, ours, top, unit]) => `${name}: ${show(base, top, unit)} to ${show(ours, top, unit)}`).join(", ");
     const key = () => el("p", { class: "bn-key" },
       ...keys.map((name, k) => el("span", { class: k ? "ours" : "base" }, el("i", { "aria-hidden": "true" }), name)));
 
     const bars = el("div", { class: "bn-card" }, key(),
-      el("div", { class: "bn-rows" }, ...rows.map(([name, base, ours, top]) =>
+      el("div", { class: "bn-rows" }, ...rows.map(([name, base, ours, top, unit]) =>
         el("div", { class: "bn-row" },
           el("span", { class: "bn-name", text: name }),
           el("span", { class: "bn-bars", "aria-hidden": "true" },
-            el("i", { style: `--f:${(base / top).toFixed(4)}` }), el("i", { class: "ours", style: `--f:${(ours / top).toFixed(4)}` })),
-          el("span", { class: "bn-val" }, show(base, top), el("em", { text: "→" }), el("b", { text: show(ours, top) }))))));
+            el("i", { style: `--f:${frac(base, top).toFixed(4)}` }), el("i", { class: "ours", style: `--f:${frac(ours, top).toFixed(4)}` })),
+          el("span", { class: "bn-val" }, show(base, top, unit), el("em", { text: "→" }), el("b", { text: show(ours, top, unit) }))))));
 
     const plot = el("div", { class: "bn-plot" });
     box.append(bars, el("div", { class: "bn-card bn-radar" }, plot, key()));
@@ -1233,19 +1234,19 @@
       const W = Math.floor(plot.clientWidth);
       if (!W || W === drawn) return;
       drawn = W;
-      const size = W < 440 ? 12 : 14, lh = size * 1.35, gap = W < 440 ? 8 : 12;
-      const pairs = rows.map(([, base, ours, top]) => [show(base, top), show(ours, top)]);
+      const size = W < 440 ? 11 : 13, lh = size * 1.35, gap = W < 440 ? 8 : 12;
+      const pairs = rows.map(([, base, ours, top, unit]) => [show(base, top, unit), show(ours, top, unit)]);
       // The radius is what the labels beside the chart leave of the width.
       let R = 132;
       rows.forEach(([name], i) => {
         const c = Math.abs(Math.cos(angle(i)));
         const w = Math.max(wide(name, 600, size), wide(`${pairs[i][0]} → `, 400, size) + wide(pairs[i][1], 600, size));
-        if (c > .3) R = Math.min(R, (W / 2 - w - 2) / c - gap);
+        if (c > .25) R = Math.min(R, (W / 2 - w - 2) / c - gap);
       });
       R = Math.max(48, Math.floor(R));
       const pad = gap + 2 * lh + 2, H = Math.ceil(2 * (R + pad)), cx = W / 2, cy = pad + R;
       const at = (i, f) => [cx + R * f * Math.cos(angle(i)), cy + R * f * Math.sin(angle(i))].map(v => v.toFixed(1));
-      const share = (row, k) => row[1 + k] / Math.max(row[1], row[2]);
+      const share = (row, k) => Math.max(0.05, row[1 + k] / Math.max(row[1], row[2]));
       const rings = [1, 2, 3, 4].map(k => `<circle class="bn-ring${k === 4 ? " out" : ""}" cx="${cx}" cy="${cy}" r="${(R * k / 4).toFixed(1)}"/>`).join("");
       const spokes = rows.map((_, i) => `<path class="bn-spoke" d="M${cx} ${cy}L${at(i, 1).join(" ")}"/>`).join("");
       const shapes = [0, 1].map(k => {
