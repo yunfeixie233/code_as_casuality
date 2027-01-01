@@ -1,6 +1,6 @@
 // The worlds, one after another: the painted play with the keys that were held, and the rules it follows.
-const SCENES = ["push", "drive", "glide", "slice"];
-const NAMES = { push: "Push", drive: "Drive", glide: "Glide", slice: "Slice" };
+const SCENES = ["push", "drive", "glide", "slice", "ski", "strike"];
+const NAMES = { push: "Push", drive: "Drive", glide: "Glide", slice: "Slice", ski: "Ski", strike: "Strike" };
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const make = (tag, props = {}, ...kids) => {
