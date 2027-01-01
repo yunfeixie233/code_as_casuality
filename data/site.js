@@ -503,27 +503,7 @@ window.SITE = {
         { id: "E07", chip: "Dual grippers", ask: "Roll dough with two grippers",
           law: ["Measure the span of the rolling pin.", "length=np.hypot(r-l,d-b)"],
           base: "A T-shaped roller turns into a straight pin during the handoff.",
-          ours: "The straight pin keeps its shape as both grippers roll the dough." },
-        { id: "E14", chip: "Paper tear", ask: "Tear a sheet of toilet paper from the roll",
-          law: ["Release each point once the tear passes it.", "ex=ax+(free_x-ax+rag)*release"],
-          base: "The pulled sheet vanishes as the right gripper withdraws.",
-          ours: "Both grippers tear along the seam and the detached sheet stays in the right hand." },
-        { id: "E15", chip: "Slot insertion", ask: "Put a slice of bread into the toaster",
-          law: ["Open the fingers once the slice clears the slot.", "opening=ease(t,101,110)"],
-          base: "The fingers stay clamped on the bread above the toaster.",
-          ours: "The slice drops into the slot and the right hand opens and lifts away." },
-        { id: "E16", chip: "Lid release", ask: "Take the lid off the pot and set it on the table",
-          law: ["Reveal the resting lid as the gripper lifts.", "reveal=smooth((f-108.)/4.)"],
-          base: "The gripper stays closed on the lid knob through the final frame.",
-          ours: "The fingers release the glass lid on the table and retract cleanly above it." },
-        { id: "E17", chip: "Pour and right", ask: "Pour red wine from the decanter into the glass",
-          law: ["Cut off the pouring stream before righting.", "smooth((t-55.)/5.)*(1.-smooth((t-90.)/4.5))"],
-          base: "The decanter stays tilted over the glass until the clip ends.",
-          ours: "The stream stops cleanly as the glass fills and the decanter returns upright." },
-        { id: "E18", chip: "Cloth sorting", ask: "Sort the folded shirts onto the table",
-          law: ["Release the folded garment once seated.", "release=smooth((t-105)/6.)"],
-          base: "Both shirts crumple and lose their folded shape as they are placed.",
-          ours: "Both hands place the green and yellow shirts neatly folded side by side." }
+          ours: "The straight pin keeps its shape as both grippers roll the dough." }
       ]
     }
   ],
@@ -620,11 +600,6 @@ window.SITE = {
     ["T15", "Compare heat flow through rock wool, steel and wood"],
     ["E13", "Put the pink flowers in the vase"],
     ["E02", "Turn the chair 180 degrees"],
-    ["E07", "Roll dough with two grippers"],
-    ["E14", "Tear a sheet of toilet paper from the roll"],
-    ["E15", "Put a slice of bread into the toaster"],
-    ["E16", "Take the lid off the pot and set it on the table"],
-    ["E17", "Pour red wine from the decanter into the glass"],
-    ["E18", "Sort the folded shirts onto the table"]
+    ["E07", "Roll dough with two grippers"]
   ]
 };
