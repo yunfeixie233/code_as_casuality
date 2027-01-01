@@ -136,32 +136,41 @@ window.SITE = {
 
   // The method as one figure. A round runs through five steps, each with one frame of the same case. The agent's
   // check may ask for one more round, and no more. `code` is the line of the recorded program the figure shows,
-  // and `back` ends the loop's name where the figure is one column and cannot draw the way back.
+  // and `back` ends the loop's name where the figure is one column and cannot draw the way back. On a wide page
+  // the round is a diagram: `note` is a step's sentence in the caption under it, and `marks` the words drawn on it.
   method: {
     id: "E02", ask: "Turn the chair 180 degrees",
     lede: "How our workflow combines both in five steps, without retraining the video model.",
     code: "final=render(math.pi)",
     steps: [
       { view: "first", name: "Initial video", by: "video model",
+        note: "Start from the video model's first take, or your own video.",
         text: "We start with a clip from the video model, or your own video for editing. Here, the room looks real, but the chair stops turning halfway." },
       { view: "track", name: "Track objects", by: "SAM 3",
+        note: "SAM 3 tracks the objects the agent names.",
         text: "The agent spots the key objects in the scene, and SAM 3 outlines and tracks each one across every frame so code can control them." },
       { view: "draft", name: "Write code", by: "coding agent",
+        note: "The agent writes a short Python program that moves the tracked pixels into a rough draft.",
         text: "The agent writes a short Python script to move the tracked pixels, turning the chair a full 180° and creating a rough draft video." },
       { view: "noise", name: "Redraw", by: "video model",
+        note: "Noise goes only where the draft changed, and the frozen video model redraws that area.",
         text: "We add noise only where the draft changed. The video model redraws that area for natural lighting and leaves the rest of the room untouched." },
       { view: "check", name: "Review", by: "coding agent",
+        note: "The agent compares the three clips, then accepts the result or runs one more round.",
         text: "The agent compares the original, draft, and final clips. It either accepts the result or tries one more round to adjust the code or rendering." }
     ],
     triplet: ["original", "draft", "final"],
     verdicts: ["Accept", "One more round"],
-    loop: "Optional second round", back: ", starting again at Write code"
+    loop: "One more round at most", back: ", starting again at Write code",
+    marks: { axis: ["noise", "video"], model: "frozen video model", own: "or your own video", tracker: "SAM 3", masks: "masks",
+      draft: "draft", noise: ["noise only where", "the draft changed"], again: "frozen video model redraws", out: "final video" }
   },
 
   // The same figure for a world that takes keys. The program is the world's rules, written once; the keys go to
   // the rules, the rules draw a draft, and the video model paints it under a prompt. `shots` are the pictures of
   // a step, the second fading in over the first: a cut of the case (media/cut/<id>-...), or a file under media/.
-  // `chip` is a key in the corner of a picture, and `say` a prompt there: its kind, then the prompt.
+  // `chip` is a key in the corner of a picture, and `say` a prompt there: its kind, then the prompt. `note` and
+  // `marks` are for the diagram, as in the method.
   rules: {
     id: "drive", kind: "Scripted keys", ask: "Gas, right turn, brake for the red light, left turn",
     title: ["Rules keep the world consistent.", "The video model makes it look real."],
@@ -169,16 +178,22 @@ window.SITE = {
     sig: "function step(s, act) {", code: "car.v = Math.max(0, car.v + pull * DT);",
     steps: [
       { view: "draft", name: "Write the rules", by: "coding agent", shots: ["draft.jpg"],
+        note: "A coding agent writes the rules once: how the car moves, when the light changes.",
         text: "A coding agent writes the rules once, in code: how the car moves, when the light changes." },
       { view: "keys", name: "Press a key", by: "you", shots: ["draft.jpg"], chip: "W: gas",
+        note: "Each key goes straight to the code, with no language model in between.",
         text: "Each key goes straight to the code, so the world answers at once." },
       { view: "shot", name: "Draw the draft", by: "rules", shots: ["draft.jpg"],
+        note: "The rules keep the state and draw every frame as a simple draft.",
         text: "The code tracks the car and the light, and draws each frame as a simple draft." },
       { view: "shot", name: "Paint", by: "video model", shots: ["draft.jpg", "final.jpg"], say: ["Prompt", "A quiet town in late sun"],
+        note: "The frozen video model paints the draft under a prompt.",
         text: "The video model turns the draft into a street that looks real." },
       { view: "shot", name: "Change the prompt", by: "video model", shots: ["final.jpg", "world/drive-town/swept.jpg"], say: ["New prompt", "A neon boulevard at midnight"],
+        note: "A new prompt gives a new look, with the same rules and the same keys.",
         text: "A new prompt, a new look. The rules and the keys stay the same." }
-    ]
+    ],
+    marks: { axis: ["noise", "video"], state: "state, every frame", act: "act", noise: ["noise over", "the whole draft"], again: "frozen video model paints" }
   },
 
   // Each comparison belongs to one row, chosen by the main task or phenomenon.

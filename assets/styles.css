@@ -257,7 +257,7 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 /* One figure. The steps of a round stand on a rail that fills as the round plays, a dashed loop allows one more round, and the
    figure ends in the benchmarks: grey is the frozen model, blue is the method. A step is dim until its turn. */
 .mf{padding-top:var(--sec);text-align:center}
-.mf-fig{--g:20px;--node:26px;--base:#86868b;--ours:var(--blue);margin-top:16px;text-align:left;container:mf / inline-size}
+.mf-fig{--g:20px;--node:26px;--base:#86868b;--ours:var(--blue);position:relative;margin-top:16px;text-align:left;container:mf / inline-size}
 .mf-lede{margin:0 auto;max-width:44em;text-align:center;font:500 var(--fs-4)/1.3 var(--display);letter-spacing:-.01em;text-wrap:balance}
 .mf-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:26px;min-height:36px}
 .mf-ask.ask{margin:0;padding:10px 18px 12px}
@@ -317,28 +317,82 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .mf-loop{grid-column:2;justify-self:start;margin-top:-14px;padding:6px 12px;border:1.5px dashed var(--blue);border-radius:100px;font:600 var(--fs-1)/1.2 var(--text);opacity:.3;transition:opacity .5s var(--ease)}
 .mf-loop.on{opacity:1}
 .mf-loop small{font:inherit}
-/* The figure lays itself out by its own width, which is the column's: five steps side by side need 1160px of it. */
-@container mf (min-width:680px) and (max-width:1159px){
+/* The figure lays itself out by its own width, which is the column's. Below 1060px the round is a list of steps. */
+@container mf (min-width:680px) and (max-width:1059px){
   .mf-flow{grid-template-columns:var(--node) minmax(0,300px) minmax(0,1fr);gap:0 18px}
   .mf-step{padding-bottom:24px}
   .mf-step .mf-name{grid-column:2/4}
   .mf-step p{grid-column:3;grid-row:2;margin-top:10px}
 }
-@container mf (min-width:1160px){
-  .mf-flow{grid-template-columns:1fr 1fr 1.3fr 1fr 1fr;grid-template-rows:auto auto auto auto 1fr;gap:0 var(--g);margin-top:6px}
-  .mf-step{grid-column:auto;grid-row:2/6;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;padding:0}
-  .mf-step>*,.mf-node{grid-column:1;grid-row:auto}
-  .mf-step:not(.end)::before,.mf-step:not(.end)::after{left:var(--node);top:calc(var(--node) / 2 - 1px);width:calc(100% - var(--node) + var(--g));height:2px}
-  .mf-step:not(.end)::after{transform:scaleX(0);transform-origin:0 50%}
-  .mf-name{display:block;min-height:0;margin-top:12px;padding:0}
-  .mf-step .tile{max-width:none}
-  .mf-flow.lead{grid-template-columns:1.8fr 1fr 1fr 1fr 1fr}
-  /* the code's column is wider, for its signature; its picture takes the height of the others */
-  .mf-step.draft .tile{aspect-ratio:auto;align-self:stretch}
-  .mf-loop{position:relative;grid-row:1;grid-column:3/5;align-self:end;justify-self:stretch;height:24px;margin:14px calc(-1 * var(--g) - var(--node) / 2) 7px calc(var(--node) / 2);padding:0;border-bottom:0;border-radius:12px 12px 0 0}
-  .mf-loop span{position:absolute;left:50%;top:0;padding:0 10px;background:var(--page);transform:translate(-50%,-55%);white-space:nowrap}
-  .mf-loop small{display:none}
-  .mf-loop::after{content:"";position:absolute;left:-5.75px;bottom:-2px;border:5px solid transparent;border-top:7px solid var(--blue);border-bottom:0}
+/* From there up it is a diagram, drawn 1200 wide and scaled to the column. Height is noise, from all of it at the
+   upper line to none at the lower. Grey is the model's first pass, green what the code made, blue the model
+   painting again. */
+.pf,.pf-cap{display:none}
+.pf{--keep:#8d95a3;--code:#0a8049;--flow:var(--blue);width:100%;height:auto;margin-top:22px;overflow:visible}
+.pf text{font:400 12px var(--text);fill:var(--ink)}
+.pf .pf-sub{fill:var(--ink2)}
+.pf .pf-name{font:600 14px var(--display);letter-spacing:-.01em}
+.pf .pf-name .pf-sub{font-weight:400}
+.pf .pf-role{font-size:14px;font-weight:600}
+.pf .pf-role.pf-sub{font-weight:400}
+.pf .pf-mono{font-family:var(--mono);font-weight:500}
+.pf text.code{fill:var(--code)}
+.pf text.flow{fill:var(--flow)}
+.pf .halo{paint-order:stroke;stroke:var(--page);stroke-width:6px;stroke-linejoin:round}
+.pf-guide{fill:none;stroke:var(--hair);stroke-dasharray:2 4}
+.pf-rule{fill:none;stroke:#aeaeb4}
+.pf-line{fill:none;stroke-width:2;stroke-linecap:round}
+.pf-line.keep{stroke:var(--keep)}
+.pf-line.code{stroke:var(--code)}
+.pf-line.flow{stroke:var(--flow);stroke-width:3}
+.pf-head.keep{fill:var(--keep)}
+.pf-head.code{fill:var(--code)}
+.pf-head.flow{fill:var(--flow)}
+.pf-bead{fill:var(--page);stroke:var(--flow);stroke-width:2}
+.pf-back{fill:var(--page)}
+.pf-edge{fill:none;stroke:rgba(0,0,0,.16)}
+.pf-tile.code .pf-edge{stroke:var(--code);stroke-width:2.5}
+.pf-tile.flow .pf-edge{stroke:var(--flow);stroke-width:3}
+.pf-mask{fill:var(--code);fill-opacity:.5;stroke:var(--code);stroke-width:1.5;stroke-linejoin:round}
+.pf-dot{fill:var(--blue)}
+.pf .pf-n{font:600 11px var(--text);fill:#fff}
+.pf-ask rect{fill:var(--fill)}
+.pf-ask .kind{font-weight:600}
+.pf-ask .ask{font:italic 600 17px var(--display);letter-spacing:-.012em}
+.pf-chip rect{fill:rgba(255,255,255,.94)}
+.pf-chip .mono{font:500 12px var(--mono)}
+.pf-chip .said{font:italic 600 12px var(--text);letter-spacing:-.01em}
+.pf-card>rect{fill:var(--band);stroke:#e2e2e7}
+.pf-card text{font:500 13px var(--mono)}
+.pf-card .sig{fill:var(--ink2)}
+.pf-card .code{fill:var(--code);font-weight:600}
+.pf-card .lead{fill:var(--ink);font-weight:600}
+.pf-type{fill:var(--band);transform-box:fill-box;transform-origin:100% 50%}
+.pf-agent circle{fill:var(--ink);stroke:var(--page);stroke-width:2}
+.pf-agent path,.pf-ok path{fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pf-ok circle{fill:var(--flow);stroke:var(--page);stroke-width:2}
+.pf-ok path{stroke-width:2.2}
+.pf-loop{fill:none;stroke:var(--flow);stroke-width:1.5;stroke-dasharray:5 4}
+.pf-gap{fill:var(--page)}
+.pf-key rect{fill:var(--page);stroke:var(--hair)}
+.pf-key text{font-weight:600;fill:var(--ink2)}
+.pf-key.lit rect{fill:var(--ink);stroke:var(--ink)}
+.pf-key.lit text{fill:#fff}
+/* a step's marks wait for its turn: they fade in, lines draw themselves, and the program is typed */
+.pf-s .a{opacity:0}
+.pf-s.on .a{opacity:1;transition:opacity .5s var(--ease) var(--d,0s)}
+.pf-s .w{stroke-dasharray:1 2;stroke-dashoffset:1}
+.pf-s.on .w{stroke-dashoffset:0;transition:stroke-dashoffset var(--t,.7s) var(--ease) var(--d,0s)}
+.pf-s.on .pf-type{transform:scaleX(0);transition:transform calc(var(--n) * 22ms) steps(var(--n),end) var(--d,0s)}
+.pf-cap{margin:18px auto 0;max-width:68em;text-align:center;font:400 var(--fs-2)/1.65 var(--text);color:var(--ink2);text-wrap:balance}
+.pf-cap span{transition:color .5s var(--ease)}
+.pf-cap span.on{color:var(--ink)}
+.pf-cap i{display:inline-grid;place-items:center;width:16px;height:16px;margin-right:5px;border-radius:50%;background:#b9b9bf;color:#fff;font:600 10px/1 var(--text);font-style:normal;vertical-align:1px;transition:background-color .5s var(--ease)}
+.pf-cap span.on i{background:var(--blue)}
+@container mf (min-width:1060px){
+  .mf-flow,.mf-ask{display:none}
+  .pf,.pf-cap{display:block}
+  .mf-top{position:absolute;right:0;z-index:1;margin-top:18px;min-height:0}
 }
 @media (prefers-reduced-motion:reduce){.mf-fig *,.mf-fig ::before,.mf-fig ::after{transition:none!important}}
 

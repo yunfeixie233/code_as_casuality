@@ -34,6 +34,7 @@ for (const cfg of heroes) {
   if (cfg.sweep) want(`media/${cfg.sweep.still}`, "teaser");
 }
 for (const leaf of ["first.jpg", "draft.jpg", "noise.jpg", "final.jpg"]) cut(SITE.method.id, leaf, "method");
+want("media/cut/noise.png", "pipeline diagrams");
 const clips = SITE.world.flatMap(row => row.groups ? row.groups.flatMap(group => group.clips) : row.clips);
 const tasks = SITE.simulations.flatMap(row => row.clips);
 // The page shows the reference, the run with the enhanced prompt and the method. The importer also keeps the run
