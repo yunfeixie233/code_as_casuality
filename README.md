@@ -45,16 +45,21 @@ preview picture) are public. Keep them where they are.
 - A row of comparisons plays its cases one after another, like the teaser. How long a finished case holds
   its last frame and fades is `END` and `FADE` in `world()` in `assets/app.js`.
 - Teaser speed is the `PACE` table in `assets/app.js`. To try another pace without editing, open the page
-  with `?pace=1.5` (slower) or `?pace=0.8` (faster).
+  with `?pace=1.5` (slower) or `?pace=0.8` (faster). The program is typed from the moment a case opens,
+  beside the input and the tracks, so those two steps are short. Only the pause button and a press on the
+  stage stop the teaser: reading the prompt or the program does not.
 
 ## Page sections
 
 The page runs in this order: the teaser, the method figure, the same figure for a heuristic world model,
 the benchmarks, and then the downstream applications with an overview above their examples.
 
-- `hero.groups` in `data/site.js` is the teaser: three tasks with two cases each. All six go through the
+- `hero.groups` in `data/site.js` is the teaser: three tasks with up to three cases each. All go through the
   same four steps (`hero.stops`): input, track, program, render. A case says what its first step takes in
   (`input`), and a world that takes keys names its film (`film`) and shows lines of its rules file.
+  A world painted under two prompts plays one film (`media/world/<id>-<style>/sweep.mp4`) that starts in the
+  first look and is wiped to the second by a line about 4.7 s in. `sweep.at` is that second, `sweep.tag` the
+  new prompt and `sweep.still` a frame of the second look. Both looks must be the same play, frame for frame.
 - `method` and `rules` in `data/site.js` are the two pipeline figures. Both are drawn by `pipeline()` in
   `assets/app.js`, so they look alike: a prompt, then five numbered steps on a rail, each with a picture of
   one case. A step names its `view`. The views `shot` and `keys` take their pictures from the step's `shots`
@@ -124,7 +129,7 @@ When renaming a row, preserve its former anchor in `oldRows` in `assets/app.js`.
 
 1. Put its walkthrough in `media/films/` and its cuts in `media/cut/`, named by the case ID.
 2. Add its sizes to `data/cuts.json` and its text to `data/site.js` (`world`, `films`, and `hero` if it is
-   one of the six teaser videos). A new row also needs a place in a part of `apps`.
+   one of the teaser videos). A new row also needs a place in a part of `apps`.
    The row "Heuristic world model" is `acts` in `data/site.js`: each case names a world by `id` and `style` (its
    films are in `media/world/<id>-<style>/`), and its `law` is a line copied from that world's rules.
    If only SAM 3 point prompts are available, use `kind: "prompts"` with the normalized positive

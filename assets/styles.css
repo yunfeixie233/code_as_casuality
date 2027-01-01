@@ -207,9 +207,6 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .hz-steps li.typing code .w{border-right:2px solid var(--blue);margin-right:-2px}
 @keyframes hz-breathe{0%,100%{opacity:.45}50%{opacity:1}}
 /* while the pointer rests on the prompt or the program, the walk-through waits and says so */
-.hz-held{position:absolute;right:14px;top:14px;display:flex;align-items:center;gap:7px;padding:6px 11px 6px 10px;border-radius:var(--r-s);background:var(--ink);color:#fff;font:600 var(--fs-1)/1 var(--text);letter-spacing:0;white-space:nowrap;opacity:0;transform:translateY(-3px);pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease)}
-.hz-held::before{content:"";width:3px;height:9px;border-inline:2.5px solid currentColor}
-.hz.reading .hz-held{opacity:1;transform:none}
 
 .hz-model{min-width:0}
 .hz-stage{position:relative;width:100%;aspect-ratio:var(--ar,1280/704);border-radius:var(--r-l);overflow:hidden;background:var(--band);opacity:var(--stage,1);transition:opacity .35s var(--ease)}
@@ -225,7 +222,7 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 #hzSvg path{fill:rgba(255,255,255,.2);fill-opacity:0;stroke:#fff;stroke-width:3.4;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 2px rgba(0,0,0,.6));transition:stroke-dashoffset .2s,fill-opacity .2s}
 .hz-stage.tracked #hzSvg path{fill-opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .5s var(--ease) calc(var(--i) * 60ms),fill-opacity .35s var(--ease) calc(var(--i) * 60ms + .25s)}
 #hzLabs span{position:absolute;transform:translate(-50%,calc(-100% - 8px)) scale(.9);padding:5px 9px;border-radius:var(--r-s);background:var(--ink);color:#fff;font:500 var(--fs-1)/1 var(--mono);letter-spacing:0;white-space:nowrap;opacity:0;transition:opacity .2s var(--ease),transform .2s var(--ease)}
-.hz-stage.tracked #hzLabs span{opacity:1;transform:translate(-50%,calc(-100% - 8px));transition-delay:.45s}
+.hz-stage.tracked #hzLabs span{opacity:1;transform:translate(-50%,calc(-100% - 8px));transition-delay:.25s}
 #hzLabs span.beside{transform:translate(8px,0) scale(.9);transform-origin:left}
 .hz-stage.tracked #hzLabs span.beside{transform:translate(8px,0)}
 .hz-tag{position:absolute;left:14px;top:14px;max-width:calc(100% - 84px);padding:8px 13px;border-radius:var(--r-m);background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);font:600 var(--fs-2)/1.2 var(--text);letter-spacing:-.005em;color:var(--ink)}
@@ -746,16 +743,21 @@ a.btn{text-decoration:none}
 .reel{grid-area:reel;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin:6px 0 12px;padding:4px;border-radius:var(--r-l);background:var(--fill)}
 .reel-set{min-width:0;padding:9px 10px 10px;border-radius:var(--r-m);transition:background-color .3s var(--ease),box-shadow .3s var(--ease)}
 .reel-set.on{background:var(--page);box-shadow:0 1px 4px rgba(0,0,0,.12)}
-.reel-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-/* a name takes one line or two, and the videos under it stay in one row */
+/* a task lists its cases one under another, each a small video with its name beside it, so a third case
+   costs a row and no width */
+.reel-row{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+/* a name takes one line or two, and the list under it starts at the same height in every segment */
 .reel .case-kind{display:grid;place-items:center;min-height:2.6em;margin:0 0 8px;text-align:center;color:var(--ink2);text-decoration:none;text-wrap:balance;transition:color .3s var(--ease)}
 .reel .case-kind::after{content:none}
 .reel-set.on .case-kind{color:var(--ink)}
 @media (hover:hover){.reel .case-kind:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}}
-.reel .case{gap:6px;width:auto;padding:0;border-radius:var(--r-m);background:none}
-.reel .case-pic{aspect-ratio:1280/704}
+.reel .case{flex-direction:row;align-items:center;gap:10px;width:auto;padding:0;border-radius:var(--r-m);background:none;text-align:left}
+.reel .case-pic{width:44%;max-width:92px;aspect-ratio:1280/704}
 .reel .case-pic video{object-position:50% 50%;opacity:1}
-.reel .case-text b{font-size:var(--fs-1)}
+.reel .case-text{flex:1}
+.reel .case-text b{font-size:var(--fs-1);color:var(--ink2);transition:color .3s var(--ease)}
+.reel .case[aria-pressed=true] .case-text b{color:var(--ink)}
+.reel .case-n{left:4px;top:4px;width:18px;height:18px}
 @media (hover:hover){.reel .case:not([aria-pressed=true]):hover .case-pic{box-shadow:0 0 0 2px var(--page),0 0 0 4px var(--hair)}}
 /* this bar is drawn on every frame, so it needs no glide and stops with the videos */
 .reel .case-bar::before{transition:none}
@@ -763,13 +765,12 @@ a.btn{text-decoration:none}
 .case[aria-pressed=true] .case-n{background:var(--ink);color:#fff}
 @media (min-width:1000px){.reel{align-self:start;margin:0}}
 @media (min-width:1200px){.reel-set{padding:10px 12px 11px}.reel-row{gap:10px}}
-/* a phone: each segment stacks its two videos, so they stay large enough to tell apart */
+/* a phone: a case's name goes under its video, so the video takes the segment's whole width */
 @media (max-width:560px){
   .reel-set{padding:7px 7px 8px}
-  .reel-row{grid-template-columns:minmax(0,1fr);gap:7px}
   .reel .case-kind{min-height:3.9em;margin-bottom:6px;font-size:var(--fs-1)}
-  .reel .case{gap:4px}
-  .reel .case-n{left:4px;top:4px;width:18px;height:18px}
+  .reel .case{flex-direction:column;align-items:stretch;gap:4px;text-align:center}
+  .reel .case-pic{width:100%;max-width:none}
   .reel .case-bar{height:3px}
 }
 /* a short screen (a laptop, a tablet on its side): the header tightens so the whole stage, pause button included, is on the first screen */

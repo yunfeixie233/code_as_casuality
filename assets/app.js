@@ -200,10 +200,10 @@
     const root = $("#how"), stage = $("#hzStage"), prompt = $("#hzAsk"), code = $(".hz-code", root);
     const first = $("#hzFirst"), render = $("#hzRender"), ours = $("#hzOurs");
     const steps = $$("#hzSteps li"), stops = $$("#hzRail li");
-    // Three tasks with two cases each. They play as one list of six.
+    // Three tasks with two or three cases each. They play as one list.
     const groups = SITE.hero.groups, cases = groups.flatMap(group => group.cases);
     const groupOf = cfg => groups.findIndex(group => group.cases.includes(cfg));
-    // Every visit opens on one of the six at random. The others follow in order.
+    // Every visit opens on one of them at random. The others follow in order.
     let index = Math.floor(Math.random() * cases.length), visible = false, token = { live: false };
     const current = () => cases[index];
     const fillAsk = (box, cfg) => {
@@ -219,18 +219,20 @@
     // A case takes its film from media/cut/, or names one that the page already has.
     const oursFile = cfg => cfg.film ? MEDIA + cfg.film : cut(cfg.id, "ours.mp4");
 
-    // One size for all six, so the page below stays put when the case changes.
+    // One size for every case, so the page below stays put when the case changes.
     const RATIO = 1280 / 704;
     stage.style.setProperty("--ar", RATIO);
 
-    // One case takes 11 to 14 seconds, so a first look sees it through to the result. It took 20 to 24.
+    // One case takes 10 to 12 seconds, so a first look sees it through to the result.
+    // The program is written from the moment a case opens, while the stage shows the input and SAM 3's tracks:
+    // the input is over in little more than a second, and nobody waits for the code to start.
     // Times are milliseconds. A clip has `fit`, the seconds it may take, and `max`, the fastest it may play.
     // The first attempt and the render clip play faster than they were made, and the stage says how fast.
     // The result plays at its real speed. RENDER is the length of the render clip in seconds.
     const PACE = {
-      first: { fit: 2, max: 2.5 }, hold: 250,
-      track: 1200,
-      key: 10, line: [260, 480], gap: 140, wipe: 600, draft: 500,
+      first: { fit: 1.2, max: 4 }, hold: 150,
+      track: 1100,
+      key: 12, line: [300, 560], gap: 150, wipe: 600, draft: 500,
       render: { fit: 1.5, max: 2 }, ours: { fit: 6, max: 1 }, play: { fit: 7, max: 2.5 }, end: 1100
     }, RENDER = 3;
     // A result plays at its real speed. A world's play is fifteen seconds of keys, so it plays faster and says so.
@@ -240,18 +242,20 @@
     const ms = time => time * tempo;
     const rate = (seconds, { fit, max }) => Math.min(max, Math.max(1, seconds / fit)) / tempo;
     const typing = text => ms(Math.min(PACE.line[1], Math.max(PACE.line[0], text.length * PACE.key)));
+    // How long each part of a case takes: the input, the tracks, the writing (which runs beside those two),
+    // the draft coming up, and the render with the result.
     function plan(cfg) {
       const { id, steps } = cfg;
       const size = cuts[id].stage, clip = (seconds, how) => seconds * 1000 / rate(seconds, how);
-      return [
-        clip(size.first, PACE.first) + ms(PACE.hold),
-        ms(PACE.track),
-        steps.reduce((sum, [, line]) => sum + typing(line) + ms(PACE.gap), 0) + ms(PACE.wipe + PACE.draft),
-        clip(RENDER, PACE.render) + clip(size.ours, oursPace(cfg)) + ms(PACE.end)
-      ];
+      return {
+        input: clip(size.first, PACE.first) + ms(PACE.hold),
+        track: ms(PACE.track),
+        code: steps.reduce((sum, [, line]) => sum + typing(line) + ms(PACE.gap), 0),
+        draft: ms(PACE.wipe + PACE.draft),
+        result: clip(RENDER, PACE.render) + clip(size.ours, oursPace(cfg)) + ms(PACE.end)
+      };
     }
     let past = 0, total = 1;
-    const sum = list => list.reduce((a, b) => a + b, 0);
     const paint = ms => cards[index].style.setProperty("--p", Math.min(1, (past + ms) / total).toFixed(4));
 
     // Everything runs on one clock. Pausing the teaser stops the clock, its videos and any motion under way.
@@ -259,7 +263,7 @@
     let playing = null, moving = [];
     const grip = pausable([stage], () => {
       [first, render, ours, ...loops].forEach(v => v.pause());
-      moving = root.getAnimations({ subtree: true }).filter(a => a.playState === "running" && !a.effect.target.closest(".pause, .hz-ctl, .hz-held"));
+      moving = root.getAnimations({ subtree: true }).filter(a => a.playState === "running" && !a.effect.target.closest(".pause, .hz-ctl"));
       moving.forEach(a => a.pause());
     }, () => {
       moving.forEach(a => { if (a.playState === "paused") a.play(); });
@@ -290,8 +294,15 @@
       });
       past += ms;
     }
+    // Time that passes beside something else, which moves the small video's bar.
+    const wait = (ms, tok, each) => clock(tok, t => {
+      const p = Math.min(1, t / ms);
+      if (each) each(p);
+      return p === 1;
+    });
 
-    async function playThrough(video, seconds, speed, tok, tick) {
+    // `counted` is off for a clip that plays beside something else, which moves the small video's bar.
+    async function playThrough(video, seconds, speed, tok, tick, counted = true) {
       // The new clip may still be loading when a button is pressed.
       let over = false, now = 0, limit = 15000;
       const end = () => { over = true; };
@@ -308,11 +319,11 @@
       try {
         await clock(tok, t => {
           now = t;
-          paint(video.currentTime * 1000 / speed);
+          if (counted) paint(video.currentTime * 1000 / speed);
           if (tick) tick(video.currentTime);
           return over || t > limit;
         });
-        past += seconds * 1000 / speed;
+        if (counted) past += seconds * 1000 / speed;
       } finally {
         if (playing === play) playing = null;
         video.removeEventListener("playing", began);
@@ -403,7 +414,6 @@
         $("span", li).textContent = i ? SITE.hero.stops[i][1] : cfg.input;
       });
       steps.forEach((li, i) => { $("b", li).textContent = cfg.steps[i][0]; });
-      total = sum(plan(cfg));
       cards.forEach((card, i) => card.setAttribute("aria-pressed", String(i === index)));
       cards.forEach(card => card.style.removeProperty("--p"));
       sets.forEach((set, i) => set.classList.toggle("on", i === groupOf(cfg)));
@@ -413,42 +423,52 @@
       const line = $("code", li);
       setCode(line, text, 0);
       li.classList.add("on", "typing");
-      await spend(typing(text), tok, p => setCode(line, text, Math.round(p * text.length)));
+      await wait(typing(text), tok, p => setCode(line, text, Math.round(p * text.length)));
       li.classList.remove("typing");
+    }
+    // The agent writes its three lines, one after another.
+    async function author(cfg, tok) {
+      for (let i = 0; i < steps.length; i++) {
+        await type(steps[i], cfg.steps[i][1], tok);
+        await wait(ms(PACE.gap), tok);
+      }
+    }
+    // What the stage shows meanwhile: the input plays, then SAM 3's tracks come up over its last frame.
+    async function lead(from, cfg, tok) {
+      const size = cuts[cfg.id].stage;
+      if (from <= 0) {
+        stage.classList.remove("held");
+        mark(0);
+        const speed = rate(size.first, PACE.first);
+        label(0, speed);
+        await playThrough(first, size.first, speed, tok, null, false);
+        label(0);
+        stage.classList.add("held");
+        await wait(ms(PACE.hold), tok);
+      }
+      if (from <= 1) {
+        mark(1);
+        stage.classList.add("held", "tracked");
+        await wait(ms(PACE.track), tok);
+      }
     }
 
     async function run(from) {
       token.live = false;
       const tok = token = { live: true };
-      const cfg = current(), size = cuts[cfg.id].stage;
-      past = sum(plan(cfg).slice(0, from));
+      const cfg = current(), size = cuts[cfg.id].stage, time = plan(cfg);
+      // The writing starts wherever the case is picked up, so the part before the draft lasts as long as
+      // the longer of the two: what the stage still has to show, or the writing.
+      const shown = [time.input + time.track, time.track, 0][from] || 0, opening = Math.max(shown, time.code);
+      past = from >= 3 ? Math.max(time.input + time.track, time.code) + time.draft : time.input + time.track - shown;
+      total = past + (from >= 3 ? 0 : opening + time.draft) + time.result;
       try {
         settle(from - 1);
-        if (from <= 0) {
-          stage.classList.remove("held");
-          write(0);
-          mark(0);
-          const speed = rate(size.first, PACE.first);
-          label(0, speed);
-          await playThrough(first, size.first, speed, tok);
-          label(0);
-          stage.classList.add("held");
-          await spend(ms(PACE.hold), tok);
-        }
-        if (from <= 1) {
-          mark(1);
-          stage.classList.add("held", "tracked");
-          await spend(ms(PACE.track), tok);
-        }
         if (from <= 2) {
-          mark(2);
-          label(1);
-          stage.classList.add("held", "tracked");
           write(0);
-          for (let i = 0; i < steps.length; i++) {
-            await type(steps[i], cfg.steps[i][1], tok);
-            await spend(ms(PACE.gap), tok);
-          }
+          if (from === 2) { mark(2); label(1); }
+          await Promise.all([spend(opening, tok), author(cfg, tok), lead(from, cfg, tok)]);
+          mark(2);
           label(2);
           stage.classList.remove("tracked");
           stage.style.setProperty("--wiping", 1);
@@ -514,7 +534,7 @@
       card.addEventListener("click", () => choose(i));
       return card;
     });
-    // The small videos are the only way to pick one. Each task heads its own pair, and its name leads to
+    // The small videos are the only way to pick one. Each task heads its own set, and its name leads to
     // that task's part of the page.
     const reel = $("#hzReel");
     const sets = groups.map(group =>
@@ -524,7 +544,7 @@
     reel.append(...sets);
     stops.forEach((li, i) => $("button", li).addEventListener("click", () => go(i)));
 
-    // The six small videos play while they are on screen.
+    // The small videos play while they are on screen.
     let near = false;
     function roll() {
       loops.forEach((loop, i) => {
@@ -559,7 +579,7 @@
     }
 
     // The stage always shows a pause button of its own, so the walk-through reads as something that can stop.
-    // It also waits while the pointer rests on the prompt or the program, and says so there.
+    // Reading the prompt or the program does not stop it.
     function controls() {
       const control = el("button", { class: "hz-ctl", type: "button" });
       control.innerHTML = GLYPH + "<span>Paused</span>";
@@ -569,32 +589,13 @@
       middle.tabIndex = -1;
       middle.setAttribute("aria-hidden", "true");
       stage.append(control);
-      code.append(el("span", { class: "hz-held", "aria-hidden": "true", text: "Paused while you read" }));
-      const say = (paused, held) => {
+      const say = paused => {
         control.classList.toggle("on", paused);
         control.title = paused ? "Play" : "Pause";
         control.setAttribute("aria-label", paused ? "Play the walk-through" : "Pause the walk-through");
-        root.classList.toggle("reading", held);
       };
       grip.watch(say);
-      say(false, false);
-
-      // The pointer has to settle for a moment, so crossing the panel does not make the video stutter.
-      let over = 0, timer = 0;
-      for (const node of [prompt, code, $(".tz-ca", root)]) {
-        node.addEventListener("pointerenter", event => {
-          if (event.pointerType !== "mouse") return;
-          over += 1;
-          clearTimeout(timer);
-          timer = setTimeout(() => grip.hold(true), 120);
-        });
-        node.addEventListener("pointerleave", event => {
-          if (event.pointerType !== "mouse") return;
-          over = Math.max(0, over - 1);
-          clearTimeout(timer);
-          timer = setTimeout(() => { if (!over) grip.hold(false); }, 160);
-        });
-      }
+      say(false);
     }
 
     load();

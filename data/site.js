@@ -16,7 +16,7 @@ window.SITE = {
       ["CoW-Bench", 81.43, 87.14, 100],
     ],
   },
-  // The teaser: three tasks, two cases each, and the same four steps for all six. A case names what its
+  // The teaser: three tasks, up to three cases each, and the same four steps for all of them. A case names what its
   // first step shows (`input`). A world that takes keys plays its own film (`film`, under media/) and
   // shows the rules' step function instead of the Python one. Its film holds two looks of one play: the draft
   // painted from one prompt, then, past a line that sweeps across, from another. `sweep` gives the second at which
@@ -37,7 +37,12 @@ window.SITE = {
           ask: "Make the pedals on a stationary bicycle turn on their own. Leave the saddle empty.",
           input: "the model’s first take",
           tags: ["A cyclist turns the pedals", "SAM 3 tracks the bicycle and the rider", "The program’s draft", "Rendered by the same model"],
-          steps: [["Restore the wall behind the cyclist.", "wall=shade+np.clip(texture,-18,15)"], ["Bring the pedals up to speed.", "speed=math.tau*.80*z*z*(3-2*z)"], ["Keep the two pedals half a turn apart.", "near,far=O+vec,O-vec"]] }
+          steps: [["Restore the wall behind the cyclist.", "wall=shade+np.clip(texture,-18,15)"], ["Bring the pedals up to speed.", "speed=math.tau*.80*z*z*(3-2*z)"], ["Keep the two pedals half a turn apart.", "near,far=O+vec,O-vec"]] },
+        { id: "N07", name: "Make wine flow back up",
+          ask: "Make wine flow back up over the rim and leave the glass empty.",
+          input: "the model’s first take",
+          tags: ["The glass fills up", "SAM 3 tracks the glass", "The program’s draft", "Rendered by the same model"],
+          steps: [["Clear the wine that pooled in the glass.", "draft[holes] = clean[holes]"], ["Curve the stream back toward the rim.", "yy = lip+dep*(2.*q-q*q)"], ["Accelerate loose droplets upward.", "dy = sy+svy*a-.5*grav*a*a"]] }
       ] },
       { id: "world", name: "World modeling", cases: [
         { id: "T17", name: "Pour warm and chilled honey side by side",
@@ -53,17 +58,23 @@ window.SITE = {
       ] },
       { id: "action", name: "Heuristic world model", cases: [
         { id: "drive", keys: true, film: "world/drive-town/sweep.mp4", name: "Drive through a town",
-          sweep: { at: 7.55, tag: "New prompt: a neon boulevard at midnight", still: "world/drive-town/swept.jpg" },
+          sweep: { at: 4.7, tag: "New prompt: a neon boulevard at midnight", still: "world/drive-town/swept.jpg" },
           ask: "Gas, right turn, brake for the red light, left turn.",
           input: "a scene and keys", sig: ["function step(", "s", ", act) {"], agent: "writes the rules of the world",
           tags: ["The scene and the keys", "SAM 3 tracks the car", "The rules’ draft", "Prompt: a quiet town in late sun"],
           steps: [["Gas pushes the car, the brake holds it back.", "car.v = Math.max(0, car.v + pull * DT);"], ["The car turns as far as its wheels point.", "car.h = wrap(car.h + car.v * clamp(want, -hold, hold) * DT);"], ["The light keeps its own time.", "s.light = since >= 0 && since % 20 < 12 ? \"green\" : \"red\";"]] },
         { id: "glide", keys: true, film: "world/glide-hills/sweep.mp4", name: "Glide through the rings",
-          sweep: { at: 7.55, tag: "New prompt: a sea of clouds at sunset", still: "world/glide-hills/swept.jpg" },
+          sweep: { at: 4.7, tag: "New prompt: a sea of clouds at sunset", still: "world/glide-hills/swept.jpg" },
           ask: "Roll right through the rings, then level out.",
           input: "a scene and keys", sig: ["function step(", "s", ", act) {"], agent: "writes the rules of the world",
           tags: ["The scene and the keys", "SAM 3 tracks the wing and the rings", "The rules’ draft", "Prompt: green hills in late light"],
-          steps: [["Too slow, and the nose drops.", "if (wing.v < WING.stall) nose = Math.min(nose, -0.3);"], ["A banked wing turns, faster when it flies slower.", "wing.h = wrap(wing.h + G * Math.tan(wing.bank) / wing.v * DT);"], ["Warm air carries the wing up.", "const lift = off < 1 ? THERMAL.lift * (1 - off * off) : 0;"]] }
+          steps: [["Too slow, and the nose drops.", "if (wing.v < WING.stall) nose = Math.min(nose, -0.3);"], ["A banked wing turns, faster when it flies slower.", "wing.h = wrap(wing.h + G * Math.tan(wing.bank) / wing.v * DT);"], ["Warm air carries the wing up.", "const lift = off < 1 ? THERMAL.lift * (1 - off * off) : 0;"]] },
+        { id: "ski", keys: true, film: "world/ski-alps/sweep.mp4", name: "Ski down a groomed run",
+          sweep: { at: 4.7, tag: "New prompt: the Dolomites in alpenglow", still: "world/ski-alps/swept.jpg" },
+          ask: "Tuck down the slope, carve round two gates, plough to a stop.",
+          input: "a scene and keys", sig: ["function step(", "s", ", act) {"], agent: "writes the rules of the world",
+          tags: ["The scene and the keys", "SAM 3 tracks the skis", "The rules’ draft", "Prompt: a clear winter morning"],
+          steps: [["An edged ski carves a turn, tighter when it is slower.", "ski.h = clamp(ski.h + G * Math.tan(ski.edge) / Math.max(ski.v, SKI.least) * DT, -1.2, 1.2);"], ["The slope pulls. The air and the snow hold back.", "ski.v = Math.max(0, ski.v + (pull - hold) * DT);"], ["A gate counts when the skis pass on its outer side.", "if (gate && was < gate.d && ski.d >= gate.d && (ski.x - gate.x) * gate.side > 0) s.gates++;"]] }
       ] }
     ]
   },
