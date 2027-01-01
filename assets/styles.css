@@ -8,13 +8,15 @@
   --text:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
   --r-l:12px; --r-m:8px; --r-s:6px;
-  --gut:24px; --wide:1440px; --sec:88px;
+  /* The column of the page is no wider than 1200px, so that a row of videos with its name and its cases fits the height
+     of a laptop's screen, and it keeps a margin (--gut) on both sides. */
+  --gut:24px; --wide:1200px; --sec:88px;
   /* All type on the page uses these sizes. Text is --ink, or --ink2 where it is secondary; --blue and --red name the two methods. */
   --fs-1:12px; --fs-2:14px; --fs-3:17px; --fs-4:21px; --fs-5:28px; --fs-6:40px; --fs-7:48px; --fs-code:13px;
   --ease:cubic-bezier(.28,.11,.32,1);
   --lift:0 .5px 4px rgba(0,0,0,.12),0 6px 13px rgba(0,0,0,.12);
 }
-@media (min-width:735px){:root{--gut:40px;--sec:120px}}
+@media (min-width:735px){:root{--gut:max(40px, 4vw);--sec:120px}}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -75,7 +77,7 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
   .side:is(:hover,.peek,:has(:focus-visible)) a span{opacity:1}
 }
 /* wide screens have room to keep the names in view: the list, 12px before it and 16px after, in the margin beside the column (--wide) */
-@media (min-width:2024px) and (hover:hover){
+@media (min-width:1784px) and (hover:hover){
   .side{left:12px}
   .side .side-list{width:264px;border-radius:var(--r-l);overflow-y:auto;scrollbar-width:none}
   .side a span{opacity:1}
@@ -245,9 +247,9 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 /* One figure. The steps of a round stand on a rail that fills as the round plays, a dashed loop allows one more round, and the
    figure ends in the benchmarks: grey is the frozen model, blue is the method. A step is dim until its turn. */
 .mf{padding-top:var(--sec);text-align:center}
-.mf-fig{--g:20px;--node:26px;--base:#86868b;--ours:var(--blue);margin-top:16px;text-align:left}
-.mf-lede{margin:0 auto;max-width:34em;text-align:center;font:500 var(--fs-4)/1.3 var(--display);letter-spacing:-.01em;text-wrap:balance}
-.mf-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:44px;min-height:36px}
+.mf-fig{--g:20px;--node:26px;--base:#86868b;--ours:var(--blue);margin-top:16px;text-align:left;container:mf / inline-size}
+.mf-lede{margin:0 auto;max-width:44em;text-align:center;font:500 var(--fs-4)/1.3 var(--display);letter-spacing:-.01em;text-wrap:balance}
+.mf-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:26px;min-height:36px}
 .mf-ask.ask{margin:0;padding:10px 18px 12px}
 .mf-ask .ask-text{font-size:var(--fs-3)}
 .mf-flow{display:grid;grid-template-columns:var(--node) minmax(0,1fr);gap:0 14px;margin:22px 0 0;padding:0;list-style:none}
@@ -263,7 +265,6 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .mf-step.on .mf-node{background:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue);color:#fff}
 .mf-name{grid-row:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;min-height:var(--node);padding-top:3px}
 .mf-name b{font:600 var(--fs-3)/1.25 var(--display);letter-spacing:-.01em}
-.mf-name span{font:400 var(--fs-2)/1.35 var(--text);color:var(--ink2)}
 .mf-step .tile{margin-top:10px;aspect-ratio:890/488;max-width:440px}
 .mf-step .tile>img,.mf-step .tile>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mf-step p{margin:10px 0 0;max-width:34em;font:400 var(--fs-2)/1.45 var(--text)}
@@ -284,32 +285,32 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .mf-step .tile>img.mf-inset{inset:8px auto auto 8px;width:38%;height:auto;aspect-ratio:890/488;border-radius:4px;box-shadow:0 0 0 2px #fff;opacity:0}
 .mf-step.on .tile>img.mf-inset{opacity:1;transition:opacity .5s 1.6s var(--ease)}
 /* check: what the agent compares, and the two things it can say */
-.mf-step.check .tile{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:10px}
+.mf-step.check .tile{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:8px}
 .mf-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .mf-trio span{display:block;text-align:center;font:400 var(--fs-1)/1.35 var(--text);color:var(--ink2)}
 .mf-trio img{width:100%;height:auto;aspect-ratio:890/488;object-fit:cover;border-radius:4px;margin-bottom:2px}
-.mf-verdict{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-.mf-verdict i{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:100px;background:var(--page);box-shadow:inset 0 0 0 1px var(--hair);font:500 var(--fs-1)/1 var(--text);font-style:normal;white-space:nowrap}
+.mf-verdict{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.mf-verdict i{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 7px;border-radius:100px;background:var(--page);box-shadow:inset 0 0 0 1px var(--hair);font:500 var(--fs-1)/1 var(--text);font-style:normal;white-space:nowrap}
 .mf-verdict .ok::before{content:"";width:8px;height:4px;margin-top:-3px;border:solid var(--blue);border-width:0 0 1.8px 1.8px;transform:rotate(-45deg)}
 .mf-verdict .more{background:none;box-shadow:none;border:1.5px dashed var(--blue)}
 /* the loop: in one column a dashed pill under the check, on a wide screen an arc from the check back to the code */
 .mf-loop{grid-column:2;justify-self:start;margin-top:-14px;padding:6px 12px;border:1.5px dashed var(--blue);border-radius:100px;font:600 var(--fs-1)/1.2 var(--text);opacity:.3;transition:opacity .5s var(--ease)}
 .mf-loop.on{opacity:1}
 .mf-loop small{font:inherit}
-@media (min-width:760px) and (max-width:1199px){
+/* The figure lays itself out by its own width, which is the column's: five steps side by side need 1160px of it. */
+@container mf (min-width:680px) and (max-width:1159px){
   .mf-flow{grid-template-columns:var(--node) minmax(0,300px) minmax(0,1fr);gap:0 18px}
   .mf-step{padding-bottom:24px}
   .mf-step .mf-name{grid-column:2/4}
   .mf-step p{grid-column:3;grid-row:2;margin-top:10px}
 }
-@media (min-width:1200px){
-  .mf-flow{grid-template-columns:1fr 1fr 1.24fr 1fr 1fr;grid-template-rows:auto auto auto auto 1fr;gap:0 var(--g);margin-top:6px}
+@container mf (min-width:1160px){
+  .mf-flow{grid-template-columns:1fr 1fr 1.3fr 1fr 1fr;grid-template-rows:auto auto auto auto 1fr;gap:0 var(--g);margin-top:6px}
   .mf-step{grid-column:auto;grid-row:2/6;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;padding:0}
   .mf-step>*,.mf-node{grid-column:1;grid-row:auto}
   .mf-step:not(.check)::before,.mf-step:not(.check)::after{left:var(--node);top:calc(var(--node) / 2 - 1px);width:calc(100% - var(--node) + var(--g));height:2px}
   .mf-step:not(.check)::after{transform:scaleX(0);transform-origin:0 50%}
   .mf-name{display:block;min-height:0;margin-top:12px;padding:0}
-  .mf-name span{display:block;margin-top:1px}
   .mf-step .tile{max-width:none}
   /* the code's column is wider, for its signature; its picture takes the height of the others */
   .mf-step.draft .tile{aspect-ratio:auto;align-self:stretch}
@@ -319,8 +320,8 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
   .mf-loop::after{content:"";position:absolute;left:-5.75px;bottom:-2px;border:5px solid transparent;border-top:7px solid var(--blue);border-bottom:0}
 }
 /* the gains: a track per benchmark, from zero to the top of its scale */
-.mf-gain{position:relative;max-width:980px;margin:38px auto 0;padding:26px 30px 22px;border-radius:var(--r-l);background:var(--band)}
-.mf-gain::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:26px;margin-left:-1px;background:var(--blue);transform:scaleY(0);transform-origin:50% 0;transition:transform .4s var(--ease)}
+.mf-gain{position:relative;max-width:980px;margin:32px auto 0;padding:20px 30px 16px;border-radius:var(--r-l);background:var(--band)}
+.mf-gain::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:22px;margin-left:-1px;background:var(--blue);transform:scaleY(0);transform-origin:50% 0;transition:transform .4s var(--ease)}
 .mf-gain.on::before{transform:none}
 .mf-gain-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
 .mf-gain h3{margin:0;font:600 var(--fs-5)/1.15 var(--display);letter-spacing:-.008em;text-wrap:balance}
@@ -328,8 +329,8 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .mf-key span{display:inline-flex;align-items:center;gap:7px}
 .mf-key i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--base)}
 .mf-key .ours i{background:var(--ours)}
-.mf-rows{display:grid;grid-template-columns:max-content minmax(120px,1fr) max-content;gap:0 22px;margin:18px 0 0;padding:0;list-style:none;font:400 var(--fs-2)/1.3 var(--text);font-variant-numeric:tabular-nums}
-.mf-row{--ring:var(--band);display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;min-height:32px;margin:0 -10px;padding:0 10px;border-radius:var(--r-s)}
+.mf-rows{display:grid;grid-template-columns:max-content minmax(120px,1fr) max-content;gap:0 22px;margin:12px 0 0;padding:0;list-style:none;font:400 var(--fs-2)/1.3 var(--text);font-variant-numeric:tabular-nums}
+.mf-row{--ring:var(--band);display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;min-height:28px;margin:0 -10px;padding:0 10px;border-radius:var(--r-s)}
 .mf-row:hover{--ring:var(--page);background:var(--page)}
 .mf-rn{font-weight:600}
 .mf-rv{color:var(--ink2);white-space:nowrap}
@@ -347,7 +348,7 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .mf-gain.on .bar{transform:none;transition:transform .8s var(--ease) calc(var(--i) * 70ms + .25s)}
 .mf-gain.on .ours{left:var(--b);opacity:1;transition:left .8s var(--ease) calc(var(--i) * 70ms + .25s),opacity .2s calc(var(--i) * 70ms + .25s)}
 .mf-gain.on .to{opacity:1;transition:opacity .4s calc(var(--i) * 70ms + .8s)}
-.mf-note{margin:14px 0 0;font:400 var(--fs-1)/1.45 var(--text);color:var(--ink2);text-wrap:balance}
+.mf-note{margin:10px 0 0;font:400 var(--fs-1)/1.45 var(--text);color:var(--ink2);text-wrap:balance}
 @media (max-width:699px){
   .mf-gain{padding:20px 18px 18px}
   .mf-rows{grid-template-columns:minmax(0,1fr) max-content;gap:0 14px}
@@ -371,9 +372,10 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .duo-trio{display:grid;gap:0 var(--gap);grid-template-columns:minmax(0,1fr);justify-items:center}
 .duo-side,.agent{min-width:0;margin:0;width:100%;text-align:center}
 .duo-name b{display:block;font:600 var(--fs-3)/1.25 var(--text);letter-spacing:-.01em}
-.duo-name span{display:block;margin-top:2px;font:400 var(--fs-2)/1.35 var(--text)}
+/* a name with a figure after it, on one line: the size of the rules */
+.duo-name.sized{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 8px}
+.duo-name.sized span{font:400 var(--fs-3)/1.25 var(--text);color:var(--ink2);font-variant-numeric:tabular-nums}
 .duo:not(.edit) .source{display:none}
-.duo-name i{font-style:normal;white-space:nowrap}
 .duo-side.base .duo-name b{color:var(--red)}
 .duo-side.ours .duo-name b{color:var(--blue)}
 .duo-side .tile{margin-top:10px;border-radius:var(--r-l);aspect-ratio:var(--ar,584/320)}
@@ -423,7 +425,6 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 @media (max-width:640px){
   .duo-top{flex-direction:column;align-items:flex-start}
   .duo:not(.acts) .duo-name b{font-size:var(--fs-2);text-wrap:balance}
-  .duo:not(.acts) .duo-name span{font-size:var(--fs-1);text-wrap:balance}
   .duo:not(.acts) .duo-side p{padding:0;text-wrap:pretty}
   .duo:not(.acts) .duo-side .tile{border-radius:var(--r-m)}
   .duo:not(.acts) .ask.bubble{padding:12px 16px 14px}
