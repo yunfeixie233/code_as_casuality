@@ -62,7 +62,10 @@ the benchmarks, and then the downstream applications with an overview above thei
   new prompt and `sweep.still` a frame of the second look. Both looks must be the same play, frame for frame.
 - `method` and `rules` in `data/site.js` are the two pipeline figures. Both are drawn by `pipeline()` in
   `assets/app.js`, so they look alike: a prompt, then five numbered steps on a rail, each with a picture of
-  one case. A step names its `view`. The views `shot` and `keys` take their pictures from the step's `shots`
+  one case. Where the page is wide the figure is a diagram with two lanes, each a dashed line: latent above and
+  pixel below (`marks.axis`). A box is centred on the line of the space it is in, the frozen model works along
+  the latent line, and the only arrows from one line to the other are the encode and the decode. A prompt or a
+  key is in neither space and stays above both. A step names its `view`. The views `shot` and `keys` take their pictures from the step's `shots`
   (a second picture fades in over the first) and show what was asked for in the corner: a key (`chip`), or a
   prompt after its kind (`say`).
 - `bench` in `data/site.js` is the benchmark section: a title and one row per benchmark, drawn as a radar by
@@ -99,8 +102,9 @@ the solver, MiniMax-H3 with prompt enhancement and Code as Causality. The import
 MiniMax-H3 run with the original prompt (`original.mp4`), which the page does not show.
 Use `node tools/audit.mjs` to check the files and `node tools/bump.mjs` before publishing.
 
-The credit under MiniMax-H3 and Code as Causality is written once, as `AUTHOR` and `NOTES` at the top of
-`assets/app.js`, so the Simulation columns and every other comparison name the same model in the same words.
+The two names and the credit under them are written once, as `NAMES`, `NOTES` and `AUTHOR` at the top of
+`assets/app.js`, so the Simulation columns, every other comparison and the key of the benchmark radar name the
+same two results in the same words.
 
 The Simulation part has a third row, Molecules and heat flow (M01 methane, T15 heat flow). These two are
 drawn animations without a solver reference, so they use the ordinary two-column comparison.

@@ -20,8 +20,10 @@
   const NS = "http://www.w3.org/2000/svg";
   // Every prompt on the page is the same two lines: which kind it is, then the prompt.
   const kindOf = clip => clip.keys ? "Scripted keys" : clip.edit ? "Editing prompt" : "Generation prompt";
-  // The language model that rewrites the prompt for MiniMax-H3 and writes the editing program. It is named
-  // here once, so every column of the page credits it in the same words.
+  // The two results the page compares, and the language model behind both: it rewrites the prompt for MiniMax-H3
+  // and writes the editing program. They are named here once, so every column of the page and the key of the
+  // benchmark chart use the same words.
+  const NAMES = { base: "MiniMax-H3", ours: "Code as Causality" };
   const AUTHOR = "by GPT-6.3 Astra";
   const NOTES = { base: "Prompt Enhancement", ours: "Pixel-editing program" };
 
@@ -624,12 +626,17 @@
   // picture of the same case. The method's round is the first pass, SAM 3's tracks, the program and its draft,
   // the repaint, and the agent's check, which may ask for one more round and no more. A world that takes keys
   // uses the same figure: its program is the world's rules, and its last steps are the painting and a new prompt.
-  // The same round as a diagram, for a page wide enough to hold one. Height is noise: a frame is all noise at
-  // the upper line and a video at the lower one. Grey is the frozen model's first pass, green what the code
-  // made, blue the frozen model painting again. A step's marks are one group, shown when its turn comes.
+  // The same round as a diagram, for a page wide enough to hold one. It has two lanes, each a dashed line: latent
+  // above and pixel below. A box is centred on the line of the space it lives in, so the line says where a step
+  // happens. The frozen model works along the latent line, and only two kinds of arrow go from one line to the
+  // other: an encode, up, and a decode, down. What was asked for (a prompt, the keys) is in neither space and
+  // stays above both. Grey is the frozen model's first pass, green what the code made, blue the frozen model
+  // painting again. A step's marks are one group, shown when its turn comes.
   // `fits` sizes the boxes drawn around text, and `late` holds the pictures until the figure is near the screen.
   function diagram(M, size, shapes) {
-    const W = 1200, ar = size.w / size.h, top = 44, base = 212, row = 236, say = M.marks;
+    const W = 1200, ar = size.w / size.h, say = M.marks;
+    // Where the two lines are. Each figure sets them from what it has to fit above and between them.
+    let lat, pix;
     const S = (tag, attrs = {}, ...kids) => {
       const node = document.createElementNS(NS, tag);
       for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
@@ -643,7 +650,9 @@
     const draw = (node, delay = 0, time = .7) => { node.classList.add("w"); node.style.setProperty("--d", `${delay}s`); node.style.setProperty("--t", `${time}s`); return node; };
     const text = (x, y, words, cls = "", anchor) => S("text", { x, y, class: cls, ...(anchor ? { "text-anchor": anchor } : {}) }, words);
     const file = leaf => leaf.includes("/") ? MEDIA + leaf : cut(M.id, leaf);
-    const box = (x, y, w) => ({ x, y, w, h: Math.round(w / ar) });
+    // A box of the case's shape, centred on a lane, and the middle of a box.
+    const on = (x, lane, w) => { const h = Math.round(w / ar); return { x, y: Math.round(lane - h / 2), w, h }; };
+    const cx = at => at.x + at.w / 2;
     // A picture in a rounded frame, edged with a hairline or with the colour of what made it. Each of `layers`
     // is a file and how solid it is; `over` is drawn on the picture.
     const tile = (at, layers, role = "", ...over) => {
@@ -682,85 +691,111 @@
         return [S("text", { x, y, class: kind }, ...(cut < 0 ? [words] : [words.slice(0, cut), S("tspan", { class: tint }, lead), words.slice(cut + lead.length)])), cover];
       }),
       S("g", { transform: `translate(${at.x + at.w - 5} ${at.y + 5})`, class: "pf-agent" }, S("circle", { r: 13 }), S("path", { d: "M-3.4-3.6-7 0l3.6 3.6M3.4-3.6 7 0 3.4 3.6M1.3-5.2-1.3 5.2" })));
-    // The frozen model's way from a noised frame down to a video, with its stops on it.
-    const bezier = (p, t) => [0, 1].map(k => (1 - t) ** 3 * p[0][k] + 3 * (1 - t) ** 2 * t * p[1][k] + 3 * (1 - t) * t * t * p[2][k] + t ** 3 * p[3][k]);
-    const descent = (p, delay) => [
-      draw(line(`M${p[0]}C${p[1]} ${p[2]} ${p[3]}`, "flow"), delay, 1),
-      [.3, .55, .8].map((t, i) => { const [cx, cy] = bezier(p, t); return fade(S("circle", { cx, cy, r: 4, class: "pf-bead" }), delay + .3 + i * .22); }),
-      fade(head(p[3][0], p[3][1] + 8, "down", "flow"), delay + .95)];
+    // An arrow along a lane, from the edge of one box to the edge of the next.
+    const along = (x0, x1, y, role, delay = 0) => [draw(line(`M${x0 + 4} ${y}H${x1 - 11}`, role), delay, .3), fade(head(x1 - 3, y, "right", role), delay + .25)];
+    // An arrow from one lane to the other, and the word beside it: what going up or coming down is.
+    const cross = (x, y0, y1, role, delay = 0) => [draw(line(`M${x} ${y0}V${y1 + (y1 < y0 ? 10 : -10)}`, role), delay, .4),
+      fade(head(x, y1 + (y1 < y0 ? 2 : -2), y1 < y0 ? "up" : "down", role), delay + .35)];
+    const word = (x, y, words, role, delay) => fade(text(x + 9, y, words, `pf-way ${role}`), delay);
+    // The frozen model's way. It starts from a noised frame and stays on the latent line, its stops on it, until
+    // it is above the box it makes. Then it is decoded, straight down to the pixel line. `from` is where its own
+    // stops begin, for a way that shares its first stretch with another.
+    const paint = (x0, to, role, delay, from = x0) => {
+      const x1 = cx(to), r = 14;
+      return [draw(line(`M${x0} ${lat}H${x1 - r}Q${x1} ${lat} ${x1} ${lat + r}V${to.y - 10}`, role), delay, 1),
+        [.2, .5, .8].map((t, i) => fade(S("circle", { cx: from + (x1 - r - from) * t, cy: lat, r: 4, class: `pf-bead ${role}` }), delay + .2 + i * .18)),
+        fade(head(x1, to.y - 2, "down", role), delay + .95), word(x1, way, say.decode, role, delay + .8)];
+    };
     const steps = M.steps.map(() => S("g", { class: "pf-s" }));
     const put = (i, ...marks) => steps[i].append(...marks.flat(Infinity).filter(Boolean));
-    let H;
+    let H, way;
 
     if (M.loop) {
-      const h = Math.round(200 / ar), foot = row + h, under = foot + 22, mid = row + h / 2, turn = foot + 48;
-      const first = box(196, row, 200), code = { x: 428, y: row, w: 300, h }, draft = box(760, row, 200), out = box(1000, row, 200);
-      const mask = box(348, 108, 124), noised = box(706, 108, 124);
+      // The pixel lane holds four pictures and the program, so its boxes are as wide as 1200 allows.
+      const wide = 154, h = Math.round(wide / ar);
+      const noise = { x: 68, y: 70, w: 92, h: 52 };
+      lat = noise.y + noise.h / 2;
+      const noised = on(0, lat, 124);
+      pix = noised.y + noised.h + 62 + Math.round(h / 2);
+      const first = on(170, pix, wide), mask = on(first.x + wide + 44, pix, wide), code = { x: mask.x + wide + 44, y: first.y, w: 258, h };
+      const draft = on(code.x + code.w + 32, pix, wide), out = on(W - wide, pix, wide);
+      const foot = first.y + h, under = foot + 22, turn = foot + 48, back = code.x + code.w - 34, round = out.x + wide - 32, gap = (back + round) / 2 - 125;
+      noised.x = cx(draft) - noised.w / 2;
+      way = Math.round((noised.y + noised.h + first.y) / 2) + 4;
       const contour = shapes.filter(shape => shape.kind !== "prompts").flatMap(shape => [shape.points, ...(shape.parts || [])])
         .map(points => "M" + points.map(([x, y]) => `${(mask.x + x * mask.w).toFixed(1)} ${(mask.y + y * mask.h).toFixed(1)}`).join("L") + "Z").join("");
       H = turn + 14;
-      // 1. Noise becomes the first take; a video of your own comes in from the side.
-      put(0, fade(tile({ x: 68, y: top - 27, w: 96, h: 54 }, [["cut/noise.png"]])), fade(bubble(178, top - 25), .1),
-        draw(line("M116 72C116 165 262 140 262 227", "keep"), .3, .9), fade(head(262, 235, "down", "keep"), 1.1),
-        fade(text(196, 126, say.model, "pf-role pf-sub"), .7), fade(tile(first, [["first.jpg"]]), 1.1), fade(name(first.x, under, 0), 1.2),
-        fade(S("g", {}, text(148, mid + 4, say.own, "pf-sub", "end"), line(`M156 ${mid}H182`, "keep"), head(190, mid, "right", "keep")), 1.5));
-      // 2. SAM 3's track of the object, as the mask the program will be handed.
-      put(1, draw(line(`M376 ${row}V${mask.y + mask.h + 10}`, "keep"), 0, .4), fade(head(376, mask.y + mask.h + 2, "up", "keep"), .35),
-        fade(text(367, base + 4, say.tracker, "pf-sub halo", "end"), .2),
+      // 1. Latent: noise, which the frozen model turns into its first take and decodes. A video of your own is
+      // pixels already, and comes in along the pixel lane, whose line shows before the arrow starts.
+      put(0, fade(tile(noise, [["cut/noise.png"]])), fade(bubble(68, 2), .1),
+        paint(noise.x + noise.w + 2, first, "keep", .3), fade(text(noise.x + noise.w + 6, lat - 13, say.model, "pf-role pf-sub"), .7),
+        fade(tile(first, [["first.jpg"]]), 1.1), fade(name(first.x, under, 0), 1.2),
+        fade(S("g", {}, line(`M104 ${pix}H${first.x - 11}`, "keep"), head(first.x - 3, pix, "right", "keep"), text(58, pix + 18, say.own, "pf-sub")), 1.5));
+      // 2. Pixel: SAM 3's track of the object, as the mask the program will be handed.
+      put(1, along(first.x + wide, mask.x, pix, "keep"), fade(text(mask.x - 22, pix - 9, say.tracker, "pf-sub", "middle"), .2),
         fade(tile(mask, [["first.jpg", .4]], "", S("path", { d: contour, class: "pf-mask" })), .45), fade(chip(mask, shapes[0].name, "mono"), .8),
-        fade(name(mask.x, mask.y - 12, 1), .5));
-      // 3. The program takes the frames and the masks, and its draft comes out.
-      put(2, draw(line(`M${first.x + first.w + 4} ${mid}H${code.x - 11}`, "keep"), 0, .3), fade(head(code.x - 3, mid, "right", "keep"), .25),
-        draw(line(`M446 ${mask.y + mask.h}V${row - 10}`, "code"), 0, .4), fade(head(446, row - 2, "down", "code"), .35),
-        fade(text(456, base + 4, say.masks, "pf-mono code halo"), .2),
+        fade(name(mask.x, under, 1), .5));
+      // 3. Pixel: the program takes the frames and the masks, and its draft comes out.
+      put(2, along(mask.x + wide, code.x, pix, "code"), fade(text(code.x - 22, pix - 9, say.masks, "pf-mono code", "middle"), .2),
         fade(card(code, [[M.sig || SITE.hero.sig.join(""), "sig", 0], [M.code, "rule", 2]], [say.masks, "code"]), .2), fade(name(code.x, under, 2), .3),
-        draw(line(`M${code.x + code.w + 4} ${mid}H${draft.x - 11}`, "code"), 1.5, .3), fade(head(draft.x - 3, mid, "right", "code"), 1.75),
+        along(code.x + code.w, draft.x, pix, "code", 1.5),
         fade(tile(draft, [["draft.jpg"]], "code"), 1.7), fade(text(draft.x, under, say.draft, "pf-role code"), 1.8));
-      // 4. Noise where the draft changed, and the frozen model paints from there.
-      put(3, draw(line(`M800 ${row}V${noised.y + noised.h + 10}`, "code"), 0, .4), fade(head(800, noised.y + noised.h + 2, "up", "code"), .35),
+      // 4. Latent: the draft is encoded, noise goes where it changed, and the frozen model paints from there.
+      // Its result is decoded into the final video.
+      put(3, cross(cx(draft), draft.y, noised.y + noised.h, "code"), word(cx(draft), way, say.encode, "code", .3),
         fade(tile(noised, [["noise.jpg"]]), .4), fade(name(noised.x, noised.y - 12, 3), .5),
-        say.noise.map((words, i) => fade(text(noised.x - 12, 139 + i * 17, words, "pf-role code", "end"), .6)),
-        descent([[noised.x + noised.w + 2, 142], [975, 142], [1100, 156], [1100, 227]], .8),
-        fade(text(W, 122, say.again, "pf-role flow", "end"), 1.1), fade(tile(out, [["final.jpg"]], "flow"), 1.7),
+        say.noise.map((words, i) => fade(text(noised.x - 12, lat - 4 + i * 17, words, "pf-role code halo", "end"), .6)),
+        paint(noised.x + noised.w + 2, out, "flow", .8),
+        fade(text(W, lat - 14, say.again, "pf-role flow", "end"), 1.1), fade(tile(out, [["final.jpg"]], "flow"), 1.7),
         fade(text(out.x, under, say.out, "pf-role flow"), 1.8));
-      // 5. The agent's check: it accepts, or sends the round back to the program once.
+      // 5. Pixel: the agent's check. It accepts, or sends the round back to the program once.
       put(4, fade(S("g", { transform: `translate(${out.x + out.w - 18} ${foot - 18})`, class: "pf-ok" }, S("circle", { r: 12 }), S("path", { d: "M-5 .4-1.5 3.9 5.2-3.4" })), .1),
-        fade(S("path", { d: `M1168 ${foot + 4}V${turn - 12}Q1168 ${turn} 1156 ${turn}H706Q694 ${turn} 694 ${turn - 12}V${foot + 12}`, class: "pf-loop" }), .5),
-        fade(head(694, foot + 3, "up", "flow"), .9),
-        fade(S("g", {}, S("rect", { x: 806, y: turn - 12, width: 250, height: 24, class: "pf-gap" }), S("circle", { cx: 825, cy: turn, r: 9, class: "pf-dot" }),
-          text(825, turn + 3.8, "5", "pf-n", "middle"),
-          S("text", { x: 840, y: turn + 5, class: "pf-name" }, M.steps[4].name, S("tspan", { dx: 8, class: "pf-sub" }, M.loop.toLowerCase()))), .6));
+        fade(S("path", { d: `M${round} ${foot + 4}V${turn - 12}Q${round} ${turn} ${round - 12} ${turn}H${back + 12}Q${back} ${turn} ${back} ${turn - 12}V${foot + 12}`, class: "pf-loop" }), .5),
+        fade(head(back, foot + 3, "up", "flow"), .9),
+        fade(S("g", {}, S("rect", { x: gap, y: turn - 12, width: 250, height: 24, class: "pf-gap" }), S("circle", { cx: gap + 19, cy: turn, r: 9, class: "pf-dot" }),
+          text(gap + 19, turn + 3.8, "5", "pf-n", "middle"),
+          S("text", { x: gap + 34, y: turn + 5, class: "pf-name" }, M.steps[4].name, S("tspan", { dx: 8, class: "pf-sub" }, M.loop.toLowerCase()))), .6));
     } else {
-      const h = Math.round(200 / ar), foot = row + h, under = foot + 26, mid = row + h / 2;
-      const code = { x: 68, y: row, w: 356, h }, draft = box(456, row, 200), one = box(748, row, 200), two = box(996, row, 200), noised = box(622, 36, 124);
-      const from = [noised.x + noised.w + 2, noised.y + noised.h / 2], lit = M.steps[1].chip[0];
+      // What was asked for is above both lanes: the keys that were scripted, then the one held now.
+      const keys = 60, h = Math.round(200 / ar);
+      lat = keys + 60 + 24;
+      const noised = on(0, lat, 124);
+      pix = noised.y + noised.h + 58 + Math.round(h / 2);
+      const draft = on(456, pix, 200), one = on(748, pix, 200), two = on(996, pix, 200), code = { x: 68, y: draft.y, w: 356, h };
+      const foot = draft.y + h, under = foot + 26, lit = M.steps[1].chip[0];
+      noised.x = cx(draft) - noised.w / 2;
+      way = Math.round((noised.y + noised.h + draft.y) / 2) + 4;
+      const from = noised.x + noised.w + 2;
       const bytes = SITE.acts.clips.find(clip => clip.id === M.id).bytes;
       const key = (x, y, letter) => S("g", { class: letter === lit ? "pf-key lit" : "pf-key" }, S("rect", { x, y, width: 28, height: 28, rx: 6 }), text(x + 14, y + 18.4, letter, "", "middle"));
       const last = i => M.steps[i].shots.at(-1);
       H = under + 16;
-      // 1. The rules, written once, and how much code they are.
+      // 1. Pixel: the rules, written once, and how much code they are.
       put(0, fade(card(code, [[M.sig, "sig", 0], [M.code, "rule", 2], ["}", "sig", 0]], [say.act, "lead"])),
         fade(text(code.x + code.w - 14, foot - 12, `${(bytes / 1000).toFixed(1)} kB`, "pf-sub", "end"), 1.9), fade(name(code.x, under, 0), .2));
-      // 2. The keys that were held, and the one that goes into the rules now.
-      put(1, fade(bubble(68, top - 25)), fade(S("g", {}, key(134, 92, "W"), key(102, 124, "A"), key(134, 124, "S"), key(166, 124, "D")), .3),
-        fade(name(214, 113, 1), .4), fade(text(238, 132, M.steps[1].chip, "pf-sub"), .5),
-        draw(line(`M148 158V${row - 10}`, "keep"), .6, .4), fade(head(148, row - 2, "down", "keep"), .95), fade(text(158, 200, say.act, "pf-mono halo"), .8));
-      // 3. The rules keep the state from one frame to the next, and draw each as a draft.
-      put(2, draw(line("M386 236C386 188 322 188 322 227", "keep"), 0, .6), fade(head(322, 235, "down", "keep"), .55), fade(text(354, 180, say.state, "pf-sub", "middle"), .3),
-        draw(line(`M${code.x + code.w + 4} ${mid}H${draft.x - 11}`, "code"), .5, .3), fade(head(draft.x - 3, mid, "right", "code"), .75),
+      // 2. The keys that were held, and the one that goes into the rules now. It goes straight down to them:
+      // it passes the latent lane and stops at nothing on it.
+      put(1, fade(bubble(68, 2)), fade(S("g", {}, key(134, keys, "W"), key(102, keys + 32, "A"), key(134, keys + 32, "S"), key(166, keys + 32, "D")), .3),
+        fade(name(214, keys + 21, 1), .4), fade(text(238, keys + 40, M.steps[1].chip, "pf-sub"), .5),
+        cross(148, keys + 66, code.y, "keep", .6), fade(text(158, way, say.act, "pf-mono halo"), .8));
+      // 3. Pixel: the rules keep the state from one frame to the next, and draw each as a draft.
+      put(2, draw(line(`M386 ${code.y}C386 ${code.y - 48} 322 ${code.y - 48} 322 ${code.y - 9}`, "keep"), 0, .6), fade(head(322, code.y - 1, "down", "keep"), .55),
+        fade(text(354, code.y - 44, say.state, "pf-sub halo", "middle"), .3),
+        along(code.x + code.w, draft.x, pix, "code", .5),
         fade(tile(draft, [[last(2)]], "code"), .7), fade(name(draft.x, under, 2), .8));
-      // 4. The whole draft is noised, and the frozen model paints it under a prompt.
-      put(3, draw(line(`M640 ${row}V${noised.y + noised.h + 10}`, "code"), 0, .5), fade(head(640, noised.y + noised.h + 2, "up", "code"), .45),
-        fade(tile(noised, [[last(2)], ["cut/noise.png", .8]]), .5), say.noise.map((words, i) => fade(text(628, 160 + i * 17, words, "pf-role code", "end"), .7)),
-        descent([from, [800, from[1]], [848, 120], [848, 227]], .9), fade(text(W, 62, say.again, "pf-role flow", "end"), 1.2),
+      // 4. Latent: the draft is encoded and noised all over, and the frozen model paints it under a prompt.
+      put(3, cross(cx(draft), draft.y, noised.y + noised.h, "code"), word(cx(draft), way, say.encode, "code", .3),
+        fade(tile(noised, [[last(2)], ["cut/noise.png", .8]]), .5),
+        say.noise.map((words, i) => fade(text(noised.x - 12, lat - 4 + i * 17, words, "pf-role code halo", "end"), .7)),
+        paint(from, one, "flow", .9), fade(text(W, lat - 14, say.again, "pf-role flow", "end"), 1.2),
         fade(tile(one, [[last(3)]], "flow"), 1.8), fade(chip(one, M.steps[3].say[1], "said"), 2), fade(name(one.x, under, 3), 1.9));
-      // 5. Another prompt, from the same noised draft.
-      put(4, descent([from, [930, from[1]], [1096, 110], [1096, 227]], 0), fade(tile(two, [[last(4)]], "flow"), .9),
+      // 5. Another prompt, from the same noised draft: further along the latent lane, and decoded again.
+      put(4, paint(from, two, "flow", 0, cx(one)), fade(tile(two, [[last(4)]], "flow"), .9),
         fade(chip(two, M.steps[4].say[1], "said"), 1.1), fade(name(two.x, under, 4), 1));
     }
     const svg = S("svg", { class: "pf", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": M.lede },
-      S("path", { d: `M52 ${top}H${W}M52 ${base}H${W}`, class: "pf-guide" }), S("path", { d: `M52 ${top}V${base}M46 ${top}h6M46 ${base}h6`, class: "pf-rule" }),
-      text(40, top + 4, say.axis[0], "pf-sub", "end"), text(40, base + 4, say.axis[1], "pf-sub", "end"), steps);
+      S("path", { d: `M52 ${lat}H${W}M52 ${pix}H${W}`, class: "pf-guide" }),
+      text(40, lat + 4, say.axis[0], "pf-lane", "end"), text(40, pix + 4, say.axis[1], "pf-lane", "end"), steps);
     return { svg, steps, fits, late };
   }
 
@@ -857,12 +892,15 @@
   // Pairs of scores on a radar, one axis a benchmark. An axis runs from zero to the better of its two scores, so a shape
   // shows a share of the best.
   function bench() {
-    const { title, keys, rows } = SITE.bench, box = $("#benchPair");
+    const { title, rows } = SITE.bench, box = $("#benchPair");
+    // The key names the two results as every comparison does: the name, then what the language model did for it.
+    const sides = ["base", "ours"], credit = side => `(${NOTES[side]} ${AUTHOR})`;
+    const keys = sides.map(side => `${NAMES[side]} ${credit(side)}`);
     $("#benchTitle").textContent = title;
     const show = (v, top, unit) => (unit ? `${v.toFixed(1)}${unit}` : top === 100 ? `${v.toFixed(1)}%` : v.toFixed(2)).replace("-", "−");
     const said = rows.map(([name, base, ours, top, unit]) => `${name}: ${show(base, top, unit)} to ${show(ours, top, unit)}`).join(", ");
     const key = el("p", { class: "bn-key" },
-      ...keys.map((name, k) => el("span", { class: k ? "ours" : "base" }, el("i", { "aria-hidden": "true" }), name)));
+      ...sides.map(side => el("span", { class: side }, el("i", { "aria-hidden": "true" }), el("span", {}, el("b", { text: NAMES[side] }), ` ${credit(side)}`))));
 
     // Where the names do not fit around the radar, its axes are numbered and this list names them.
     const list = el("ol", { class: "bn-list" }, ...rows.map(([name, base, ours, top, unit], i) =>
@@ -1087,8 +1125,8 @@
     // An editing case also shows the video it starts from.
     const [source, base, ours] = [
       ["source", "Original video", "Input to both results"],
-      ["base", "MiniMax-H3", NOTES.base, AUTHOR],
-      ["ours", "Code as Causality", NOTES.ours, AUTHOR]
+      ["base", NAMES.base, NOTES.base, AUTHOR],
+      ["ours", NAMES.ours, NOTES.ours, AUTHOR]
     ].map(([side, name, text, author]) => {
       const video = el("video", { playsinline: "", preload: "none" });
       video.muted = true;
@@ -1344,8 +1382,8 @@
     // The reference, then the two results under the names they have in every other row.
     const arms = [
       ["simulation", "Simulation", ""],
-      ["enhanced", "MiniMax-H3", "base"],
-      ["ours", "Code as Causality", "ours"]
+      ["enhanced", NAMES.base, "base"],
+      ["ours", NAMES.ours, "ours"]
     ];
     const grid = el("div", { class: "sim-grid" });
     const method = el("span");
@@ -1536,8 +1574,8 @@
     const file = (clip, leaf) => `${MEDIA}world/${clip.id}-${clip.style}/${leaf}`;
     const lawTitle = el("b"), lawCode = el("code"), ask = el("p", { class: "ask-text" }), size = el("span");
     const [draft, ours] = [
-      ["base draft", "Program’s draft", "What the rules drew", "draft"],
-      ["ours", "Code as Causality", "MiniMax-H3 paints the same frames", "film"]
+      ["base draft", "Rules’ draft", "What the rules drew", "draft"],
+      ["ours", NAMES.ours, `${NAMES.base} paints the same frames`, "film"]
     ].map(([side, name, text, leaf]) => {
       const video = el("video", { playsinline: "", preload: "none" });
       video.muted = true;

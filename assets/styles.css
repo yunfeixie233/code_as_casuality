@@ -321,9 +321,9 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
   .mf-step .mf-name{grid-column:2/4}
   .mf-step p{grid-column:3;grid-row:2;margin-top:10px}
 }
-/* From there up it is a diagram, drawn 1200 wide and scaled to the column. Height is noise, from all of it at the
-   upper line to none at the lower. Grey is the model's first pass, green what the code made, blue the model
-   painting again. */
+/* From there up it is a diagram, drawn 1200 wide and scaled to the column. Its two dashed lines are lanes: latent
+   above, pixel below, and a box is centred on the line of the space it is in. Grey is the model's first pass,
+   green what the code made, blue the model painting again. */
 .pf,.pf-cap{display:none}
 .pf{--keep:#8d95a3;--code:#0a8049;--flow:var(--blue);width:100%;height:auto;margin-top:22px;overflow:visible}
 .pf text{font:400 12px var(--text);fill:var(--ink)}
@@ -333,11 +333,13 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .pf .pf-role{font-size:14px;font-weight:600}
 .pf .pf-role.pf-sub{font-weight:400}
 .pf .pf-mono{font-family:var(--mono);font-weight:500}
+.pf .pf-lane{font-weight:600;fill:var(--ink2)}
+.pf .pf-way{font-weight:500}
+.pf text.keep{fill:var(--keep)}
 .pf text.code{fill:var(--code)}
 .pf text.flow{fill:var(--flow)}
 .pf .halo{paint-order:stroke;stroke:var(--page);stroke-width:6px;stroke-linejoin:round}
-.pf-guide{fill:none;stroke:var(--hair);stroke-dasharray:2 4}
-.pf-rule{fill:none;stroke:#aeaeb4}
+.pf-guide{fill:none;stroke:#b4b4bb;stroke-dasharray:2 4}
 .pf-line{fill:none;stroke-width:2;stroke-linecap:round}
 .pf-line.keep{stroke:var(--keep)}
 .pf-line.code{stroke:var(--code)}
@@ -346,6 +348,7 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .pf-head.code{fill:var(--code)}
 .pf-head.flow{fill:var(--flow)}
 .pf-bead{fill:var(--page);stroke:var(--flow);stroke-width:2}
+.pf-bead.keep{stroke:var(--keep)}
 .pf-back{fill:var(--page)}
 .pf-edge{fill:none;stroke:rgba(0,0,0,.16)}
 .pf-tile.code .pf-edge{stroke:var(--code);stroke-width:2.5}
@@ -402,6 +405,7 @@ a.pill::after,.btn::after{content:"";position:absolute;inset:-7px -3px}
 .bn-key span{display:inline-flex;align-items:center;gap:7px}
 .bn-key i{flex:none;width:14px;height:8px;border-radius:2px;background:var(--base)}
 .bn-key .ours i{background:var(--ours)}
+.bn-key b{font-weight:600;color:var(--ink)}
 @media (max-width:519px){.bn-card{padding:18px 16px}}
 .bn-list{display:none;margin:16px 0 0;padding:0;list-style:none;font:400 var(--fs-2)/1.3 var(--text);font-variant-numeric:tabular-nums}
 .bn-card.tight .bn-list{display:grid;gap:7px}

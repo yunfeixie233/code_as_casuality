@@ -2,9 +2,9 @@
 window.SITE = {
   // The benchmarks, drawn as one radar. A row is a benchmark (with core causal/physics/completion metric),
   // the frozen model's score, the score with the method, the top of the scale, and an optional unit suffix.
+  // The key under the radar takes the two names from NAMES, NOTES and AUTHOR in assets/app.js.
   bench: {
     title: "Consistent gains across eight benchmarks",
-    keys: ["MiniMax-H3", "with Code as Causality"],
     rows: [
       ["World Models’ Last Exam", 58.37, 70.54, 100],
       ["VBVR-Pro", 73.68, 85.77, 100],
@@ -162,18 +162,18 @@ window.SITE = {
         text: "The agent spots the key objects in the scene, and SAM 3 outlines and tracks each one across every frame so code can control them." },
       { view: "draft", name: "Write code", by: "coding agent",
         note: "The agent writes a short Python program that moves the tracked pixels into a rough draft.",
-        text: "The agent writes a short Python script to move the tracked pixels, turning the chair a full 180° and creating a rough draft video." },
+        text: "The agent writes a short Python program to move the tracked pixels, turning the chair a full 180° and creating a rough draft video." },
       { view: "noise", name: "Redraw", by: "video model",
         note: "Noise goes only where the draft changed, and the frozen video model redraws that area.",
         text: "We add noise only where the draft changed. The video model redraws that area for natural lighting and leaves the rest of the room untouched." },
       { view: "check", name: "Review", by: "coding agent",
         note: "The agent compares the three clips, then accepts the result or runs one more round.",
-        text: "The agent compares the original, draft, and final clips. It either accepts the result or tries one more round to adjust the code or rendering." }
+        text: "The agent compares the initial, draft, and final clips. It either accepts the result or tries one more round to adjust the code or rendering." }
     ],
-    triplet: ["original", "draft", "final"],
+    triplet: ["initial", "draft", "final"],
     verdicts: ["Accept", "One more round"],
     loop: "One more round at most", back: ", starting again at Write code",
-    marks: { axis: ["noise", "video"], model: "frozen video model", own: "or your own video", tracker: "SAM 3", masks: "masks",
+    marks: { axis: ["latent", "pixel"], encode: "encode", decode: "decode", model: "frozen video model", own: "or your own video", tracker: "SAM 3", masks: "masks",
       draft: "draft", noise: ["noise only where", "the draft changed"], again: "frozen video model redraws", out: "final video" }
   },
 
@@ -181,7 +181,8 @@ window.SITE = {
   // the rules, the rules draw a draft, and the video model paints it under a prompt. `shots` are the pictures of
   // a step, the second fading in over the first: a cut of the case (media/cut/<id>-...), or a file under media/.
   // `chip` is a key in the corner of a picture, and `say` a prompt there: its kind, then the prompt. `note` and
-  // `marks` are for the diagram, as in the method.
+  // `marks` are for the diagram, as in the method: `axis` names its two lanes, and `encode` and `decode` the
+  // arrows that go from one lane to the other.
   rules: {
     id: "drive", kind: "Scripted keys", ask: "Gas, right turn, brake for the red light, left turn",
     title: ["Rules keep the world consistent.", "The video model makes it look real."],
@@ -204,7 +205,7 @@ window.SITE = {
         note: "A new prompt gives a new look, with the same rules and the same keys.",
         text: "A new prompt, a new look. The rules and the keys stay the same." }
     ],
-    marks: { axis: ["noise", "video"], state: "state, every frame", act: "act", noise: ["noise over", "the whole draft"], again: "frozen video model paints" }
+    marks: { axis: ["latent", "pixel"], encode: "encode", decode: "decode", state: "state, every frame", act: "act", noise: ["noise over", "the whole draft"], again: "frozen video model paints" }
   },
 
   // Each comparison belongs to one row, chosen by the main task or phenomenon.
