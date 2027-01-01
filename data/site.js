@@ -531,7 +531,11 @@ window.SITE = {
         { id: "E02", chip: "Half turn", ask: "Turn the chair 180 degrees",
           law: ["Finish the turn at 180 degrees.", "final=render(math.pi)"],
           base: "The robot stops partway through the turn, with the seat facing the camera.",
-          ours: "The chair turns through 180 degrees and faces the robot." }
+          ours: "The chair turns through 180 degrees and faces the robot." },
+        { id: "E13", chip: "Grasp and release", ask: "Put the pink flowers in the vase",
+          law: ["Release the stems in the vase.", "release=ease(96,104,t)"],
+          base: "The robot still grips the stems when the clip ends.",
+          ours: "The fingers open and the hand moves away. The flowers stay in the vase." }
       ]
     }
   ],
@@ -632,6 +636,7 @@ window.SITE = {
     ["E15", "Toss a bowl, turn it 180\u00b0, catch it and set it down"],
     ["E14", "Open the upper door of the storage box"],
     ["E07", "Roll dough with two grippers"],
-    ["E02", "Turn the chair 180 degrees"]
+    ["E02", "Turn the chair 180 degrees"],
+    ["E13", "Put the pink flowers in the vase"]
   ]
 };

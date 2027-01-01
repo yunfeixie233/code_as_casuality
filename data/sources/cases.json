@@ -5346,6 +5346,40 @@
           },
           "circles": false
         }
+      },
+      {
+        "id": "E13",
+        "title": "Put the pink flowers in the vase",
+        "mode": "i2v",
+        "rev": "5217daefa22d903d",
+        "fast": "09c5c8154dc335e4",
+        "case": "rbench__common_manipulation_0016",
+        "benchmark": "rbench",
+        "source": {
+          "dataset": "Hongyang-Du/code_as_causal",
+          "revision": "d3d09a205bb86873926db19f2e6373c10fa92b4f",
+          "baseline": "rbench/minimax_h3_768p/rbench__common_manipulation_0016.mp4",
+          "guided": "rbench/video_cap_v20_48_astra/rbench__common_manipulation_0016.mp4",
+          "trajectory": "trajectories/video_cap_v20_48_astra/rbench_trajectories.tar.gz",
+          "width": 640,
+          "height": 352,
+          "frames": 120,
+          "fps": 24.0
+        },
+        "program": {
+          "path": "rbench__common_manipulation_0016/edit_video.py",
+          "sha256": "782fc7b7f7291cf802a96296ca1538bd699a27a08a6b03f183fa9ab39455ca45",
+          "lines": [
+            159,
+            160,
+            162
+          ],
+          "highlight": 159
+        },
+        "comparison": {
+          "frame": 119,
+          "circles": false
+        }
       }
     ]
   }
